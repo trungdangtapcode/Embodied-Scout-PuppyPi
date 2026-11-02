@@ -133,6 +133,15 @@ private camera frames, cached models, or local settings in the same commit.
 
 ## Feature and research completion
 
+Apply the [universal acceptance rule](AGENTS.md#universal-acceptance-rule-preserve-the-requirement-mechanism-and-evidence)
+to every subsystem, including ordinary software and deployment work. For each
+capability, trace the agreed requirement/method through the actual supported
+runtime and input provenance to its result and acceptance evidence. Audit missing
+links and required-component failures, not only individual components or disclosure
+labels. Keep method fidelity, end-to-end execution, quality/performance and tested
+environment separate. A simpler substitute or narrower test is not completion of
+the original requirement; material revisions require explicit user agreement.
+
 Every promoted feature needs a supported entry point, one successful scenario,
 one relevant failure scenario, and evidence appropriate to its status. Update
 the roadmap and status page together when capabilities change. Research changes

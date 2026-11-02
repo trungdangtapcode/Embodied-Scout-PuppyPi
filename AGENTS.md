@@ -31,6 +31,60 @@
   design, follow this principle and the user's explicit instructions. The existing
   critical review remains OPEN until its implementation acceptance criteria pass.
 
+## Universal acceptance rule: preserve the requirement, mechanism and evidence
+
+This rule applies to every feature, subsystem, integration, deployment, experiment
+and report. It is not specific to AI, simulation, ROS, Python or any past incident.
+
+- **Deliver the agreed capability through the agreed mechanism.** Similar output,
+  a working interface or a persuasive demo does not establish equivalent behavior.
+  Required algorithms, upstream implementations, data sources, execution environments,
+  autonomy and quality/performance criteria are part of the requirement, not
+  optional implementation details. Do not substitute an easier adjacent problem.
+- **Establish traceability before implementation and acceptance.** For each promised
+  capability, record: user requirement → agreed method and required components →
+  supported entry point and selected runtime configuration → actual input and its
+  provenance → executed processing/action path → user-visible result → acceptance
+  evidence and unresolved gaps. Keep this in the relevant feature/design record.
+  If a required link is absent, that capability is incomplete even when surrounding
+  components work. A planned diagram or component inventory is not an execution trace.
+- **No unilateral simplification or redefinition of success.** Do not replace a
+  required mechanism with a mock, fixture, authored output, operator action,
+  custom approximation or different backend; omit a required stage; or weaken the
+  environment/evaluation to make the result pass. State the failed requirement,
+  preserve the counterexample, research concrete alternatives and obtain agreement
+  on a revised method before changing that contract. Routine implementation choices
+  within the agreed contract remain autonomous. Independent fixes and explicitly
+  labeled diagnostic experiments may continue without promoting the failed feature.
+- **A disclosure is not authorization or completion.** Naming a substitute honestly
+  does not make it satisfy the original requirement. Do not turn the missing work
+  into an accepted baseline, move it into future scope, rename the feature or rewrite
+  acceptance after the fact. Keep the original gate OPEN / FAIL until it passes or
+  the user explicitly revises it. Disclose material gaps in the main progress result
+  when discovered, before claiming delivery; never wait for the user to ask how it works.
+- **Audit the supported execution path against requirements, not just individual
+  components.** Verify which backend, processes, original implementations and data
+  sources actually execute under the user-facing command/configuration. A dependency,
+  asset, adapter, citation or successful separate example does not prove integration.
+  For required components, exercise appropriate fault injection/removal and verify
+  that the dependent capability fails explicitly instead of retaining fabricated
+  success or selecting a substitute. Preserve independent stop/error handling.
+- **Keep evidence dimensions separate.** Record method fidelity, end-to-end software
+  execution, functional correctness, evaluated quality/performance and tested
+  environment separately. Component tests cannot establish the full workflow;
+  synthetic evidence cannot establish physical performance; benchmarks of a
+  substitute cannot qualify the required implementation. Unrun gates stay unverified;
+  required failed or unverified gates prevent an overall completion claim.
+- **Normal code is not the violation.** Configuration constants, deterministic
+  algorithms and explicitly scoped test fixtures are legitimate when consistent
+  with the agreed design. The violation is replacing a required mechanism or
+  evidence source and treating the replacement as delivery of that requirement.
+  Do not generalize this rule into a ban on ordinary project-owned glue or code.
+
+The [original capability-integrity incident](docs/review/2026-10-31-fatal-critical-lethal-capability-integrity.md)
+and [later simulation-path audit failure](docs/review/2026-11-01-code-integrity-audit.md#2026-11-02-simulation-path-acceptance-failure)
+are examples of this same general failure, not the boundaries of this rule.
+
 ## Critical recurring case: inflated academic and feature reports
 
 - Academic updates, teacher messages, README bullets, UI copy and handoffs are
@@ -64,15 +118,6 @@
   incident remain OPEN; do not silently turn them into completed CRUD features.
 
 ## Mandatory SWE and systems-design discipline
-
-- Audit the actual selected simulator/device backend from the supported launcher
-  through control, execution and image production. List the processes and upstream
-  components that actually execute; imported assets, dormant ROS adapters, RViz,
-  animation and procedural pixels do not establish dynamics-based simulation.
-  If the agreed path requires ROS/PuppyPi simulation and the launcher instead
-  selects a project-authored kinematic renderer, report that acceptance as FAIL
-  prominently. A synthetic disclosure cannot authorize that substitution. See
-  the [simulation-path audit failure](docs/review/2026-11-01-code-integrity-audit.md#2026-11-02-simulation-path-acceptance-failure).
 
 - Think through the whole system before implementation: workloads, producer and
   consumer rates, service-time distributions, concurrency, ownership, time,
