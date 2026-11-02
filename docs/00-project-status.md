@@ -3,6 +3,13 @@
 Status date: 2026-11-02. This is the current entry point for interpreting the
 original prototype documents and the expanded R&D roadmap.
 
+**Simulation acceptance: OPEN / FAIL.** The requested app → ROS → PuppyPi
+simulator → camera path is not integrated. The phone launcher uses a custom
+Python/NumPy/OpenCV kinematic renderer; the separate CAD/MuJoCo animation does not
+establish live dynamics or locomotion. Read the
+[simulation-path audit correction](review/2026-11-01-code-integrity-audit.md#2026-11-02-simulation-path-acceptance-failure).
+Existing transport/model results retain their stated synthetic scope only.
+
 The [phone tunnel guide](33-phone-tunnel-and-latency.md) adds a prepared one-command
 remote-only session with AI off. Its [actual public-tunnel measurement](research/2026-11-02-phone-tunnel/report.md)
 records 5.00 host FPS, 3.92 painted FPS and input-to-image p50/p95 of 665/779 ms

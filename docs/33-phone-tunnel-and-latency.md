@@ -3,6 +3,12 @@
 Date: 2026-11-02. Status: integrated and measured through a public tunnel with
 host-local Chromium touch emulation. Physical phone, ROS and robot are untested.
 
+**The requested ROS/PuppyPi simulator integration is OPEN / FAIL.** The commands
+below run the custom kinematic camera backend, not Hiwonder Gazebo or a live
+physics-driven PuppyPi. Working phone transport does not fulfill that missing
+simulation requirement. See the
+[audit correction](review/2026-11-01-code-integrity-audit.md#2026-11-02-simulation-path-acceptance-failure).
+
 ## Run it
 
 From this repository on the prepared host:

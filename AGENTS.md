@@ -65,6 +65,15 @@
 
 ## Mandatory SWE and systems-design discipline
 
+- Audit the actual selected simulator/device backend from the supported launcher
+  through control, execution and image production. List the processes and upstream
+  components that actually execute; imported assets, dormant ROS adapters, RViz,
+  animation and procedural pixels do not establish dynamics-based simulation.
+  If the agreed path requires ROS/PuppyPi simulation and the launcher instead
+  selects a project-authored kinematic renderer, report that acceptance as FAIL
+  prominently. A synthetic disclosure cannot authorize that substitution. See
+  the [simulation-path audit failure](docs/review/2026-11-01-code-integrity-audit.md#2026-11-02-simulation-path-acceptance-failure).
+
 - Think through the whole system before implementation: workloads, producer and
   consumer rates, service-time distributions, concurrency, ownership, time,
   failure propagation, overload, restart and resource bounds. A component running

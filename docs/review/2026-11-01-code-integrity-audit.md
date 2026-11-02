@@ -1,5 +1,11 @@
 # Code-integrity audit: actual methods, authored data and research reuse
 
+**2026-11-02 correction: the requested app → ROS → PuppyPi simulator path is
+FAIL / not integrated.** The current phone launcher selects a custom Python/
+NumPy/OpenCV kinematic renderer. Existing procedural-renderer disclosures below
+did not establish or enforce the missing end-to-end simulation acceptance gate.
+See the [later simulation-path review](#2026-11-02-simulation-path-acceptance-failure).
+
 Date: 2026-11-01. Base revision: `81b3a6d`.
 Scope: project-owned runtime, operator API/UI, legacy perception/planning,
 ROS teaching helper, synthetic evaluator and visualization generators. Vendor
@@ -40,6 +46,10 @@ Changing labels does not satisfy the original acceptance criteria for learned
 recognition, tracking, navigation, locomotion or world modeling.
 
 ## Actual implementation inventory
+
+The following table is the historical audit inventory, not evidence that the
+later phone launcher uses the requested ROS simulator. Its current path and
+unfulfilled acceptance condition are recorded in the correction at the end.
 
 | Feature / entry point | Actual main code and inputs | Research/framework reuse and current evidence |
 | --- | --- | --- |
@@ -160,3 +170,64 @@ Custom maximum-cosine/margin logic is visibly disclosed; both models, source fil
 checkpoints and the Hub cache are required. Historical jobs are not upgraded.
 All raw/rejected proposals and exact-identity failures remain in the evidence.
 The broad critical incident remains OPEN / FAIL; the earlier audit is not rewritten.
+
+## 2026-11-02 simulation-path acceptance failure
+
+Severity: **FATAL / CRITICAL capability-integrity follow-up**. Status: **OPEN / FAIL**
+for the requested app → ROS → PuppyPi simulator → rendered camera → app path.
+This is a documentation/source-path audit, not a new simulator execution.
+
+The original inventory did identify a procedural camera and authored MuJoCo
+animation. The later phone guide also disclosed that its timing run had no ROS.
+The recurring failure was to leave the missing requested simulator integration
+outside an explicit end-to-end acceptance verdict. Mentioning a limitation or
+labeling a scene synthetic does not satisfy that requested implementation.
+The user's subsequent questions expose the mismatch; no new simulator capability
+has been added by this correction.
+
+Actual supported phone path at revision `1e37d5c`:
+
+1. [Phone host](../../scripts/phone_app_server.py) explicitly selects `search-sim`.
+2. [Operator runtime](../../teach_and_find/mobile/runtime.py) constructs
+   `SearchSimRobot`; this branch does not construct the ROS relay adapter.
+3. [Search simulator](../../teach_and_find/sim/search_device.py) authors the
+   objects/map/calibration and integrates commanded planar velocity and yaw.
+4. [World renderer](../../teach_and_find/sim/world3d.py) uses custom pinhole
+   projection, OpenCV texture warps and compositing to generate camera pixels.
+5. The host delivers JPEGs and control state through the actual web/tunnel stack.
+   No ROS node, Gazebo controller, simulated leg actuation or contact physics
+   participates in this execution path.
+
+ROS is middleware for commands, images, robot state and clocks; the simulation
+engine supplies physics and rendering. The existing
+[ROS 2 relay](../../scripts/puppypi_edge_relay.py) is a separate intended robot
+integration, with loopback/software evidence and unverified live hardware. Its
+presence does not establish ROS execution in the phone session.
+
+The [separate MuJoCo renderer](../../scripts/render_3d_puppypi_sim.py) uses CAD
+meshes and authored poses/animation; it is neither this live camera backend nor
+proof of a dynamics-driven PuppyPi locomotion controller. Preserve its historical
+artifacts and the [asset provenance limitations](../../assets/README.md).
+
+The [Hiwonder ROS 1 simulation guide](https://docs.hiwonder.com/projects/PuppyPi/en/latest/docs/6.ROS1_Simulation_Course.html#gazebo-simulation-motion-planning)
+documents Gazebo but its presented workflow requires a VM plus the physical robot
+and forwards robot action data. The checked
+[ROS 2 chapter](https://docs.hiwonder.com/projects/PuppyPi/en/latest/docs/22.ROS2_Simulation_Course.html)
+demonstrates URDF/RViz inspection. These documents do not establish an acquired,
+executed standalone dynamics/controller stack in this project. Source acquisition
+and original-example execution are still required before choosing that integration.
+
+The [phone timing report](../research/2026-11-02-phone-tunnel/report.md) remains
+valid only for its measured custom kinematic path. Its 3.92 painted FPS and
+665/779 ms input-to-image p50/p95 are not ROS/Gazebo or physical robot results.
+Likewise, learned inference on authored scene images remains scoped inference
+evidence; it cannot establish simulator fidelity or gait quality.
+
+Acceptance must name and acquire the actual upstream simulator/controller,
+pin versions/source/licenses, run the original example, and trace a real UI input
+through ROS to joint actuation, simulated motion and a rendered sensor frame.
+Verify source timestamps, simulation clock, stop/disconnect behavior and sustained
+load. Test missing simulator/controller dependencies as explicit failure. Do not
+claim this gate passes, silently select the current renderer as a substitute, or
+replace the method before a concrete reviewed design is agreed. This review
+records the missing implementation; it does not fix it.
