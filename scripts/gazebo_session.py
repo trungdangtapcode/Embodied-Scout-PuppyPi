@@ -71,9 +71,13 @@ def main():
     parser.add_argument("action", choices=["setup", "run"])
     parser.add_argument("--relay-port", type=int, default=cfg.relay_port)
     parser.add_argument("--app-port", type=int, default=cfg.app_port)
+    parser.add_argument("--scene", default=cfg.scene,
+                        choices=["furnished_room_v1", "diagnostic_room_v1"],
+                        help="Explicit authored Gazebo world; never a fallback")
     parser.add_argument("--serve", type=Path, help=argparse.SUPPRESS)
     parser.add_argument("--tunnel", action="store_true", help="Start an owned temporary Cloudflare HTTPS tunnel")
     args = parser.parse_args()
+    cfg = replace(cfg, scene=args.scene)
     if args.serve:
         profile = json.loads((args.serve / "profile.json").read_text())
         serve(profile, args.serve, args.relay_port, args.app_port)

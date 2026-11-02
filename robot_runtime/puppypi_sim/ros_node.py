@@ -140,7 +140,7 @@ class SimulationBridge:
                 "calibration_id": "authored_gazebo_camera_mount_v1",
                 "intrinsics": self.intrinsics,
                 "simulation": {
-                    "profile": self.config["profile"], "backend": self.config["backend"],
+                    "profile": self.config["profile"], "scene": self.config["scene"], "backend": self.config["backend"],
                     "method": self.backend.method if self.backend else None,
                     "model": "hiwonder_vm_puppy_description",
                     "physics_render": "gazebo_classic",

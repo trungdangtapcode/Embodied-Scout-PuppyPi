@@ -12,12 +12,15 @@ RUN /bin/bash -c 'source /opt/ros/noetic/setup.bash && catkin_make'
 COPY native /opt/puppypi/native
 RUN /bin/bash -c 'source /opt/ros/noetic/setup.bash && cmake -S /opt/puppypi/native -B /opt/puppypi/lib && cmake --build /opt/puppypi/lib -j2'
 COPY puppypi_sim /opt/puppypi/puppypi_sim
+COPY vendor/room_assets /opt/puppypi/vendor/room_assets
+COPY scenes /opt/puppypi/scenes
 COPY puppypi_edge_relay.py /opt/puppypi/puppypi_edge_relay.py
 COPY entrypoint.sh /opt/puppypi/entrypoint.sh
 ENV PYTHONPATH=/opt/puppypi
 ENV GAZEBO_PLUGIN_PATH=/opt/puppypi/lib
 ENV LIBGL_ALWAYS_SOFTWARE=1
 ENV GAZEBO_MODEL_DATABASE_URI=""
+ENV GAZEBO_MODEL_PATH=/opt/puppypi/vendor/room_assets/models
 ENV ROS_HOSTNAME=localhost
 ENV ROS_MASTER_URI=http://localhost:11311
 ENV DISPLAY=:99

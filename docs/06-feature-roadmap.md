@@ -37,6 +37,9 @@ vendor VM model, Gazebo dynamics/RGB, native KDL and a disclosed custom classica
 gait. Its public-tunnel control probe FAILS on stale displayed evidence. This
 does not promote physical F06/F07/F09, autonomous search, new AI imagery or RL.
 See [actual execution and preserved failures](research/2026-11-03-gazebo-app/report.md).
+Its [furnished-room upgrade](research/2026-11-03-furnished-gazebo/report.md) reuses
+original AWS/OSRF assets through actual Gazebo and records new local measurements.
+This is an environment improvement, not an additional autonomous feature.
 
 | ID | Feature | Current status | Priority | Demonstration and acceptance evidence | Depends on |
 | --- | --- | --- | --- | --- | --- |

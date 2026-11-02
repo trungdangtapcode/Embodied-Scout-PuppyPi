@@ -1,0 +1,15 @@
+{
+  "recorded_unix_ns": 1793643195306941751,
+  "removed_image_ids": [
+    "134ce533eeda",
+    "960dea5aebb7",
+    "82e1a31c0c92"
+  ],
+  "targeted_build_cache_records": 13,
+  "containers_remaining": [],
+  "owned_images_remaining": [
+    "puppypi-gazebo-runtime:v1 841393c71b67"
+  ],
+  "unrelated_services": "Not stopped or pruned. Older user phone session on 18080 retained.",
+  "retained": "Current reusable runtime image, source/assets/materials and execution evidence."
+}

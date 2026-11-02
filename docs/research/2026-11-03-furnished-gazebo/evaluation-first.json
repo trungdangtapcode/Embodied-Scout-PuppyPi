@@ -1,0 +1,121 @@
+{
+  "scope": "Furnished authored Gazebo scene, original source assets, CPU rendering, localhost Chromium. No AI, tunnel or physical phone/robot. Existing development directional gates reused without changes.",
+  "status": "PASS",
+  "gates": {
+    "forward": true,
+    "reverse": true,
+    "left": true,
+    "right": true,
+    "posture": true,
+    "stop_disarmed": true,
+    "pause_and_reload_do_not_rearm": true,
+    "no_backend_fault": true,
+    "control_gap": true,
+    "source_age": true,
+    "browser_errors": true
+  },
+  "metrics": {
+    "forward": {
+      "samples": 81,
+      "body_dx_m": 0.1573422510043783,
+      "world_dx_m": 0.1573359603017888,
+      "world_dy_m": -0.01278244543841603,
+      "yaw_change_rad": -0.05932072724665896,
+      "armed_after": true
+    },
+    "released": {
+      "samples": 19,
+      "body_dx_m": -0.0019604770792813106,
+      "world_dx_m": -0.002008511287274861,
+      "world_dy_m": -0.0007204091034579141,
+      "yaw_change_rad": -0.009706738408546634,
+      "armed_after": true
+    },
+    "reverse": {
+      "samples": 80,
+      "body_dx_m": -0.21423774293383446,
+      "world_dx_m": -0.21357291164024927,
+      "world_dy_m": 0.01694926359184987,
+      "yaw_change_rad": -0.026050989287600593,
+      "armed_after": true
+    },
+    "left": {
+      "samples": 80,
+      "body_dx_m": -0.06214615356421258,
+      "world_dx_m": -0.06119600266463886,
+      "world_dy_m": 0.01249876052885595,
+      "yaw_change_rad": 0.7220220382740509,
+      "armed_after": true
+    },
+    "right": {
+      "samples": 80,
+      "body_dx_m": -0.08793380634291734,
+      "world_dx_m": -0.09417107865042926,
+      "world_dy_m": -0.020208172041184254,
+      "yaw_change_rad": -0.8787018474923811,
+      "armed_after": true
+    },
+    "stop": {
+      "samples": 20,
+      "body_dx_m": 0.0006621972850307953,
+      "world_dx_m": 0.0006698083759012485,
+      "world_dy_m": -5.0769938437932385e-05,
+      "yaw_change_rad": 0.008336854456255455,
+      "armed_after": false
+    },
+    "pause_and_resume": {
+      "samples": 54,
+      "body_dx_m": 0.00032305858345748766,
+      "world_dx_m": 0.0003147215729615016,
+      "world_dy_m": -7.296706089923288e-05,
+      "yaw_change_rad": -0.0005418124671034141,
+      "armed_after": false
+    },
+    "disconnect_and_reload": {
+      "samples": 22,
+      "body_dx_m": -0.0010858390618249216,
+      "world_dx_m": -0.0010496920984972569,
+      "world_dy_m": 0.0002789749161373192,
+      "yaw_change_rad": -0.00017714507183866357,
+      "armed_after": false
+    },
+    "sustained_monitor": {
+      "samples": 192,
+      "body_dx_m": -0.00012045907573167204,
+      "world_dx_m": -0.00010500598356036339,
+      "world_dy_m": 7.840768479954342e-05,
+      "yaw_change_rad": 0.00032184878698174324,
+      "armed_after": false
+    }
+  },
+  "max_abs_roll_pitch_rad": 0.08729115852563471,
+  "max_control_gap_s": 0.03999999999999915,
+  "source_age_p95_s": 0.3492372306063771,
+  "status_samples": 991,
+  "duration_s": 66.592,
+  "expected_pause_rejection": [
+    {
+      "at": 1793642629187,
+      "message": "Arm a new control session before driving."
+    }
+  ],
+  "paint_measurement": {
+    "scope": "Separate stationary 20-second capture, no gzclient; same host clock; event emitted after image decode and browser requestAnimationFrame, not instrumented display scan-out.",
+    "frames": 105,
+    "unique_frames": 105,
+    "duration_s": 20.970099853515624,
+    "delivered_fps": 4.959442288137911,
+    "capture_to_paint_event_p50_ms": 152.662841796875,
+    "capture_to_paint_event_p95_ms": 264.660546875,
+    "max_ms": 378.2470703125
+  },
+  "image_id": "sha256:82e1a31c0c92d8cbb0e35b35136e193a81110fcb9de6f7ed8c27ad8d32d16aee",
+  "artifacts": {
+    "runs/gazebo/20261103-030300-7a9d91b7/manifest.json": "43b7db825986d7c6902c81924e56e676a766d88eb00e7c8caae7f2338004939c",
+    "runs/gazebo/20261103-030300-7a9d91b7/browser-1793642589031/report.json": "779fcffc94c03ca9579400fa3c2478a96a7f9e7a7673601fe87f97cddcd1f41f",
+    "runs/gazebo/20261103-030300-7a9d91b7/browser-1793642589031/physics-observer.json": "6fa6c8f1cefb870926202213671f6a9fa98d0c73985a6fe194dc17a486237f86",
+    "runs/gazebo/20261103-030300-7a9d91b7/final-painted.json": "8b38feeefa0feac52c453c7ea587a15958d967311d3fd0364b24df2c37122f41",
+    "runs/gazebo/20261103-030300-7a9d91b7/final-camera.jpg": "c9aa8b809c16a4877f1e0e2d8a0743646dc2784460485ec412f49a0c87b61248",
+    "runs/gazebo-room-2026-11-03/plan.md": "408471087c37239d04f373e1cb98f84680fa2568362d0529f347e666f6f37577"
+  }
+}

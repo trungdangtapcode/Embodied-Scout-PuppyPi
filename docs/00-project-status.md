@@ -15,6 +15,12 @@ renderer; their old metrics/certificates are not transferred. Read the original
 [simulation-path audit correction](review/2026-11-01-code-integrity-audit.md#2026-11-02-simulation-path-acceptance-failure).
 Existing transport/model results retain their stated synthetic scope only.
 
+The default Gazebo scene now uses a [furnished room with actual upstream assets](research/2026-11-03-furnished-gazebo/report.md)
+and 960×720 native camera output. Wood flooring, furniture and light are rendered
+in Gazebo; the old sparse room remains an explicitly selected diagnostic scene.
+The scene upgrade has separate local control/render evidence, not AI or physical
+qualification, and does not repair the public-tunnel failure.
+
 The [phone tunnel guide](33-phone-tunnel-and-latency.md) adds a prepared one-command
 remote-only session with AI off. Its [actual public-tunnel measurement](research/2026-11-02-phone-tunnel/report.md)
 records 5.00 host FPS, 3.92 painted FPS and input-to-image p50/p95 of 665/779 ms

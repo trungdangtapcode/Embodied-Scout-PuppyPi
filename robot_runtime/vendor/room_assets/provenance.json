@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "repository": "https://github.com/aws-robotics/aws-robomaker-small-house-world",
+      "revision": "dd44be6205b2e6577bf641300dacc1699cb2ca81",
+      "license": "Amazon permissive license (original LICENSE retained)",
+      "root": ".upstream/aws-small-house"
+    },
+    {
+      "repository": "https://github.com/osrf/gazebo_models",
+      "revision": "8163eb4b5e7e21985c6591d1c0bfb56468c0093f",
+      "license": "CC BY 3.0; Nathan Koenig",
+      "root": ".upstream/gazebo-models"
+    }
+  ],
+  "modifications": "None to listed bytes. Scene placement, static flags and floor material are project-owned wrappers.",
+  "files": [
+    {
+      "path": "models/aws_robomaker_residential_SofaC_01/model.sdf",
+      "source_path": "models/aws_robomaker_residential_SofaC_01/model.sdf",
+      "source": 0,
+      "sha256": "030cf71ce4f3787e560836cc58856901eb7518d54bb5b4b24b8ec57f21e88613"
+    },
+    {
+      "path": "models/aws_robomaker_residential_SofaC_01/model.config",
+      "source_path": "models/aws_robomaker_residential_SofaC_01/model.config",
+      "source": 0,
+      "sha256": "c66b9a26c48e78c4091ab34cd4e5accd0f9b85bbad20907dabb4f73a6a8ef479"
+    },
+    {
+      "path": "models/aws_robomaker_residential_SofaC_01/meshes/aws_SofaC_01_visual.DAE",
+      "source_path": "models/aws_robomaker_residential_SofaC_01/meshes/aws_SofaC_01_visual.DAE",
+      "source": 0,
+      "sha256": "585f73609d14abfccaab17902a39a9282662ba90e9bd89c12219c084913421fa"
+    },
+    {
+      "path": "models/aws_robomaker_residential_SofaC_01/meshes/aws_SofaC_01_collision.DAE",
+      "source_path": "models/aws_robomaker_residential_SofaC_01/meshes/aws_SofaC_01_collision.DAE",
+      "source": 0,
+      "sha256": "74f3953205c9243c023692930e945ca5151a4264577487b12cae2c1300e0cc9d"
+    },
+    {
+      "path": "models/aws_robomaker_residential_SofaC_01/materials/textures/aws_SofaC_01.png",
+      "source_path": "models/aws_robomaker_residential_SofaC_01/materials/textures/aws_SofaC_01.png",
+      "source": 0,
+      "sha256": "6b58288bc4e42d58573f28cecb89215d3e561489660e07961b5a75795714a236"
+    },
+    {
+      "path": "models/aws_robomaker_residential_CoffeeTable_01/model.sdf",
+      "source_path": "models/aws_robomaker_residential_CoffeeTable_01/model.sdf",
+      "source": 0,
+      "sha256": "0f097fc06b55a3fa22ffb2645a82d0e700b1a1db156b27b215ffdfc94c983bb1"
+    },
+    {
+      "path": "models/aws_robomaker_residential_CoffeeTable_01/model.config",
+      "source_path": "models/aws_robomaker_residential_CoffeeTable_01/model.config",
+      "source": 0,
+      "sha256": "04092669b049895f53f213c6cd559b1c4d299371985b3c9a2b86f0b6db6f8b10"
+    },
+    {
+      "path": "models/aws_robomaker_residential_CoffeeTable_01/meshes/aws_CoffeeTable_01_collision.DAE",
+      "source_path": "models/aws_robomaker_residential_CoffeeTable_01/meshes/aws_CoffeeTable_01_collision.DAE",
+      "source": 0,
+      "sha256": "96d855fbd04032b9eb55f38ad66cf4d8e989fccc9d889eaa43943a75b6f62385"
+    },
+    {
+      "path": "models/aws_robomaker_residential_CoffeeTable_01/meshes/aws_CoffeeTable_01_visual.DAE",
+      "source_path": "models/aws_robomaker_residential_CoffeeTable_01/meshes/aws_CoffeeTable_01_visual.DAE",
+      "source": 0,
+      "sha256": "67bf7fba9194c1f7d0829e2ed54d4c1507985b02b7a6c0308b660866e3ff5e93"
+    },
+    {
+      "path": "models/aws_robomaker_residential_CoffeeTable_01/materials/textures/aws_CoffeeTable_01.png",
+      "source_path": "models/aws_robomaker_residential_CoffeeTable_01/materials/textures/aws_CoffeeTable_01.png",
+      "source": 0,
+      "sha256": "fc720fe6a63ab4483e668e986e80bc095429ea497bfc3a6ca96b121e52f0dfb2"
+    },
+    {
+      "path": "models/aws_robomaker_residential_Vase_01/model.sdf",
+      "source_path": "models/aws_robomaker_residential_Vase_01/model.sdf",
+      "source": 0,
+      "sha256": "8b4b512b8bade1d5f59db59c60044a6fad50b320aee44eb10b86daa5a4f99923"
+    },
+    {
+      "path": "models/aws_robomaker_residential_Vase_01/model.config",
+      "source_path": "models/aws_robomaker_residential_Vase_01/model.config",
+      "source": 0,
+      "sha256": "3531cbc3fa8dba34fcdb2a5735c41cc5ac379647db8b65f0899f0501b52b94e3"
+    },
+    {
+      "path": "models/aws_robomaker_residential_Vase_01/meshes/aws_Vase_01_collision.DAE",
+      "source_path": "models/aws_robomaker_residential_Vase_01/meshes/aws_Vase_01_collision.DAE",
+      "source": 0,
+      "sha256": "3a1b268b56dc41cbe3c0ebfb8ae9bd2de1a1e5e359c74c5cc6abf1d5a0fb7577"
+    },
+    {
+      "path": "models/aws_robomaker_residential_Vase_01/meshes/aws_Vase_01_visual.DAE",
+      "source_path": "models/aws_robomaker_residential_Vase_01/meshes/aws_Vase_01_visual.DAE",
+      "source": 0,
+      "sha256": "be27f06454657550bf5f46c319f049f115163393d90cabbae5cbcf0c5be3a54a"
+    },
+    {
+      "path": "models/aws_robomaker_residential_Vase_01/materials/textures/aws_Vase_01.png",
+      "source_path": "models/aws_robomaker_residential_Vase_01/materials/textures/aws_Vase_01.png",
+      "source": 0,
+      "sha256": "1c6b10ba237534b453e003b696fcae42d414aa5b57b41a9b52674223ff777967"
+    },
+    {
+      "path": "models/aws_robomaker_residential_RoomWindow_01/model.sdf",
+      "source_path": "models/aws_robomaker_residential_RoomWindow_01/model.sdf",
+      "source": 0,
+      "sha256": "843d2c28d5fefa683bbacb5187c0f54c4857ee1875a5124a9a96b5e4564a5e6e"
+    },
+    {
+      "path": "models/aws_robomaker_residential_RoomWindow_01/model.config",
+      "source_path": "models/aws_robomaker_residential_RoomWindow_01/model.config",
+      "source": 0,
+      "sha256": "61c472e603fde71c93f2295e490820ee350f024ec8cf40a0e381d54e7afcb186"
+    },
+    {
+      "path": "models/aws_robomaker_residential_RoomWindow_01/meshes/aws_RoomWindow_01_collision.DAE",
+      "source_path": "models/aws_robomaker_residential_RoomWindow_01/meshes/aws_RoomWindow_01_collision.DAE",
+      "source": 0,
+      "sha256": "f5abe4a46b922e6f00c206ad2bdab23209a0c41b86ebb618368104d07f644fa1"
+    },
+    {
+      "path": "models/aws_robomaker_residential_RoomWindow_01/meshes/aws_RoomWindow_01_visual.DAE",
+      "source_path": "models/aws_robomaker_residential_RoomWindow_01/meshes/aws_RoomWindow_01_visual.DAE",
+      "source": 0,
+      "sha256": "9e3c72e09af9b4cee4816de86a3ad6e564a0db56fb2a435d69bc133a58b24e5d"
+    },
+    {
+      "path": "models/aws_robomaker_residential_RoomWindow_01/materials/textures/aws_RoomWindow_01.png",
+      "source_path": "models/aws_robomaker_residential_RoomWindow_01/materials/textures/aws_RoomWindow_01.png",
+      "source": 0,
+      "sha256": "2d234dca5c16d3fc9258c1da199b307e6df79cadfe79c40b13224d0070875820"
+    },
+    {
+      "path": "models/bookshelf/model.sdf",
+      "source_path": "bookshelf/model.sdf",
+      "source": 1,
+      "sha256": "e234f1eabc11c28ab882f7f9e65d675a6e916a222e9ebc860fa02275f1bfa751"
+    },
+    {
+      "path": "models/bookshelf/model-1_3.sdf",
+      "source_path": "bookshelf/model-1_3.sdf",
+      "source": 1,
+      "sha256": "1325621481937951d823b8e13df11c84e64983be56c24a78f349ed3356e47126"
+    },
+    {
+      "path": "models/bookshelf/model-1_2.sdf",
+      "source_path": "bookshelf/model-1_2.sdf",
+      "source": 1,
+      "sha256": "9c7c72f01279af687451e001604d9afec8647f9571ff001c266bd908282c3dbc"
+    },
+    {
+      "path": "models/bookshelf/model-1_4.sdf",
+      "source_path": "bookshelf/model-1_4.sdf",
+      "source": 1,
+      "sha256": "1b398332883e439793133c77ad0182e278e6fbf46a008b02675293a27b199da5"
+    },
+    {
+      "path": "models/bookshelf/model.config",
+      "source_path": "bookshelf/model.config",
+      "source": 1,
+      "sha256": "3b6eb2663dfd1bf78f9904a111a5b5019f562d44eec5c894b3be5be2f1938913"
+    },
+    {
+      "path": "textures/aws_FloorB_01.png",
+      "source_path": "models/aws_robomaker_residential_FloorB_01/materials/textures/aws_FloorB_01.png",
+      "source": 0,
+      "sha256": "943cac901efdb091ddfb35028ceed2f4e71759ec76f699e11ba448cc1729ac92"
+    },
+    {
+      "path": "licenses/AWS-LICENSE",
+      "source_path": "LICENSE",
+      "source": 0,
+      "sha256": "ddf9b5d9dd2fded18653e0ca4c5934008d4faea1161d754493b54a23c25eac14"
+    },
+    {
+      "path": "licenses/OSRF-LICENSE",
+      "source_path": "LICENSE",
+      "source": 1,
+      "sha256": "776eee6c1a315c1acca92898edb797a9549c71da0e41dcb0eb6864df6301678e"
+    }
+  ]
+}

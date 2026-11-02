@@ -26,6 +26,8 @@ teach_and_find/mobile/static/
 
 # Downloaded weights and private robot recordings
 models/
+# Reviewed, licensed Gazebo geometry/textures, not learned model weights.
+!/robot_runtime/vendor/room_assets/models/
 checkpoints/
 data/
 recordings/

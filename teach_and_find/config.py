@@ -474,6 +474,7 @@ class GazeboSettings:
 
     backend: str = "custom_kdl_trot_v1"
     profile: str = "hiwonder_vm_gazebo_classic_v1"
+    scene: str = "furnished_room_v1"
     source_dir: str = "robot_runtime/vendor/puppy_description"
     run_dir: str = "runs/gazebo"
     image: str = "puppypi-gazebo-runtime:v1"
@@ -503,8 +504,8 @@ class GazeboSettings:
     ik_tolerance_m: float = 0.000001
     ik_iterations: int = 500
     camera_hz: float = 10.0
-    camera_width: int = 640
-    camera_height: int = 480
+    camera_width: int = 960
+    camera_height: int = 720
     camera_horizontal_fov_rad: float = 1.20
     camera_lens_offset_m: float = 0.012
     camera_max_age_s: float = 0.50

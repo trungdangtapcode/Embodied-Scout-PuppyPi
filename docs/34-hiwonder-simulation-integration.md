@@ -6,6 +6,15 @@ acceptance passes; physical control, exact velocity tracking and AI on these new
 images remain unqualified. See the [execution report](research/2026-11-03-gazebo-app/report.md).
 The existing kinematic backend remains a separate, explicitly labeled profile.
 
+The default scene is now [furnished_room_v1](research/2026-11-03-furnished-gazebo/report.md),
+using original AWS residential meshes/textures and an OSRF bookshelf with recorded
+licenses/hashes. The project authors their placement, room shell and lighting;
+Gazebo renders the actual 960×720 body camera. The unchanged ground plane supplies
+floor contacts; furniture is static. Missing/corrupt required assets fail before
+launch. The old sparse scene is available explicitly with
+`.venv-dev/bin/python scripts/gazebo_session.py run --scene diagnostic_room_v1`;
+it is never selected as a fallback. Prior scene-specific results remain historical.
+
 ## Explicit user revision and component ownership
 
 During this integration session the user confirmed they have no additional vendor system image/SDK.

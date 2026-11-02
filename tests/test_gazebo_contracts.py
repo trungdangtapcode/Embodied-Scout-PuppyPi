@@ -2,6 +2,9 @@
 
 from dataclasses import asdict, replace
 import math
+from pathlib import Path
+import shutil
+import xml.etree.ElementTree as ET
 
 import pytest
 
@@ -11,6 +14,31 @@ from robot_runtime.puppypi_sim.gait import create_backend, LocomotionFault, LEGS
 from teach_and_find.config import Settings
 from teach_and_find.sim.gazebo_device import GazeboControlGate, GazeboRobot
 from teach_and_find.mobile.devices import RelayRobot
+
+
+def test_furnished_scene_requires_pinned_assets_without_empty_scene_fallback(tmp_path):
+    from robot_runtime.puppypi_sim.world_assets import copy_world, verify_assets
+
+    root = Path(__file__).resolve().parents[1] / "robot_runtime"
+    assets = root / "vendor/room_assets"
+    verify_assets(assets)
+    world = tmp_path / "world.sdf"
+    copy_world("furnished_room_v1", world)
+    # Every third-party include must resolve to actual vendored source locally.
+    for uri in ET.parse(world).findall(".//include/uri"):
+        if uri.text != "model://ground_plane":
+            assert (assets / "models" / uri.text.removeprefix("model://") / "model.sdf").is_file()
+    with pytest.raises(ValueError, match="Unknown Gazebo scene"):
+        copy_world("missing-scene", world)
+    copied = tmp_path / "vendor/room_assets"
+    shutil.copytree(assets, copied)
+    texture = next(copied.rglob("*.png"))
+    texture.write_bytes(b"invalid texture")
+    with pytest.raises(RuntimeError, match="hash mismatch"):
+        copy_world("furnished_room_v1", world, root=tmp_path)
+    texture.unlink()
+    with pytest.raises(RuntimeError, match="asset is missing"):
+        copy_world("furnished_room_v1", world, root=tmp_path)
 
 
 def test_bridge_expiry_replay_and_rearm_are_explicit():

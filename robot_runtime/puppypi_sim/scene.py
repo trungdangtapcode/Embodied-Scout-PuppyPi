@@ -11,6 +11,8 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
+from .world_assets import copy_world
+
 
 def prepare(config, output):
     output = Path(output)
@@ -44,25 +46,8 @@ def prepare(config, output):
         fov=config["camera_horizontal_fov_rad"], width=config["camera_width"], height=config["camera_height"]))
     model.append(sensor)
     ET.ElementTree(model).write(str(output / "robot.urdf"), encoding="unicode")
-    # Authored scene geometry only. Identities never enter the control/perception path.
-    world = '''<sdf version="1.6"><world name="authored_room">
-      <include><uri>model://sun</uri></include>
-      <include><uri>model://ground_plane</uri></include>
-      <physics name="default" type="ode"><max_step_size>0.001</max_step_size>
-        <real_time_update_rate>1000</real_time_update_rate></physics>
-      {objects}</world></sdf>'''
-    objects = []
-    for name, xyz, size, color in (
-        ("blue_cube", "0.95 0.25 0.10", "0.2 0.2 0.2", "0.05 0.25 0.9 1"),
-        ("orange_cube", "1.15 -0.35 0.15", "0.24 0.24 0.3", "0.9 0.3 0.05 1"),
-        ("back_wall", "2 0 0.5", "0.08 4 1", "0.65 0.7 0.72 1"),
-        ("left_wall", "0 2 0.5", "4 0.08 1", "0.5 0.65 0.6 1"),
-    ):
-        objects.append('''<model name="{}"><static>true</static><pose>{} 0 0 0</pose>
-          <link name="body"><collision name="contact"><geometry><box><size>{}</size></box></geometry></collision>
-          <visual name="surface"><geometry><box><size>{}</size></box></geometry>
-          <material><ambient>{}</ambient><diffuse>{}</diffuse></material></visual></link></model>'''.format(name, xyz, size, size, color, color))
-    (output / "room.world").write_text(world.format(objects="\n".join(objects)))
+    # World composition is declarative SDF; Gazebo owns rendering and contact.
+    copy_world(config["scene"], output / "room.world")
     # Original vendor spawn preset and controller set; deployment-only world,
     # GUI and description arguments differ from the preserved vendor launch.
     (output / "simulation.launch").write_text('''<launch>

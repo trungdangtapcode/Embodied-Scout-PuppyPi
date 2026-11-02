@@ -1,0 +1,20 @@
+// Project material; unmodified AWS floor texture is separately attributed.
+material PuppyPi/LightOak
+{
+  technique
+  {
+    pass
+    {
+      ambient 0.85 0.85 0.85 1
+      diffuse 0.85 0.85 0.85 1
+      specular 0.08 0.08 0.08 1 12
+      texture_unit
+      {
+        texture aws_FloorB_01.png
+        scale 0.20 0.25
+        filtering anisotropic
+        max_anisotropy 8
+      }
+    }
+  }
+}
