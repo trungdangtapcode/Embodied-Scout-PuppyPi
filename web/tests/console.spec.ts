@@ -12,7 +12,9 @@ async function enter(page: Page) {
   await expect(page.getByText("Ready to observe")).toBeVisible();
 }
 
-test("landscape controls and camera fit together and issue actual drive input", async ({ page }) => {
+test("landscape controls and camera fit together and issue actual drive input", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 900, height: 420 });
   await enter(page);
   await page.getByRole("button", { name: "Control", exact: true }).click();
@@ -25,12 +27,85 @@ test("landscape controls and camera fit together and issue actual drive input", 
   await expect(forward).toBeEnabled();
   await forward.hover();
   await page.mouse.down();
-  await expect.poll(async () => (await (await page.request.get("/api/state")).json()).control.command.vx_cm_s).toBeGreaterThan(0);
+  await expect
+    .poll(async () => (await (await page.request.get("/api/state")).json()).control.command.vx_cm_s)
+    .toBeGreaterThan(0);
   await page.mouse.up();
   await page.getByRole("button", { name: "STOP", exact: true }).click();
   await expect(forward).toBeDisabled();
   await page.screenshot({ path: "../runs/mobile-preview/phone-control-landscape.png" });
 });
+
+for (const viewport of [
+  { width: 900, height: 420 },
+  { width: 667, height: 375 },
+]) {
+  test(`field instrument preserves whole-frame view and authority at ${viewport.width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await enter(page);
+    await page.getByRole("button", { name: "Control", exact: true }).click();
+    for (const name of [
+      "Forward",
+      "Reverse",
+      "Turn left",
+      "Turn right",
+      "Arm controls",
+      "STOP",
+      "Source",
+    ]) {
+      const button = page.getByRole("button", { name, exact: true });
+      await expect(button).toBeInViewport({ ratio: 1 });
+      const bounds = await button.boundingBox();
+      expect(bounds!.height).toBeGreaterThanOrEqual(44);
+      expect(bounds!.width).toBeGreaterThanOrEqual(44);
+    }
+    const image = page.getByAltText("Robot camera view");
+    await expect(image).toHaveCSS("object-fit", "contain");
+    expect(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight)).toBe(
+      true,
+    );
+    if (viewport.width === 900) {
+      const area = await image.evaluate((node: HTMLImageElement) => {
+        const r = node.getBoundingClientRect();
+        const scale = Math.min(r.width / node.naturalWidth, r.height / node.naturalHeight);
+        return node.naturalWidth * node.naturalHeight * scale * scale;
+      });
+      // Previous actual 900x420 screenshot showed only 266x200 camera pixels.
+      expect(area).toBeGreaterThan(100_000);
+    }
+    await page.getByRole("button", { name: "Arm controls", exact: true }).click();
+    const forward = page.getByRole("button", { name: "Forward", exact: true });
+    await expect(forward).toBeEnabled();
+    await forward.hover();
+    await page.mouse.down();
+    await expect
+      .poll(
+        async () => (await (await page.request.get("/api/state")).json()).control.command.vx_cm_s,
+      )
+      .toBeGreaterThan(0);
+    await forward.dispatchEvent("pointercancel");
+    await expect
+      .poll(
+        async () => (await (await page.request.get("/api/state")).json()).control.command.vx_cm_s,
+      )
+      .toBe(0);
+    await page.mouse.up();
+    await page.getByRole("button", { name: "Source", exact: true }).click();
+    await expect(page.getByRole("dialog", { name: "Source and implementation" })).toBeVisible();
+    await expect
+      .poll(async () => (await (await page.request.get("/api/state")).json()).control.armed)
+      .toBe(false);
+    await expect(page.getByRole("dialog")).toContainText("Scripted Python/OpenCV scene");
+    await page.getByRole("button", { name: "Close", exact: true }).click();
+    await expect(forward).toBeDisabled();
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+    await page.screenshot({
+      path: `../runs/field-instrument-2026-11-03/synthetic-${viewport.width}.png`,
+    });
+  });
+}
 
 test("English default ignores browser locale; explicit localization persists and disarms control", async ({
   browser,
@@ -78,7 +153,7 @@ test("desktop library, evidence assessment, portable export and screenshots", as
   page.on("pageerror", (error) => errors.push(error.message));
   await enter(page);
   await page.getByRole("button", { name: "Load demo data" }).click();
-  await expect(page.getByText("03", { exact: true })).toBeVisible();
+  await expect(page.locator(".memory-count strong")).toHaveText("3");
   await mkdir("../runs/mobile-preview", { recursive: true });
   await page.getByLabel("Dismiss notification").click();
   await page.evaluate(() => window.scrollTo(0, 0));
@@ -164,9 +239,16 @@ test("phone layout, camera, inspector and static-only offline cache", async ({ p
     await route.fulfill({ response });
   });
   await enter(page);
-  await expect.poll(() => page.evaluate(() =>
-    (window as unknown as { delayedCameraFrames: Set<string> }).delayedCameraFrames.size,
-  ), { timeout: 10000 }).toBeGreaterThan(3);
+  await expect
+    .poll(
+      () =>
+        page.evaluate(
+          () =>
+            (window as unknown as { delayedCameraFrames: Set<string> }).delayedCameraFrames.size,
+        ),
+      { timeout: 10000 },
+    )
+    .toBeGreaterThan(3);
   await page.getByRole("button", { name: "Control", exact: true }).click();
   await page.getByRole("button", { name: "Arm controls", exact: true }).click();
   await expect(page.getByRole("button", { name: "Forward", exact: true })).toBeEnabled();
@@ -330,6 +412,7 @@ test("method disclosures identify custom heuristics and do not claim configured 
   page,
 }) => {
   await enter(page);
+  await page.getByRole("button", { name: "Source", exact: true }).click();
   const disclosure = page.getByRole("complementary", {
     name: "Implementation disclosure",
     exact: true,
@@ -359,6 +442,7 @@ test("method disclosures identify custom heuristics and do not claim configured 
     path: "../runs/capability-audit-2026-11-01/phone-methods.png",
     style: ".topbar, .sidebar {visibility:hidden!important}",
   });
+  await page.getByRole("button", { name: "Close", exact: true }).click();
   await page.getByRole("button", { name: "Monitor", exact: true }).click();
   await page.getByRole("button", { name: "Room memory", exact: true }).click();
   await page.getByText("Operator assertions and appearance baseline", { exact: true }).click();
@@ -442,16 +526,32 @@ test("station search exposes mandatory worker failure without a simulated succes
 
   // Explicit browser-only failure fixture; never model or qualification evidence.
   const failed = {
-    id: "unit-long-error", object_id: "unit-target", status: "failed",
-    created_at: "2026-11-02T00:00:00Z", revision: "unit-failure", views: [], result: null,
+    id: "unit-long-error",
+    object_id: "unit-target",
+    status: "failed",
+    created_at: "2026-11-02T00:00:00Z",
+    revision: "unit-failure",
+    views: [],
+    result: null,
     method: "Explicit UI test fixture; no model execution claim",
-    error: { code: "NATIVE_ERROR_TEST", message: "OpenCV /io/opencv/modules/geometry/src/usac/estimator.cpp:418: !model.empty()" },
+    error: {
+      code: "NATIVE_ERROR_TEST",
+      message: "OpenCV /io/opencv/modules/geometry/src/usac/estimator.cpp:418: !model.empty()",
+    },
   };
-  await page.route("**/api/search", route => route.fulfill({ json: {
-    enabled: true, worker: { alive: false }, quality_gate: "UNIT_TEST_ONLY",
-    runs: [failed], sightings: [], method: failed.method,
-  } }));
-  await page.route("**/api/search/unit-long-error", route => route.fulfill({ json: failed }));
+  await page.route("**/api/search", (route) =>
+    route.fulfill({
+      json: {
+        enabled: true,
+        worker: { alive: false },
+        quality_gate: "UNIT_TEST_ONLY",
+        runs: [failed],
+        sightings: [],
+        method: failed.method,
+      },
+    }),
+  );
+  await page.route("**/api/search/unit-long-error", (route) => route.fulfill({ json: failed }));
   await expect(page.getByRole("alert")).toContainText("estimator.cpp:418");
   await page.setViewportSize({ width: 844, height: 390 });
   await page.setViewportSize({ width: 390, height: 844 });

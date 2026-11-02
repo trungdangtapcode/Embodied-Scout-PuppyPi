@@ -1,0 +1,724 @@
+/* Field Instrument: optical black video, graphite hardware, amber authority.
+   Layout only; motion authority and frame transport remain in useRobot. */
+.shell {
+  --canvas: #f0f0ec;
+  --paper: #fafaf7;
+  --paper-inset: #e9eae5;
+  --ink: #222622;
+  --secondary: #5f665f;
+  --line: #d4d7cf;
+  --forest: #343d34;
+  --forest-hover: #232b23;
+  --radius: 6px;
+  --radius-sm: 4px;
+  color: var(--ink);
+  background: var(--canvas);
+}
+.console-identity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.console-name {
+  font:
+    700 24px/1 "Barlow Condensed",
+    sans-serif;
+  letter-spacing: 1px;
+}
+.console-model {
+  font:
+    500 11px/1.2 "Manrope",
+    sans-serif;
+  letter-spacing: 0;
+  color: var(--secondary);
+}
+.instrument-title {
+  display: none;
+}
+.source-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--ink);
+  font-size: 11px;
+  border-radius: var(--radius-sm);
+  padding: 0 8px;
+}
+.source-button:hover {
+  background: var(--paper-inset);
+}
+.field-mode {
+  --instrument-graphite: #191c1e;
+  --instrument-panel: #222628;
+  --instrument-raised: #2c3134;
+  --instrument-lettering: #eef0eb;
+  --instrument-secondary: #b0b7b8;
+  --instrument-muted: #929c9e;
+  --instrument-edge: #393f42;
+  --instrument-amber: #eeb660;
+  --instrument-amber-hover: #facb82;
+  --instrument-red: #da4c3d;
+  --optical-black: #0b0d0e;
+  --canvas: var(--instrument-graphite);
+  --paper: var(--instrument-panel);
+  --paper-inset: var(--instrument-raised);
+  --ink: var(--instrument-lettering);
+  --secondary: var(--instrument-secondary);
+  --muted: var(--instrument-muted);
+  --line: var(--instrument-edge);
+  --forest: var(--instrument-amber);
+  --forest-hover: var(--instrument-amber-hover);
+  --lime: var(--instrument-amber);
+  --green: #a2c4af;
+  --green-wash: #27362e;
+  --amber: var(--instrument-amber);
+  --amber-wash: #373125;
+  --red: #ff9a8d;
+  --red-wash: #412724;
+  --camera: var(--optical-black);
+  --camera-ink: var(--instrument-lettering);
+  --input-bg: var(--optical-black);
+  --input-border: var(--instrument-edge);
+  --focus: var(--instrument-amber);
+  --radius-lg: 8px;
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: dark;
+}
+.field-mode .sidebar {
+  width: 72px;
+  padding: 16px 8px;
+}
+.field-mode .brand {
+  padding: 0;
+  justify-content: center;
+  margin: 0 0 24px;
+}
+.field-mode .brand img {
+  width: 32px;
+  height: 32px;
+  filter: grayscale(1);
+}
+.field-mode .brand span,
+.field-mode .nav-label,
+.field-mode .nav-chevron,
+.field-mode .sidebar-bottom {
+  display: none;
+}
+.field-mode .sidebar nav {
+  gap: 8px;
+  grid-template-columns: 1fr;
+}
+.field-mode .sidebar nav button {
+  padding: 8px 0;
+  min-height: 56px;
+  flex-direction: column;
+  gap: 4px;
+  justify-content: center;
+  border-radius: 0;
+}
+.field-mode .sidebar nav button span {
+  display: inline;
+  font-size: 9px;
+}
+.field-mode .sidebar nav button.active {
+  background: var(--paper-inset);
+  color: var(--instrument-amber);
+  box-shadow: inset 2px 0 var(--instrument-amber);
+}
+.field-mode .sidebar nav button:hover {
+  background: var(--paper-inset);
+}
+.field-mode .workspace {
+  margin-left: 72px;
+  width: calc(100% - 72px);
+}
+.field-mode .topbar {
+  height: 56px;
+  padding: 0 16px;
+  gap: 12px;
+}
+.field-mode .topbar-actions {
+  gap: 12px;
+}
+.field-mode .instrument-title {
+  display: block;
+  font:
+    600 16px/1 "Barlow Condensed",
+    sans-serif;
+  letter-spacing: 0.5px;
+  margin: 0;
+  padding-left: 16px;
+  border-left: 1px solid var(--line);
+}
+.field-mode .heading-dot {
+  color: var(--secondary);
+}
+.field-mode .page-heading,
+.field-mode .content-footer {
+  display: none;
+}
+.field-mode .content {
+  max-width: none;
+  padding: 16px;
+}
+.field-mode .stop-button {
+  color: var(--instrument-lettering);
+  background: var(--instrument-red);
+  min-width: 96px;
+  justify-content: center;
+  border-radius: 4px;
+  font-size: 12px;
+}
+.field-mode .stop-button:hover {
+  background: #c13d30;
+}
+.field-mode .connection {
+  color: var(--secondary);
+}
+.field-mode .connection.offline {
+  color: var(--red);
+}
+.field-mode .button.primary {
+  color: var(--optical-black);
+}
+.field-mode .operations-grid {
+  grid-template-columns: minmax(0, 1fr) 224px;
+  gap: 16px;
+  align-items: stretch;
+}
+.field-mode .operations-grid > section {
+  min-width: 0;
+  min-height: 0;
+}
+.field-mode .camera {
+  border-radius: 4px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.field-mode .camera-head {
+  min-height: 32px;
+  padding: 8px 12px;
+  font-size: 10px;
+  letter-spacing: 0.8px;
+  align-items: center;
+}
+.field-mode .camera-source {
+  color: var(--secondary);
+  letter-spacing: 0;
+  text-align: right;
+}
+.field-mode .camera-image {
+  flex: 1;
+  min-height: 0;
+}
+.field-mode .camera-image > img {
+  object-fit: contain;
+}
+.field-mode .camera-caption {
+  bottom: 8px;
+  left: 8px;
+  right: 8px;
+  font-size: 10px;
+}
+.field-mode .camera-caption span {
+  border-radius: 2px;
+  padding: 4px 8px;
+}
+.field-mode .frame-strip {
+  min-height: 32px;
+  padding: 8px 12px;
+  font-size: 10px;
+  border-top: 0;
+  color: var(--secondary);
+}
+.field-mode .frame-strip > span:first-child {
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+.field-mode .panel {
+  border-radius: 4px;
+}
+.field-mode .operation-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+.field-mode .control-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  flex: 1;
+  padding: 16px;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: transparent;
+  border-radius: 0;
+  gap: 8px;
+}
+.field-mode .control-panel .section-title {
+  justify-content: flex-start;
+  gap: 8px;
+  margin: 0;
+}
+.field-mode .control-panel h2 {
+  font:
+    600 20px/1.2 "Barlow Condensed",
+    sans-serif;
+  letter-spacing: 0.2px;
+}
+.field-mode .control-panel > .badge {
+  align-self: flex-start;
+  padding: 4px 0;
+  background: none;
+  font-size: 11px;
+}
+.field-mode .control-panel.is-armed > .badge {
+  color: var(--instrument-amber);
+}
+.field-mode .control-panel > .muted {
+  font-size: 11px;
+  margin: 0;
+}
+.field-mode .control-panel .dpad {
+  grid-template-columns: repeat(3, 56px);
+  grid-template-rows: repeat(3, 52px);
+  gap: 4px;
+  margin: 12px 0;
+}
+.field-mode .direction {
+  background: var(--instrument-raised);
+  border: 1px solid var(--instrument-edge);
+  border-radius: 4px;
+  color: var(--ink);
+}
+.field-mode .direction:disabled {
+  opacity: 0.5;
+}
+.field-mode .direction:not(:disabled):hover {
+  border-color: var(--instrument-amber);
+}
+.field-mode .direction:not(:disabled):active {
+  color: var(--optical-black);
+  background: var(--instrument-amber);
+}
+.field-mode .dpad-center {
+  font-size: 10px;
+}
+.field-mode .dpad.moving .dpad-center {
+  background: transparent;
+  color: var(--instrument-amber);
+}
+.field-mode .command-readout {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 8px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin: 0 0 4px;
+  align-items: baseline;
+}
+.field-mode .command-readout strong {
+  font:
+    500 22px/1.2 ui-monospace,
+    "SFMono-Regular",
+    Consolas,
+    monospace;
+  font-variant-numeric: tabular-nums;
+}
+.field-mode .command-readout span {
+  font-size: 10px;
+}
+.field-mode .command-yaw {
+  grid-column: 1 / -1;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.field-mode .command-state {
+  display: none;
+}
+.field-mode .control-panel > .button {
+  min-height: 48px;
+  font-size: 12px;
+}
+.field-mode .control-panel > .hint {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.5;
+}
+.field-mode .session-panel {
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: transparent;
+  padding: 16px;
+}
+.field-mode .session-panel .session-state {
+  margin: 24px 0;
+}
+.field-mode .session-panel h2 {
+  font:
+    600 20px/1.2 "Barlow Condensed",
+    sans-serif;
+}
+.field-mode .inspect-shortcut {
+  margin-top: auto;
+}
+.field-mode .monitor-views {
+  background: transparent;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 0;
+  margin: -4px 0 12px;
+}
+.field-mode .monitor-views button {
+  min-height: 44px;
+  border-radius: 0;
+}
+.field-mode .monitor-views button.active {
+  background: transparent;
+  color: var(--instrument-amber);
+  box-shadow: inset 0 -2px var(--instrument-amber);
+}
+.field-mode dialog {
+  background: var(--paper);
+  color: var(--ink);
+}
+.field-mode dialog .camera-note {
+  font-size: 12px;
+  color: var(--secondary);
+  margin: 16px 0;
+  padding: 0;
+  border: 0;
+}
+.field-mode dialog .method-disclosure {
+  border: 0;
+  padding: 0;
+}
+.field-mode .banner {
+  margin: 0 0 8px;
+  flex-shrink: 0;
+  font-size: 12px;
+}
+.control-mode .content {
+  height: calc(100dvh - 56px);
+  display: flex;
+  flex-direction: column;
+}
+.control-mode .operations-grid {
+  flex: 1;
+  min-height: 0;
+}
+.control-mode .camera-image {
+  aspect-ratio: auto;
+}
+
+/* Landscape is the primary driving posture, including short phones. */
+@media (orientation: landscape) and (max-height: 600px) {
+  .field-mode .sidebar {
+    width: 64px;
+    inset: 0 auto 0 0;
+    height: 100dvh;
+    padding: 8px 4px;
+    border-right: 1px solid var(--line);
+    border-top: 0;
+  }
+  .field-mode .brand {
+    display: flex;
+    margin-bottom: 12px;
+  }
+  .field-mode .sidebar nav {
+    gap: 4px;
+  }
+  .field-mode .sidebar nav button {
+    min-height: 52px;
+  }
+  .field-mode .workspace {
+    margin-left: 64px;
+    width: calc(100% - 64px);
+    padding-bottom: 0;
+  }
+  .field-mode .topbar {
+    padding: 0 8px;
+    height: 52px;
+  }
+  .field-mode .topbar-actions {
+    gap: 8px;
+  }
+  .field-mode .content {
+    padding: 8px;
+  }
+  .field-mode .operations-grid {
+    grid-template-columns: minmax(0, 1fr) 184px;
+    gap: 8px;
+  }
+  .field-mode .control-panel {
+    padding: 8px 0 8px 12px;
+    gap: 4px;
+  }
+  .field-mode .control-panel .dpad {
+    grid-template-columns: repeat(3, 48px);
+    grid-template-rows: repeat(3, 48px);
+    gap: 4px;
+    margin: 4px 0;
+  }
+  .field-mode .control-panel h2 {
+    font-size: 18px;
+  }
+  .field-mode .control-panel .command-readout {
+    padding-top: 8px;
+  }
+  .field-mode .control-panel .command-readout strong {
+    font-size: 18px;
+  }
+  .field-mode .control-panel > .hint {
+    display: none;
+  }
+  .field-mode .control-panel > .button {
+    min-height: 44px;
+  }
+  .control-mode .content {
+    height: calc(100dvh - 52px);
+  }
+  .field-mode .session-panel {
+    padding: 8px 0 8px 12px;
+  }
+  .field-mode .session-panel .session-state {
+    margin: 16px 0;
+  }
+  .field-mode .session-panel .facts {
+    margin-bottom: 12px;
+  }
+  .field-mode .session-panel .facts > div {
+    padding: 8px 0;
+  }
+  .field-mode .monitor-views {
+    margin-top: 0;
+  }
+  .field-mode .camera-head,
+  .field-mode .frame-strip {
+    padding: 6px 8px;
+    min-height: 28px;
+  }
+}
+@media (orientation: landscape) and (max-height: 400px) {
+  .field-mode .control-panel .section-title {
+    display: none;
+  }
+  .field-mode .control-panel > .hint {
+    display: none;
+  }
+  .field-mode .control-panel {
+    padding-block: 0;
+  }
+  .field-mode .control-panel > .badge {
+    padding: 0;
+  }
+  .field-mode .control-panel .dpad {
+    grid-template-columns: repeat(3, 44px);
+    grid-template-rows: repeat(3, 44px);
+    margin: 0;
+  }
+}
+@media (max-width: 780px) {
+  .field-mode .console-model,
+  .field-mode .connection span {
+    display: none;
+  }
+  .field-mode .console-identity {
+    gap: 8px;
+  }
+  .field-mode .instrument-title {
+    padding-left: 8px;
+  }
+  .field-mode .topbar-actions {
+    gap: 4px;
+  }
+  .field-mode .source-button span {
+    display: none;
+  }
+  .field-mode .source-button {
+    width: 44px;
+  }
+  .field-mode .language-picker {
+    width: 76px;
+    font-size: 11px;
+  }
+  .field-mode .frame-strip {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+}
+@media (orientation: portrait) and (max-width: 700px) {
+  .field-mode .sidebar {
+    inset: auto 0 0;
+    width: 100%;
+    height: auto;
+    padding: 4px 8px max(4px, env(safe-area-inset-bottom));
+    border-right: 0;
+    border-top: 1px solid var(--line);
+  }
+  .field-mode .brand {
+    display: none;
+  }
+  .field-mode .sidebar nav {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+  }
+  .field-mode .sidebar nav button {
+    min-height: 52px;
+  }
+  .field-mode .sidebar nav button.active {
+    box-shadow: inset 0 2px var(--instrument-amber);
+  }
+  .field-mode .workspace {
+    margin-left: 0;
+    width: 100%;
+    padding-bottom: 68px;
+  }
+  .field-mode .topbar {
+    padding: 0 8px;
+    gap: 4px;
+  }
+  .field-mode .console-name {
+    font-size: 20px;
+  }
+  .field-mode .instrument-title {
+    display: none;
+  }
+  .field-mode .page-heading {
+    display: flex;
+    margin: 0 0 12px;
+  }
+  .field-mode .page-heading h1 {
+    font:
+      600 24px/1.2 "Barlow Condensed",
+      sans-serif;
+    letter-spacing: 0;
+    margin: 0;
+  }
+  .field-mode .page-heading .eyebrow,
+  .field-mode .page-heading p {
+    display: none;
+  }
+  .field-mode .content {
+    padding: 12px;
+  }
+  .field-mode .operations-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .field-mode .camera-image {
+    aspect-ratio: 4/3;
+  }
+  .field-mode .control-panel {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 12px 0;
+    display: grid;
+    grid-template-columns: 164px minmax(0, 1fr);
+    gap: 8px 12px;
+  }
+  .field-mode .control-panel .section-title,
+  .field-mode .control-panel > .muted {
+    grid-column: 1 / -1;
+  }
+  .field-mode .control-panel > .badge {
+    grid-column: 2;
+    grid-row: 3;
+  }
+  .field-mode .control-panel .dpad {
+    grid-column: 1;
+    grid-row: 3 / 7;
+    grid-template-columns: repeat(3, 48px);
+    grid-template-rows: repeat(3, 48px);
+    margin: 0;
+  }
+  .field-mode .control-panel .command-readout {
+    grid-column: 2;
+    grid-row: 4;
+    display: block;
+    padding-top: 4px;
+  }
+  .field-mode .command-readout strong,
+  .field-mode .command-yaw {
+    display: block;
+    text-align: left;
+  }
+  .field-mode .control-panel > .button {
+    grid-column: 2;
+    grid-row: 5;
+  }
+  .field-mode .control-panel > .hint {
+    grid-column: 1 / -1;
+  }
+  .field-mode .session-panel {
+    border-left: 0;
+    padding: 12px 0;
+  }
+  .control-mode .content {
+    height: auto;
+    display: block;
+  }
+  .field-mode .stop-button {
+    min-width: 84px;
+    padding: 8px;
+  }
+  .field-mode .camera-caption {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .field-mode button:active {
+    transform: none;
+  }
+}
+
+/* Keep cutouts and the home indicator outside the command targets. */
+@media (orientation: landscape) and (max-height: 600px) {
+  .field-mode .sidebar {
+    width: calc(64px + var(--safe-left));
+    padding-left: calc(4px + var(--safe-left));
+  }
+  .field-mode .workspace {
+    margin-left: calc(64px + var(--safe-left));
+    width: calc(100% - 64px - var(--safe-left));
+  }
+  .field-mode .topbar {
+    padding-right: max(8px, var(--safe-right));
+  }
+  .field-mode .content {
+    padding-right: max(8px, var(--safe-right));
+    padding-bottom: max(8px, var(--safe-bottom));
+  }
+}
+.field-mode .toast {
+  color: var(--ink);
+  background: var(--paper-inset);
+  border: 1px solid var(--line);
+  box-shadow: none;
+  overflow-wrap: anywhere;
+  max-height: calc(100dvh - 120px);
+  overflow-y: auto;
+}
+.field-mode .toast button {
+  color: var(--ink);
+}
+@media (orientation: landscape) {
+  .control-mode .toast {
+    right: 264px;
+    left: 88px;
+    bottom: 16px;
+  }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  .control-mode .toast {
+    right: calc(208px + var(--safe-right));
+    left: calc(80px + var(--safe-left));
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "scope": "Chromium landscape touch emulation on host; authored Gazebo scene; no physical phone/AI",
+  "image_id": "sha256:841393c71b679ec51e6d7b690e6a5eef60bc53094fddf71f6db416afa9f822f6",
+  "session": "runs/gazebo/20261103-034752-4c1cf9c7",
+  "initial_probe": {
+    "artifact": "browser-1793645279105/report.json",
+    "failure": "Error: Real simulator not ready",
+    "motion_phases": 0
+  },
+  "repeat_artifact": "runs/gazebo/20261103-034752-4c1cf9c7/browser-1793645390269/report.json",
+  "failure": null,
+  "errors": [
+    {
+      "at": 1793645430224,
+      "message": "Arm a new control session before driving."
+    }
+  ],
+  "phases": [
+    {
+      "name": "forward",
+      "duration_s": 8.424,
+      "after_armed": true,
+      "after_command": {
+        "vx_cm_s": 0,
+        "vy_cm_s": 0,
+        "yaw_rate_rad_s": 0,
+        "pitch_rad": 0,
+        "height_cm": -10,
+        "use_velocity_move_topic": false
+      },
+      "after_ready": true
+    },
+    {
+      "name": "released",
+      "duration_s": 2.009,
+      "after_armed": true,
+      "after_command": {
+        "vx_cm_s": 0,
+        "vy_cm_s": 0,
+        "yaw_rate_rad_s": 0,
+        "pitch_rad": 0,
+        "height_cm": -10,
+        "use_velocity_move_topic": false
+      },
+      "after_ready": true
+    },
+    {
+      "name": "reverse",
+      "duration_s": 8.4,
+      "after_armed": true,
+      "after_command": {
+        "vx_cm_s": 0,
+        "vy_cm_s": 0,
+        "yaw_rate_rad_s": 0,
+        "pitch_rad": 0,
+        "height_cm": -10,
+        "use_velocity_move_topic": false
+      },
+      "after_ready": true
+    },
+    {
+      "name": "left",
+      "duration_s": 8.406,
+      "after_armed": true,
+      "after_command": {
+        "vx_cm_s": 0,
+        "vy_cm_s": 0,
+        "yaw_rate_rad_s": 0,
+        "pitch_rad": 0,
+        "height_cm": -10,
+        "use_velocity_move_topic": false
+      },
+      "after_ready": true
+    },
+    {
+      "name": "right",
+      "duration_s": 8.394,
+      "after_armed": true,
+      "after_command": {
+        "vx_cm_s": 0,
+        "vy_cm_s": 0,
+        "yaw_rate_rad_s": 0,
+        "pitch_rad": 0,
+        "height_cm": -10,
+        "use_velocity_move_topic": false
+      },
+      "after_ready": true
+    },
+    {
+      "name": "stop",
+      "duration_s": 2.057,
+      "after_armed": false,
+      "after_command": {
+        "vx_cm_s": 0,
+        "vy_cm_s": 0,
+        "yaw_rate_rad_s": 0,
+        "pitch_rad": 0,
+        "height_cm": -10,
+        "use_velocity_move_topic": false
+      },
+      "after_ready": true
+    },
+    {
+      "name": "pause_and_resume",
+      "duration_s": 5.663,
+      "after_armed": false,
+      "after_command": {
+        "vx_cm_s": 0,
+        "vy_cm_s": 0,
+        "yaw_rate_rad_s": 0,
+        "pitch_rad": 0,
+        "height_cm": -10,
+        "use_velocity_move_topic": false
+      },
+      "after_ready": true
+    },
+    {
+      "name": "disconnect_and_reload",
+      "duration_s": 2.176,
+      "after_armed": false,
+      "after_command": {
+        "vx_cm_s": 0,
+        "vy_cm_s": 0,
+        "yaw_rate_rad_s": 0,
+        "pitch_rad": 0,
+        "height_cm": -10,
+        "use_velocity_move_topic": false
+      },
+      "after_ready": true
+    },
+    {
+      "name": "sustained_monitor",
+      "duration_s": 20.004,
+      "after_armed": false,
+      "after_command": {
+        "vx_cm_s": 0,
+        "vy_cm_s": 0,
+        "yaw_rate_rad_s": 0,
+        "pitch_rad": 0,
+        "height_cm": -10,
+        "use_velocity_move_topic": false
+      },
+      "after_ready": true
+    }
+  ],
+  "expected_rejection": "Arm a new control session before driving. occurred inside the deliberate physics pause/resume phase; the probe accepted this authority revocation only in fault/reload phases."
+}

@@ -29,6 +29,11 @@ this path uses the kinematic renderer and has no ROS or physical phone/robot.
 The browser now coalesces pending image requests and retains decoded images
 until replacement, with a delayed-JPEG regression. No AI quality status changes.
 
+The [Field Instrument mobile redesign](design/2026-11-03-field-instrument/report.md)
+prioritizes uncropped video, landscape controls and explicit source disclosure.
+Its UI tests and local Gazebo screenshots are separate from AI quality, physical
+phone and public-tunnel acceptance.
+
 ## Mandatory critical review: OPEN / FAIL
 
 Read the [FATAL / CRITICAL / LETHAL capability-integrity review](review/2026-10-31-fatal-critical-lethal-capability-integrity.md)

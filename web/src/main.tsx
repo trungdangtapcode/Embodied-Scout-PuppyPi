@@ -40,7 +40,12 @@ import "@fontsource/manrope/vietnamese-400.css";
 import "@fontsource/manrope/vietnamese-500.css";
 import "@fontsource/manrope/vietnamese-600.css";
 import "@fontsource/manrope/vietnamese-700.css";
+import "@fontsource/barlow-condensed/latin-600.css";
+import "@fontsource/barlow-condensed/latin-700.css";
+import "@fontsource/barlow-condensed/vietnamese-600.css";
+import "@fontsource/barlow-condensed/vietnamese-700.css";
 import "./style.css";
+import "./field-console.css";
 import { t, getLocale, setLocale, type Locale } from "./i18n";
 import { api, evidence, post, timeOf, when } from "./api";
 import type { Checklist, History, ObjectRecord, Report } from "./types";
@@ -53,24 +58,29 @@ import { ImplementationInfo } from "./ImplementationInfo";
 type Tab = "monitor" | "control" | "inspect" | "library";
 const getNavigation = () =>
   [
-    { id: "monitor", label: "Monitor", icon: Activity, subtitle: t("Your current viewpoint") },
+    {
+      id: "monitor",
+      label: "Monitor",
+      icon: Activity,
+      subtitle: t("Live camera and recorded observations"),
+    },
     {
       id: "control",
       label: t("Control"),
       icon: SlidersHorizontal,
-      subtitle: t("Take control, one step at a time"),
+      subtitle: t("Manual movement"),
     },
     {
       id: "inspect",
       label: "Inspect",
       icon: ScanLine,
-      subtitle: t("Every finding, backed by evidence"),
+      subtitle: t("Review captured evidence"),
     },
     {
       id: "library",
       label: t("Library"),
       icon: Layers,
-      subtitle: t("Objects your robot remembers"),
+      subtitle: t("Reference images and observation history"),
     },
   ] as const;
 function label(key: string) {
@@ -144,16 +154,27 @@ function Modal({
 function CameraView({ robot, compact = false }: { robot: Robot; compact?: boolean }) {
   const { state, online, image, paintedImage } = robot;
   const live = online && state?.camera.available;
-  const displayedAge = paintedImage?.capturedAt && state?.camera.captured_at && state.camera.age_s != null
-    ? Date.parse(state.camera.captured_at) - Date.parse(paintedImage.capturedAt) + state.camera.age_s * 1000
-    : null;
+  const displayedAge =
+    paintedImage?.capturedAt && state?.camera.captured_at && state.camera.age_s != null
+      ? Date.parse(state.camera.captured_at) -
+        Date.parse(paintedImage.capturedAt) +
+        state.camera.age_s * 1000
+      : null;
   return (
     <div class={`camera ${compact ? "compact" : ""}`}>
       <div class="camera-head">
         <span>
           <span class={`dot ${live ? "live" : ""}`} /> ROBOT VIEW
         </span>
-        <span>{state?.mode === "synthetic" ? "SYNTHETIC" : state?.mode === "simulation" ? "GAZEBO RGB" : "RGB CAMERA"}</span>
+        <span class="camera-source">
+          {state?.mode === "synthetic"
+            ? t("Scripted OpenCV · kinematic")
+            : state?.mode === "simulation"
+              ? t("Gazebo RGB · custom gait")
+              : state
+                ? t("Robot relay · RGB")
+                : t("Source unavailable")}
+        </span>
       </div>
       <div class="camera-image">
         {image && live ? (
@@ -184,12 +205,20 @@ function CameraView({ robot, compact = false }: { robot: Robot; compact?: boolea
             <p>{online ? t("Waiting for camera\u2026") : t("Camera disconnected")}</p>
           </div>
         )}
-        <span class="reticle" aria-hidden="true" />
+
         <div class="camera-caption">
           <span>
-            <ScanLine size={16} /> {live ? t("Front view") : t("No live image")}
+            <Camera size={16} /> {live ? t("Front view") : t("No live image")}
           </span>
-          <span>{paintedImage && live ? t("Frame received") : t("Freshness unverified")}</span>
+          <span>
+            {state?.mode === "synthetic"
+              ? t("Synthetic demo")
+              : state?.mode === "simulation"
+                ? t("Gazebo simulation")
+                : state
+                  ? t("Robot relay")
+                  : t("Connecting")}
+          </span>
         </div>
       </div>
       <div class="frame-strip">
@@ -198,7 +227,9 @@ function CameraView({ robot, compact = false }: { robot: Robot; compact?: boolea
         </span>
         <span>
           {live && displayedAge != null && Number.isFinite(displayedAge)
-            ? t("{age} ms at host · displayed frame", { age: Math.max(0, Math.round(displayedAge)) })
+            ? t("{age} ms at host · displayed frame", {
+                age: Math.max(0, Math.round(displayedAge)),
+              })
             : t("No timestamp available")}
         </span>
       </div>
@@ -234,7 +265,7 @@ function App() {
   const [objects, setObjects] = useState<ObjectRecord[]>([]);
   const [checklists, setChecklists] = useState<Checklist[]>([]);
   const [reports, setReports] = useState<Report[]>([]);
-  const [modal, setModal] = useState<"teach" | "checklist" | null>(null);
+  const [modal, setModal] = useState<"teach" | "checklist" | "source" | null>(null);
   const [selected, setSelected] = useState<ObjectRecord | null>(null);
   const [history, setHistory] = useState<History | null>(null);
   const robot = useRobot(auth === "paired", setNotice, () => {
@@ -361,7 +392,9 @@ function App() {
     );
 
   return (
-    <div class={`shell${tab === "control" ? " control-mode" : ""}${tab === "monitor" && monitorView === "search" ? " search-mode" : ""}`}>
+    <div
+      class={`shell${tab === "control" || (tab === "monitor" && monitorView === "live") ? " field-mode" : ""}${tab === "control" ? " control-mode" : ""}${tab === "monitor" && monitorView === "search" ? " search-mode" : ""}`}
+    >
       <aside class="sidebar">
         <a class="brand" href="/" aria-label="PuppyPi home">
           <img src="/icon.svg" alt="" />
@@ -391,7 +424,11 @@ function App() {
             <div>
               <strong>PuppyPi Standard</strong>
               <small>
-                {robot.state?.mode === "synthetic" ? "Synthetic workspace" : robot.state?.mode === "simulation" ? t("Gazebo simulation") : "Selected robot relay"}
+                {robot.state?.mode === "synthetic"
+                  ? "Synthetic workspace"
+                  : robot.state?.mode === "simulation"
+                    ? t("Gazebo simulation")
+                    : "Selected robot relay"}
               </small>
             </div>
           </div>
@@ -412,11 +449,27 @@ function App() {
       </aside>
       <div class="workspace">
         <header class="topbar">
-          <div class="breadcrumb">
-            Workspace <ChevronRight size={14} />
-            <strong>{selectedNav.label}</strong>
+          <div class="console-identity">
+            <span class="console-name">
+              SCOUT<span class="console-model"> / PuppyPi</span>
+            </span>
+            <h1 class="instrument-title">
+              {selectedNav.label}
+              <span class="heading-dot">.</span>
+            </h1>
           </div>
           <div class="topbar-actions">
+            <button
+              class="source-button"
+              aria-label={t("Source")}
+              onClick={() => {
+                robot.stop();
+                setModal("source");
+              }}
+            >
+              <ShieldCheck size={16} />
+              <span>{t("Source")}</span>
+            </button>
             {languagePicker}
             <span class={`connection ${robot.online ? "" : "offline"}`}>
               {robot.online ? <Wifi size={16} /> : <WifiOff size={16} />}
@@ -450,11 +503,14 @@ function App() {
                 : robot.state?.mode === "simulation"
                   ? t("Gazebo simulation")
                   : robot.state
-                  ? "Robot relay"
-                  : t("Connecting")}
+                    ? "Robot relay"
+                    : t("Connecting")}
             </Badge>
           </div>
-          {!(tab === "monitor" && monitorView === "search") && <ImplementationInfo />}
+          {tab !== "control" &&
+            !(tab === "monitor" && (monitorView === "live" || monitorView === "search")) && (
+              <ImplementationInfo />
+            )}
           {!robot.online && (
             <div class="banner">
               <WifiOff size={18} />
@@ -512,20 +568,6 @@ function App() {
             <div class="operations-grid">
               <section>
                 <CameraView robot={robot} />
-                <div class="camera-note">
-                  <ShieldCheck size={16} />
-                  <span>
-                    {robot.state?.mode === "synthetic"
-                      ? t(
-                          "Scripted Python/OpenCV scene with predefined objects and poses; kinematic preview, no RL policy or physical verification.",
-                        )
-                      : robot.state?.mode === "simulation"
-                        ? t("Hiwonder robot model · Gazebo physics/RGB · Project classical gait + KDL IK. Authored room and virtual camera; no Hiwonder gait SDK or RL.")
-                        : t(
-                          "ACK confirms adapter receipt. Measured position and motion feedback are unavailable.",
-                        )}
-                  </span>
-                </div>
               </section>
               <aside class="operation-side">
                 {tab === "monitor" ? (
@@ -556,7 +598,7 @@ function App() {
                           </dd>
                         </div>
                         <div>
-                          <dt>Pin</dt>
+                          <dt>{t("Battery")}</dt>
                           <dd>{t("Unavailable")}</dd>
                         </div>
                         <div>
@@ -569,18 +611,13 @@ function App() {
                         <ArrowUpRight size={18} />
                       </button>
                     </div>
-                    <div class="notebook-link" onClick={() => switchTab("inspect")}>
-                      <span class="eyebrow">FROM CAMERA TO EVIDENCE</span>
-                      <h3>
-                        {t("Every viewpoint,")}
-                        <br />
-                        {t("a new discovery.")}
-                      </h3>
-                      <button class="text-button">
-                        {t("Open Inspect")}
-                        <ArrowRight size={18} />
-                      </button>
-                    </div>
+                    <button
+                      class="button secondary wide inspect-shortcut"
+                      onClick={() => switchTab("inspect")}
+                    >
+                      <ScanLine size={18} />
+                      {t("Open Inspect")}
+                    </button>
                   </>
                 ) : (
                   <ControlPanel robot={robot} />
@@ -597,7 +634,7 @@ function App() {
                   <FolderOpen size={18} />
                 </div>
                 <div class="memory-count">
-                  <strong>{objects.length.toString().padStart(2, "0")}</strong>
+                  <strong>{objects.length}</strong>
                   <div>
                     {t("taught objects")}
                     <small>
@@ -712,7 +749,7 @@ function App() {
           )}
           <footer class="content-footer">
             <span>PUPPYPI FIELD CONSOLE</span>
-            <span>Evidence first. Every step.</span>
+            <span>{t("Operator console")}</span>
           </footer>
         </main>
       </div>
@@ -723,6 +760,33 @@ function App() {
             <X size={18} />
           </button>
         </div>
+      )}
+      {modal === "source" && (
+        <Modal title={t("Source and implementation")} onClose={() => setModal(null)}>
+          <div class="camera-note">
+            <ShieldCheck size={16} />
+            <span>
+              {robot.state?.mode === "synthetic"
+                ? t(
+                    "Scripted Python/OpenCV scene with predefined objects and poses; kinematic preview, no RL policy or physical verification.",
+                  )
+                : robot.state?.mode === "simulation"
+                  ? t(
+                      "Hiwonder robot model · Gazebo physics/RGB · Project classical gait + KDL IK. Authored room and virtual camera; no Hiwonder gait SDK or RL.",
+                    )
+                  : t(
+                      "ACK confirms adapter receipt. Measured position and motion feedback are unavailable.",
+                    )}
+            </span>
+          </div>
+          <p class="hint">
+            {t(
+              "Lease {seconds}s · stale frames or a lost session revoke control. Keep the physical stop available.",
+              { seconds: robot.state?.control.lease_s || 0.45 },
+            )}
+          </p>
+          <ImplementationInfo />
+        </Modal>
       )}
       {modal === "teach" && (
         <Modal title={t("Teach an object")} onClose={() => setModal(null)}>
@@ -942,17 +1006,14 @@ function ControlPanel({ robot }: { robot: Robot }) {
     { key: "right", f: 0, t: -0.6, icon: ArrowRight, title: t("Turn right") },
   ];
   return (
-    <div class="panel control-panel">
+    <div class={`panel control-panel ${robot.armed ? "is-armed" : "is-locked"}`}>
       <div class="section-title">
         <h2>{t("Manual control")}</h2>
-        <SlidersHorizontal size={18} />
       </div>
       <Badge tone={robot.armed ? "green" : ""}>
         {robot.armed ? t("Control armed") : t("Controls locked")}
       </Badge>
-      <p class="muted">
-        {t("Hold to move, release to request zero. Leaving this view locks the session.")}
-      </p>
+      <p class="muted">{t("Hold to move. Release to stop.")}</p>
       <div class={`dpad ${robot.moving ? "moving" : ""}`}>
         <div class="dpad-center">
           <span class="dot" />
@@ -989,12 +1050,17 @@ function ControlPanel({ robot }: { robot: Robot }) {
           </button>
         ))}
       </div>
-      <div class="command-readout">
+      <div class="command-readout" aria-label={t("Requested command, not measured speed")}>
         <span>{t("COMMAND")}</span>
         <strong>
           {robot.state?.control.command.vx_cm_s.toFixed(1) || "0.0"} <small>cm/s</small>
         </strong>
-        <span>{robot.moving ? t("Direction held") : t("No movement requested")}</span>
+        <span class="command-yaw">
+          {t("Turn")} {robot.state?.control.command.yaw_rate_rad_s.toFixed(2) || "0.00"} rad/s
+        </span>
+        <span class="command-state">
+          {robot.moving ? t("Direction held") : t("No movement requested")}
+        </span>
       </div>
       <button
         class="button primary wide"
@@ -1008,12 +1074,7 @@ function ControlPanel({ robot }: { robot: Robot }) {
         {robot.armed ? <Square size={16} /> : <LockKeyhole size={16} />}
         {robot.armed ? t("Disarm and stop") : t("Arm controls")}
       </button>
-      <p class="hint">
-        {t(
-          "Lease {seconds}s · stale frames or a lost session revoke control. Keep the physical stop available.",
-          { seconds: robot.state?.control.lease_s || 0.45 },
-        )}
-      </p>
+      <p class="hint">{t("Leaving this view locks control. Lost signal stops commands.")}</p>
       {robot.state && !robot.state.control.enabled && (
         <p class="notice-inline">{t("The host is in monitor-only mode.")}</p>
       )}

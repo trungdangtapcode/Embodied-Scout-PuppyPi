@@ -41,6 +41,10 @@ Its [furnished-room upgrade](research/2026-11-03-furnished-gazebo/report.md) reu
 original AWS/OSRF assets through actual Gazebo and records new local measurements.
 This is an environment improvement, not an additional autonomous feature.
 
+The [Field Instrument interface](design/2026-11-03-field-instrument/report.md)
+updates the presentation of F06/F07 with landscape camera-first controls and
+source inspection. It does not add an autonomous capability or hardware status.
+
 | ID | Feature | Current status | Priority | Demonstration and acceptance evidence | Depends on |
 | --- | --- | --- | --- | --- | --- |
 | F01 | Teach an object from several views | Integrated: persistent CLI enrollment and candidate matching | P0 | Enroll references; find the taught object; reject an empty reference set | — |

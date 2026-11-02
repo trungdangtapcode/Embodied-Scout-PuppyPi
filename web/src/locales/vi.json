@@ -355,5 +355,22 @@
   "Frame received": "Đã nhận khung hình",
   "{age} ms at host · displayed frame": "{age} ms tại máy chủ · khung hình đang hiển thị",
   "Gazebo simulation": "Mô phỏng Gazebo",
-  "Hiwonder robot model · Gazebo physics/RGB · Project classical gait + KDL IK. Authored room and virtual camera; no Hiwonder gait SDK or RL.": "Model robot Hiwonder · Vật lý/RGB Gazebo · Gait cổ điển tùy biến + IK KDL. Phòng dựng và camera ảo; không dùng gait SDK Hiwonder hay RL."
+  "Hiwonder robot model · Gazebo physics/RGB · Project classical gait + KDL IK. Authored room and virtual camera; no Hiwonder gait SDK or RL.": "Model robot Hiwonder · Vật lý/RGB Gazebo · Gait cổ điển tùy biến + IK KDL. Phòng dựng và camera ảo; không dùng gait SDK Hiwonder hay RL.",
+  "Source": "Nguồn",
+  "Source and implementation": "Nguồn và cách triển khai",
+  "Operator console": "Bảng điều khiển",
+  "Hold to move. Release to stop.": "Giữ để di chuyển. Thả để dừng.",
+  "Leaving this view locks control. Lost signal stops commands.": "Rời màn hình sẽ khóa điều khiển. Mất tín hiệu sẽ dừng lệnh.",
+  "Requested command, not measured speed": "Lệnh yêu cầu, không phải tốc độ đo được",
+  "Turn": "Quay",
+  "Scripted OpenCV · kinematic": "OpenCV theo kịch bản · động học",
+  "Gazebo RGB · custom gait": "Gazebo RGB · dáng đi tùy biến",
+  "Robot relay · RGB": "Relay robot · RGB",
+  "Robot relay": "Relay robot",
+  "Synthetic demo": "Demo tổng hợp",
+  "Live camera and recorded observations": "Camera trực tiếp và lịch sử quan sát",
+  "Manual movement": "Di chuyển thủ công",
+  "Review captured evidence": "Xem bằng chứng đã chụp",
+  "Reference images and observation history": "Ảnh tham chiếu và lịch sử quan sát",
+  "Source unavailable": "Chưa có thông tin nguồn"
 }
