@@ -29,6 +29,10 @@ P0 establishes the real robot baseline. P1 expands visible functionality with
 shared infrastructure. P2 adds the main research experiments. P3 contains optional
 hardware/model extensions. Priorities are dependencies, not calendar promises.
 
+The [WonderPi comparison and Mission Console proposal](design/2026-11-03-mission-console/research.md)
+identifies motion-parity gaps and a five-workspace application direction. It is a
+proposal, not a feature-status promotion or a measured superiority claim.
+
 ## Feature inventory
 
 The separate [Gazebo app profile](34-hiwonder-simulation-integration.md) now
