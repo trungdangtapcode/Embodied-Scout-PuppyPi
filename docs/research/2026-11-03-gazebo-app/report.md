@@ -5,6 +5,12 @@ Cloudflare control acceptance: FAIL on stale displayed evidence. Physical phone,
 Pi/robot, autonomous navigation and AI on this imagery: unverified.** The broader
 capability-integrity incident remains OPEN.
 
+**Image-source clarification:** the original vendor GUI capture below uses an
+empty pre-integration world; it is not the world/viewpoint shown in the app capture.
+The [same-session source proof](source-proof.md) now shows the actual Gazebo GUI
+with the robot and both boxes beside the app camera image, verifies matching-stamp
+ROS → app JPEG bytes and the browser-painted frame, and records the native producer.
+
 ## What actually ran
 
 The acquired official ROS 1 VM supplied the unchanged `puppy_description` model,

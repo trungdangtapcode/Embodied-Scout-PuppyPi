@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "run_dir": "runs/gazebo/20261103-021715-8041f382",
+  "app_frame_id": "f6269042-b39a-4960-97c1-b39a62e44fd6:2111",
+  "source_sim_stamp_ns": 271454000000,
+  "topic": "/puppypi/rgb/image_raw",
+  "chain": "actual ROS Image -> container OpenCV JPEG Q85 -> host OpenCV decode -> host JPEG Q80 -> app HTTP",
+  "app_jpeg_sha256": "d5e237f07759083f7f996cf0f4cb807d4c55708357efaafec99f3a7e3e152524",
+  "independent_expected_jpeg_sha256": "d5e237f07759083f7f996cf0f4cb807d4c55708357efaafec99f3a7e3e152524",
+  "app_jpeg_equals_independent_source_pipeline": true,
+  "scope": "same paused simulator session; no robot movement or AI claimed",
+  "ros_message": {
+    "sim_stamp_ns": 271454000000,
+    "frame_id": "virtual_camera_optical",
+    "ros_encoding": "rgb8",
+    "raw_bgr_sha256": "a70bdf7b1b83a8a61b714b99a82e30ba92055c9fa531d41ae8fe979869829083",
+    "relay_equivalent_jpeg_sha256": "330392170e5efc155f30bce117e95a2ba58bac2feff01817d63fa1be859f2b05"
+  },
+  "browser_painted_frame_id": "f6269042-b39a-4960-97c1-b39a62e44fd6:2111",
+  "painted_frame_matches_verified_http_frame": true,
+  "simulator_intentionally_paused": true,
+  "live_latency_or_motion_qualification": false,
+  "runtime_image_id": "sha256:134ce533eeda0a1f969959cf6d37f642f1b1ff78b7d196affb9956a83d97531b",
+  "native_producer_processes": [
+    {
+      "pid": "134",
+      "argv": [
+        "gzserver",
+        "-u",
+        "-e",
+        "ode",
+        "/tmp/puppypi-scene/room.world",
+        "-s",
+        "/opt/ros/noetic/lib/libgazebo_ros_paths_plugin.so",
+        "-s",
+        "/opt/ros/noetic/lib/libgazebo_ros_api_plugin.so",
+        "__name:=gazebo",
+        "__log:=/root/.ros/log/40a04c54-d6e1-11f1-bbea-e20ce13dfbd7/gazebo-2.log"
+      ],
+      "loaded_libraries": {
+        "/opt/puppypi/lib/libpuppypi_clocked_camera.so": "4ade10f76e40464707f1b2dd03cbd3e41cc6cf4d98b8b27008e661422c965cd8",
+        "/opt/ros/noetic/lib/libgazebo_ros_camera.so": "4e0c360e8ccb02948f1027ee0a68507f0d5d3b3a561cf31bd16e2fcf1f2aaaeb",
+        "/opt/ros/noetic/lib/libgazebo_ros_camera_utils.so": "43288f11f417b17731f2c900b0c76f7fd646e4eed3df332b0ce35494e618414d",
+        "/usr/lib/x86_64-linux-gnu/libOgreMain.so.1.9.0": "ff9d761772ea38be15e0fbda89b951c007180cf173412419b3ca6fbc89d4479d",
+        "/usr/lib/x86_64-linux-gnu/libgazebo_rendering.so.11.15.1": "221b15c56d0ddfed185fa9c3871deb11caeb316d5c3ddf11fe9137bd562e44e9"
+      }
+    },
+    {
+      "pid": "852",
+      "argv": [
+        "gzclient",
+        "--verbose"
+      ],
+      "loaded_libraries": {
+        "/usr/lib/x86_64-linux-gnu/libOgreMain.so.1.9.0": "ff9d761772ea38be15e0fbda89b951c007180cf173412419b3ca6fbc89d4479d",
+        "/usr/lib/x86_64-linux-gnu/libgazebo_rendering.so.11.15.1": "221b15c56d0ddfed185fa9c3871deb11caeb316d5c3ddf11fe9137bd562e44e9"
+      }
+    }
+  ],
+  "cleanup": {
+    "task_containers_remaining": [],
+    "container_removed": true,
+    "new_images_created": 0,
+    "ephemeral_imagemagick_install_log": "runs/hiwonder-simulation-2026-11-02/same-scene-screenshot-tools.log"
+  }
+}
