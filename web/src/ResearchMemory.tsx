@@ -2,6 +2,7 @@ import { useEffect, useState } from "preact/hooks";
 import { Camera, BookOpen, ArrowRight, X, RefreshCw } from "lucide-preact";
 import { api, post, evidence, when } from "./api";
 import { t } from "./i18n";
+import type { Snapshot } from "./ConsoleTools";
 import type { Robot } from "./useRobot";
 
 type View = { id: string; name: string; region_name: string };
@@ -54,7 +55,15 @@ type Overview = {
 
 const terminal = (job: Job) => !["queued", "running"].includes(job.status);
 
-export function ResearchMemory({ robot }: { robot: Robot }) {
+export function ResearchMemory({
+  robot,
+  snapshot,
+  onClearSnapshot,
+}: {
+  robot: Robot;
+  snapshot?: Snapshot | null;
+  onClearSnapshot?: () => void;
+}) {
   const [memory, setMemory] = useState<Overview | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -155,6 +164,20 @@ export function ResearchMemory({ robot }: { robot: Robot }) {
           {error}
         </p>
       )}
+      {snapshot && (
+        <div class="capture-saved">
+          <img
+            src={`/api/recordings/${snapshot.id}/frames/0`}
+            alt={t("Selected recorded capture")}
+          />
+          <span>
+            {t("Recorded capture selected")}: {snapshot.captured_at}
+            <br />
+            {snapshot.frame_id}
+          </span>
+          <button onClick={onClearSnapshot}>{t("Use live camera instead")}</button>
+        </div>
+      )}
       <div class="research-workspace">
         <div class="memory-capture-form">
           <h3>
@@ -244,14 +267,14 @@ export function ResearchMemory({ robot }: { robot: Robot }) {
               disabled ||
               !currentView ||
               !currentEpisode ||
-              !robot.displayed.current ||
-              !robot.state?.camera.fresh ||
+              (!snapshot && (!robot.displayed.current || !robot.state?.camera.fresh)) ||
               robot.armed
             }
             onClick={() =>
               void run(async () => {
                 const job = await post<Job>("/memory/captures", {
-                  frame_id: robot.displayed.current,
+                  frame_id: snapshot?.frame_id ?? robot.displayed.current,
+                  ...(snapshot ? { snapshot_id: snapshot.id } : {}),
                   episode_id: currentEpisode,
                   view_id: currentView,
                   request_key: crypto.randomUUID(),
@@ -261,7 +284,7 @@ export function ResearchMemory({ robot }: { robot: Robot }) {
             }
           >
             <Camera size={16} />
-            {t("Capture displayed frame")}
+            {t(snapshot ? "Add saved capture to episode" : "Capture displayed frame")}
           </button>
           <small>
             {t(

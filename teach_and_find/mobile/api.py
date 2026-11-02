@@ -121,6 +121,7 @@ class MemoryEpisodeRequest(StrictModel):
 
 
 class MemoryCaptureRequest(FrameRequest):
+    snapshot_id: str | None = Field(default=None, min_length=1, max_length=100)
     episode_id: str = Field(min_length=1, max_length=100)
     view_id: str = Field(min_length=1, max_length=100)
     request_key: str = Field(min_length=1, max_length=120)
@@ -209,14 +210,23 @@ def create_app(
     cfg = settings or Settings()
     robot = runtime or OperatorRuntime(cfg)
     sessions = Sessions(cfg)
+    from teach_and_find.mobile.recordings import Recordings
+    from teach_and_find.mobile.observer import PhoneObserver
+    from teach_and_find.mobile.console_api import console_router
+
+    recordings = Recordings(cfg, robot)
+    observer = PhoneObserver(cfg)
+    robot.audit_sink = recordings.offer
 
     @asynccontextmanager
     async def lifespan(app):
         robot.start()
+        recordings.start_worker()
         try:
             yield
         finally:
             await run_in_threadpool(robot.close)
+            await run_in_threadpool(recordings.close)
 
     app = FastAPI(
         title="PuppyPi Operator",
@@ -227,6 +237,8 @@ def create_app(
     )
     app.state.runtime = robot
     app.state.sessions = sessions
+    app.state.recordings = recordings
+    app.state.observer = observer
 
     @contextmanager
     def services():
@@ -240,6 +252,8 @@ def create_app(
         if not sessions.valid(session):
             raise HTTPException(401, "Pair this device with the operator host.")
         return session
+
+    app.include_router(console_router(recordings, observer, authorized))
 
     @app.middleware("http")
     async def boundary(request: Request, call_next):
@@ -674,7 +688,24 @@ def create_app(
                 robot.device.mode, body.request_key, "capture", request
             )
             if job is None:
-                sample, _ = robot.frame(body.frame_id, require_fresh=True)
+                if body.snapshot_id:
+                    from teach_and_find.camera import CameraFrame
+                    saved = recordings.detail(body.snapshot_id)
+                    if saved["kind"] != "capture" or not saved["samples"]:
+                        raise AssistantError("CAPTURE_SOURCE", "Choose an immutable operator capture.")
+                    source = saved["samples"][0]
+                    if source["frame_id"] != body.frame_id or source["mode"] != robot.device.mode:
+                        raise AssistantError("CAPTURE_SOURCE", "Capture frame and evidence mode must match.")
+                    pixels = cv2.imdecode(np.frombuffer(recordings.image(body.snapshot_id, 0), dtype=np.uint8), cv2.IMREAD_COLOR)
+                    if pixels is None:
+                        raise AssistantError("CAPTURE_SOURCE", "Saved capture cannot be decoded.")
+                    sample = CameraFrame(pixels, source["frame_id"], source["captured_at"],
+                                         time.monotonic(), source["source_age_at_sample_s"],
+                                         source["freshness_verified"],
+                                         {**source["provenance"], "snapshot_id": body.snapshot_id,
+                                          "input_codec": "displayed_jpeg", "memory_source": "recorded_operator_capture"})
+                else:
+                    sample, _ = robot.frame(body.frame_id, require_fresh=True)
                 job = service.capture(
                     sample,
                     body.episode_id,

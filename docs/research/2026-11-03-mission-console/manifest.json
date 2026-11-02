@@ -1,0 +1,16 @@
+{
+  "docs/research/2026-11-03-mission-console/memory-landscape.png": "432d5ae28cd321d4785340a755bc865114435d2f16aac1b446c8dc581a6cd6b2",
+  "docs/research/2026-11-03-mission-console/tracking-running.png": "d306295593a98a66b3e62f5dca73e979700c01f17d2e4d855a4bbc01bd2c3527",
+  "docs/research/2026-11-03-mission-console/tracking-failure.png": "530f4c9d791d2843a335478fa54e57f00cafbe6d06ce44be695efd500cfabc00",
+  "docs/research/2026-11-03-mission-console/drive-landscape.png": "3db6a7376b61ea425c2eacbd54611ceb313b8a9d39e38cb3680b848e8bbaaa5a",
+  "docs/research/2026-11-03-mission-console/drive-portrait.png": "3ad28bce25d2aff38c39ad85590cfc90c892efd0bcbbf409c1b325a0b153cdf6",
+  "docs/research/2026-11-03-mission-console/memory-desktop.png": "0ad876495ab51368192c48568b8fa8a100c4642608b6bae670c6bef2688ef806",
+  "docs/research/2026-11-03-mission-console/replay-desktop.png": "c6df572afea2d14d8e667fe824526b633becf309bbc6f84d01dded49c290e230",
+  "docs/research/2026-11-03-mission-console/results.json": "85dee328128aa4b97d478f6524da1c8b382e790e271236faef2b247275a846d1",
+  "docs/research/2026-11-03-mission-console/saved-gazebo.jpg": "3d1235f5286f421b2746ee4ac616d170ae6a0a6099b395382d83b1a613a7ca64",
+  "upstream_revisions": {
+    ".upstream/mind-palace": "b59be261f9508c3a355a8afa0d495eeba0417d68",
+    "runs/interactive-tracking-research-2026-11-02/sam2": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+    "runs/interactive-tracking-research-2026-11-02/cutie": "ec5cdd4cf16f75c73ad785a2f96fb97dbad4125a"
+  }
+}

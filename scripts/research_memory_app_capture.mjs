@@ -10,6 +10,7 @@ try {
   await page.goto("http://127.0.0.1:18767");
   await page.getByLabel("Pairing code").fill("synthetic-memory-acceptance");
   await page.getByRole("button", { name: "Open Field Console" }).click();
+  await page.getByRole("button", { name: "Memory", exact: true }).click();
   await page.getByRole("button", { name: "Room memory", exact: true }).click();
   const initial = await (await page.request.get("http://127.0.0.1:18767/api/memory")).json();
   if (initial.episodes.length && !process.argv.includes("--screenshots-only"))

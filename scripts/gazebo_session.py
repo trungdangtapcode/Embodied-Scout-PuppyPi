@@ -69,6 +69,7 @@ def main():
     cfg = Settings().gazebo
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["setup", "run"])
+    parser.add_argument("--observation-experiments", action="store_true", help="Allow explicitly enabled stationary tracking/recorded memory; quality unqualified")
     parser.add_argument("--relay-port", type=int, default=cfg.relay_port)
     parser.add_argument("--app-port", type=int, default=cfg.app_port)
     parser.add_argument("--scene", default=cfg.scene,
@@ -77,7 +78,7 @@ def main():
     parser.add_argument("--serve", type=Path, help=argparse.SUPPRESS)
     parser.add_argument("--tunnel", action="store_true", help="Start an owned temporary Cloudflare HTTPS tunnel")
     args = parser.parse_args()
-    cfg = replace(cfg, scene=args.scene)
+    cfg = replace(cfg, scene=args.scene, observation_experiments=args.observation_experiments)
     if args.serve:
         profile = json.loads((args.serve / "profile.json").read_text())
         serve(profile, args.serve, args.relay_port, args.app_port)

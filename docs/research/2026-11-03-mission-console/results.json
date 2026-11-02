@@ -1,0 +1,695 @@
+{
+  "scope": "Host-local Chromium, actual Gazebo RGB in an authored room; CPU models. No physical phone, robot, tunnel or held-out quality evaluation.",
+  "api_budget": {
+    "limit": 10,
+    "attempts": 8,
+    "reserved_at": [
+      1793647854.4327335,
+      1793647862.842312,
+      1793647865.8162456,
+      1793647868.0182297,
+      1793647870.792016,
+      1793647873.431506,
+      1793647875.516197,
+      1793647877.5883512
+    ]
+  },
+  "memory": {
+    "capture": {
+      "id": "35a6ed41-e039-4a42-9c65-d780d2464c12",
+      "status": "succeeded",
+      "started_at": "2026-11-02T19:30:54.380921+00:00",
+      "finished_at": "2026-11-02T19:31:02.317330+00:00",
+      "result": {
+        "description": {
+          "objects": [
+            "A wooden bookcase with several books",
+            "A blue rectangular block on the floor",
+            "A red-orange rectangular block near the sofa",
+            "A low wooden sofa or cabinet with light-colored cushions",
+            "A small vase with a plant on the sofa or cabinet",
+            "A framed abstract picture on the wall",
+            "Wood plank flooring and a two-tone wall"
+          ],
+          "description": "A furnished room with a wooden bookcase and colorful books, two blocks on the floor, a low sofa or cabinet with pale cushions, a small plant in a vase, and framed wall art.",
+          "visibility": "clear"
+        },
+        "provenance": {
+          "schema_version": 1,
+          "adapter": "mind-palace-recorded-v1",
+          "prompt_schema_revision": "mind-palace-recorded-v1",
+          "preprocessing": "original EvidenceStore PNG bytes; no crop or resize by adapter",
+          "upstream": "https://github.com/mind-palace-laeqa/benchmark",
+          "revision": "b59be261f9508c3a355a8afa0d495eeba0417d68",
+          "model": "gpt-6-luna",
+          "scope": "recorded_memory",
+          "geometry": "unknown",
+          "calls": [
+            {
+              "event": "completed",
+              "requested_model": "gpt-6-luna",
+              "returned_model": "gpt-6-luna",
+              "request_id": "chatcmpl-Efs24lLMUsiHSZlsbmrA7ET2oiBzy",
+              "elapsed_s": 7.878,
+              "usage": {
+                "completion_tokens": 122,
+                "prompt_tokens": 1087,
+                "total_tokens": 1209,
+                "completion_tokens_details": {
+                  "accepted_prediction_tokens": 0,
+                  "audio_tokens": 0,
+                  "reasoning_tokens": 0,
+                  "rejected_prediction_tokens": 0,
+                  "text_tokens": null
+                },
+                "prompt_tokens_details": {
+                  "audio_tokens": 0,
+                  "cache_write_tokens": null,
+                  "cached_tokens": 0,
+                  "image_tokens": null,
+                  "text_tokens": null
+                }
+              },
+              "capture_ids": [
+                "6f0e78e5-1f6e-4e75-b9cf-9dcee96f8b5b"
+              ]
+            }
+          ]
+        },
+        "capture_id": "6f0e78e5-1f6e-4e75-b9cf-9dcee96f8b5b"
+      }
+    },
+    "question": {
+      "id": "dd8d52b6-0478-4cb9-bad5-9335b13fe068",
+      "status": "succeeded",
+      "started_at": "2026-11-02T19:31:02.822344+00:00",
+      "finished_at": "2026-11-02T19:31:20.441980+00:00",
+      "result": {
+        "outcome": "answered",
+        "answer": "The recorded image shows a wooden bookcase, a sofa, and a low wooden table or cabinet. Colored objects include blue and red-orange cubes, multicolored books, and a framed picture with colored bars. Citation: 6f0e78e5-1f6e-4e75-b9cf-9dcee96f8b5b",
+        "citations": [
+          "6f0e78e5-1f6e-4e75-b9cf-9dcee96f8b5b"
+        ],
+        "inspected_capture_ids": [
+          "6f0e78e5-1f6e-4e75-b9cf-9dcee96f8b5b"
+        ],
+        "selected_episode_ids": [
+          "ad6585e1-2d5f-4f86-a2ea-bdf82635b075"
+        ],
+        "evidence": [
+          {
+            "id": "6f0e78e5-1f6e-4e75-b9cf-9dcee96f8b5b",
+            "image_sha": "022dc94572b5c9705c1f9308116fbb2e5f9b10887733f8864964bbddfcd67c1b",
+            "captured_at": "2026-11-02T19:30:09.149510+00:00",
+            "episode_id": "ad6585e1-2d5f-4f86-a2ea-bdf82635b075",
+            "episode_name": "Mission Console native capture",
+            "region_name": "Gazebo furnished room",
+            "view_name": "Robot forward camera"
+          }
+        ],
+        "provenance": {
+          "schema_version": 1,
+          "adapter": "mind-palace-recorded-v1",
+          "prompt_schema_revision": "mind-palace-recorded-v1",
+          "preprocessing": "original EvidenceStore PNG bytes; no crop or resize by adapter",
+          "upstream": "https://github.com/mind-palace-laeqa/benchmark",
+          "revision": "b59be261f9508c3a355a8afa0d495eeba0417d68",
+          "model": "gpt-6-luna",
+          "scope": "recorded_memory",
+          "geometry": "unknown",
+          "calls": [
+            {
+              "event": "completed",
+              "requested_model": "gpt-6-luna",
+              "returned_model": "gpt-6-luna",
+              "request_id": "chatcmpl-Efs2C16YPPXNdvoAmtI366ZTRB6hj",
+              "elapsed_s": 2.967,
+              "usage": {
+                "completion_tokens": 60,
+                "prompt_tokens": 546,
+                "total_tokens": 606,
+                "completion_tokens_details": {
+                  "accepted_prediction_tokens": 0,
+                  "audio_tokens": 0,
+                  "reasoning_tokens": 0,
+                  "rejected_prediction_tokens": 0,
+                  "text_tokens": null
+                },
+                "prompt_tokens_details": {
+                  "audio_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "cached_tokens": 0,
+                  "image_tokens": null,
+                  "text_tokens": null
+                }
+              },
+              "capture_ids": []
+            },
+            {
+              "event": "completed",
+              "requested_model": "gpt-6-luna",
+              "returned_model": "gpt-6-luna",
+              "request_id": "chatcmpl-Efs2Eu9hP9ZBzVgzKgBR4MstAuFyi",
+              "elapsed_s": 2.198,
+              "usage": {
+                "completion_tokens": 128,
+                "prompt_tokens": 1275,
+                "total_tokens": 1403,
+                "completion_tokens_details": {
+                  "accepted_prediction_tokens": 0,
+                  "audio_tokens": 0,
+                  "reasoning_tokens": 0,
+                  "rejected_prediction_tokens": 0,
+                  "text_tokens": null
+                },
+                "prompt_tokens_details": {
+                  "audio_tokens": 0,
+                  "cache_write_tokens": 1272,
+                  "cached_tokens": 0,
+                  "image_tokens": null,
+                  "text_tokens": null
+                }
+              },
+              "capture_ids": []
+            },
+            {
+              "event": "completed",
+              "requested_model": "gpt-6-luna",
+              "returned_model": "gpt-6-luna",
+              "request_id": "chatcmpl-Efs2H1IQjgHpSSafGeew94lgBlc7Y",
+              "elapsed_s": 2.767,
+              "usage": {
+                "completion_tokens": 139,
+                "prompt_tokens": 850,
+                "total_tokens": 989,
+                "completion_tokens_details": {
+                  "accepted_prediction_tokens": 0,
+                  "audio_tokens": 0,
+                  "reasoning_tokens": 0,
+                  "rejected_prediction_tokens": 0,
+                  "text_tokens": null
+                },
+                "prompt_tokens_details": {
+                  "audio_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "cached_tokens": 0,
+                  "image_tokens": null,
+                  "text_tokens": null
+                }
+              },
+              "capture_ids": []
+            },
+            {
+              "event": "completed",
+              "requested_model": "gpt-6-luna",
+              "returned_model": "gpt-6-luna",
+              "request_id": "chatcmpl-Efs2JwluY6trNBnYLYflIS8DOENNF",
+              "elapsed_s": 2.598,
+              "usage": {
+                "completion_tokens": 51,
+                "prompt_tokens": 598,
+                "total_tokens": 649,
+                "completion_tokens_details": {
+                  "accepted_prediction_tokens": 0,
+                  "audio_tokens": 0,
+                  "reasoning_tokens": 0,
+                  "rejected_prediction_tokens": 0,
+                  "text_tokens": null
+                },
+                "prompt_tokens_details": {
+                  "audio_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "cached_tokens": 0,
+                  "image_tokens": null,
+                  "text_tokens": null
+                }
+              },
+              "capture_ids": []
+            },
+            {
+              "event": "completed",
+              "requested_model": "gpt-6-luna",
+              "returned_model": "gpt-6-luna",
+              "request_id": "chatcmpl-Efs2MWFzvQdR6SA3aQouLts0H3JUF",
+              "elapsed_s": 2.032,
+              "usage": {
+                "completion_tokens": 91,
+                "prompt_tokens": 1316,
+                "total_tokens": 1407,
+                "completion_tokens_details": {
+                  "accepted_prediction_tokens": 0,
+                  "audio_tokens": 0,
+                  "reasoning_tokens": 0,
+                  "rejected_prediction_tokens": 0,
+                  "text_tokens": null
+                },
+                "prompt_tokens_details": {
+                  "audio_tokens": 0,
+                  "cache_write_tokens": null,
+                  "cached_tokens": 0,
+                  "image_tokens": null,
+                  "text_tokens": null
+                }
+              },
+              "capture_ids": [
+                "6f0e78e5-1f6e-4e75-b9cf-9dcee96f8b5b"
+              ]
+            },
+            {
+              "event": "completed",
+              "requested_model": "gpt-6-luna",
+              "returned_model": "gpt-6-luna",
+              "request_id": "chatcmpl-Efs2NkLcu8PYBhVTRJOFk9XkAbUno",
+              "elapsed_s": 2.005,
+              "usage": {
+                "completion_tokens": 101,
+                "prompt_tokens": 1531,
+                "total_tokens": 1632,
+                "completion_tokens_details": {
+                  "accepted_prediction_tokens": 0,
+                  "audio_tokens": 0,
+                  "reasoning_tokens": 0,
+                  "rejected_prediction_tokens": 0,
+                  "text_tokens": null
+                },
+                "prompt_tokens_details": {
+                  "audio_tokens": 0,
+                  "cache_write_tokens": null,
+                  "cached_tokens": 0,
+                  "image_tokens": null,
+                  "text_tokens": null
+                }
+              },
+              "capture_ids": [
+                "6f0e78e5-1f6e-4e75-b9cf-9dcee96f8b5b"
+              ]
+            },
+            {
+              "event": "completed",
+              "requested_model": "gpt-6-luna",
+              "returned_model": "gpt-6-luna",
+              "request_id": "chatcmpl-Efs2QqVs6cUJkdgIM64Awfuj1mrSJ",
+              "elapsed_s": 2.85,
+              "usage": {
+                "completion_tokens": 153,
+                "prompt_tokens": 1565,
+                "total_tokens": 1718,
+                "completion_tokens_details": {
+                  "accepted_prediction_tokens": 0,
+                  "audio_tokens": 0,
+                  "reasoning_tokens": 0,
+                  "rejected_prediction_tokens": 0,
+                  "text_tokens": null
+                },
+                "prompt_tokens_details": {
+                  "audio_tokens": 0,
+                  "cache_write_tokens": null,
+                  "cached_tokens": 0,
+                  "image_tokens": null,
+                  "text_tokens": null
+                }
+              },
+              "capture_ids": [
+                "6f0e78e5-1f6e-4e75-b9cf-9dcee96f8b5b"
+              ]
+            }
+          ]
+        },
+        "continuous_coverage_verified": false
+      }
+    }
+  },
+  "tracking": {
+    "session_id": "2d2a0a6f-e764-47d5-a51b-0149f807a361",
+    "status": "failed",
+    "error_code": "TRACKING_CATCHUP_EXCEEDED",
+    "method": "original_sam21_tiny_cutie_base_megamodel_identity_unverified",
+    "health_method": "custom_empty_mask_and_time_gap_rules_not_a_learned_absence_model",
+    "preview": {
+      "candidates": [
+        {
+          "mask_sha": "40bdab451bf18b5e48212725d4db20beddf75fd79f4ec7f19839e6bf290e6f0b",
+          "model_mask_quality_score": 0.8178325891494751,
+          "foreground_pixels": 16108
+        },
+        {
+          "mask_sha": "7cdbf40d23120592525fe16ee342075302df0f82783b45d293e080c23b5cc02d",
+          "model_mask_quality_score": 0.9692910313606262,
+          "foreground_pixels": 11555
+        },
+        {
+          "mask_sha": "370d455750ba77afee5914454a968e1274e5b7c69c10d0320d07c9c0d981538e",
+          "model_mask_quality_score": 0.9782869219779968,
+          "foreground_pixels": 11848
+        }
+      ],
+      "selected": 2,
+      "elapsed_s": 1.0261159799993038,
+      "provenance": {
+        "sources": {
+          "sam2": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+          "cutie": "ec5cdd4cf16f75c73ad785a2f96fb97dbad4125a"
+        },
+        "weights": {
+          "sam2.1_hiera_tiny.pt": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+          "cutie-base-mega.pth": "9c05402ee36d3a356fb72715d263ba7e1ea06ad3bada48c1306491792da43023",
+          "backbones/resnet18-5c106cde.pth": "5c106cde386e87d4033832f2996f5493238eda96ccf559d1d62760c4de0613f8",
+          "backbones/resnet50-19c8e357.pth": "19c8e3572231adff6824a2da93fd67b5986919a2e65f8b6007eab4edee220097"
+        },
+        "method": "original_sam21_tiny_and_original_cutie_base_mega",
+        "postprocessing": "explicitly_disabled_cuda_extension_and_dynamic_postprocessing",
+        "device": "cpu",
+        "precision": "float32",
+        "torch_threads": 8,
+        "cutie_configuration": {
+          "exp_id": "default",
+          "dataset": "generic",
+          "amp": false,
+          "weights": "output/cutie-base-mega.pth",
+          "output_dir": null,
+          "flip_aug": false,
+          "max_internal_size": 480,
+          "image_directory": null,
+          "mask_directory": null,
+          "json_directory": null,
+          "size": -1,
+          "save_all": true,
+          "use_all_masks": false,
+          "use_long_term": true,
+          "mem_every": 5,
+          "max_mem_frames": 5,
+          "long_term": {
+            "count_usage": true,
+            "max_mem_frames": 10,
+            "min_mem_frames": 5,
+            "num_prototypes": 128,
+            "max_num_tokens": 10000,
+            "buffer_tokens": 2000
+          },
+          "top_k": 30,
+          "stagger_updates": 5,
+          "chunk_size": -1,
+          "save_scores": false,
+          "save_aux": false,
+          "visualize": false,
+          "datasets": {
+            "d16-val": {
+              "image_directory": "../DAVIS/2016/JPEGImages/480p",
+              "mask_directory": "../DAVIS/2016/Annotations/480p",
+              "subset": "../DAVIS/2017/trainval/ImageSets/2016/val.txt",
+              "size": 480,
+              "save_all": true,
+              "use_all_masks": false,
+              "use_long_term": false,
+              "mem_every": 5
+            },
+            "d17-val": {
+              "image_directory": "../DAVIS/2017/trainval/JPEGImages/480p",
+              "mask_directory": "../DAVIS/2017/trainval/Annotations/480p",
+              "subset": "../DAVIS/2017/trainval/ImageSets/2017/val.txt",
+              "size": 480,
+              "save_all": true,
+              "use_all_masks": false,
+              "use_long_term": false,
+              "mem_every": 5
+            },
+            "d17-test-dev": {
+              "image_directory": "../DAVIS/2017/test-dev/JPEGImages/480p",
+              "mask_directory": "../DAVIS/2017/test-dev/Annotations/480p",
+              "subset": "../DAVIS/2017/test-dev/ImageSets/2017/test-dev.txt",
+              "size": 480,
+              "save_all": true,
+              "use_all_masks": false,
+              "use_long_term": false,
+              "mem_every": 5
+            },
+            "y18-val": {
+              "image_directory": "../YouTube2018/all_frames/valid_all_frames/JPEGImages",
+              "mask_directory": "../YouTube2018/valid/Annotations",
+              "json_directory": "../YouTube2018/valid/meta.json",
+              "size": 480,
+              "save_all": false,
+              "use_all_masks": true,
+              "use_long_term": false,
+              "mem_every": 5
+            },
+            "y19-val": {
+              "image_directory": "../YouTube/all_frames/valid_all_frames/JPEGImages",
+              "mask_directory": "../YouTube/valid/Annotations",
+              "json_directory": "../YouTube/valid/meta.json",
+              "size": 480,
+              "save_all": false,
+              "use_all_masks": true,
+              "use_long_term": false,
+              "mem_every": 5
+            },
+            "mose-val": {
+              "image_directory": "../MOSE/valid/JPEGImages",
+              "mask_directory": "../MOSE/valid/Annotations",
+              "size": 480,
+              "save_all": true,
+              "use_all_masks": false,
+              "use_long_term": false,
+              "mem_every": 5
+            },
+            "generic": {
+              "image_directory": null,
+              "mask_directory": null,
+              "size": -1,
+              "save_all": true,
+              "use_all_masks": false,
+              "use_long_term": true,
+              "mem_every": 5
+            },
+            "burst-val": {
+              "skip_frames": -1,
+              "image_directory": "../BURST/frames/val",
+              "json_directory": "../BURST/val/first_frame_annotations.json",
+              "size": 600,
+              "save_all": false,
+              "use_long_term": true,
+              "mem_every": 10
+            },
+            "burst-test": {
+              "skip_frames": -1,
+              "image_directory": "../BURST/frames/test",
+              "json_directory": "../BURST/test/first_frame_annotations.json",
+              "size": 600,
+              "save_all": false,
+              "use_long_term": true,
+              "mem_every": 10
+            },
+            "lvos-val": {
+              "image_directory": "../LVOS/valid/JPEGImages",
+              "mask_directory": "../LVOS/valid/Annotations_first_only",
+              "size": 480,
+              "save_all": false,
+              "use_all_masks": true,
+              "use_long_term": true,
+              "mem_every": 5
+            },
+            "lvos-test": {
+              "image_directory": "../LVOS/test/JPEGImages",
+              "mask_directory": "../LVOS/test/Annotations",
+              "size": 480,
+              "save_all": false,
+              "use_all_masks": true,
+              "use_long_term": true,
+              "mem_every": 5
+            }
+          },
+          "model": {
+            "pixel_mean": [
+              0.485,
+              0.456,
+              0.406
+            ],
+            "pixel_std": [
+              0.229,
+              0.224,
+              0.225
+            ],
+            "pixel_dim": 256,
+            "key_dim": 64,
+            "value_dim": 256,
+            "sensory_dim": 256,
+            "embed_dim": 256,
+            "pixel_encoder": {
+              "type": "resnet50",
+              "ms_dims": [
+                1024,
+                512,
+                256
+              ]
+            },
+            "mask_encoder": {
+              "type": "resnet18",
+              "final_dim": 256
+            },
+            "pixel_pe_scale": 32,
+            "pixel_pe_temperature": 128,
+            "object_transformer": {
+              "embed_dim": 256,
+              "ff_dim": 2048,
+              "num_heads": 8,
+              "num_blocks": 3,
+              "num_queries": 16,
+              "read_from_pixel": {
+                "input_norm": false,
+                "input_add_pe": false,
+                "add_pe_to_qkv": [
+                  true,
+                  true,
+                  false
+                ]
+              },
+              "read_from_past": {
+                "add_pe_to_qkv": [
+                  true,
+                  true,
+                  false
+                ]
+              },
+              "read_from_memory": {
+                "add_pe_to_qkv": [
+                  true,
+                  true,
+                  false
+                ]
+              },
+              "read_from_query": {
+                "add_pe_to_qkv": [
+                  true,
+                  true,
+                  false
+                ],
+                "output_norm": false
+              },
+              "query_self_attention": {
+                "add_pe_to_qkv": [
+                  true,
+                  true,
+                  false
+                ]
+              },
+              "pixel_self_attention": {
+                "add_pe_to_qkv": [
+                  true,
+                  true,
+                  false
+                ]
+              }
+            },
+            "object_summarizer": {
+              "embed_dim": 256,
+              "num_summaries": 16,
+              "add_pe": true
+            },
+            "aux_loss": {
+              "sensory": {
+                "enabled": true,
+                "weight": 0.01
+              },
+              "query": {
+                "enabled": true,
+                "weight": 0.01
+              }
+            },
+            "mask_decoder": {
+              "up_dims": [
+                256,
+                128,
+                128
+              ]
+            },
+            "resnet_model_path": "/home/nguyentnt/PDWAIA/ecus/hi/data/models/tracking/backbones"
+          }
+        },
+        "torch_version": "2.6.0+cu124"
+      },
+      "anchor_image_sha": "e4d139465d0a9289edb94e5deb20a6f0b8db480654d151c289e839e0ee4a9a6f"
+    },
+    "stream": {
+      "session_id": "2d2a0a6f-e764-47d5-a51b-0149f807a361",
+      "phase": "closed",
+      "next_sequence": 41,
+      "claimed_sequence": 23,
+      "in_flight_sequence": null,
+      "offered_frames": 40,
+      "processed_frames": 19,
+      "producer_replacements": 0,
+      "pending_replacements": 0,
+      "skipped_frames": 5,
+      "peak_live_pending": 0,
+      "pending": 0,
+      "policy": "bounded_bootstrap_then_latest_pending_v2"
+    },
+    "observations": 19,
+    "step_s": [
+      0.3665185905992985,
+      0.5889339223504066,
+      0.3714275602251291,
+      0.3651512051001191,
+      0.36524281557649374,
+      0.43954271264374256,
+      0.3251695018261671,
+      0.39471767470240593,
+      0.3723678831011057,
+      0.47905558068305254,
+      0.623807673342526,
+      0.4306074595078826,
+      0.5802793186157942,
+      0.6066120518371463,
+      0.559230113402009,
+      0.6527627371251583,
+      0.4524878952652216,
+      0.43744359258562326,
+      0.40539047960191965
+    ],
+    "capture_unix_ms": [
+      1793648342963.622,
+      1793648343445.3809,
+      1793648343849.47,
+      1793648344248.642,
+      1793648344486.0361,
+      1793648344861.472,
+      1793648345268.334,
+      1793648345762.726,
+      1793648346258.9878,
+      1793648346854.131,
+      1793648347252.052,
+      1793648347754.96,
+      1793648348162.06,
+      1793648348567.871,
+      1793648348965.974,
+      1793648349565.571,
+      1793648349867.462,
+      1793648350262.8281,
+      1793648350577.812
+    ],
+    "scope": "Repeated CPU smoke; original profile unchanged. Full 5 FPS/freshness acceptance FAIL."
+  },
+  "checks": {
+    "python_tests": 172,
+    "browser_tests": 16,
+    "check": "pass",
+    "app_build": "pass",
+    "build": "pass"
+  },
+  "preserved_failures": [
+    {
+      "artifact": "runs/mission-console-2026-11-03/native-tracking-first-failure.json",
+      "browser_error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('Keyboard box input', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <summary>Keyboard box input</summary>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - <html lang=\"en\">\u2026</html> intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m  - element was detached from the DOM, retrying\u001b[22m\n\n    at /home/nguyentnt/PDWAIA/ecus/hi/runs/mission-console-2026-11-03/native-tracking.mjs:6:208",
+      "session_status": "failed",
+      "error_code": "TRACKING_PROFILE_MISMATCH",
+      "observations": 0
+    },
+    {
+      "artifact": "runs/mission-console-2026-11-03/native-tracking-second-failure.json",
+      "browser_error": null,
+      "session_status": "failed",
+      "error_code": "TRACKING_CATCHUP_EXCEEDED",
+      "observations": 19
+    }
+  ]
+}

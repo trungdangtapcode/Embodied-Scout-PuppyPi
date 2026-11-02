@@ -163,8 +163,10 @@ class GazeboControlGate(ControlGate):
 
 class GazeboRuntime(OperatorRuntime):
     def __init__(self, settings):
-        if settings.memory.enabled or settings.vision.enabled or settings.tracking.enabled or settings.search.enabled:
-            raise ValueError("This unqualified Gazebo camera profile is remote-control only")
+        if settings.vision.enabled or settings.search.enabled:
+            raise ValueError("Gazebo identity and station search are not qualified")
+        if (settings.memory.enabled or settings.tracking.enabled) and not settings.gazebo.observation_experiments:
+            raise ValueError("Gazebo observation requires explicit experimental opt-in; no inherited quality qualification")
         super().__init__(settings, device=GazeboRobot(settings))
         self.gate = GazeboControlGate(settings, self.device)
         self.last_sent = self.gate.command

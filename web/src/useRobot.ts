@@ -65,11 +65,11 @@ export function useRobot(
       turn: direction.current[1],
     });
   };
-  const hold = (forward: number, turn: number) => {
+  const hold = (forward: number, turn: number, immediate = true) => {
     if (!epoch.current) return;
     direction.current = [forward, turn];
     setMoving(!!(forward || turn));
-    drive();
+    if (immediate) drive();
   };
   const arm = () => {
     if (!latest.current?.control.ready || !displayed.current || !readyImage.current) return;
@@ -124,7 +124,10 @@ export function useRobot(
     }
     connect();
     const heartbeat = setInterval(() => {
-      if (Date.now() - lastStatus > LIVE_TIMEOUT_MS && socket.current?.readyState === WebSocket.OPEN) {
+      if (
+        Date.now() - lastStatus > LIVE_TIMEOUT_MS &&
+        socket.current?.readyState === WebSocket.OPEN
+      ) {
         clear();
         setOnline(false);
         socket.current.close();
@@ -169,7 +172,11 @@ export function useRobot(
             images.current.delete(id);
           }
         }
-        const next = { url: URL.createObjectURL(frame.blob), id: frame.id, capturedAt: frame.capturedAt };
+        const next = {
+          url: URL.createObjectURL(frame.blob),
+          id: frame.id,
+          capturedAt: frame.capturedAt,
+        };
         images.current.set(next.id, next);
         setImage(next);
       },

@@ -34,6 +34,14 @@ prioritizes uncropped video, landscape controls and explicit source disclosure.
 Its UI tests and local Gazebo screenshots are separate from AI quality, physical
 phone and public-tunnel acceptance.
 
+The [Mission Console execution report](research/2026-11-03-mission-console/report.md)
+adds five connected workspaces, proportional control, persistent captures,
+bounded session recording/read-only replay, health and an independent phone-camera
+mailbox. Actual Gazebo capture → original Mind Palace → cited answer passed with
+8/10 authorized API attempts. Original SAM/Cutie produced model observations but
+continuous Gazebo tracking FAILS with `TRACKING_CATCHUP_EXCEEDED`. Browser-camera
+transport is tested with fake camera input; no physical-phone/fusion qualification.
+
 ## Mandatory critical review: OPEN / FAIL
 
 Read the [FATAL / CRITICAL / LETHAL capability-integrity review](review/2026-10-31-fatal-critical-lethal-capability-integrity.md)

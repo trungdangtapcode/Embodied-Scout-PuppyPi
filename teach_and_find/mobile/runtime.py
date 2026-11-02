@@ -53,6 +53,7 @@ class OperatorRuntime:
         self.stop_event = threading.Event()
         self.wake_control = threading.Event()
         self.threads: list[threading.Thread] = []
+        self.audit_sink = None
         self.tracking_feed = None
         if settings.tracking.enabled:
             from teach_and_find.tracking_service import TrackingFeed
@@ -287,6 +288,12 @@ class OperatorRuntime:
                     self.motion_generation = str(uuid4())
                 self.wake_control.set()
                 raise
+            if self.audit_sink:
+                self.audit_sink("command_accepted", {
+                    "frame_id": payload["frame_id"], "forward": payload["forward"],
+                    "turn": payload["turn"], "command": asdict(self.gate.command),
+                    "ack_meaning": "host_accepted_not_measured_motion",
+                })
         self.wake_control.set()
 
     def stop(self, reason: str = "operator_stop") -> None:
@@ -294,6 +301,8 @@ class OperatorRuntime:
             self.motion_generation = str(uuid4())
             self.gate.stop(reason)
             self.event("control_stopped", reason)
+            if self.audit_sink:
+                self.audit_sink("stop_requested", {"reason": reason})
         self.wake_control.set()
 
     def disarm_search_segment(self, owner: str):
@@ -348,6 +357,8 @@ class OperatorRuntime:
                     "last_ack_at": self.last_ack_at,
                     "ack_meaning": "accepted_by_adapter_not_measured_motion",
                     "lease_s": self.settings.mobile.command_lease_s,
+                    "max_forward_cm_s": self.settings.mobile.manual_speed_cm_s,
+                    "max_yaw_rad_s": self.settings.mobile.manual_yaw_rate_rad_s,
                 },
                 "telemetry": {
                     "battery_percent": None,

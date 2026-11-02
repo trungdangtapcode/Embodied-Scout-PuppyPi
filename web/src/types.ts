@@ -19,6 +19,8 @@ export interface State {
     command: { vx_cm_s: number; yaw_rate_rad_s: number };
     last_ack_at: string | null;
     lease_s: number;
+    max_forward_cm_s: number;
+    max_yaw_rad_s: number;
   };
   events: { id: string; at: string; kind: string; message: string }[];
 }

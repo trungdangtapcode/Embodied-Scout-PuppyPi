@@ -229,7 +229,20 @@ export function TrackingConsole({ robot }: { robot: Robot }) {
       ? [point.x, point.y]
       : null;
   };
-  if (!overview?.enabled) return null;
+  if (!overview?.enabled)
+    return (
+      <section class="panel">
+        <h2>{t("Target tracking")}</h2>
+        <p role="status">
+          {error ||
+            t(
+              overview
+                ? "Tracking is disabled on this host. Enable the original SAM/Cutie worker; no substitute is used."
+                : "Loading tracking status…",
+            )}
+        </p>
+      </section>
+    );
   const selecting = !!session && ["selecting", "preview_ready"].includes(session.status);
   return (
     <section class="panel tracking-console" aria-label={t("Interactive target tracking")}>
@@ -261,6 +274,11 @@ export function TrackingConsole({ robot }: { robot: Robot }) {
           {error}
         </p>
       )}
+      <p class="quality-note">
+        {t(
+          "Experimental: full 5 FPS and held-out identity quality are not qualified. Visual tracking does not make the robot follow the target.",
+        )}
+      </p>
       <div class="tracking-actions">
         <button
           class="button primary"
@@ -468,6 +486,21 @@ export function TrackingConsole({ robot }: { robot: Robot }) {
               frame={session.latest}
             />
           )}
+          <button
+            class="button secondary"
+            onClick={() => {
+              const u = URL.createObjectURL(
+                new Blob([JSON.stringify(session, null, 2)], { type: "application/json" }),
+              );
+              const a = document.createElement("a");
+              a.href = u;
+              a.download = `tracking-${session.id}.json`;
+              a.click();
+              setTimeout(() => URL.revokeObjectURL(u), 1000);
+            }}
+          >
+            {t("Export tracking evidence")}
+          </button>
           <details class="tracking-method">
             <summary>{t("Method and execution details")}</summary>
             <p>

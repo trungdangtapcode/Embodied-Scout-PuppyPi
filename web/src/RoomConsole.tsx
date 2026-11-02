@@ -13,7 +13,7 @@ import {
 import { api, evidence, post, when } from "./api";
 import { t } from "./i18n";
 import { ResearchMemory } from "./ResearchMemory";
-import { VisionConsole } from "./VisionConsole";
+import type { Snapshot } from "./ConsoleTools";
 import type { ObjectRecord } from "./types";
 import type { Robot } from "./useRobot";
 import type { RoomAnswer, RoomMemory, SceneAnalysis, SceneCandidate } from "./roomTypes";
@@ -171,10 +171,14 @@ export function RoomConsole({
   robot,
   objects,
   onRefresh,
+  snapshot,
+  onClearSnapshot,
 }: {
   robot: Robot;
   objects: ObjectRecord[];
   onRefresh: () => Promise<void>;
+  snapshot?: Snapshot | null;
+  onClearSnapshot?: () => void;
 }) {
   const [room, setRoom] = useState<RoomMemory | null>(null);
   const [error, setError] = useState("");
@@ -273,8 +277,7 @@ export function RoomConsole({
           {error}
         </div>
       )}
-      <VisionConsole robot={robot} />
-      <ResearchMemory robot={robot} />
+      <ResearchMemory robot={robot} snapshot={snapshot} onClearSnapshot={onClearSnapshot} />
       <details class="legacy-memory">
         <summary>{t("Operator assertions and appearance baseline")}</summary>
         <p class="muted">

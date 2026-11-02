@@ -191,6 +191,15 @@ class MobileSettings:
     max_request_bytes: int = 6 * 1024 * 1024
     jpeg_quality: int = 80
     event_limit: int = 100
+    recording_period_s: float = 0.2
+    recording_max_seconds: float = 180.0
+    recording_max_samples: int = 1200
+    recording_max_sessions: int = 32
+    recording_max_bytes: int = 256 * 1024 * 1024
+    recording_event_capacity: int = 256
+    observer_max_bytes: int = 1024 * 1024
+    observer_max_pixels: int = 1280 * 720
+    observer_expiry_s: float = 5.0
 
 
 @dataclass(frozen=True)
@@ -474,6 +483,7 @@ class GazeboSettings:
 
     backend: str = "custom_kdl_trot_v1"
     profile: str = "hiwonder_vm_gazebo_classic_v1"
+    observation_experiments: bool = False
     scene: str = "furnished_room_v1"
     source_dir: str = "robot_runtime/vendor/puppy_description"
     run_dir: str = "runs/gazebo"

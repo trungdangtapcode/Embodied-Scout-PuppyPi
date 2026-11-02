@@ -32,7 +32,7 @@ class MemoryService:
 
     @staticmethod
     def mode(mode):
-        if mode not in {"synthetic", "replay", "physical"}:
+        if mode not in {"synthetic", "replay", "physical", "simulation"}:
             raise AssistantError("INVALID_MODE", "Unsupported evidence mode.")
 
     def require_enabled(self):

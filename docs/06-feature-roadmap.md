@@ -31,7 +31,9 @@ hardware/model extensions. Priorities are dependencies, not calendar promises.
 
 The [WonderPi comparison and Mission Console proposal](design/2026-11-03-mission-console/research.md)
 identifies motion-parity gaps and a five-workspace application direction. It is a
-proposal, not a feature-status promotion or a measured superiority claim.
+proposal, not a measured superiority claim. The subsequent
+[implementation report](research/2026-11-03-mission-console/report.md) records the
+implemented subset and preserves the new Gazebo tracking failure.
 
 ## Feature inventory
 
@@ -58,7 +60,7 @@ source inspection. It does not add an autonomous capability or hardware status.
 | F05 | Request return to HOME after a mission | FAIL for physical return; logical graph bookkeeping only | P0 | Physically reach HOME or explicitly report return failure | F02, F09 |
 | F06 | View the robot camera remotely | Integrated: browser camera, v2 metadata adapter and temporary phone tunnel; hardware pending | P0 | [Actual public-tunnel remote-only run](research/2026-11-02-phone-tunnel/report.md): 3.92 painted FPS/60 s, displayed-frame identity and slow-JPEG regression; host-local Chromium, no ROS/physical phone | — |
 | F07 | Operator stop and communication-loss stop | Integrated: UI stop, expiring lease, relay watchdog; hardware pending | P0 | Hold/release, blur, reconnect, stale/replayed commands, in-flight stop tests; [24 actual tunnel touch trials](research/2026-11-02-phone-tunnel/report.md) with no missing command/visual feedback; measure physical stop next | F06 |
-| F08 | Inspect mission evidence and replay | Prototype: app observation timeline and saved answers integrated; full action/run replay pending | P1 | Show ordered observations, rejected candidates, and final outcome | F02, F03 |
+| F08 | Inspect mission evidence and replay | Integrated subset: sampled frame/command replay and metadata export; full model/action archive pending | P1 | [Persistent capture/session replay and bounded-storage tests](research/2026-11-03-mission-console/report.md); no command re-execution or timing-faithful video claim | F02, F03 |
 | F09 | Execute calibrated routes between stations | Prototype: original PythonRobotics plus observed AprilTag geometry executed in kinematic simulator; physical routes unverified | P0 | [Actual trajectory/pose evidence](research/2026-11-02-complete-search/report.md); no oracle pose input, no physical gait claim | F06, F07 |
 | F10 | Manage a persistent library of taught objects | Integrated: CLI, archive preserves evidence | P1 | Create, rename, update, list, and remove an object; survive restart | F01 |
 | F11 | Inspect where and when an object was last seen | Integrated: historical-sighting lookup | P1 | Query an object and return its observation time, station, and image | F10 |
@@ -78,12 +80,12 @@ source inspection. It does not add an autonomous capability or hardware status.
 | F25 | Export an inspection report with evidence | Integrated: portable HTML/JSON and PNG evidence | P1 | Export per-check pass/fail/unknown, timestamps, and image references | F20, F08 |
 | F26 | Improve observation by changing body pose | Planned | P2 | Use only measured feasible poses; compare to fixed-pose observation | F07, F09 |
 | F27 | Wait for a stable frame before recognition | Planned | P2 | Compare sharpness, recognition, and delay with continuous capture | F06, F26 |
-| F28 | Operate missions from one interface | Prototype: mobile teach/manual control/inspect integrated; search pending | P1 | Browser workflows cover library, recorded-evidence inspection, camera, stop and health; autonomous search UI remains pending | F06, F07, F10 |
+| F28 | Operate missions from one interface | Integrated local subset: Drive/Observe/Missions/Memory/Replay; complete patrol pending | P1 | [Actual control/capture/cited-memory flow](research/2026-11-03-mission-console/report.md); existing supported search/checklist routes retained, no Gazebo search qualification | F06, F07, F10 |
 | F29 | Issue spoken requests and hear results | Planned | P3 | Reuse the validated text task path; handle ASR errors and cancellation | F16, F28 |
 | F30 | Teach and replay a route using visual landmarks | Planned | P3 | Evaluate repeatability and interventions on held-out route conditions | F09 |
 | F31 | Propose unfamiliar objects from image/text prompts | Integrated visual-prompt execution subset on rendered input; text prompts and reliable identity remain pending | P2 | [Combined app execution](research/2026-11-01-dual-vision-app/report.md): 103 rendered frames, actual YOLOE + DINOv2 + custom reference rule + ByteTrack, retained raw/rejected candidates and eight required-component failures; exact identity and real-room quality remain open | F01, F06 |
 | F32 | Compare algorithms through repeatable experiments | Prototype: heuristic/oracle baseline plus paired raw-YOLOE versus DINOv2 reference-policy evaluation on rendered fixtures; real-room benchmark pending | P1 | Reproduce paired trials and export metrics with revision/config/seed | F08 |
-| F33 | Connect a phone as a third-person camera | Planned | P1 | View both sources with capture time, frame age, and disconnect state | F06, F28 |
+| F33 | Connect a phone as a third-person camera | Prototype: independent browser-camera mailbox integrated; physical phone pending | P1 | [Fake-camera browser upload and expiry/ownership tests](research/2026-11-03-mission-console/report.md); phone capture clock/host offset unknown, no inference/fusion | F06, F28 |
 | F34 | Show externally measured robot position | Planned | P1 | Calibrate phone/world/robot geometry; measure pose error; reject lost or invalid calibration | F33 |
 | F35 | Confirm objects and inspection findings across cameras | Planned | P2 | Associate exact instance/station evidence; conflicting or stale views cannot confirm | F11, F20, F33, F34 |
 | F36 | Select a robot view, phone view, movement, or question | Planned | P2 | Compare accuracy, time, travel, and questions with equal-budget baselines | F18, F35 |

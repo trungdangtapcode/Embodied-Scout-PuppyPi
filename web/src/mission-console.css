@@ -1,0 +1,495 @@
+/* Mission Console: functional context around a complete camera frame. */
+.mission-shell .sidebar nav {
+  gap: 4px;
+}
+.mission-shell .sidebar nav button {
+  min-height: 52px;
+}
+.mission-shell .workspace-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+  margin: 0 0 12px;
+  overflow: auto;
+  flex-shrink: 0;
+}
+.workspace-tabs button {
+  min-height: 44px;
+  padding: 8px 16px;
+  font-size: 12px;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  color: var(--secondary);
+}
+.workspace-tabs button[aria-pressed="true"] {
+  border-color: var(--instrument-amber);
+  color: var(--instrument-amber);
+}
+.camera-tools {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.camera-tools button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 12px;
+  font-size: 11px;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.camera-tools button[aria-pressed="true"] {
+  color: var(--red);
+  border-color: var(--red);
+}
+.camera-tools button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.drive-camera-column {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.drive-camera-column > .camera {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+}
+.mission-shell .control-panel {
+  gap: 4px;
+  padding: 6px 10px;
+  justify-content: center;
+}
+.drive-mode {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.drive-mode button {
+  min-height: 44px;
+  flex: 1;
+  font-size: 11px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--secondary);
+}
+.drive-mode button[aria-pressed="true"] {
+  background: var(--paper-inset);
+  color: var(--instrument-amber);
+}
+.drive-authority {
+  font-size: 10px;
+  color: var(--secondary);
+  text-align: center;
+}
+.mission-shell .control-panel .dpad {
+  margin: 0 auto;
+  grid-template-columns: repeat(3, 44px);
+  grid-template-rows: repeat(3, 44px);
+  gap: 4px;
+}
+.drive-stick {
+  width: 140px;
+  height: 140px;
+  position: relative;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--optical-black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.drive-stick[aria-disabled="true"] {
+  opacity: 0.5;
+}
+.stick-knob {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--instrument-amber);
+  background: var(--paper-inset);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.stick-cross {
+  position: absolute;
+  width: 90%;
+  height: 1px;
+  background: var(--line);
+  pointer-events: none;
+}
+.stick-cross:after {
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: 126px;
+  top: -63px;
+  left: 50%;
+  background: var(--line);
+}
+.stick-label {
+  position: absolute;
+  bottom: 10px;
+  font-size: 9px;
+  color: var(--secondary);
+  pointer-events: none;
+}
+.speed-cap {
+  font-size: 10px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0;
+  color: var(--secondary);
+}
+.speed-cap input {
+  grid-column: 1/-1;
+  width: 100%;
+  min-height: 24px;
+  padding: 0;
+  margin: 0;
+  accent-color: var(--instrument-amber);
+}
+.speed-cap output {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.mission-shell .command-readout {
+  margin: 0;
+  padding-top: 4px;
+}
+.drive-limit {
+  font-size: 9px;
+  color: var(--secondary);
+  text-align: center;
+}
+.capture-saved {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  margin: 8px 0;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.capture-saved button {
+  min-height: 44px;
+  color: var(--instrument-amber);
+  flex-shrink: 0;
+}
+.capture-saved img {
+  width: 100px;
+  max-height: 75px;
+  object-fit: contain;
+}
+.control-mode .capture-saved {
+  position: fixed;
+  bottom: 12px;
+  left: 88px;
+  max-width: calc(100% - 330px);
+  z-index: 6;
+  background: var(--paper);
+}
+.mission-prerequisites,
+.quality-note {
+  border-left: 2px solid var(--instrument-amber);
+  padding: 8px 12px;
+  color: var(--secondary);
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 0 0 16px;
+}
+.mission-prerequisites h2 {
+  color: var(--ink);
+  font-size: 18px;
+  margin: 0 0 6px;
+}
+.replay-workspace {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.replay-list {
+  border-right: 1px solid var(--line);
+  padding-right: 16px;
+}
+.replay-list > button {
+  display: grid;
+  width: 100%;
+  text-align: left;
+  gap: 6px;
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--secondary);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.replay-list > button[aria-pressed="true"] {
+  background: var(--paper);
+  color: var(--instrument-amber);
+}
+.replay-list strong {
+  font-size: 13px;
+}
+.replay-image {
+  display: block;
+  object-fit: contain;
+  width: 100%;
+  max-height: 55dvh;
+  background: var(--optical-black);
+}
+.replay-actions,
+.replay-transport {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+}
+.replay-transport input {
+  flex: 1;
+  min-width: 120px;
+  accent-color: var(--instrument-amber);
+}
+.replay-transport output {
+  font-size: 11px;
+  color: var(--secondary);
+}
+.evidence-json {
+  max-height: 320px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 11px;
+  background: var(--optical-black);
+  padding: 12px;
+  color: var(--secondary);
+}
+.health-event {
+  font-size: 11px;
+  display: grid;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+  padding: 8px 0;
+  overflow-wrap: anywhere;
+}
+.health-panel .facts dd {
+  overflow-wrap: anywhere;
+  max-width: 65%;
+}
+.observer-preview {
+  min-height: 120px;
+  background: var(--optical-black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.observer-preview img {
+  max-height: 55dvh;
+  width: 100%;
+  object-fit: contain;
+}
+.observer-local {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.mission-shell .tracking-console {
+  margin-top: 0;
+}
+.mission-shell .tracking-camera {
+  max-width: 820px;
+  margin-inline: auto;
+}
+.mission-shell .content[data-tab="library"] .memory-camera-preview {
+  max-width: 380px;
+}
+.mission-shell .content[data-tab="library"] .memory-camera-preview .camera-image {
+  aspect-ratio: 4/3;
+  flex: auto;
+}
+.mission-shell .content[data-tab="library"] .memory-camera-preview .camera {
+  height: auto;
+}
+.mission-shell .panel {
+  box-shadow: none;
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .mission-shell .sidebar {
+    padding-top: 8px;
+  }
+  .mission-shell .brand {
+    margin-bottom: 8px;
+  }
+  .mission-shell .sidebar nav button {
+    min-height: 48px;
+    padding: 5px 0;
+  }
+  .mission-shell .control-panel {
+    padding: 0 4px;
+    gap: 2px;
+  }
+  .drive-limit {
+    display: none;
+  }
+  .mission-shell .command-readout strong {
+    font-size: 16px;
+  }
+  .mission-shell .control-panel > .button {
+    min-height: 44px;
+    padding: 8px 4px;
+    font-size: 11px;
+  }
+  .mission-shell .control-panel .command-yaw {
+    font-size: 9px;
+  }
+  .camera-tools button {
+    padding: 4px 8px;
+  }
+  .camera-tools {
+    margin-bottom: 4px;
+  }
+}
+@media (orientation: landscape) and (max-height: 400px) {
+  .drive-authority {
+    display: none;
+  }
+  .mission-shell .control-panel .command-readout {
+    padding-top: 2px;
+    min-height: 24px;
+  }
+  .mission-shell .control-panel .command-yaw {
+    display: none;
+  }
+  .speed-cap {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 32px;
+  }
+  .speed-cap input {
+    width: 70px;
+    flex: 1;
+  }
+  .camera-tools button {
+    font-size: 10px;
+  }
+  .camera-tools {
+    gap: 2px;
+  }
+}
+@media (orientation: portrait) and (max-width: 700px) {
+  .mission-shell .sidebar nav {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .mission-shell .sidebar nav button {
+    min-height: 52px;
+  }
+  .mission-shell .control-panel {
+    display: grid;
+    grid-template-columns: 148px minmax(0, 1fr);
+    gap: 8px 12px;
+  }
+  .drive-mode {
+    grid-column: 1/-1;
+  }
+  .drive-authority {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .mission-shell .control-panel .dpad,
+  .drive-stick {
+    grid-column: 1;
+    grid-row: 2/6;
+  }
+  .speed-cap {
+    grid-column: 2;
+    grid-row: 3;
+  }
+  .mission-shell .control-panel .command-readout {
+    grid-column: 2;
+    grid-row: 4;
+  }
+  .mission-shell .control-panel > .button {
+    grid-column: 2;
+    grid-row: 5;
+  }
+  .drive-limit {
+    grid-column: 1/-1;
+  }
+  .control-mode .capture-saved {
+    position: static;
+    max-width: none;
+    flex-wrap: wrap;
+  }
+  .camera-tools {
+    gap: 4px;
+  }
+  .camera-tools button {
+    padding: 6px 8px;
+  }
+  .replay-workspace {
+    grid-template-columns: 1fr;
+  }
+  .replay-list {
+    border: 0;
+    display: flex;
+    overflow: auto;
+    gap: 8px;
+  }
+  .replay-list h2,
+  .replay-list > small {
+    display: none;
+  }
+  .replay-list > button {
+    min-width: 170px;
+  }
+  .capture-saved {
+    flex-wrap: wrap;
+  }
+  .workspace-tabs button {
+    padding-inline: 10px;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .mission-shell.search-mode .search-camera {
+    position: static;
+    min-height: 0;
+  }
+  .mission-shell.search-mode .search-camera .camera {
+    height: calc(100dvh - 200px);
+  }
+  .mission-shell.search-mode .search-camera .camera-image {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+  .mission-shell.search-mode .mission-prerequisites {
+    margin-bottom: 8px;
+    padding-block: 4px;
+    font-size: 11px;
+  }
+  .mission-shell.search-mode .workspace-tabs {
+    margin-bottom: 8px;
+  }
+}
+@media (orientation: portrait) and (max-width: 700px) {
+  .control-mode .camera-image {
+    max-height: 28dvh;
+  }
+  .mission-shell .topbar-actions {
+    gap: 2px;
+  }
+}

@@ -77,7 +77,7 @@ try {
   await page.getByLabel("Pairing code").fill(token);
   await page.getByRole("button", { name: "Open Field Console" }).click();
   await page.getByAltText("Robot camera view").waitFor();
-  await page.getByRole("button", { name: "Control", exact: true }).click();
+  await page.getByRole("button", { name: "Drive", exact: true }).click();
   await page.getByRole("button", { name: "Arm controls" }).waitFor();
   if (!(await state()).control.ready) throw new Error("Real simulator not ready");
   await page.screenshot({ path: path.join(out, "phone-landscape-before.png"), fullPage: true });

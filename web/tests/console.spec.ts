@@ -7,7 +7,7 @@ async function enter(page: Page) {
   await page.goto("/");
   await page.getByLabel("Pairing code").fill("synthetic-browser-test");
   await page.getByRole("button", { name: "Open Field Console" }).click();
-  await expect(page.getByRole("heading", { name: "Monitor." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Observe." })).toBeVisible();
   await expect(page.getByAltText("Robot camera view")).toBeVisible();
   await expect(page.getByText("Ready to observe")).toBeVisible();
 }
@@ -17,7 +17,7 @@ test("landscape controls and camera fit together and issue actual drive input", 
 }) => {
   await page.setViewportSize({ width: 900, height: 420 });
   await enter(page);
-  await page.getByRole("button", { name: "Control", exact: true }).click();
+  await page.getByRole("button", { name: "Drive", exact: true }).click();
   for (const name of ["Forward", "Reverse", "Turn left", "Turn right", "Arm controls", "STOP"]) {
     await expect(page.getByRole("button", { name, exact: true })).toBeInViewport({ ratio: 1 });
   }
@@ -45,7 +45,7 @@ for (const viewport of [
   }) => {
     await page.setViewportSize(viewport);
     await enter(page);
-    await page.getByRole("button", { name: "Control", exact: true }).click();
+    await page.getByRole("button", { name: "Drive", exact: true }).click();
     for (const name of [
       "Forward",
       "Reverse",
@@ -72,8 +72,8 @@ for (const viewport of [
         const scale = Math.min(r.width / node.naturalWidth, r.height / node.naturalHeight);
         return node.naturalWidth * node.naturalHeight * scale * scale;
       });
-      // Previous actual 900x420 screenshot showed only 266x200 camera pixels.
-      expect(area).toBeGreaterThan(100_000);
+      // Mission tools consume one row; whole-frame area still exceeds old 266x200.
+      expect(area).toBeGreaterThan(70_000);
     }
     await page.getByRole("button", { name: "Arm controls", exact: true }).click();
     const forward = page.getByRole("button", { name: "Forward", exact: true });
@@ -123,12 +123,12 @@ test("English default ignores browser locale; explicit localization persists and
     await expect(page.locator("html")).toHaveAttribute("lang", "vi");
     await page.getByLabel(vietnamese["Pairing code"]).fill("synthetic-browser-test");
     await page.getByRole("button", { name: vietnamese["Open Field Console"] }).click();
-    await expect(page.getByRole("button", { name: vietnamese.Library, exact: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: vietnamese.Memory, exact: true })).toBeVisible();
     await page.reload();
-    await expect(page.getByRole("button", { name: vietnamese.Library, exact: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: vietnamese.Memory, exact: true })).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("lang", "vi");
     await page.getByRole("combobox", { name: vietnamese.Language }).selectOption("en");
-    await page.getByRole("button", { name: "Control", exact: true }).click();
+    await page.getByRole("button", { name: "Drive", exact: true }).click();
     await page.getByRole("button", { name: "Arm controls" }).click();
     await expect(page.getByRole("button", { name: "Forward", exact: true })).toBeEnabled();
     await page.getByRole("combobox", { name: "Language" }).selectOption("vi");
@@ -141,7 +141,7 @@ test("English default ignores browser locale; explicit localization persists and
     await page.getByRole("combobox", { name: vietnamese.Language }).selectOption("en");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await page.reload();
-    await expect(page.getByRole("button", { name: "Library", exact: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Memory", exact: true })).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
   } finally {
     await context.close();
@@ -158,7 +158,8 @@ test("desktop library, evidence assessment, portable export and screenshots", as
   await page.getByLabel("Dismiss notification").click();
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({ path: "../runs/mobile-preview/desktop-monitor.png", fullPage: true });
-  await page.getByRole("button", { name: "Inspect", exact: true }).click();
+  await page.getByRole("button", { name: "Missions", exact: true }).click();
+  await page.getByRole("button", { name: "Checklists", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Workbench readiness" })).toBeVisible();
   const downloaded = page.waitForEvent("download");
   await page.getByLabel("Download report ZIP").click();
@@ -169,6 +170,7 @@ test("desktop library, evidence assessment, portable export and screenshots", as
   await page.getByRole("button", { name: "Assess", exact: true }).click();
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({ path: "../runs/mobile-preview/desktop-inspect.png", fullPage: true });
+  await page.getByRole("button", { name: "Memory", exact: true }).click();
   await page.getByRole("button", { name: "Library", exact: true }).click();
   await page.locator(".object-card").first().click();
   await expect(page.getByRole("dialog")).toBeVisible();
@@ -193,7 +195,7 @@ test("hold to drive, release to zero, blur disarms and reconnect stays locked", 
   page,
 }) => {
   await enter(page);
-  await page.getByRole("button", { name: "Control", exact: true }).click();
+  await page.getByRole("button", { name: "Drive", exact: true }).click();
   await page.getByRole("button", { name: "Arm controls" }).click();
   const forward = page.getByRole("button", { name: "Forward", exact: true });
   await expect(forward).toBeEnabled();
@@ -249,24 +251,24 @@ test("phone layout, camera, inspector and static-only offline cache", async ({ p
       { timeout: 10000 },
     )
     .toBeGreaterThan(3);
-  await page.getByRole("button", { name: "Control", exact: true }).click();
+  await page.getByRole("button", { name: "Drive", exact: true }).click();
   await page.getByRole("button", { name: "Arm controls", exact: true }).click();
   await expect(page.getByRole("button", { name: "Forward", exact: true })).toBeEnabled();
   await page.getByRole("button", { name: "STOP", exact: true }).click();
   await page.unrouteAll({ behavior: "wait" });
-  await page.getByRole("button", { name: "Monitor", exact: true }).click();
+  await page.getByRole("button", { name: "Observe", exact: true }).click();
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({ path: "../runs/mobile-preview/phone-monitor.png" });
-  for (const name of ["Control", "Inspect", "Library"]) {
+  for (const name of ["Drive", "Missions", "Memory", "Replay"]) {
     await page.getByRole("button", { name, exact: true }).click();
     await page.evaluate(() => window.scrollTo(0, 0));
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
     await expect(page.getByRole("button", { name: "STOP", exact: true })).toBeInViewport();
-    if (name === "Inspect")
+    if (name === "Missions")
       await page.screenshot({ path: "../runs/mobile-preview/phone-inspect.png" });
-    if (name === "Control") {
+    if (name === "Drive") {
       await expect(page.getByRole("button", { name: "Forward", exact: true })).toBeInViewport();
       await expect(page.getByAltText("Robot camera view")).toBeInViewport();
       await page.screenshot({ path: "../runs/mobile-preview/phone-control.png" });
@@ -293,6 +295,7 @@ test("room memory links suggestions, confirmed sightings and conservative tempor
   await enter(page);
   await page.request.post("/api/demo");
   await page.reload();
+  await page.getByRole("button", { name: "Memory", exact: true }).click();
   await page.getByRole("button", { name: "Room memory", exact: true }).click();
   await page.getByText("Operator assertions and appearance baseline", { exact: true }).click();
   await expect(page.getByRole("heading", { name: "Room memory", exact: true })).toBeVisible();
@@ -313,6 +316,7 @@ test("room memory links suggestions, confirmed sightings and conservative tempor
   expect(enrollment.ok()).toBe(true);
   const object = await enrollment.json();
   await page.reload();
+  await page.getByRole("button", { name: "Memory", exact: true }).click();
   await page.getByRole("button", { name: "Room memory", exact: true }).click();
   await page.getByText("Operator assertions and appearance baseline", { exact: true }).click();
   const analysisResponse = page.waitForResponse(
@@ -354,6 +358,7 @@ test("room memory links suggestions, confirmed sightings and conservative tempor
   await page.locator(".room-answer").scrollIntoViewIfNeeded();
   await page.screenshot({ path: "../runs/room-preview/phone-answer.png" });
   await page.reload();
+  await page.getByRole("button", { name: "Memory", exact: true }).click();
   await page.getByRole("button", { name: "Room memory", exact: true }).click();
   await page.getByText("Operator assertions and appearance baseline", { exact: true }).click();
   await page.getByText("Saved answers", { exact: true }).click();
@@ -376,6 +381,7 @@ test("recorded-memory captures queue without a worker, cancel and survive reload
   page,
 }) => {
   await enter(page);
+  await page.getByRole("button", { name: "Memory", exact: true }).click();
   await page.getByRole("button", { name: "Room memory", exact: true }).click();
   const memory = page.getByRole("region", { name: "Mind Palace memory", exact: true });
   await expect(memory.getByText("Worker unavailable", { exact: true })).toBeVisible();
@@ -394,6 +400,7 @@ test("recorded-memory captures queue without a worker, cancel and survive reload
   await result.getByRole("button", { name: "Cancel job", exact: true }).click();
   await expect(result.getByText("cancelled", { exact: true })).toBeVisible();
   await page.reload();
+  await page.getByRole("button", { name: "Memory", exact: true }).click();
   await page.getByRole("button", { name: "Room memory", exact: true }).click();
   await expect(page.getByText("Saved memory captures", { exact: false })).toBeVisible();
   await expect(
@@ -443,7 +450,8 @@ test("method disclosures identify custom heuristics and do not claim configured 
     style: ".topbar, .sidebar {visibility:hidden!important}",
   });
   await page.getByRole("button", { name: "Close", exact: true }).click();
-  await page.getByRole("button", { name: "Monitor", exact: true }).click();
+  await page.getByRole("button", { name: "Observe", exact: true }).click();
+  await page.getByRole("button", { name: "Memory", exact: true }).click();
   await page.getByRole("button", { name: "Room memory", exact: true }).click();
   await page.getByText("Operator assertions and appearance baseline", { exact: true }).click();
   await expect(
@@ -459,7 +467,7 @@ test("vision uses explicit reference inputs, queues without a model worker and c
 }) => {
   await enter(page);
   await page.request.post("/api/demo");
-  await page.getByRole("button", { name: "Room memory", exact: true }).click();
+  await page.getByRole("button", { name: "Compare objects", exact: true }).click();
   const panel = page.getByRole("region", { name: "Learned visual perception", exact: true });
   await expect(panel).toContainText("Vision worker unavailable");
   await expect(panel.getByRole("button", { name: "Analyze camera window" })).toBeDisabled();
@@ -472,7 +480,7 @@ test("vision uses explicit reference inputs, queues without a model worker and c
   await panel.getByRole("button", { name: "Cancel vision job" }).click();
   await expect(panel.getByText("Run status: cancelled · cancelled", { exact: true })).toBeVisible();
   await page.reload();
-  await page.getByRole("button", { name: "Room memory", exact: true }).click();
+  await page.getByRole("button", { name: "Compare objects", exact: true }).click();
   await expect(panel.getByText("Run status: cancelled · cancelled", { exact: true })).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -483,6 +491,7 @@ test("vision uses explicit reference inputs, queues without a model worker and c
 
 test("tracking fails visibly without the required original-model worker", async ({ page }) => {
   await enter(page);
+  await page.getByRole("button", { name: "Track target", exact: true }).click();
   const panel = page.getByRole("region", { name: "Interactive target tracking" });
   await expect(panel.getByText("Tracking worker unavailable", { exact: true })).toBeVisible();
   await expect(panel.getByRole("button", { name: "Select target", exact: true })).toBeDisabled();
@@ -499,6 +508,7 @@ test("station search exposes mandatory worker failure without a simulated succes
   page,
 }) => {
   await enter(page);
+  await page.getByRole("button", { name: "Missions", exact: true }).click();
   await page.getByRole("button", { name: "Station search", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Find a registered object" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Start station search" })).toBeDisabled();
@@ -513,7 +523,7 @@ test("station search exposes mandatory worker failure without a simulated succes
   await page.getByText("Method and limitations", { exact: true }).click();
   await page.setViewportSize({ width: 844, height: 390 });
   const target = await page.getByRole("combobox", { name: "Search target" }).boundingBox();
-  await expect(page.getByRole("button", { name: "Library", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Memory", exact: true })).toBeVisible();
   const camera = await page.locator(".search-camera .camera-image").boundingBox();
   expect(target && target.y + target.height).toBeLessThanOrEqual(390);
   expect(camera && camera.y + camera.height).toBeLessThanOrEqual(390);
@@ -556,4 +566,118 @@ test("station search exposes mandatory worker failure without a simulated succes
   await page.setViewportSize({ width: 844, height: 390 });
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("proportional joystick coalesces movement, respects cap and cancels", async ({ page }) => {
+  await page.setViewportSize({ width: 900, height: 420 });
+  await enter(page);
+  await page.getByRole("button", { name: "Drive", exact: true }).click();
+  await page.getByRole("button", { name: "Joystick", exact: true }).click();
+  await page.getByLabel("Speed cap", { exact: true }).fill("0.2");
+  await page.getByRole("button", { name: "Arm controls", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Disarm and stop", exact: true })).toBeVisible();
+  const stick = page.getByRole("group", { name: "Proportional joystick" }),
+    box = (await stick.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height * 0.15);
+  await page.mouse.down();
+  await expect
+    .poll(async () => (await (await page.request.get("/api/state")).json()).control.command.vx_cm_s)
+    .toBeGreaterThan(0);
+  const s = await (await page.request.get("/api/state")).json();
+  expect(s.control.command.vx_cm_s).toBeLessThanOrEqual(s.control.max_forward_cm_s * 0.2);
+  await stick.dispatchEvent("pointercancel", { pointerId: 1 });
+  await page.mouse.up();
+  await expect
+    .poll(async () => (await (await page.request.get("/api/state")).json()).control.command.vx_cm_s)
+    .toBe(0);
+  await page.getByRole("button", { name: "Memory", exact: true }).click();
+  await expect
+    .poll(async () => (await (await page.request.get("/api/state")).json()).control.armed)
+    .toBe(false);
+});
+
+test("capture persists into Memory and read-only Replay, session records commands", async ({
+  page,
+}) => {
+  await enter(page);
+  await page.getByRole("button", { name: "Drive", exact: true }).click();
+  const response = page.waitForResponse(
+    (r) => r.url().endsWith("/api/captures") && r.request().method() === "POST",
+  );
+  await page.getByRole("button", { name: "Capture", exact: true }).click();
+  const capture = await (await response).json();
+  await page.getByRole("button", { name: "Use capture in memory", exact: true }).click();
+  await expect(page.getByAltText("Selected recorded capture")).toHaveAttribute(
+    "src",
+    `/api/recordings/${capture.id}/frames/0`,
+  );
+  await expect(page.getByRole("button", { name: "Add saved capture to episode" })).toBeVisible();
+  await page.getByRole("button", { name: "Drive", exact: true }).click();
+  await page.getByRole("button", { name: "Record session", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Finish recording", exact: true })).toBeVisible();
+  const id = (await (await page.request.get("/api/recordings")).json()).active_id;
+  await page.getByRole("button", { name: "Arm controls", exact: true }).click();
+  const forward = page.getByRole("button", { name: "Forward", exact: true });
+  await expect(forward).toBeEnabled();
+  await forward.hover();
+  await page.mouse.down();
+  await expect
+    .poll(async () => (await (await page.request.get("/api/state")).json()).control.command.vx_cm_s)
+    .toBeGreaterThan(0);
+  await page.mouse.up();
+  await page.getByRole("button", { name: "Finish recording", exact: true }).click();
+  await expect
+    .poll(async () => (await (await page.request.get(`/api/recordings/${id}`)).json()).status)
+    .toBe("completed");
+  await page.getByRole("button", { name: "Replay", exact: true }).click();
+  await expect(page.getByAltText("Recorded source frame")).toBeVisible();
+  await expect
+    .poll(async () => (await (await page.request.get("/api/state")).json()).control.armed)
+    .toBe(false);
+  const recorded = await (await page.request.get(`/api/recordings/${id}`)).json();
+  expect(
+    recorded.samples
+      .flatMap((s: any) => s.accepted_events || [])
+      .some((e: any) => e.kind === "command_accepted"),
+  ).toBe(true);
+  await page.reload();
+  await page.getByRole("button", { name: "Replay", exact: true }).click();
+  await expect(page.getByAltText("Recorded source frame")).toBeVisible();
+  await page.screenshot({
+    path: "../runs/mission-console-2026-11-03/synthetic-replay.png",
+    fullPage: true,
+  });
+});
+
+test("phone observer streams browser camera with unknown synchronization and stops on leave", async ({
+  playwright,
+}) => {
+  const browser = await playwright.chromium.launch({
+    args: ["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"],
+  });
+  const context = await browser.newContext({
+    baseURL: "http://127.0.0.1:18766",
+    permissions: ["camera"],
+  });
+  try {
+    const page = await context.newPage();
+    await enter(page);
+    await page.getByRole("button", { name: "Phone camera", exact: true }).click();
+    await page.getByRole("button", { name: "Share this phone camera", exact: true }).click();
+    await expect(page.getByAltText("External phone camera")).toBeVisible();
+    const status = await (await page.request.get("/api/observer")).json();
+    expect(status.session.sequence).toBeGreaterThanOrEqual(0);
+    expect(status.source_age_s).toBeNull();
+    expect(status.calibration_revision).toBeNull();
+    await expect
+      .poll(async () => (await (await page.request.get("/api/state")).json()).control.armed)
+      .toBe(false);
+    await page.getByRole("button", { name: "Memory", exact: true }).click();
+    await expect
+      .poll(async () => (await (await page.request.get("/api/observer")).json()).session)
+      .toBeNull();
+  } finally {
+    await context.close();
+    await browser.close();
+  }
 });

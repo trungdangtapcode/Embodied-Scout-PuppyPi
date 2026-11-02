@@ -71,6 +71,7 @@ try {
     });
   }
   await writeFile(output + "/clock.json", JSON.stringify(clock, null, 2));
+  await page.getByRole("button", { name: "Track target", exact: true }).click();
   await page.getByRole("button", { name: "Select target", exact: true }).click();
   await page.getByText("Keyboard box input", { exact: true }).click();
   for (const [name, value] of [
