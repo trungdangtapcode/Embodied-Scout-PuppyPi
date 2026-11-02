@@ -1,5 +1,5 @@
 export interface State {
-  mode: "synthetic" | "physical";
+  mode: "synthetic" | "simulation" | "physical";
   connected: boolean;
   camera: {
     available: boolean;

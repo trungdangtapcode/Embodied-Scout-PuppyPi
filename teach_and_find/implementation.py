@@ -111,6 +111,15 @@ def implementation_summary(settings: Settings, mode: str) -> dict:
             "research_repository": None,
         },
     ]
+    if mode == "simulation":
+        components[0] = {
+            "name": "Gazebo camera and locomotion",
+            "implementation": "hiwonder_vm_model_gazebo_physics_rgb_custom_classical_gait_original_kdl_ik",
+            "description": "Unchanged vendor robot model/controllers; actual Gazebo dynamics and original ROS camera with project capture-clock wrapper. Project-owned classical gait invokes native KDL IK. Authored room and virtual camera mount; no Hiwonder gait SDK, RL or physical evidence. Existing search qualification does not cover these images.",
+            "source": "robot_runtime/; teach_and_find/sim/gazebo_device.py",
+            "research_repository": None,
+            "configured_backend": settings.gazebo.backend,
+        }
     return {
         "schema_version": 1,
         "meaning": "declarative_configuration_and_code_inventory_not_per_run_execution_evidence",

@@ -153,7 +153,7 @@ function CameraView({ robot, compact = false }: { robot: Robot; compact?: boolea
         <span>
           <span class={`dot ${live ? "live" : ""}`} /> ROBOT VIEW
         </span>
-        <span>{state?.mode === "synthetic" ? "SYNTHETIC" : "RGB CAMERA"}</span>
+        <span>{state?.mode === "synthetic" ? "SYNTHETIC" : state?.mode === "simulation" ? "GAZEBO RGB" : "RGB CAMERA"}</span>
       </div>
       <div class="camera-image">
         {image && live ? (
@@ -361,7 +361,7 @@ function App() {
     );
 
   return (
-    <div class={`shell${tab === "monitor" && monitorView === "search" ? " search-mode" : ""}`}>
+    <div class={`shell${tab === "control" ? " control-mode" : ""}${tab === "monitor" && monitorView === "search" ? " search-mode" : ""}`}>
       <aside class="sidebar">
         <a class="brand" href="/" aria-label="PuppyPi home">
           <img src="/icon.svg" alt="" />
@@ -391,7 +391,7 @@ function App() {
             <div>
               <strong>PuppyPi Standard</strong>
               <small>
-                {robot.state?.mode === "synthetic" ? "Synthetic workspace" : "Selected robot relay"}
+                {robot.state?.mode === "synthetic" ? "Synthetic workspace" : robot.state?.mode === "simulation" ? t("Gazebo simulation") : "Selected robot relay"}
               </small>
             </div>
           </div>
@@ -443,11 +443,13 @@ function App() {
               </h1>
               <p>{selectedNav.subtitle}</p>
             </div>
-            <Badge tone={robot.state?.mode === "synthetic" ? "amber" : "green"}>
+            <Badge tone={robot.state?.mode !== "physical" ? "amber" : "green"}>
               <span class="dot" />
               {robot.state?.mode === "synthetic"
                 ? "Synthetic demo"
-                : robot.state
+                : robot.state?.mode === "simulation"
+                  ? t("Gazebo simulation")
+                  : robot.state
                   ? "Robot relay"
                   : t("Connecting")}
             </Badge>
@@ -517,7 +519,9 @@ function App() {
                       ? t(
                           "Scripted Python/OpenCV scene with predefined objects and poses; kinematic preview, no RL policy or physical verification.",
                         )
-                      : t(
+                      : robot.state?.mode === "simulation"
+                        ? t("Hiwonder robot model · Gazebo physics/RGB · Project classical gait + KDL IK. Authored room and virtual camera; no Hiwonder gait SDK or RL.")
+                        : t(
                           "ACK confirms adapter receipt. Measured position and motion feedback are unavailable.",
                         )}
                   </span>

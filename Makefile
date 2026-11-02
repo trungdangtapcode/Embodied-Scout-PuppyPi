@@ -13,8 +13,18 @@ setup-sim:
 hooks:
 	git config --local core.hooksPath .githooks
 
+.PHONY: gazebo-setup gazebo phone-gazebo
+gazebo-setup:
+	$(UV_RUN) --extra app python scripts/gazebo_session.py setup
+
+gazebo:
+	$(UV_RUN) --extra app python scripts/gazebo_session.py run
+
+phone-gazebo:
+	$(UV_RUN) --extra app python scripts/gazebo_session.py run --tunnel
+
 check:
-	$(UV_RUN) ruff check teach_and_find scripts tests
+	$(UV_RUN) ruff check teach_and_find scripts tests robot_runtime
 	$(UV_RUN) python scripts/check_docs.py
 	$(UV_RUN) python scripts/check_commit_message.py --history
 	git diff --check

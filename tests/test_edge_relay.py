@@ -131,3 +131,60 @@ def test_non_object_metadata_is_rejected_without_decode():
     client._sock = Socket()
     with pytest.raises(ValueError, match="must be an object"):
         client.get_frame_sample()
+
+
+def test_previous_command_connection_cannot_halt_new_owner_on_late_close():
+    relay = _load_relay_module()
+    halted = []
+    server = relay.EdgeRelayServer(lambda: None, lambda payload: None,
+                                   lambda: halted.append(True), host="127.0.0.1", port=0,
+                                   watchdog_timeout_s=2)
+    server.start()
+    first = second = None
+    try:
+        first = RemotePuppyPiClient(Settings(), host="127.0.0.1", port=server.bound_port)
+        second = RemotePuppyPiClient(Settings(), host="127.0.0.1", port=server.bound_port)
+        first.send_action(PuppyActionCommand(vx_cm_s=1))
+        second.send_action(PuppyActionCommand(vx_cm_s=2))
+        first.close(stop_motion=False)
+        first = None
+        time.sleep(.05)
+        assert not halted
+        second.close(stop_motion=False)
+        second = None
+        deadline = time.monotonic() + 1
+        while not halted and time.monotonic() < deadline:
+            time.sleep(.005)
+        assert halted
+    finally:
+        for client in (first, second):
+            if client:
+                client.close(stop_motion=False)
+        server.stop()
+
+
+def test_idle_connections_expire_and_client_capacity_is_bounded():
+    import socket
+    relay = _load_relay_module()
+    server = relay.EdgeRelayServer(lambda: None, lambda payload: None, lambda: None,
+                                   host="127.0.0.1", port=0, max_clients=2, client_timeout_s=.15)
+    server.start()
+    clients = []
+    try:
+        for _ in range(2):
+            clients.append(socket.create_connection(("127.0.0.1", server.bound_port), timeout=1))
+        deadline = time.monotonic() + 1
+        while len(server._clients) < 2 and time.monotonic() < deadline:
+            time.sleep(.005)
+        extra = socket.create_connection(("127.0.0.1", server.bound_port), timeout=1)
+        clients.append(extra)
+        assert extra.recv(1) == b""
+        deadline = time.monotonic() + 1
+        while server._clients and time.monotonic() < deadline:
+            time.sleep(.005)
+        assert not server._clients
+        assert len(server._threads) <= 4
+    finally:
+        for client in clients:
+            client.close()
+        server.stop()

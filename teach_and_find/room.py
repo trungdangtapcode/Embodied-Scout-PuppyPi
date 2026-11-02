@@ -19,7 +19,7 @@ class RoomService:
 
     @staticmethod
     def _mode(mode: str) -> None:
-        if mode not in {"synthetic", "physical", "replay"}:
+        if mode not in {"synthetic", "physical", "replay", "simulation"}:
             raise AssistantError("INVALID_MODE", "Unsupported evidence mode.")
 
     def _rows(

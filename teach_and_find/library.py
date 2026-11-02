@@ -229,9 +229,9 @@ class ObjectLibrary:
 
     def memory_bank(self, *, mode: str = "replay") -> ObjectMemoryBank:
         """Restore compatible objects into the existing search/verifier interface."""
-        if mode not in {"synthetic", "replay", "physical"}:
+        if mode not in {"synthetic", "replay", "physical", "simulation"}:
             raise AssistantError(
-                "INVALID_MODE", "Choose synthetic, replay, or physical evidence."
+                "INVALID_MODE", "Choose synthetic, simulation, replay, or physical evidence."
             )
         bank = ObjectMemoryBank(
             self.encoder, self.settings.perception, self.settings.planner
@@ -305,7 +305,7 @@ class ObjectLibrary:
             raise AssistantError(
                 "INVALID_ASSERTION", "Use present, absent, or unknown."
             )
-        if mode not in {"synthetic", "replay", "physical"} or source not in {
+        if mode not in {"synthetic", "replay", "physical", "simulation"} or source not in {
             "operator",
             "verifier",
             "synthetic",
@@ -400,9 +400,9 @@ class ObjectLibrary:
         ]
 
     def last_seen(self, object_id: str, *, mode: str = "replay") -> dict:
-        if mode not in {"synthetic", "replay", "physical"}:
+        if mode not in {"synthetic", "replay", "physical", "simulation"}:
             raise AssistantError(
-                "INVALID_MODE", "Choose synthetic, replay, or physical evidence."
+                "INVALID_MODE", "Choose synthetic, simulation, replay, or physical evidence."
             )
         from teach_and_find.model_sightings import model_observations
 

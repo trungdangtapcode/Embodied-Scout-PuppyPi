@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "scope": "development directional Gazebo profile; authored room; host-local Chromium touch emulation; no tunnel in this evaluation, AI, physical phone or robot",
+  "status": "PASS",
+  "gates": {
+    "forward": true,
+    "reverse": true,
+    "left": true,
+    "right": true,
+    "posture": true,
+    "stop_disarmed": true,
+    "pause_and_reload_do_not_rearm": true,
+    "no_backend_fault": true,
+    "control_gap": true,
+    "source_age": true,
+    "browser_errors": true
+  },
+  "metrics": {
+    "forward": {
+      "samples": 80,
+      "body_dx_m": 0.1560079075218858,
+      "world_dx_m": 0.1560708673649403,
+      "world_dy_m": -0.013281716542416258,
+      "yaw_change_rad": -0.06958286175160099,
+      "armed_after": true
+    },
+    "released": {
+      "samples": 19,
+      "body_dx_m": 0.0007637203634800118,
+      "world_dx_m": 0.0007636324641406844,
+      "world_dy_m": -2.960740677354634e-05,
+      "yaw_change_rad": 0.0001495431287898974,
+      "armed_after": true
+    },
+    "reverse": {
+      "samples": 80,
+      "body_dx_m": -0.20660239449973034,
+      "world_dx_m": -0.2058261901520304,
+      "world_dy_m": 0.018107206716488508,
+      "yaw_change_rad": -0.0078030970769738806,
+      "armed_after": true
+    },
+    "left": {
+      "samples": 80,
+      "body_dx_m": -0.05990712416295641,
+      "world_dx_m": -0.05919899449356819,
+      "world_dy_m": 0.011088225560786986,
+      "yaw_change_rad": 0.7135070962370652,
+      "armed_after": true
+    },
+    "right": {
+      "samples": 80,
+      "body_dx_m": -0.0694818675270596,
+      "world_dx_m": -0.0739614250648894,
+      "world_dy_m": -0.017348296899338613,
+      "yaw_change_rad": -0.7973284153934451,
+      "armed_after": true
+    },
+    "stop": {
+      "samples": 20,
+      "body_dx_m": 0.0012314094156330715,
+      "world_dx_m": 0.0012165698518171453,
+      "world_dy_m": -0.0001908218648922948,
+      "yaw_change_rad": 0.001035974472888529,
+      "armed_after": false
+    },
+    "pause_and_resume": {
+      "samples": 54,
+      "body_dx_m": -0.0002504548905381145,
+      "world_dx_m": -0.00024495984829336903,
+      "world_dy_m": 5.3948978875268446e-05,
+      "yaw_change_rad": 0.0002225121383767625,
+      "armed_after": false
+    },
+    "disconnect_and_reload": {
+      "samples": 21,
+      "body_dx_m": 5.0526904974647585e-05,
+      "world_dx_m": 4.827378478453048e-05,
+      "world_dy_m": -1.789888474986053e-05,
+      "yaw_change_rad": 0.00011963488995511695,
+      "armed_after": false
+    },
+    "sustained_monitor": {
+      "samples": 191,
+      "body_dx_m": 6.797950565395399e-05,
+      "world_dx_m": 6.69848980788812e-05,
+      "world_dy_m": -1.1605464352002198e-05,
+      "yaw_change_rad": 0.0002994781920895029,
+      "armed_after": false
+    }
+  },
+  "max_abs_roll_pitch_rad": 0.0954546945601205,
+  "max_control_gap_s": 0.030000000000001137,
+  "source_age_p95_s": 0.36600164882838726,
+  "status_samples": 986,
+  "browser_duration_s": 66.282,
+  "image_id": "sha256:134ce533eeda0a1f969959cf6d37f642f1b1ff78b7d196affb9956a83d97531b",
+  "artifacts": {
+    "runs/gazebo/20261103-012655-8ce380d4/browser-1793636908113/report.json": "c089982cd7e5bebc81f4461864b6c8ebb486f3693ba8d93d8d2fbd452cd7bc2e",
+    "runs/gazebo/20261103-012655-8ce380d4/browser-1793636908113/physics-observer.json": "f9d0807c4b20875bb39057fff7412fa48eaf7e80db572e59592a4a024204d792",
+    "runs/gazebo/20261103-012655-8ce380d4/manifest.json": "0fb56a5af8487964288a9e49f833924bd561371fc042a4081ad226871eff0ae4",
+    "runs/gazebo/20261103-012655-8ce380d4/acceptance-before-probe.json": "2394d1d5de7d6a4979b566b10b2a38c161d7e570f0e953b531c1a7a622e21596"
+  }
+}

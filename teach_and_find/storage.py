@@ -146,6 +146,29 @@ MIGRATIONS = (
         "CREATE INDEX model_sighting_history ON model_sightings(object_id,captured_at DESC)",
         "CREATE TABLE search_worker (id INTEGER PRIMARY KEY CHECK(id=1), seen_at REAL NOT NULL, status TEXT NOT NULL)",
     ),
+    (
+        # SQLite requires a table rebuild to extend a CHECK constraint. Preserve
+        # the dependent confirmation rows and their foreign keys transactionally.
+        "CREATE TEMP TABLE preserved_scene_confirmations AS SELECT * FROM scene_confirmations",
+        "DROP TABLE scene_confirmations",
+        """CREATE TABLE observations_expanded (
+            id TEXT PRIMARY KEY, object_id TEXT NOT NULL REFERENCES objects(id),
+            station TEXT NOT NULL, assertion TEXT NOT NULL CHECK(assertion IN ('present','absent','unknown')),
+            captured_at TEXT NOT NULL, recorded_at TEXT NOT NULL, image_sha TEXT NOT NULL,
+            quality REAL NOT NULL, visibility REAL NOT NULL, source TEXT NOT NULL,
+            mode TEXT NOT NULL CHECK(mode IN ('synthetic','replay','physical','simulation')),
+            provenance_json TEXT NOT NULL DEFAULT '{}')""",
+        "INSERT INTO observations_expanded SELECT * FROM observations",
+        "DROP TABLE observations",
+        "ALTER TABLE observations_expanded RENAME TO observations",
+        "CREATE INDEX observation_history ON observations(object_id, captured_at, recorded_at)",
+        "CREATE INDEX room_timeline ON observations(mode, captured_at DESC, recorded_at DESC)",
+        """CREATE TABLE scene_confirmations (
+            analysis_id TEXT NOT NULL REFERENCES scene_analyses(id), proposal_index INTEGER NOT NULL,
+            observation_id TEXT NOT NULL REFERENCES observations(id), PRIMARY KEY(analysis_id, proposal_index))""",
+        "INSERT INTO scene_confirmations SELECT * FROM preserved_scene_confirmations",
+        "DROP TABLE preserved_scene_confirmations",
+    ),
 )
 
 

@@ -1,12 +1,17 @@
 # PuppyPi capability and evidence status
 
-Status date: 2026-11-02. This is the current entry point for interpreting the
+Status date: 2026-11-03. This is the current entry point for interpreting the
 original prototype documents and the expanded R&D roadmap.
 
-**Simulation acceptance: OPEN / FAIL.** The requested app → ROS → PuppyPi
-simulator → camera path is not integrated. The phone launcher uses a custom
-Python/NumPy/OpenCV kinematic renderer; the separate CAD/MuJoCo animation does not
-establish live dynamics or locomotion. Read the
+**Simulation: local directional subset PASS; public-tunnel acceptance FAIL.**
+The new [Gazebo profile](34-hiwonder-simulation-integration.md) executes actual
+Hiwonder VM model/controllers, ROS Noetic/Gazebo dynamics/RGB, original KDL IK and
+an explicitly authorized custom classical gait. Its [actual app report](research/2026-11-03-gazebo-app/report.md)
+records joint-driven movement, Stop, pause/reload, source clocks and screenshots.
+The public-tunnel probe disarms on stale displayed evidence and remains unqualified.
+AI on this new imagery, exact speed tracking and physical operation are unqualified.
+The old phone commands still use their custom Python/NumPy/OpenCV kinematic
+renderer; their old metrics/certificates are not transferred. Read the original
 [simulation-path audit correction](review/2026-11-01-code-integrity-audit.md#2026-11-02-simulation-path-acceptance-failure).
 Existing transport/model results retain their stated synthetic scope only.
 
@@ -213,9 +218,10 @@ variant. It is neither a hardware success rate nor a guarantee on new objects.
 
 The [visual deployment map](12-deployment-map.md) maps files to the development
 host, Pi ROS environment, and vendor hardware. The current local application
-runs in host `.venv-dev`; this repository contains no Dockerfile, Compose stack,
-custom C/C++ target, or firmware build. Native OpenCV/NumPy code is called through
-Python APIs rather than deployed as a separate project service.
+runs in host `.venv-dev`. The optional [Gazebo integration](34-hiwonder-simulation-integration.md)
+now adds a Dockerfile and thin C++ wrappers for original KDL and ROS camera
+components. No project firmware or Compose stack is provided. The original
+kinematic phone profile and its evidence remain separate.
 
 The Pi relay is a ROS 2 prototype (`rclpy`), not a ROS 1 implementation. Its live
 dependencies and the installed robot environment remain unverified. The host

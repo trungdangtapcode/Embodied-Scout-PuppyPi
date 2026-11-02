@@ -25,4 +25,17 @@ if __name__ == "__main__":
                 pairing_token="synthetic-browser-test",
             ),
         )
-        uvicorn.run(create_app(cfg), host="127.0.0.1", port=18766, access_log=False)
+        app = create_app(cfg)
+
+        @app.middleware("http")
+        async def isolate_successful_pairing_attempts(request, call_next):
+            response = await call_next(request)
+            # Each Playwright context is an independent operator test, but all
+            # share one loopback address. Preserve invalid-attempt limiting;
+            # reset successful fixture pairing between cases, test server only.
+            if request.url.path == "/api/session" and request.method == "POST" and response.status_code == 200:
+                with app.state.sessions.lock:
+                    app.state.sessions.attempts.pop(request.client.host, None)
+            return response
+
+        uvicorn.run(app, host="127.0.0.1", port=18766, access_log=False)

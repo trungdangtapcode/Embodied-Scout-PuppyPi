@@ -1,0 +1,16 @@
+cmake_minimum_required(VERSION 3.10)
+project(puppypi_runtime_adapters LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+find_package(catkin REQUIRED COMPONENTS kdl_parser roscpp gazebo_plugins)
+find_package(gazebo REQUIRED)
+find_package(PkgConfig REQUIRED)
+# Match the original gazebo_plugins build's explicit OGRE components.
+pkg_check_modules(OGRE REQUIRED OGRE OGRE-Terrain OGRE-Paging)
+include_directories(${catkin_INCLUDE_DIRS} ${GAZEBO_INCLUDE_DIRS} ${OGRE_INCLUDE_DIRS})
+link_directories(${catkin_LIBRARY_DIRS} ${GAZEBO_LIBRARY_DIRS} ${OGRE_LIBRARY_DIRS})
+add_library(puppypi_kdl SHARED kdl_leg.cpp)
+target_link_libraries(puppypi_kdl ${catkin_LIBRARIES})
+add_library(puppypi_clocked_camera SHARED clocked_camera.cpp)
+target_link_libraries(puppypi_clocked_camera gazebo_ros_camera CameraPlugin
+  ${catkin_LIBRARIES} ${GAZEBO_LIBRARIES} ${OGRE_LIBRARIES})

@@ -31,6 +31,13 @@ hardware/model extensions. Priorities are dependencies, not calendar promises.
 
 ## Feature inventory
 
+The separate [Gazebo app profile](34-hiwonder-simulation-integration.md) now
+passes its recorded local directional/Stop/reconnect subset using the actual
+vendor VM model, Gazebo dynamics/RGB, native KDL and a disclosed custom classical
+gait. Its public-tunnel control probe FAILS on stale displayed evidence. This
+does not promote physical F06/F07/F09, autonomous search, new AI imagery or RL.
+See [actual execution and preserved failures](research/2026-11-03-gazebo-app/report.md).
+
 | ID | Feature | Current status | Priority | Demonstration and acceptance evidence | Depends on |
 | --- | --- | --- | --- | --- | --- |
 | F01 | Teach an object from several views | Integrated: persistent CLI enrollment and candidate matching | P0 | Enroll references; find the taught object; reject an empty reference set | — |

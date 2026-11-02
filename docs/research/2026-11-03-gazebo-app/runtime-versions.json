@@ -1,0 +1,14 @@
+{
+  "source": "actual dpkg-query -W inside retained runtime image",
+  "image_id": "sha256:134ce533eeda0a1f969959cf6d37f642f1b1ff78b7d196affb9956a83d97531b",
+  "packages": {
+    "gazebo11": "11.15.1-1~focal",
+    "liborocos-kdl-dev:amd64": "1.4.0-7ubuntu1",
+    "ros-noetic-cv-bridge": "1.16.2-1focal.20250519.235655",
+    "ros-noetic-gazebo-plugins": "2.9.3-1focal.20250521.004734",
+    "ros-noetic-gazebo-ros-control": "2.9.3-1focal.20250521.005335",
+    "ros-noetic-kdl-parser": "1.14.2-1focal.20250519.234758",
+    "ros-noetic-ros-controllers": "0.22.0-1focal.20250521.010050",
+    "ros-noetic-xacro": "1.14.20-1focal.20250519.233806"
+  }
+}

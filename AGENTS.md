@@ -434,6 +434,18 @@ are examples of this same general failure, not the boundaries of this rule.
   claiming physical capability. AprilTags do not provide obstacle avoidance.
 - Stop project-owned mock servers and background processes after tests, including
   failures. Do not stop unrelated services or remove user environments/data.
+- Docker experiments must have recorded exact container identities and ownership
+  labels, bounded resources, and cleanup on normal exit/SIGINT/SIGTERM. Verify
+  cleanup after failures; SIGKILL cannot run a Python finally block. Remove only
+  owned probe images/cache by exact identity, never use a global system/volume
+  prune. Preserve selected source/evidence before deleting large download caches.
+- The user authorized a custom replaceable gait for missing vendor SDK modules,
+  not a substitute renderer. The optional Gazebo profile must retain actual
+  vendor model/controllers, Gazebo physics/RGB and native KDL execution. See
+  [its actual report](docs/research/2026-11-03-gazebo-app/report.md): local
+  directional acceptance passes; public-tunnel control FAILS on stale displayed
+  evidence. Do not relax the age gate, inherit old gallery/FPS qualifications,
+  claim an official Hiwonder gait or present this as hardware/RL validation.
 
 ## Research integrity and feature status
 

@@ -353,5 +353,7 @@
   "All raw proposals remain visible, including rejected ones. Cosine and margin thresholds are hand-selected custom logic, not calibrated probabilities or an upstream identity classifier.": "Mọi đề xuất gốc vẫn được hiển thị, kể cả đề xuất bị từ chối. Ngưỡng cosine và độ chênh là logic tùy biến chọn thủ công, không phải xác suất đã hiệu chỉnh hay bộ phân loại danh tính từ upstream.",
   "Legacy object matching: handcoded Python/OpenCV baseline. Learned workflows require separate execution evidence.": "Đối chiếu đồ vật cũ: baseline Python/OpenCV viết thủ công. Các luồng model cần bằng chứng thực thi riêng.",
   "Frame received": "Đã nhận khung hình",
-  "{age} ms at host · displayed frame": "{age} ms tại máy chủ · khung hình đang hiển thị"
+  "{age} ms at host · displayed frame": "{age} ms tại máy chủ · khung hình đang hiển thị",
+  "Gazebo simulation": "Mô phỏng Gazebo",
+  "Hiwonder robot model · Gazebo physics/RGB · Project classical gait + KDL IK. Authored room and virtual camera; no Hiwonder gait SDK or RL.": "Model robot Hiwonder · Vật lý/RGB Gazebo · Gait cổ điển tùy biến + IK KDL. Phòng dựng và camera ảo; không dùng gait SDK Hiwonder hay RL."
 }

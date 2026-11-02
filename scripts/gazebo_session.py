@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""Build/start/stop an owned Gazebo session; never prune unrelated Docker data."""
+
+import argparse
+from dataclasses import asdict, replace
+import hashlib
+import json
+from pathlib import Path
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import time
+from uuid import uuid4
+
+from teach_and_find.config import Settings
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def source_hashes():
+    paths = [p for p in (ROOT / "robot_runtime").rglob("*")
+             if p.is_file() and "__pycache__" not in str(p)]
+    paths.append(ROOT / "scripts/puppypi_edge_relay.py")
+    return {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(paths)}
+
+
+def setup(config):
+    sources = source_hashes()
+    target = ROOT / config.run_dir / "build-context"
+    if target.exists():
+        shutil.rmtree(target)
+    shutil.copytree(ROOT / "robot_runtime", target, ignore=shutil.ignore_patterns("__pycache__"))
+    shutil.copy2(ROOT / "scripts/puppypi_edge_relay.py", target / "puppypi_edge_relay.py")
+    subprocess.run(["docker", "build", "--label", "io.puppypi.owner=embodied-scout",
+                    "-t", config.image, str(target)], check=True)
+    if sources != source_hashes():
+        raise RuntimeError("Sources changed during build; build again before running")
+    image = json.loads(subprocess.check_output(["docker", "image", "inspect", config.image]))[0]
+    (ROOT / config.run_dir / "built-image.json").write_text(json.dumps({"image_id": image["Id"], "sources": sources}, indent=2))
+
+
+def serve(profile, run, relay_port, app_port):
+    import uvicorn
+    from teach_and_find.mobile.api import create_app
+    from teach_and_find.sim.gazebo_device import GazeboRuntime
+
+    cfg = Settings()
+    cfg = replace(cfg, gazebo=replace(cfg.gazebo, **profile),
+                  edge_relay=replace(cfg.edge_relay, host="127.0.0.1", port=relay_port),
+                  assistant=replace(cfg.assistant, data_dir=str(run / "store")),
+                  mobile=replace(cfg.mobile, port=app_port, manual_speed_cm_s=profile["manual_speed_cm_s"],
+                                 manual_yaw_rate_rad_s=profile["manual_yaw_rad_s"]))
+    app = create_app(cfg, runtime=GazeboRuntime(cfg))
+    (run / "pairing-code.txt").write_text(app.state.sessions.token)
+    print("Gazebo console: http://127.0.0.1:{}".format(app_port), flush=True)
+    print("Pairing code: " + app.state.sessions.token, flush=True)
+    uvicorn.run(app, host="127.0.0.1", port=app_port, access_log=False)
+
+
+def main():
+    def interrupt(signum, frame):
+        raise KeyboardInterrupt
+
+    signal.signal(signal.SIGTERM, interrupt)
+    signal.signal(signal.SIGHUP, interrupt)
+    cfg = Settings().gazebo
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", choices=["setup", "run"])
+    parser.add_argument("--relay-port", type=int, default=cfg.relay_port)
+    parser.add_argument("--app-port", type=int, default=cfg.app_port)
+    parser.add_argument("--serve", type=Path, help=argparse.SUPPRESS)
+    parser.add_argument("--tunnel", action="store_true", help="Start an owned temporary Cloudflare HTTPS tunnel")
+    args = parser.parse_args()
+    if args.serve:
+        profile = json.loads((args.serve / "profile.json").read_text())
+        serve(profile, args.serve, args.relay_port, args.app_port)
+        return
+    if args.action == "setup":
+        setup(cfg)
+        return
+    # Deliberately no implicit setup/build or alternate simulator on failure.
+    identity = json.loads(subprocess.check_output(["docker", "image", "inspect", cfg.image]))[0]
+    built = json.loads((ROOT / cfg.run_dir / "built-image.json").read_text())
+    if built["image_id"] != identity["Id"] or built["sources"] != source_hashes():
+        raise RuntimeError("Runtime source/image mismatch; run make gazebo-setup explicitly")
+    run = ROOT / cfg.run_dir / (time.strftime("%Y%m%d-%H%M%S") + "-" + uuid4().hex[:8])
+    run.mkdir(parents=True)
+    profile = asdict(replace(cfg, relay_port=args.relay_port, app_port=args.app_port))
+    (run / "profile.json").write_text(json.dumps(profile, indent=2))
+    name = "puppypi-gazebo-" + run.name
+    manifest = {"container_name": name, "image_id": identity["Id"], "profile": profile,
+                "schema_version": 1, "git_head": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+                "built_image": built,
+                "sources": {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
+                            for folder in [ROOT / "robot_runtime", ROOT / "teach_and_find/sim"]
+                            for p in folder.rglob("*") if p.is_file() and "__pycache__" not in str(p)}}
+    (run / "manifest.json").write_text(json.dumps(manifest, indent=2))
+    app = None
+    tunnel = None
+    tunnel_log = None
+    try:
+        subprocess.run(["docker", "run", "--detach", "--rm", "--name", name,
+                        "--label", "io.puppypi.owner=embodied-scout",
+                        "--publish", "127.0.0.1:{}:{}".format(args.relay_port, args.relay_port),
+                        "--mount", "type=bind,source={},target=/session,readonly".format(run),
+                        "--shm-size", "256m", "--cpus", str(cfg.cpu_limit), "--memory", cfg.memory_limit,
+                        identity["Id"]], check=True, stdout=subprocess.DEVNULL)
+        app = subprocess.Popen([sys.executable, str(Path(__file__).resolve()), "run", "--serve", str(run),
+                                "--relay-port", str(args.relay_port), "--app-port", str(args.app_port)], cwd=ROOT)
+        if args.tunnel:
+            executable = shutil.which("cloudflared")
+            if not executable:
+                raise RuntimeError("cloudflared is required for the requested tunnel; run make phone-setup")
+            tunnel_log = (run / "tunnel.log").open("wb")
+            tunnel = subprocess.Popen([executable, "tunnel", "--config", "/dev/null", "--no-autoupdate",
+                                       "--protocol", "http2", "--edge-ip-version", "4",
+                                       "--url", "http://127.0.0.1:{}".format(args.app_port)],
+                                      stdout=tunnel_log, stderr=subprocess.STDOUT)
+        print("Session artifacts: " + str(run), flush=True)
+        while app.poll() is None:
+            if tunnel:
+                if tunnel.poll() is not None:
+                    raise RuntimeError("Requested tunnel stopped; session is stopping")
+                if not (run / "public-url.txt").exists():
+                    with (run / "tunnel.log").open("rb") as log:
+                        log.seek(0, 2)
+                        log.seek(max(0, log.tell() - 65536))
+                        match = re.search(r"https://[a-z0-9-]+\.trycloudflare\.com", log.read().decode(errors="replace"))
+                    if match:
+                        (run / "public-url.txt").write_text(match[0])
+                        print("Phone HTTPS URL: " + match[0], flush=True)
+            running = subprocess.run(["docker", "inspect", "-f", "{{.State.Running}}", name],
+                                     text=True, capture_output=True)
+            if running.returncode or running.stdout.strip() != "true":
+                raise RuntimeError("Gazebo container stopped; no renderer fallback")
+            time.sleep(1)
+        if app.returncode:
+            raise RuntimeError("Console exited with status {}".format(app.returncode))
+    finally:
+        if tunnel and tunnel.poll() is None:
+            tunnel.terminate()
+            try:
+                tunnel.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                tunnel.kill()
+                tunnel.wait(timeout=3)
+        if tunnel_log:
+            tunnel_log.close()
+        if app and app.poll() is None:
+            app.send_signal(signal.SIGINT)
+            try:
+                app.wait(timeout=8)
+            except subprocess.TimeoutExpired:
+                app.terminate()
+                app.wait(timeout=5)
+        logs = subprocess.run(["docker", "logs", name], capture_output=True, text=True)
+        (run / "container.log").write_text(logs.stdout + logs.stderr)
+        # Exact owned name only; no docker system/image/volume prune.
+        subprocess.run(["docker", "stop", "--time", "8", name], capture_output=True)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except KeyboardInterrupt:
+        pass

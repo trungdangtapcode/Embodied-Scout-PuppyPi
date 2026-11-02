@@ -1776,6 +1776,40 @@ dialog h3 {
     grid-column: 1/-1;
   }
 }
+/* Keep live video, direction controls and Stop together on landscape phones. */
+@media (max-height: 600px) and (orientation: landscape) and (max-width: 1100px) {
+  .control-mode .topbar { height: 48px; padding: 0 12px; }
+  .control-mode .content { padding: 8px 12px; }
+  .control-mode .page-heading { margin-bottom: 4px; }
+  .control-mode .page-heading h1 { font-size: 22px; margin: 0; }
+  .control-mode .page-heading .eyebrow,
+  .control-mode .page-heading p,
+  .control-mode .content-footer { display: none; }
+  .control-mode .method-disclosure { padding: 4px 8px; margin-bottom: 8px; }
+  .control-mode .method-disclosure > strong,
+  .control-mode .method-disclosure > p { display: none; }
+  .control-mode .method-disclosure details { margin: 0; }
+  .control-mode .operations-grid { grid-template-columns: minmax(0, 1fr) 280px; gap: 12px; }
+  .control-mode .camera-head { padding: 6px 10px; }
+  .control-mode .camera-image { height: calc(100dvh - 220px); min-height: 120px; aspect-ratio: auto; }
+  .control-mode .camera-image > img { object-fit: contain; }
+  .control-mode .camera-caption { display: flex; padding: 6px 10px; }
+  .control-mode .camera-note { display: flex; font-size: 9px; margin-top: 4px; }
+  .control-mode .control-panel { display: grid; grid-template-columns: 148px 1fr; gap: 4px 8px; padding: 12px; }
+  .control-mode .control-panel .section-title,
+  .control-mode .control-panel > .badge,
+  .control-mode .control-panel > .muted { grid-column: 1 / -1; margin: 0; }
+  .control-mode .control-panel .section-title h2 { font-size: 13px; }
+  .control-mode .control-panel > .badge { justify-self: start; font-size: 9px; }
+  .control-mode .control-panel > .muted { font-size: 10px; }
+  .control-mode .control-panel .dpad { grid-column: 1; grid-row: 4 / 7; grid-template-columns: repeat(3, 44px); grid-template-rows: repeat(3, 44px); gap: 4px; margin: 8px 0 0; }
+  .control-mode .control-panel .command-readout { grid-column: 2; grid-row: 4; margin: 0; }
+  .control-mode .control-panel .command-readout strong { font-size: 20px; }
+  .control-mode .control-panel .command-readout span { font-size: 9px; }
+  .control-mode .control-panel > .button { grid-column: 2; grid-row: 5; padding: 6px; font-size: 10px; min-height: 44px; }
+  .control-mode .control-panel > .hint { grid-column: 2; grid-row: 6; font-size: 8px; margin: 0; }
+  .control-mode .control-panel > .notice-inline { grid-column: 1 / -1; }
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

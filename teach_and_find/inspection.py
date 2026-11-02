@@ -157,9 +157,9 @@ class InspectionService:
         as_of: str | None = None,
         max_age_s: float | None = None,
     ) -> dict:
-        if mode not in {"synthetic", "replay", "physical"}:
+        if mode not in {"synthetic", "replay", "physical", "simulation"}:
             raise AssistantError(
-                "INVALID_MODE", "Choose synthetic, replay, or physical evidence."
+                "INVALID_MODE", "Choose synthetic, simulation, replay, or physical evidence."
             )
         checklist = self.checklist(checklist_id)
         cfg = self.library.settings.assistant

@@ -12,6 +12,26 @@ async function enter(page: Page) {
   await expect(page.getByText("Ready to observe")).toBeVisible();
 }
 
+test("landscape controls and camera fit together and issue actual drive input", async ({ page }) => {
+  await page.setViewportSize({ width: 900, height: 420 });
+  await enter(page);
+  await page.getByRole("button", { name: "Control", exact: true }).click();
+  for (const name of ["Forward", "Reverse", "Turn left", "Turn right", "Arm controls", "STOP"]) {
+    await expect(page.getByRole("button", { name, exact: true })).toBeInViewport({ ratio: 1 });
+  }
+  await expect(page.getByAltText("Robot camera view")).toBeInViewport();
+  await page.getByRole("button", { name: "Arm controls", exact: true }).click();
+  const forward = page.getByRole("button", { name: "Forward", exact: true });
+  await expect(forward).toBeEnabled();
+  await forward.hover();
+  await page.mouse.down();
+  await expect.poll(async () => (await (await page.request.get("/api/state")).json()).control.command.vx_cm_s).toBeGreaterThan(0);
+  await page.mouse.up();
+  await page.getByRole("button", { name: "STOP", exact: true }).click();
+  await expect(forward).toBeDisabled();
+  await page.screenshot({ path: "../runs/mobile-preview/phone-control-landscape.png" });
+});
+
 test("English default ignores browser locale; explicit localization persists and disarms control", async ({
   browser,
 }) => {

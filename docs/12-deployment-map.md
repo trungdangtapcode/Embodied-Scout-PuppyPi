@@ -101,15 +101,18 @@ images, not a web server or a running robot dashboard.
 | Phone capture | Phone browser or future native capture adapter | Browser media APIs / JavaScript, or native app | No implemented entry point | Planned |
 | Phone receiver, calibration, fusion, dual-view UI | Development host, future optional adapter/runtime | Proposed Python aiortc/OpenCV plus browser UI | [Phone Observer plan](11-phone-observer-research.md) | Planned; no receiver/server dependency installed |
 
-There is **no project-owned C/C++ source target, CMake build, ROS package manifest,
-Dockerfile, or Compose stack** in this repository. `make build` builds the Python
-wheel/source distribution; it does not compile robot firmware or build an image.
-The CAD/Xacro files are source assets, not a complete ROS workspace.
+The optional [Gazebo profile](34-hiwonder-simulation-integration.md) adds a
+host-side Docker image with ROS Noetic/Gazebo Classic and the actual vendor VM
+`puppy_description` package. Two small C++ adapters call original KDL and the
+original ROS camera plugin; they are not a new IK solver or renderer. A custom
+classical gait runs inside that container. The host app remains in `.venv-dev`;
+there is no Pi or firmware involvement in this simulation. `make build` still
+builds only the Python distribution; `make gazebo-setup` builds the optional image.
 
 OpenCV/NumPy and optional PyTorch/MuJoCo execute native code behind Python APIs.
 Calling `cv2.aruco` does not mean a separate C++ service must be deployed. The
 current tag estimator uses OpenCV, not a separately deployed AprilTag daemon.
-A new C++ node is only a future option if profiling shows a concrete need.
+The Gazebo profile's native wrappers are built only in its Docker image.
 
 ## 4. The Pi stack and Docker boundary
 
@@ -235,7 +238,8 @@ compatibility layer. A ROS 1 image requires an adapter implementation or an
 explicitly verified vendor ROS 2 setup. No ROS installation/switch was performed
 for this documentation task.
 
-Host Docker/ROS is optional future packaging, not a prerequisite for mode B.
+Host Docker/ROS is not a prerequisite for the physical relay in mode B. The
+separate implemented Gazebo simulation profile requires Docker on the host.
 Keeping ROS local to the robot also avoids making the application depend on
 cross-distribution ROS networking. Historical “Jazzy and Humble are always
 wire-incompatible” claims are too broad; this design simply does not require that

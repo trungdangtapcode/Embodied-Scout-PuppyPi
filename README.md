@@ -6,6 +6,14 @@ memory, interactive clarification, workspace inspection, and active vision.
 
 ## Current capability
 
+A separate [Gazebo simulation profile](docs/34-hiwonder-simulation-integration.md)
+now connects the app to the actual Hiwonder VM robot model, Gazebo dynamics/RGB,
+original KDL and a disclosed custom classical gait. [Recorded local acceptance](docs/research/2026-11-03-gazebo-app/report.md)
+passes directional control and Stop/reconnect; Internet-tunnel acceptance FAILS
+on stale displayed frames. No vendor gait SDK, RL or physical validation is claimed.
+Use `make gazebo-setup` then `make gazebo`; the older phone commands retain their
+separate kinematic backend and evidence.
+
 The [current code-integrity audit](docs/review/2026-11-01-code-integrity-audit.md)
 maps actual runtime methods to sources. The app exposes the same method inventory:
 custom Python/OpenCV baselines, operator/script assertions and genuine optional

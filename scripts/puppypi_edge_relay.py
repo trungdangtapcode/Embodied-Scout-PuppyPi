@@ -47,6 +47,8 @@ class EdgeRelayServer:
         jpeg_quality: int = 85,
         watchdog_timeout_s: float = 0.30,
         get_frame_bundle_fn: Callable[[], tuple[np.ndarray | None, dict]] | None = None,
+        max_clients: int = 8,
+        client_timeout_s: float = 2.0,
     ) -> None:
         self.get_frame_fn = get_frame_fn
         self.apply_cmd_fn = apply_cmd_fn
@@ -56,6 +58,10 @@ class EdgeRelayServer:
         self.jpeg_quality = jpeg_quality
         self.watchdog_timeout_s = watchdog_timeout_s
         self.get_frame_bundle_fn = get_frame_bundle_fn
+        if max_clients < 1 or client_timeout_s <= 0:
+            raise ValueError("Positive relay capacity and I/O deadline are required.")
+        self.max_clients = max_clients
+        self.client_timeout_s = client_timeout_s
         self.session_id = str(uuid4())
         self._clients: set[socket.socket] = set()
         self._threads: list[threading.Thread] = []
@@ -64,6 +70,8 @@ class EdgeRelayServer:
         self._last_cmd_ts = 0.0
         self._moving = False
         self._lock = threading.Lock()
+        self._command_lock = threading.Lock()
+        self._command_owner: socket.socket | None = None
         self._sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         self._sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         self._sock.bind((self.host, self.port))
@@ -79,7 +87,8 @@ class EdgeRelayServer:
 
     def stop(self) -> None:
         self._stop_evt.set()
-        self.halt_fn()
+        with self._command_lock:
+            self.halt_fn()
         try:
             self._sock.close()
         except OSError:
@@ -99,12 +108,13 @@ class EdgeRelayServer:
     def _watchdog_loop(self) -> None:
         while not self._stop_evt.is_set():
             time.sleep(0.05)
-            with self._lock:
-                expired = self._moving and (time.monotonic() - self._last_cmd_ts > self.watchdog_timeout_s)
+            with self._command_lock:
+                with self._lock:
+                    expired = self._moving and (time.monotonic() - self._last_cmd_ts > self.watchdog_timeout_s)
+                    if expired:
+                        self._moving = False
                 if expired:
-                    self._moving = False
-            if expired:
-                self.halt_fn()
+                    self.halt_fn()
 
     def _accept_loop(self) -> None:
         while not self._stop_evt.is_set():
@@ -115,8 +125,13 @@ class EdgeRelayServer:
             except OSError:
                 break
             conn.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+            conn.settimeout(self.client_timeout_s)
             with self._lock:
+                if len(self._clients) >= self.max_clients:
+                    conn.close()
+                    continue
                 self._clients.add(conn)
+                self._threads = [thread for thread in self._threads if thread.is_alive()]
             thread = threading.Thread(target=self._handle_client, args=(conn,), daemon=True)
             self._threads.append(thread)
             thread.start()
@@ -155,18 +170,25 @@ class EdgeRelayServer:
                         if length > 16384:
                             raise ValueError("Oversized command.")
                         payload = json.loads(_recv_exact(conn, length).decode("utf-8"))
-                        self.apply_cmd_fn(payload)
-                        vel = payload.get("velocity_fields", {})
-                        nonzero = any(abs(float(vel.get(k, 0.0))) > 1e-4 for k in ("x", "y", "yaw_rate"))
-                        with self._lock:
-                            self._last_cmd_ts = time.monotonic()
-                            self._moving = nonzero
+                        with self._command_lock:
+                            if self._stop_evt.is_set():
+                                raise ConnectionError("Relay is stopping.")
+                            self.apply_cmd_fn(payload)
+                            vel = payload.get("velocity_fields", {})
+                            nonzero = any(abs(float(vel.get(k, 0.0))) > 1e-4 for k in ("x", "y", "yaw_rate"))
+                            with self._lock:
+                                self._last_cmd_ts = time.monotonic()
+                                self._moving = nonzero
+                                self._command_owner = conn
                         conn.sendall(b"O")
                     else:
                         raise ValueError("Unsupported protocol operation.")
                 except (ConnectionError, OSError, ValueError, TypeError, KeyError):
                     if commands_seen:
-                        self.halt_fn()
+                        with self._command_lock:
+                            if self._command_owner is conn:
+                                self._command_owner = None
+                                self.halt_fn()
                     break
         with self._lock:
             self._clients.discard(conn)

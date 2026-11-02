@@ -469,6 +469,49 @@ class PhoneSessionSettings:
 
 
 @dataclass(frozen=True)
+class GazeboSettings:
+    """Explicit mixed-source simulation profile; no vendor gait SDK or RL claim."""
+
+    backend: str = "custom_kdl_trot_v1"
+    profile: str = "hiwonder_vm_gazebo_classic_v1"
+    source_dir: str = "robot_runtime/vendor/puppy_description"
+    run_dir: str = "runs/gazebo"
+    image: str = "puppypi-gazebo-runtime:v1"
+    relay_port: int = 18767
+    relay_max_clients: int = 8
+    relay_client_timeout_s: float = 2.0
+    app_port: int = 18081
+    cpu_limit: float = 8.0
+    memory_limit: str = "4g"
+    control_period_s: float = 0.02
+    maximum_step_s: float = 0.08
+    feedback_timeout_s: float = 0.20
+    command_lease_s: float = 0.30
+    overlap_s: float = 0.20
+    swing_s: float = 0.30
+    foot_clearance_m: float = 0.012
+    maximum_forward_m_s: float = 0.06
+    maximum_yaw_rad_s: float = 0.60
+    manual_speed_cm_s: float = 3.6
+    manual_yaw_rad_s: float = 0.21
+    yaw_stride_gain: float = 4.0
+    nominal_hip_rad: float = 0.80
+    nominal_knee_rad: float = 0.0
+    neutral_pitch_rad: float = 0.0
+    joint_rate_rad_s: float = 1.5
+    joint_ready_tolerance_rad: float = 0.04
+    ik_tolerance_m: float = 0.000001
+    ik_iterations: int = 500
+    camera_hz: float = 10.0
+    camera_width: int = 640
+    camera_height: int = 480
+    camera_horizontal_fov_rad: float = 1.20
+    camera_lens_offset_m: float = 0.012
+    camera_max_age_s: float = 0.50
+    startup_timeout_s: float = 90.0
+
+
+@dataclass(frozen=True)
 class Settings:
     """Top-level configuration bundle."""
 
@@ -489,3 +532,4 @@ class Settings:
     search: SearchSettings = field(default_factory=SearchSettings)
     search_sim: SearchSimSettings = field(default_factory=SearchSimSettings)
     phone: PhoneSessionSettings = field(default_factory=PhoneSessionSettings)
+    gazebo: GazeboSettings = field(default_factory=GazeboSettings)
