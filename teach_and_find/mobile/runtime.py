@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections import OrderedDict, deque
-from dataclasses import asdict
+from dataclasses import asdict, replace
 import logging
 import threading
 import time
@@ -146,6 +146,9 @@ class OperatorRuntime:
                 )
                 if not ok:
                     raise ValueError("Cannot encode camera frame.")
+                sample = replace(sample, provenance={**sample.provenance,
+                    "operator_encoding": {"codec": "jpeg", "quality": self.settings.mobile.jpeg_quality,
+                                          "width": sample.image.shape[1], "height": sample.image.shape[0]}})
                 with self.lock:
                     self.frames[sample.frame_id] = (sample, encoded.tobytes())
                     while len(self.frames) > self.settings.mobile.frame_buffer_size:
@@ -288,9 +291,10 @@ class OperatorRuntime:
                     payload["turn"],
                     ready=self._ready(),
                 )
-            except AssistantError:
+            except AssistantError as error:
+                self.event("control_rejected", f"{error.code}: {error}")
                 if self.gate.owner == owner:
-                    self.gate.stop("invalid_or_stale_command")
+                    self.gate.stop("rejected_" + error.code.lower())
                     self.motion_generation = str(uuid4())
                 self.wake_control.set()
                 raise

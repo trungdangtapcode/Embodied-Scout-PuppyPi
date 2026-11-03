@@ -520,6 +520,7 @@ class GazeboSettings:
     joint_ready_tolerance_rad: float = 0.04
     ik_tolerance_m: float = 0.000001
     ik_iterations: int = 500
+    stream_jpeg_quality: int = 80
     camera_hz: float = 10.0
     camera_width: int = 960
     camera_height: int = 720

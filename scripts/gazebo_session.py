@@ -48,10 +48,15 @@ def serve(profile, run, relay_port, app_port):
     from teach_and_find.sim.gazebo_device import GazeboRuntime
 
     cfg = Settings()
-    cfg = replace(cfg, gazebo=replace(cfg.gazebo, **profile),
+    gazebo_profile = replace(cfg.gazebo, **profile)
+    if (isinstance(gazebo_profile.stream_jpeg_quality, bool) or
+            not isinstance(gazebo_profile.stream_jpeg_quality, int) or
+            not 1 <= gazebo_profile.stream_jpeg_quality <= 100):
+        raise ValueError("JPEG quality must be an integer between 1 and 100")
+    cfg = replace(cfg, gazebo=gazebo_profile,
                   edge_relay=replace(cfg.edge_relay, host="127.0.0.1", port=relay_port),
                   assistant=replace(cfg.assistant, data_dir=str(run / "store")),
-                  mobile=replace(cfg.mobile, port=app_port, manual_speed_cm_s=profile["manual_speed_cm_s"],
+                  mobile=replace(cfg.mobile, port=app_port, jpeg_quality=gazebo_profile.stream_jpeg_quality, manual_speed_cm_s=profile["manual_speed_cm_s"],
                                  manual_yaw_rate_rad_s=profile["manual_yaw_rad_s"]))
     app = create_app(cfg, runtime=GazeboRuntime(cfg))
     (run / "pairing-code.txt").write_text(app.state.sessions.token)
@@ -76,9 +81,14 @@ def main():
                         choices=["furnished_room_v1", "diagnostic_room_v1"],
                         help="Explicit authored Gazebo world; never a fallback")
     parser.add_argument("--serve", type=Path, help=argparse.SUPPRESS)
+    parser.add_argument("--jpeg-quality", type=int, default=cfg.stream_jpeg_quality,
+                        metavar="1..100", help="Explicit JPEG compression profile; source resolution is unchanged")
     parser.add_argument("--tunnel", action="store_true", help="Start an owned temporary Cloudflare HTTPS tunnel")
     args = parser.parse_args()
-    cfg = replace(cfg, scene=args.scene, observation_experiments=args.observation_experiments)
+    if not 1 <= args.jpeg_quality <= 100:
+        parser.error("--jpeg-quality must be between 1 and 100")
+    cfg = replace(cfg, scene=args.scene, observation_experiments=args.observation_experiments,
+                  stream_jpeg_quality=args.jpeg_quality)
     if args.serve:
         profile = json.loads((args.serve / "profile.json").read_text())
         serve(profile, args.serve, args.relay_port, args.app_port)

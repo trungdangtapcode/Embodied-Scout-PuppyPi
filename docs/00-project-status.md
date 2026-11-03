@@ -12,6 +12,14 @@ installation, native file dialogs, real-phone behavior and latency remain
 unverified. See the [actual build record](research/2026-11-03-android-apk/report.md).
 No AI, simulation or physical-robot gate changes.
 
+**User phone counterexample remains FAIL:** after restart, Arm succeeded but a
+phone drive arrived with frame age 1.011 s and was rejected. The
+[physical-phone follow-up](research/2026-11-03-phone-followup/report.md) preserves
+that actual log and a separate, explicitly selected JPEG-50 bandwidth experiment.
+Its smaller payload did not solve the failure: actual phone drive ages still
+exceeded 1 second. The [next camera-transport revision](38-camera-stream-revision-proposal.md)
+is proposed, not implemented or approved.
+
 The [camera freshness follow-up](research/2026-11-03-camera-freshness/report.md)
 repairs live selection at HTTP arrival and displayed-frame UI readiness. Short
 actual Gazebo/public-tunnel Chromium checks pass 11 captures and a 4-second

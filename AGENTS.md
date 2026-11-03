@@ -543,6 +543,11 @@ are examples of this same general failure, not the boundaries of this rule.
   this does not qualify the user's physical phone or sustained Internet control.
   Never relax the age/lease gates or replace the displayed ID with newer metadata.
 
+The subsequent [actual-phone follow-up](docs/research/2026-11-03-phone-followup/report.md)
+still FAILS at JPEG 80 and explicitly selected JPEG 50. The separate bounded
+camera-WSS design is only a proposal; do not infer phone qualification from the
+older same-host browser passes or from a framework binary echo test.
+
 ## Android packaging boundary
 
 - The implemented APK profile uses Capacitor 8.6.0 for a packaged Connection

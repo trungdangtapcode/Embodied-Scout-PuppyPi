@@ -1,0 +1,30 @@
+{
+  "upstream": {
+    "repo": "https://github.com/Kludex/starlette",
+    "tag": "1.10.0",
+    "commit": "8aa828ceaff764a2e57932fb42fdf105a47c4c83",
+    "license": "BSD-3-Clause",
+    "path": ".upstream/starlette-1.10.0"
+  },
+  "component_test": "Original test_websocket_send_and_receive_bytes[asyncio] PASS in isolated .venv-transport; not a PuppyPi camera-stream implementation",
+  "phone_quality_50_result": "FAIL: drives rejected at 1.098 and 1.024 s; Arm rejected at 1.163 and 1.041 s",
+  "cleanup": {
+    "owned_host_pid": 2754587,
+    "owned_tunnel_pid": 2745541,
+    "state": "stopped after failed phone experiment; user 18081 session preserved"
+  },
+  "sha256": {
+    ".upstream/starlette-1.10.0/LICENSE.md": "dcb95677a02240243187e964f941847d19b17821cf99e5afae684fab328c19bf",
+    ".upstream/starlette-1.10.0/starlette/websockets.py": "99f948f4b53095ff77feeba323cc3eb58fa7a12fb375111bcda52678e5433fd7",
+    ".upstream/starlette-1.10.0/tests/test_websockets.py": "8e17f653e9ae937802c91ddccef894c34ce8f96a86734e00b2d7c114932d1874",
+    "runs/phone-control-followup-2026-11-03/materials/cloudflare-websockets.html": "1cded3f6a11168303f86ee4b944a0c62b0cbc5719f936b7ffd0b378a2ea2a99d",
+    "runs/phone-control-followup-2026-11-03/materials/mdn-websocket.html": "da5e499c5b3c34ba2849c885a5d2cf4a674b34acf85da8a2565faff8990d75ab",
+    "runs/phone-control-followup-2026-11-03/materials/starlette-websockets.html": "a2e5358d2b6e6fe03bedf855251cafaa7cb65c68c0d0a1c656646043456899fd",
+    "runs/phone-control-followup-2026-11-03/app.log": "232d4789ba0dd208b4e322a2142ccd5fa808e7bd61884dcd4e662bbd55c65a07",
+    "runs/phone-control-followup-2026-11-03/codec-probe.json": "d584c90df03aaacbf72167de0321317ba3a647223a1ca99b4cfc3e378a171ed7",
+    "runs/phone-control-followup-2026-11-03/upstream-binary-isolated.log": "c07dd20e2001f62434f13293c995e92da5aef0c2886e0d5ea652ee33e02dc4bd",
+    "runs/phone-control-followup-2026-11-03/fixture-failure.log": "a1a6d346568865f0715773a713cd4ccaf4d3427e7c5ccd8d3db2c501a06cedc2",
+    "runs/phone-control-followup-2026-11-03/python-tests.log": "769c8ca8a687c622e12e23084284cfc90ec04234c0369b53de05304275047024",
+    "runs/phone-control-followup-2026-11-03/browser-tests.log": "c777192370436b3a9ca8ccb0407e71fc036381af65c4d5ffe8f93eda3c8e8625"
+  }
+}
