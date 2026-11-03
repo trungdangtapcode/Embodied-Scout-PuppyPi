@@ -35,6 +35,11 @@ proposal, not a measured superiority claim. The subsequent
 [implementation report](research/2026-11-03-mission-console/report.md) records the
 implemented subset and preserves the new Gazebo tracking failure.
 
+The subsequent [v3 direct-handoff implementation](36-tracking-direct-handoff.md)
+removes bootstrap replay in an explicit experimental profile. Actual original-model
+Gazebo runs enter live, then fail the unchanged steady gap gate. This improves the
+startup mechanism; it does not complete F40 or qualify continuous tracking.
+
 ## Feature inventory
 
 The separate [Gazebo app profile](34-hiwonder-simulation-integration.md) now

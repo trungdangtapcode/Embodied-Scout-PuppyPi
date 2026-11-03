@@ -4,7 +4,6 @@ No model is imported here. Custom lifecycle/empty-mask rules are operational
 heuristics; they do not establish target presence or physical identity.
 """
 
-from dataclasses import asdict
 from datetime import datetime
 import hashlib
 import io
@@ -19,6 +18,7 @@ from PIL import Image
 from teach_and_find.config import Settings
 from teach_and_find.tracking_frames import FrameInbox
 from teach_and_find.tracking_schedule import LatestMailbox
+from teach_and_find.tracking_profile import profile_record, validate_profile
 from teach_and_find.storage import AssistantError, EvidenceStore
 
 ACTIVE = ("selecting", "preview_pending", "preview_ready", "start_pending", "running")
@@ -101,6 +101,7 @@ class TrackingService:
         return result
 
     def require_ready(self):
+        validate_profile(self.cfg)
         if not self.cfg.enabled:
             raise AssistantError(
                 "TRACKING_DISABLED", "Tracking is disabled; no substitute."
@@ -196,7 +197,7 @@ class TrackingService:
                     now + self.cfg.anchor_lifetime_s,
                     now + self.cfg.owner_lease_s,
                     json.dumps(anchor),
-                    json.dumps(asdict(self.cfg)),
+                    json.dumps(profile_record(self.cfg)),
                 ),
             )
             self.store.db.execute(
@@ -318,6 +319,7 @@ class TrackingService:
 
     def get(self, sid, mode, after=-1):
         row = self.row(sid, mode)
+        profile = json.loads(row["profile_json"])
         records = [
             json.loads(r[0])
             for r in self.store.db.execute(
@@ -333,8 +335,9 @@ class TrackingService:
         if latest:
             latest["display_age_s"] = time.time() - latest["capture_unix_ms"] / 1000
             latest["stale"] = (
-                latest["display_age_s"] > self.cfg.max_result_age_s
+                latest["display_age_s"] > profile["max_result_age_s"]
                 or row["status"] != "running"
+                or latest.get("observation_state") == "initialization_only"
             )
         return {
             k: row[k]
@@ -353,6 +356,14 @@ class TrackingService:
             )
         } | {
             "anchor": json.loads(row["anchor_json"]),
+            "profile_version": profile.get("profile_version"),
+            "temporal_contract": {
+                "experimental": profile.get("profile_version") == 3,
+                "initial_gap_s": profile.get("experimental_initial_gap_s"),
+                "steady_gap_s": profile["max_frame_gap_s"],
+                "max_result_age_s": profile["max_result_age_s"],
+                "quality_qualified": False,
+            },
             "preview": json.loads(row["preview_json"]) if row["preview_json"] else None,
             "latest": latest,
             "stream": FrameInbox(self.store, self.cfg).snapshot(sid),
@@ -372,6 +383,7 @@ class TrackingService:
             "worker": self.worker(),
             "device": self.cfg.device,
             "offer_hz": self.cfg.offer_hz,
+            "profile_version": self.cfg.profile_version,
             "sessions": [self.get(r[0], mode, 10**18) for r in rows],
         }
 
@@ -397,6 +409,11 @@ class TrackingFeed:
         self.thread.start()
 
     def offer(self, frame):
+        if self.settings.tracking.profile_version == 3:
+            # Keep the newest raw capture even just before the writer is due.
+            # Rejecting arrivals by elapsed time aliases two nearly equal clocks.
+            self.pending.offer(frame)
+            return
         now = time.monotonic()
         if now - self.last_offer < 1 / self.settings.tracking.offer_hz:
             return
@@ -404,10 +421,18 @@ class TrackingFeed:
         self.pending.offer(frame)
 
     def loop(self):
+        next_take = 0.0
         while not self.closed.is_set():
+            if self.settings.tracking.profile_version == 3 and self.closed.wait(
+                max(0.0, next_take - time.monotonic())
+            ):
+                return
             frame = self.pending.take()
             if frame is None:
                 return
+            # The interval includes persistence. Slow writes skip opportunities;
+            # they never cause a burst of queued captures or an added full sleep.
+            next_take = time.monotonic() + 1 / self.settings.tracking.offer_hz
             try:
                 with EvidenceStore(self.settings.assistant.data_dir) as store:
                     svc = TrackingService(store, self.settings)

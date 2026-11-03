@@ -101,12 +101,44 @@ def select_frame(
     if previous_capture is not None and not 0 < capture - previous_capture <= max_gap:
         raise AssistantError(
             "TRACKING_FRAME_GAP",
-            "Newest source violates the temporal gap; no historical substitute.",
+            f"Newest source gap {capture - previous_capture:.6f}s exceeds "
+            f"(0, {max_gap:.6f}]s; sequence={seq}, previous={previous_sequence}; "
+            "no historical substitute.",
         )
-    if phase == "live" and now - capture > max_age:
+    if phase == "live" and not 0 <= now - capture <= max_age:
         raise AssistantError(
-            "TRACKING_INPUT_STALE", "Newest live source has already expired."
+            "TRACKING_INPUT_STALE", "Newest live source is stale or has a future clock."
         )
     return ScheduledFrame(
         seq, record, seq == head[0], seq - previous_sequence - 1, phase
     )
+
+
+def select_handoff(
+    frames, *, previous_sequence, previous_capture, now, max_gap, max_age
+):
+    """One explicit initial jump, using actual original-model propagation.
+
+    The experimental gap is a declared input envelope, not an accuracy guarantee.
+    No older frame may rescue an unsupported newest source.
+    """
+    candidates = [(seq, record) for seq, record in frames if seq > previous_sequence]
+    if not candidates:
+        if now - previous_capture > max_gap:
+            raise AssistantError(
+                "TRACKING_INITIAL_GAP", "Initial handoff expired without a new source."
+            )
+        return None
+    seq, record = candidates[-1]
+    captured = record["capture_unix_ms"] / 1000
+    if not 0 < captured - previous_capture <= max_gap:
+        raise AssistantError(
+            "TRACKING_INITIAL_GAP",
+            "Newest source exceeds the experimental initial-gap envelope.",
+        )
+    if not 0 <= now - captured <= max_age:
+        raise AssistantError(
+            "TRACKING_INPUT_STALE",
+            "Initial handoff source is stale or has a future capture clock.",
+        )
+    return ScheduledFrame(seq, record, True, seq - previous_sequence - 1, "handoff")

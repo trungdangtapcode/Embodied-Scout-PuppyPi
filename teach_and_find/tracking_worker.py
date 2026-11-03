@@ -1,6 +1,5 @@
 """One persistent original-model processor; no model work in the app process."""
 
-from dataclasses import asdict
 import fcntl
 import io
 import json
@@ -17,6 +16,12 @@ from PIL import Image
 from teach_and_find.config import Settings
 from teach_and_find.tracking_frames import FrameInbox
 from teach_and_find.tracking_schedule import ScheduledFrame
+from teach_and_find.tracking_profile import (
+    canonical_profile,
+    profile_record,
+    validate_profile,
+    POLICIES,
+)
 from teach_and_find.storage import AssistantError, EvidenceStore
 from teach_and_find.tracking_service import (
     ACTIVE,
@@ -49,10 +54,10 @@ class TrackingRunner:
         cfg = self.settings.tracking
         if time.time() > min(row["expires_at"], row["lease_until"]):
             svc.finish(row["id"], "failed", "TRACKING_EXPIRED")
-        elif json.loads(row["profile_json"]) != asdict(cfg):
+        elif canonical_profile(json.loads(row["profile_json"])) != profile_record(cfg):
             svc.finish(row["id"], "failed", "TRACKING_PROFILE_MISMATCH")
         elif (
-            cfg.profile_version != 2
+            cfg.profile_version not in POLICIES
             or FrameInbox(store, cfg).snapshot(row["id"]) is None
         ):
             svc.finish(row["id"], "failed", "TRACKING_PROFILE_UNSUPPORTED")
@@ -126,7 +131,7 @@ class TrackingRunner:
             self.identity = identity
             self.sequence = -1
             self.previous_capture = self.last_good = None
-            self.catchup_started = time.time()
+            self.catchup_started = time.monotonic()
         source = store.db.execute(
             "SELECT record_json FROM tracking_frames WHERE session_id=? AND sequence=0",
             (row["id"],),
@@ -148,7 +153,8 @@ class TrackingRunner:
         head = store.db.execute(
             "SELECT MAX(sequence) FROM tracking_frames WHERE session_id=?", (row["id"],)
         ).fetchone()[0]
-        selected = ScheduledFrame(0, json.loads(source[0]), head == 0, 0, "bootstrap")
+        phase = "seed" if svc.cfg.profile_version == 3 else "bootstrap"
+        selected = ScheduledFrame(0, json.loads(source[0]), head == 0, 0, phase)
         self._infer(store, svc, row, selected, seed)
 
     def _advance(self, store, svc, row):
@@ -158,10 +164,15 @@ class TrackingRunner:
         inbox = FrameInbox(store, svc.cfg)
         state = inbox.snapshot(row["id"])
         if (
-            state["phase"] == "bootstrap"
-            and time.time() - self.catchup_started > svc.cfg.max_catchup_s
+            state["phase"] in {"bootstrap", "handoff"}
+            and time.monotonic() - self.catchup_started > svc.cfg.max_catchup_s
         ):
-            svc.finish(row["id"], "failed", "TRACKING_CATCHUP_EXCEEDED")
+            code = (
+                "TRACKING_HANDOFF_TIMEOUT"
+                if state["phase"] == "handoff"
+                else "TRACKING_CATCHUP_EXCEEDED"
+            )
+            svc.finish(row["id"], "failed", code)
             return
         selected = inbox.claim(
             row["id"], row["generation"], self.sequence, self.previous_capture
@@ -172,8 +183,12 @@ class TrackingRunner:
     def _infer(self, store, svc, row, selected, seed):
         frame = selected.record
         captured = frame["capture_unix_ms"] / 1000
+        load_began = time.monotonic()
+        image = store.load_image(frame["image_sha"])
+        load_s = time.monotonic() - load_began
         began = time.time()
-        mask, elapsed = self.models.step(store.load_image(frame["image_sha"]), seed)
+        mask, elapsed = self.models.step(image, seed)
+        finished = time.time()
         if mask.shape != (frame["height"], frame["width"]):
             raise AssistantError(
                 "TRACKING_MASK_INVALID",
@@ -192,20 +207,27 @@ class TrackingRunner:
         ):
             svc.finish(row["id"], "failed", "TRACKING_LOST")
             return
+        encoding_began = time.monotonic()
+        mask_sha = save_mask(store, mask)
+        encoding_s = time.monotonic() - encoding_began
         record = {
             **frame,
             "sequence": selected.sequence,
             "generation": row["generation"],
-            "mask_sha": save_mask(store, mask),
+            "mask_sha": mask_sha,
             "foreground_pixels": pixels,
-            "observation_state": "tracked_unverified" if pixels else "uncertain",
+            "observation_state": "initialization_only"
+            if selected.phase == "seed"
+            else ("tracked_unverified" if pixels else "uncertain"),
             "inference_started_unix_ms": began * 1000,
-            "inference_finished_unix_ms": time.time() * 1000,
+            "inference_finished_unix_ms": finished * 1000,
             "step_s": elapsed,
+            "image_load_s": load_s,
+            "mask_persist_s": encoding_s,
             "mask_encoding": "binary_0_255_png_original_raster",
             "identity": "unverified",
             "source": "actual_original_cutie_inference",
-            "scheduling_policy": "bounded_bootstrap_then_latest_pending_v2",
+            "scheduling_policy": POLICIES[svc.cfg.profile_version],
             "stream_phase_at_claim": selected.phase,
             "skipped_admitted_frames": selected.skipped,
             "capture_gap_s": gap,
@@ -221,16 +243,17 @@ class TrackingRunner:
     def _publish(self, store, svc, row, selected, record):
         sid = row["id"]
         size = len(mask_bytes(store, record["mask_sha"]))
-        record["published_unix_ms"] = time.time() * 1000
-        fresh = (
-            time.time() - record["capture_unix_ms"] / 1000 <= svc.cfg.max_result_age_s
-        )
+        wait_began = time.monotonic()
         with store.db:
             # Take the writer lock before the check; stop can never interleave
             # between a stale generation check and an observation commit.
             store.db.execute("BEGIN IMMEDIATE")
+            record["publication_lock_wait_s"] = time.monotonic() - wait_began
+            record["published_unix_ms"] = time.time() * 1000
+            age = (record["published_unix_ms"] - record["capture_unix_ms"]) / 1000
+            fresh = 0 <= age <= svc.cfg.max_result_age_s
             current = store.db.execute(
-                "SELECT status,generation,evidence_bytes FROM tracking_sessions WHERE id=?",
+                "SELECT status,generation,evidence_bytes,expires_at,lease_until FROM tracking_sessions WHERE id=?",
                 (sid,),
             ).fetchone()
             if (
@@ -238,6 +261,9 @@ class TrackingRunner:
                 or current["generation"] != row["generation"]
             ):
                 svc.event(row, "observation_discarded", {"sequence": selected.sequence})
+                return
+            if time.time() > min(current["expires_at"], current["lease_until"]):
+                svc.finish(sid, "failed", "TRACKING_EXPIRED")
                 return
             if current["evidence_bytes"] + size > svc.cfg.evidence_limit_bytes:
                 svc.finish(sid, "failed", "TRACKING_STORAGE_LIMIT")
@@ -253,17 +279,24 @@ class TrackingRunner:
                 "UPDATE tracking_sessions SET status='running',evidence_bytes=evidence_bytes+? WHERE id=?",
                 (size, sid),
             )
-        if selected.phase == "live" and not fresh:
+        # Commit itself can stall; a pre-commit age check cannot certify delivery.
+        fresh_after_commit = (
+            0
+            <= time.time() - record["capture_unix_ms"] / 1000
+            <= svc.cfg.max_result_age_s
+        )
+        if selected.phase in {"live", "handoff"} and not (fresh and fresh_after_commit):
             svc.finish(sid, "failed", "TRACKING_RESULT_STALE")
         elif (
             record["stream_phase_after"] == "bootstrap"
-            and time.time() - self.catchup_started > svc.cfg.max_catchup_s
+            and time.monotonic() - self.catchup_started > svc.cfg.max_catchup_s
         ):
             svc.finish(sid, "failed", "TRACKING_CATCHUP_EXCEEDED")
 
 
 def main():
     cfg = Settings()
+    validate_profile(cfg.tracking)
     root = Path(cfg.assistant.data_dir)
     root.mkdir(parents=True, exist_ok=True)
     if not cfg.tracking.enabled:

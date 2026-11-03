@@ -1,5 +1,13 @@
 # Tracking startup audit and freshness-first proposal
 
+**Subsequent implementation:** the user later requested the general AGENTS rule and
+implementation. [Explicit experimental v3](36-tracking-direct-handoff.md) is now
+implemented; [all three actual runs](research/2026-11-03-tracking-handoff/report.md)
+entered live and subsequently failed the unchanged steady gap gate. The audit,
+diagnostics and original proposal below are preserved as the pre-implementation
+record. Their prior pending-approval status is no longer the current authorization
+state; the quality/continuous-tracking gates remain unpassed.
+
 Date: 2026-11-03. Audited application revision: `fd828ce`.
 Status: **audit and diagnostic research complete; production repair NOT implemented**.
 The current Gazebo tracking gate remains **OPEN / FAIL**. This document proposes a

@@ -331,7 +331,12 @@ class TrackingSettings:
         default_factory=lambda: os.getenv("PUPPYPI_TRACKING_DEVICE", "cpu")
     )
     threads: int = 8
-    profile_version: int = 2
+    profile_version: int = field(
+        default_factory=lambda: int(os.getenv("PUPPYPI_TRACKING_PROFILE", "2"))
+    )
+    experimental_initial_gap_s: float = field(
+        default_factory=lambda: float(os.getenv("PUPPYPI_TRACKING_INITIAL_GAP_S", "0"))
+    )
     offer_hz: float = field(
         default_factory=lambda: float(os.getenv("PUPPYPI_TRACKING_OFFER_HZ", "5"))
     )
@@ -340,7 +345,9 @@ class TrackingSettings:
     frame_limit: int = 60
     producer_capacity: int = 1
     anchor_lifetime_s: float = 10.0
-    session_lifetime_s: float = 300.0
+    session_lifetime_s: float = field(
+        default_factory=lambda: float(os.getenv("PUPPYPI_TRACKING_SESSION_SECONDS", "300"))
+    )
     owner_lease_s: float = 15.0
     max_frame_gap_s: float = 0.6
     max_result_age_s: float = 1.0

@@ -42,12 +42,16 @@ mailbox. Actual Gazebo capture → original Mind Palace → cited answer passed 
 continuous Gazebo tracking FAILS with `TRACKING_CATCHUP_EXCEEDED`. Browser-camera
 transport is tested with fake camera input; no physical-phone/fusion qualification.
 
-The [tracking startup audit](35-tracking-bootstrap-audit-and-proposal.md) traces the
-Gazebo failure to an uncompleted bootstrap bridge and proposes a separately evaluated
-anchor-to-latest handoff. Original Cutie sparse-input diagnostics ran, but their
-mask agreement is not ground-truth quality. No production scheduling change or
-live-tracking qualification was made. The corrected count is one seed plus 18
-subsequent observations.
+The [tracking startup audit](35-tracking-bootstrap-audit-and-proposal.md) traced the
+Gazebo failure to an uncompleted bootstrap bridge. The user subsequently authorized
+[experimental v3 direct handoff](36-tracking-direct-handoff.md), now implemented
+with exact original-image/mask initialization and latest-only pending work from
+selection onward. All three [actual CPU/Gazebo attempts](research/2026-11-03-tracking-handoff/report.md)
+reached live but then failed the preserved 0.6-second steady gap requirement.
+Continuous tracking and the five-minute/5 FPS/quality gates remain **OPEN / FAIL**;
+the explicit 4-second initial envelope is experimental, not quality-qualified.
+Default v2 and its historical failures remain intact. The historical bootstrap
+count is one seed plus 18 subsequent observations.
 
 ## Mandatory critical review: OPEN / FAIL
 

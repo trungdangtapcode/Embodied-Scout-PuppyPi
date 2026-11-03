@@ -152,6 +152,33 @@ are examples of this same general failure, not the boundaries of this rule.
   not merely insufficient hardware and not an accuracy metric. A safety cutoff
   prevents further processing but does not repair the overload design. Preserve
   the original failed run and trace revisions to new execution evidence.
+- **Prove the whole real-time lifecycle, not only steady state.** Initialization,
+  operator confirmation, warmup, handoff, restart and recovery must obey explicit
+  age/work bounds too. A latest-only live queue is not a viable design if entering
+  it requires catching an advancing historical backlog without demonstrated
+  service-rate margin. Do not assume faster hardware will repair that dependency.
+- Separate model service time, output cadence, source-time progress and displayed
+  evidence age. Derive/measure whether lag shrinks during every transitional phase;
+  bounded memory and a timeout only contain failure, not establish responsiveness.
+  Test realistic arrival jitter, slow consumers and user confirmation delays before
+  claiming the system can start or recover. Never silently turn live work into replay.
+- Analyze interacting clocks and rate gates, not just their nominal frequencies.
+  A producer-side elapsed-time filter can discard the newest usable input just
+  before a consumer deadline. For disposable live inputs, retain the latest value
+  and rate-limit the consuming work; include I/O in the period and skip missed
+  opportunities without catch-up bursts. Test boundary jitter and slow writes.
+- Preserve exact temporal-model initialization evidence. A direct handoff, sparse
+  sampling, changed memory cadence or a new gap envelope must be explicit, versioned
+  and evaluated separately. Experimental implementation is not a quality certificate.
+  Keep Stop independent and fail on unsupported transitions; never repair perceived
+  latency by placing an old result on a newer input or auto-selecting another target.
+- The 2026-11-03 startup audit is a regression case for this general rule. The user
+  authorized implementing its direct anchor-to-latest experimental profile; preserve
+  v2 history and its failed 5 FPS gate. See
+  [the audit and method revision](docs/35-tracking-bootstrap-audit-and-proposal.md)
+  and [actual v3 execution](docs/research/2026-11-03-tracking-handoff/report.md).
+  V3 reached live in all three CPU/Gazebo attempts but still failed the unchanged
+  steady gap gate; the explicit 4-second initial experiment is not quality-qualified.
 - Browser camera transport must coalesce pending metadata without cancelling an
   active image transfer on every newer frame. Keep a displayed object URL alive
   until its replacement decodes, and gate Arm on actual decoded image readiness.

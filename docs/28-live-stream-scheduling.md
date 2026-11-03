@@ -1,5 +1,12 @@
 # Live tracking scheduling revision: freshness, ownership and overload
 
+Later revision: the user authorized [experimental profile v3](36-tracking-direct-handoff.md)
+after a native Gazebo startup failure. It seeds the original anchor then directly
+processes the newest actual image within an explicit experimental initial gap.
+Its [actual runs](research/2026-11-03-tracking-handoff/report.md) enter live but fail
+the preserved steady gap gate. The v2 contract/results below remain historical and
+default behavior; no quality or 5 FPS certificate transfers to v3.
+
 Date: 2026-11-02. User authorized correction after the FIFO overload failure at
 `74be1ff`. Status: implemented; [actual 120-second app execution](research/2026-11-02-tracking-freshness/report.md)
 records bounded live pending work and stable source age. Full 5 FPS gate remains FAIL.

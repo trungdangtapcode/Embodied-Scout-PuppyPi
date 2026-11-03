@@ -4,7 +4,8 @@ import json
 import time
 
 from teach_and_find.storage import AssistantError
-from teach_and_find.tracking_schedule import select_frame
+from teach_and_find.tracking_schedule import select_frame, select_handoff
+from teach_and_find.tracking_profile import POLICIES
 
 
 class FrameInbox:
@@ -12,7 +13,10 @@ class FrameInbox:
         self.store, self.db, self.cfg = store, store.db, cfg
 
     def create(self, sid):
-        self.db.execute("INSERT INTO tracking_streams(session_id) VALUES(?)", (sid,))
+        self.db.execute(
+            "INSERT INTO tracking_streams(session_id,phase) VALUES(?,?)",
+            (sid, "seed" if self.cfg.profile_version == 3 else "bootstrap"),
+        )
 
     def snapshot(self, sid):
         row = self.db.execute(
@@ -29,7 +33,17 @@ class FrameInbox:
                 (sid, row["claimed_sequence"]),
             ).fetchone()[0]
         )
-        result["policy"] = "bounded_bootstrap_then_latest_pending_v2"
+        profile = json.loads(
+            self.db.execute(
+                "SELECT profile_json FROM tracking_sessions WHERE id=?", (sid,)
+            ).fetchone()[0]
+        )
+        result["policy"] = POLICIES.get(profile.get("profile_version"), "unsupported")
+        result["pending_capacity"] = (
+            1
+            if profile.get("profile_version") == 3 or row["phase"] == "live"
+            else profile.get("frame_limit")
+        )
         return result
 
     def publish(self, sid, generation, record, size, producer_replacements):
@@ -37,7 +51,7 @@ class FrameInbox:
         with self.db:
             self.db.execute("BEGIN IMMEDIATE")
             row = self.db.execute(
-                "SELECT s.status,s.generation,s.evidence_bytes,q.* FROM tracking_sessions s JOIN tracking_streams q ON q.session_id=s.id WHERE s.id=?",
+                "SELECT s.status,s.generation,s.evidence_bytes,s.profile_json,q.* FROM tracking_sessions s JOIN tracking_streams q ON q.session_id=s.id WHERE s.id=?",
                 (sid,),
             ).fetchone()
             if not row or row["generation"] != generation or row["phase"] == "closed":
@@ -48,7 +62,8 @@ class FrameInbox:
                     "Source evidence exceeds session byte budget.",
                 )
             replaced = 0
-            if row["phase"] == "live":
+            version = json.loads(row["profile_json"])["profile_version"]
+            if row["phase"] == "live" or version == 3:
                 replaced = self.db.execute(
                     "DELETE FROM tracking_frames WHERE session_id=? AND sequence>0",
                     (sid,),
@@ -98,13 +113,22 @@ class FrameInbox:
                     (sid, previous_sequence),
                 )
             ]
-            selected = select_frame(
+            if state["phase"] == "seed":
+                raise AssistantError(
+                    "TRACKING_PHASE_INVALID",
+                    "Initialize the approved anchor before claiming future inputs.",
+                )
+            choose = select_handoff if state["phase"] == "handoff" else select_frame
+            arguments = {} if state["phase"] == "handoff" else {"phase": state["phase"]}
+            selected = choose(
                 frames,
-                phase=state["phase"],
+                **arguments,
                 previous_sequence=previous_sequence,
                 previous_capture=previous_capture,
                 now=time.time() if now is None else now,
-                max_gap=self.cfg.max_frame_gap_s,
+                max_gap=self.cfg.experimental_initial_gap_s
+                if state["phase"] == "handoff"
+                else self.cfg.max_frame_gap_s,
                 max_age=self.cfg.max_result_age_s,
             )
             if selected is None:
@@ -113,7 +137,7 @@ class FrameInbox:
                 "UPDATE tracking_streams SET claimed_sequence=?,in_flight_sequence=?,skipped_frames=skipped_frames+? WHERE session_id=?",
                 (selected.sequence, selected.sequence, selected.skipped, sid),
             )
-            if state["phase"] == "live":
+            if state["phase"] in {"live", "handoff"}:
                 self.db.execute(
                     "DELETE FROM tracking_frames WHERE session_id=? AND sequence>0",
                     (sid,),
@@ -126,6 +150,15 @@ class FrameInbox:
         if state is None:
             raise AssistantError("TRACKING_PROFILE_UNSUPPORTED", "No v2 stream state.")
         phase = state["phase"]
+        if phase == "seed":
+            if sequence != 0:
+                raise AssistantError(
+                    "TRACKING_PHASE_INVALID",
+                    "Only the original anchor can initialize this profile.",
+                )
+            phase = "handoff"
+        elif phase == "handoff" and sequence > 0 and fresh:
+            phase = "live"
         if phase == "bootstrap" and was_head and fresh:
             pending = self.db.execute(
                 "SELECT MAX(sequence) FROM tracking_frames WHERE session_id=? AND sequence>?",

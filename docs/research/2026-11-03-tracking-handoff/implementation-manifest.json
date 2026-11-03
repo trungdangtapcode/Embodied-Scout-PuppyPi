@@ -1,0 +1,30 @@
+{
+  "scope": "Final implementation hashes captured after native-repeat and native-final-repeat; no runtime-source edits after those runs. native-first predates the writer-sampling correction.",
+  "base_commit": "f0ff2b26e0d694685c9ef0f2f668b27dd99c667c",
+  "files": {
+    "teach_and_find/config.py": "40cce8704d2a686e0c83e4ff03f2bb8df455fa8c348ec78e10edbb723cb34d03",
+    "teach_and_find/tracking_profile.py": "5b4de30709a753eea0a6725b3bc7286e7e3d00c06489730e7858c3fcb3bb47a9",
+    "teach_and_find/tracking_schedule.py": "8b6c04a08b8b0049a4e4afbeaf158ce6d77ebada3e03f325df1c0cbb8e8937c6",
+    "teach_and_find/tracking_frames.py": "9ce19038a0a2b35bd48240ede694a8b7fe7a89ca153592fd402d80c153957f3a",
+    "teach_and_find/tracking_service.py": "d234756d8fef3a8b1d4321c39fbd140525020ca066f61b73d961bfeba106f901",
+    "teach_and_find/tracking_worker.py": "bb61c130c0450d94aca1e8ff3eb630aad22c52b64e89d7e5506b898f6ee22338",
+    "teach_and_find/tracking_models.py": "9ff0ab7c7075bcff2518b28f2795539b32e8d25413b69c918ea9a34844fcdc7b",
+    "web/src/TrackingConsole.tsx": "774634f689fad0eb567a3b1ff9c64ae58d51c704e90dfda52ffae16a213443a8",
+    "scripts/research_tracking_handoff.mjs": "4cab87e8a451556f13a7675c795dd89ad18f8092d2c1922da157870bb7db2f6c"
+  },
+  "owned_sessions": [
+    {
+      "run": "20261103-152956-3f4cf34d",
+      "manifest_sha256": "79e6d098940ea2af7cd6610a78a6b6e859b0f945b0fa0665538793f306db4a44",
+      "container_name": "puppypi-gazebo-20261103-152956-3f4cf34d",
+      "image_id": "sha256:841393c71b679ec51e6d7b690e6a5eef60bc53094fddf71f6db416afa9f822f6"
+    },
+    {
+      "run": "20261103-153701-7d0a0e7b",
+      "manifest_sha256": "54176a81fafc82f8963fec9defd0d0c391e2957ddc2a6ef874883515ce69d384",
+      "container_name": "puppypi-gazebo-20261103-153701-7d0a0e7b",
+      "image_id": "sha256:841393c71b679ec51e6d7b690e6a5eef60bc53094fddf71f6db416afa9f822f6"
+    }
+  ],
+  "owned_containers_after_cleanup": []
+}
