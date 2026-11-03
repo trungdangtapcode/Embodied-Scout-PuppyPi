@@ -2,7 +2,8 @@
 
 Date: 2026-11-03. **Original WebRTC components execute on CPU. The PuppyPi live
 WebRTC camera/control integration is not implemented.** The actual phone's
-connectivity/metadata gate remains OPEN; no working phone video is inferred from
+connectivity gate is unpassed; WebView API functions are present, but decoded-frame
+metadata remains unverified; no working phone video is inferred from
 a same-host browser example or the screenshot of a paused player.
 
 Read the [decision and implementation proposal](../../39-webrtc-research-and-decision.md)
@@ -54,7 +55,10 @@ It is not the project's supported camera adapter and has no robot motion API.
 | Original MediaRelay, 2-second stalled consumer | Buffered: 60 queued, next PTS 3,000; unbuffered: latest PTS 180,000 | Original green `VideoStreamTrack` diagnostic; overload mechanism only |
 | STUN gather, Cloudflare and Google | Both produce 16 host and 13 server-reflexive UDP candidates in this environment | Address gathering only, includes multiple host interfaces; candidate counts do not measure network reachability |
 | Original filexfer entry points | 232,576 bytes transferred, identical SHA-256 | Reliable ordered same-host channel; not the proposed partial-reliability live scheduler |
-| Android APK page on user's phone | Screenshot supplied; player shows no confirmed video, original diagnostic status unchanged | Connectivity/JS/playback cause not established; second diagnostic revision requested |
+| Android APK revision 2 | Actual telemetry: Android 12 / WebView 156; both API functions present; repeated Start -> HTTP admission error parsed as JSON | No decoded phone video established; UI/signaling diagnostic defect, not proof of missing WebRTC |
+| Desktop revision 3, STUN enabled | 20-second receive wait timed out before offer reached server | Original client waits for complete ICE gathering; separate long probe completed only after 39.9 seconds |
+| Desktop revision 4, bounded candidate window | Connected; 59 compositor callbacks; Start locked after first click | Explicitly modified diagnostic signaling, not full trickle or production integration |
+| Phone revision 4 | Remote track event; ICE checking, DTLS new, 0 transport bytes and frames at captured time; no nominated pair | No connected media established; final timed report absent |
 | TURN, actual remote selected pair, phone jitter/latency, live capture/control | NOT RUN / UNVERIFIED | No TURN credentials/service created; app unchanged |
 
 The 39-frame public-signaling sample is preserved before later desktop smoke
@@ -106,16 +110,49 @@ no project or existing model environment was modified. Actual source installatio
 material acquisition and component execution are distinct records.
 
 The user's first phone screenshot (`image3.png`, untracked user input) does not
-show decoded Gazebo imagery, Start/Stop or a completed state report. No new phone
-JSON arrived with it. The cause is not yet attributed to NAT, JS or autoplay.
-Research revision 2 adds visible Start/Stop, uncached scripts, page-load capability
-reports, explicit JS/start/ICE errors and video state. A desktop smoke passed.
-The second phone request is pending; no remote phone pass is fabricated. The
-read-only server/tunnel are retained temporarily for that requested probe and
-have an exact-process watchdog expiring at 2026-11-03 11:51:15 UTC (20:51:15 JST).
-`endpoint-lifetime.json` records process identities and eventual cleanup. The
-experiment has no robot-control endpoint. Other owned example servers were
-stopped; user Gazebo processes were left intact.
+show decoded Gazebo imagery or a completed state report. Revision 2 telemetry
+subsequently established Android 12, WebView 156, RTCPeerConnection and video-frame
+callback API availability, but no decoded video. The next screenshot (`image4.png`)
+shows `Unexpected token R` after repeated Start. The wrapper's single-peer gate
+returned a plain-text `Research peer limit...` HTTP error; the original client
+blindly parsed it as JSON. This is a diagnostic-page defect, not a WebRTC media
+failure. The forced-visible Start button in revision 2 made repeated submission
+possible; revision 3 disables repeated Start and reports HTTP failures explicitly.
+
+Revision 3 then failed its desktop 20-second receive wait before an offer was
+sent. A standalone browser ICE probe got real server-reflexive candidates after
+35-56 ms while gathering still had not completed after 15 seconds. A longer
+Cloudflare-STUN probe completed at **39.9 seconds**, despite its candidate being
+available at 32.7 ms. This exposes the original example's all-candidate wait;
+it is initialization time, not live frame latency or an accumulating camera queue.
+
+Diagnostic revision 4 explicitly changes the generated original client to submit
+its actual currently gathered candidates after at most two seconds and selects
+Cloudflare STUN. A generated source/patch is preserved separately from the
+unchanged checkout. It is not full trickle ICE and may omit later viable paths;
+it cannot become a production simplification without agreement. Desktop public-
+signaling playback then connected with 59 compositor callbacks. The actual phone revision-4 report was received: Android 12 / WebView 156,
+remote track declared, ICE `checking`, DTLS `new`, zero transport bytes received
+and zero compositor callbacks. No nominated candidate pair or received ICE check
+response is present in that snapshot. The user's screenshots (`image5.png`,
+`image6.png`) confirm no decoded video and a play/paused AbortError. A remote-track
+event represents SDP negotiation, not received RTP media. The playback AbortError
+is separate from the still-unconnected transport. It does not prove the decoder
+or hardware is incompatible with VP8.
+
+The captured state is about two seconds after checking began, not a completed
+20-second connectivity trial; the final timed report did not arrive. Thus no
+specific NAT/firewall cause or universal need for TURN is proved. The attempt
+provides no working phone media evidence. Complete trickle ICE and an explicit
+TURN-capable route remain needed for the next reliable test, not a silent
+assertion that adding TURN alone is guaranteed to fix it. The entire phone-control
+capability remains FAIL.
+
+The read-only server, tunnel and expiry watcher were **stopped after the phone
+screenshots/telemetry were preserved**, before their refreshed expiry of
+11:58:05 UTC / 20:58:05 JST. Exact PIDs 3733473, 2965494 and 3743070 were absent
+after cleanup. The old research URL is no longer active. User Gazebo processes
+and user files were left intact; no Docker container was removed.
 
 The upstream example opens media/player resources and is not a production
 subscription/session implementation. It uses the original buffered relay default;
@@ -149,6 +186,28 @@ uv pip install --python .venv-webrtc/bin/python .upstream/aiortc-1.15.0 aiohttp 
 For clean reruns, use a fresh ignored run directory and the pinned acquisition
 manifest; do not accidentally overwrite a phone failure. No new deployment setup
 command or supported live WebRTC endpoint is claimed by these research commands.
+
+## TURN preparation and remaining gate
+
+Coturn source was subsequently cloned and inspected (pin in the manifest),
+including its actual secret-based temporary-auth configuration, listener and
+relay-port settings. It was **not run or deployed**. A public reachability path,
+credentials and an explicit service choice are required first. Cloudflare Realtime
+TURN is a separate managed option; current official price is $0.05 per outbound
+real-time GB when not bundled with its SFU, checked on 2026-11-03. For illustration,
+a single 1 Mbps outbound media leg is 0.45 decimal GB/hour, about $0.0225/hour at
+that unit price, excluding retransmissions, other legs, billing rules and taxes.
+This is arithmetic, not a measured PuppyPi bitrate or a provider quotation.
+[Official product/pricing/ports](https://developers.cloudflare.com/realtime/turn/).
+No account, paid resource, TURN credentials or firewall change was created.
+
+For a managed route the account API key stays on the host; issue short-lived
+TURN credentials only after pairing. For self-hosting, use actual coturn with a
+publicly reachable listener/relay range and timed auth; do not deploy an open
+relay or place it only behind the current HTTP tunnel. Test direct, explicit
+relay/UDP and restrictive-network relay/TCP/TLS paths separately. No measured
+latency from one path transfers to another. TURN-transport restrictions are
+protocol configuration, never permission to silently choose HTTP camera.
 
 ## Decision and remaining gate
 

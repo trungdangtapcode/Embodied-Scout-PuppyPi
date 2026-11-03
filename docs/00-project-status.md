@@ -22,8 +22,10 @@ is proposed, not implemented or approved.
 
 The user then requested [WebRTC research before choosing a transport](39-webrtc-research-and-decision.md).
 Pinned original aiortc CPU examples/codecs and recorded Gazebo replay run in
-same-host Chromium. STUN gathering succeeds; phone/ICE, TURN, live source-to-RTP
-identity and Capture semantics remain open. No production WebRTC path is delivered.
+same-host Chromium. STUN gathering succeeds. Actual Android 12 / WebView 156 exposes both APIs,
+but its captured state is ICE checking / DTLS new with zero received media;
+TURN, completed phone connectivity, live source-to-RTP identity and Capture
+semantics remain open. No production WebRTC path is delivered.
 
 The [camera freshness follow-up](research/2026-11-03-camera-freshness/report.md)
 repairs live selection at HTTP arrival and displayed-frame UI readiness. Short

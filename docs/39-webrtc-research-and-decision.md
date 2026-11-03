@@ -123,6 +123,37 @@ One original sender loop awaits source receive and CPU encoding before the next
 frame. That serial structure does not establish bounds on every downstream
 queue, transport buffer or decoder. Define and instrument each separately.
 
+## Signaling failure found during the phone probe
+
+The first phone revision-2 test created repeated offers. The wrapper's one-peer
+admission correctly rejected an extra request with HTTP 429, but the original
+client always called `response.json()` on the plain-text error. The phone showed
+`Unexpected token R` from `Research peer limit...`. That is a diagnostic-client
+error, not proof that WebRTC media failed. Revision 3 disables repeated Start and
+checks signaling HTTP status explicitly.
+
+A separate browser ICE timing probe found a server-reflexive candidate in about
+33 ms but gathering completion only after **39.9 seconds**. The original example
+waits for completion before sending its offer. Consequently the 20-second test
+window could close before an offer was sent. This is connection initialization
+latency; it is not video frame service time or accumulating live video delay.
+
+The production candidate must use actual trickle ICE: send the initial SDP as
+soon as local description is established, forward subsequent candidates with
+explicit connection-generation ownership, queue a bounded number until the remote
+description is ready, and mark end-of-candidates explicitly. aiortc exposes the
+actual `addIceCandidate` API; its outgoing gathering path must also be reviewed
+and adapted using verified upstream interfaces rather than assumed browser parity.
+Neither suppress late candidates silently nor claim complete routing from the
+first candidate. Reconnect cancels the previous generation, not its replacement.
+
+A **diagnostic-only revision 4** instead submits the actual candidates already
+present after a two-second window, selecting Cloudflare STUN explicitly. It does
+not provide full trickle or all candidate paths. The original client source is
+preserved; the generated client/patch and result are retained in raw artifacts.
+This bounded snapshot is for isolating the startup problem, not an approved
+production signaling simplification or a new delivery gate.
+
 ## Exact frame identity and Capture are blocking design decisions
 
 The current app can pin the exact displayed JPEG byte payload for Capture. RTP
@@ -213,6 +244,24 @@ but that is conditional on actual WebView support and the deployed native shell.
 Do not claim this phone supports RTP metadata, capture or lifecycle before the
 physical probe and integrated tests pass. Receive-only does not require inventing
 camera permission requests; Phone Observer capture remains a distinct workflow.
+
+## Actual-phone probe outcome
+
+After fixing repeated Start and separating the ICE startup wait, the phone
+(Android 12 / WebView 156) supplied actual telemetry. Both API functions exist,
+but the captured revision-4 state was still ICE checking / DTLS new with zero
+transport bytes and zero painted frames, no nominated candidate pair. It is not
+a working phone video demonstration. The captured interval is short and the
+final timed report did not arrive, so no exact NAT/firewall cause is established.
+Do not claim the play/pause AbortError is the sole reason no video arrived.
+The read-only endpoint was stopped after evidence preservation.
+
+The next test needs full trickle candidate exchange and an explicitly configured
+TURN-capable route. Coturn source/config was acquired/inspected, not deployed;
+Cloudflare Realtime TURN is a separate managed option with credentials and billing.
+The user was asked about existing TURN/VPS/account availability; no paid resources
+were provisioned. Keep source-lineage and Capture contract approval separate from
+connectivity setup.
 
 ## Decision status
 

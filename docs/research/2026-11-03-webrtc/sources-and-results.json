@@ -14,6 +14,19 @@
       "revision": "9540cb6c1d9f1e9351fcc4ded3afc249ffff22bc",
       "license": "MIT",
       "executed": false
+    },
+    "coturn": {
+      "url": "https://github.com/coturn/coturn",
+      "tag": "docker/4.18.0-r0",
+      "revision": "1986df21e4b4152b5e0216989f649e20ff76aced",
+      "license": "BSD-3-Clause",
+      "executed": false,
+      "inspected": [
+        "LICENSE",
+        "README.md",
+        "README.turnserver",
+        "examples/etc/turnserver.conf"
+      ]
     }
   },
   "resolved_environment": [
@@ -226,7 +239,284 @@
     "first_frame_id": "3b2d8467-ea73-4051-89e6-9cb451b8af0c:16236",
     "last_frame_id": "3b2d8467-ea73-4051-89e6-9cb451b8af0c:16333"
   },
-  "physical_phone": "initial screenshot supplied; actual connection/decoded video not established; revision-2 request pending",
+  "physical_phone": {
+    "result": "No video/selected candidate pair established in captured revision-4 telemetry; ICE checking, DTLS new, 0 transport bytes. Full observation window not received; no exact NAT/firewall diagnosis proved.",
+    "reports": [
+      {
+        "artifact": "runs/webrtc-research-2026-11-03/phone-probe-1793705797464065528.json",
+        "revision": 2,
+        "stage": "page-loaded",
+        "user_agent": "Mozilla/5.0 (Linux; Android 12; itel S665L Build/SP1A.210812.016; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/156.0.8078.47 Mobile Safari/537.36",
+        "peer_api": "function",
+        "frame_callback_api": "function",
+        "state": null,
+        "ice": null,
+        "compositor_callbacks": 0,
+        "video": {
+          "readyState": 0,
+          "paused": true,
+          "width": 0,
+          "height": 0,
+          "currentTime": 0
+        },
+        "events": [
+          {
+            "at": 1645.7999999970198,
+            "message": "Research revision 2 loaded. Press Start."
+          }
+        ],
+        "candidate_pair_summary": {
+          "count": 0,
+          "states": {},
+          "nominated_count": 0,
+          "responses_received": 0
+        },
+        "transports": []
+      },
+      {
+        "artifact": "runs/webrtc-research-2026-11-03/phone-probe-1793705798368557562.json",
+        "revision": 2,
+        "stage": "start-clicked",
+        "user_agent": "Mozilla/5.0 (Linux; Android 12; itel S665L Build/SP1A.210812.016; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/156.0.8078.47 Mobile Safari/537.36",
+        "peer_api": "function",
+        "frame_callback_api": "function",
+        "state": "new",
+        "ice": "new",
+        "compositor_callbacks": 0,
+        "video": {
+          "readyState": 0,
+          "paused": true,
+          "width": 0,
+          "height": 0,
+          "currentTime": 0
+        },
+        "events": [
+          {
+            "at": 1645.7999999970198,
+            "message": "Research revision 2 loaded. Press Start."
+          },
+          {
+            "at": 1828.5999999940395,
+            "message": "Diagnostics page-loaded: HTTP 200"
+          },
+          {
+            "at": 2544.5,
+            "message": "Start clicked."
+          }
+        ],
+        "candidate_pair_summary": {
+          "count": 0,
+          "states": {},
+          "nominated_count": 0,
+          "responses_received": 0
+        },
+        "transports": []
+      },
+      {
+        "artifact": "runs/webrtc-research-2026-11-03/phone-probe-1793705800456223294.json",
+        "revision": 2,
+        "stage": "start-clicked",
+        "user_agent": "Mozilla/5.0 (Linux; Android 12; itel S665L Build/SP1A.210812.016; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/156.0.8078.47 Mobile Safari/537.36",
+        "peer_api": "function",
+        "frame_callback_api": "function",
+        "state": "new",
+        "ice": "new",
+        "compositor_callbacks": 0,
+        "video": {
+          "readyState": 0,
+          "paused": true,
+          "width": 0,
+          "height": 0,
+          "currentTime": 0
+        },
+        "events": [
+          {
+            "at": 1645.7999999970198,
+            "message": "Research revision 2 loaded. Press Start."
+          },
+          {
+            "at": 1828.5999999940395,
+            "message": "Diagnostics page-loaded: HTTP 200"
+          },
+          {
+            "at": 2544.5,
+            "message": "Start clicked."
+          },
+          {
+            "at": 2601.7000000029802,
+            "message": "icegatheringstatechange: new/new/gathering"
+          },
+          {
+            "at": 2739,
+            "message": "Diagnostics start-clicked: HTTP 200"
+          },
+          {
+            "at": 2739.2999999970198,
+            "message": "icegatheringstatechange: new/new/complete"
+          },
+          {
+            "at": 4595.899999991059,
+            "message": "Start clicked."
+          }
+        ],
+        "candidate_pair_summary": {
+          "count": 0,
+          "states": {},
+          "nominated_count": 0,
+          "responses_received": 0
+        },
+        "transports": []
+      },
+      {
+        "artifact": "runs/webrtc-research-2026-11-03/phone-probe-1793706209131654714.json",
+        "revision": 4,
+        "stage": "page-loaded",
+        "user_agent": "Mozilla/5.0 (Linux; Android 12; itel S665L Build/SP1A.210812.016; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/156.0.8078.47 Mobile Safari/537.36",
+        "peer_api": "function",
+        "frame_callback_api": "function",
+        "state": null,
+        "ice": null,
+        "compositor_callbacks": 0,
+        "video": {
+          "readyState": 0,
+          "paused": true,
+          "width": 0,
+          "height": 0,
+          "currentTime": 0
+        },
+        "events": [
+          {
+            "at": 1632.7999999970198,
+            "message": "Research revision 4 loaded. Press Start once."
+          }
+        ],
+        "candidate_pair_summary": {
+          "count": 0,
+          "states": {},
+          "nominated_count": 0,
+          "responses_received": 0
+        },
+        "transports": []
+      },
+      {
+        "artifact": "runs/webrtc-research-2026-11-03/phone-probe-1793706210303018619.json",
+        "revision": 4,
+        "stage": "start-clicked",
+        "user_agent": "Mozilla/5.0 (Linux; Android 12; itel S665L Build/SP1A.210812.016; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/156.0.8078.47 Mobile Safari/537.36",
+        "peer_api": "function",
+        "frame_callback_api": "function",
+        "state": "new",
+        "ice": "new",
+        "compositor_callbacks": 0,
+        "video": {
+          "readyState": 0,
+          "paused": true,
+          "width": 0,
+          "height": 0,
+          "currentTime": 0
+        },
+        "events": [
+          {
+            "at": 1632.7999999970198,
+            "message": "Research revision 4 loaded. Press Start once."
+          },
+          {
+            "at": 1794.2999999970198,
+            "message": "Diagnostics page-loaded: HTTP 200"
+          },
+          {
+            "at": 2784.5,
+            "message": "Start clicked."
+          }
+        ],
+        "candidate_pair_summary": {
+          "count": 0,
+          "states": {},
+          "nominated_count": 0,
+          "responses_received": 0
+        },
+        "transports": []
+      },
+      {
+        "artifact": "runs/webrtc-research-2026-11-03/phone-probe-1793706219512163594.json",
+        "revision": 4,
+        "stage": "promise-error",
+        "user_agent": "Mozilla/5.0 (Linux; Android 12; itel S665L Build/SP1A.210812.016; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/156.0.8078.47 Mobile Safari/537.36",
+        "peer_api": "function",
+        "frame_callback_api": "function",
+        "state": "connecting",
+        "ice": "checking",
+        "compositor_callbacks": 0,
+        "video": {
+          "readyState": 0,
+          "paused": true,
+          "width": 0,
+          "height": 0,
+          "currentTime": 0
+        },
+        "events": [
+          {
+            "at": 1632.7999999970198,
+            "message": "Research revision 4 loaded. Press Start once."
+          },
+          {
+            "at": 1794.2999999970198,
+            "message": "Diagnostics page-loaded: HTTP 200"
+          },
+          {
+            "at": 2784.5,
+            "message": "Start clicked."
+          },
+          {
+            "at": 2826.5999999940395,
+            "message": "icegatheringstatechange: new/new/gathering"
+          },
+          {
+            "at": 2970.3999999910593,
+            "message": "Diagnostics start-clicked: HTTP 200"
+          },
+          {
+            "at": 4829.199999988079,
+            "message": "Gather window: {\"candidateCount\":4,\"gathering\":\"gathering\"}"
+          },
+          {
+            "at": 10033.699999988079,
+            "message": "iceconnectionstatechange: new/checking/gathering"
+          },
+          {
+            "at": 10045.89999999106,
+            "message": "Remote track received."
+          },
+          {
+            "at": 10049.09999999404,
+            "message": "connectionstatechange: connecting/checking/gathering"
+          },
+          {
+            "at": 11948.79999999702,
+            "message": "Async error: AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"
+          }
+        ],
+        "candidate_pair_summary": {
+          "count": 29,
+          "states": {
+            "in-progress": 29
+          },
+          "nominated_count": 0,
+          "responses_received": 0
+        },
+        "transports": [
+          {
+            "dtlsState": "new",
+            "iceState": "checking",
+            "bytesReceived": 0,
+            "bytesSent": 0,
+            "packetsReceived": 0,
+            "selectedCandidatePairChanges": 0
+          }
+        ]
+      }
+    ]
+  },
   "sha256": {
     ".upstream/aiortc-1.15.0/LICENSE": "bec75b5a59bbf89e979e4cb764775eb7b5d0167c5e907139e6f9953698c811b6",
     ".upstream/aiortc-1.15.0/examples/webcam/webcam.py": "93215722c31f51955acda213acb47c0fb8ad1f2af14f249a143a3f61c50dc149",
@@ -247,7 +537,7 @@
     "runs/webrtc-research-2026-11-03/research_server-v1.py": "a26b6bd37f2dc15e47b5a48d98fba50e026b48bb7e13d211edcd0ba4611f323e",
     "runs/webrtc-research-2026-11-03/phone-probe-1793699067820870265.json": "a580bc79c59eadb79c218b30e372264cddd9e8a0de5f3a0965822270cd381246",
     "runs/webrtc-research-2026-11-03/upstream-local.png": "f5e63d12d85f5a0db851272fe2cabb2aa077c9bc6eaa01a996d2ee8795c7c724",
-    "runs/webrtc-research-2026-11-03/research-phone-server-v2.log": "4942497e5d02a4559b35c1a6efd4eeed53c14d3adecb18d0660570be9356936e",
+    "runs/webrtc-research-2026-11-03/research-phone-server-v2.log": "2bb442da4849402067583b6b1b152af6de64006e78b1cc328390a020b86bcc8c",
     "runs/webrtc-research-2026-11-03/gazebo-replay-local.png": "14560e7adc1509f60045e639b0ac3226f9f5254f768bac88ef05231ace2a908f",
     "runs/webrtc-research-2026-11-03/env.log": "0379fb5828bfd0ab7216ec4cb0ff08f607f0d098c241fa987de8ea4898f05601",
     "runs/webrtc-research-2026-11-03/figures.py": "c64763ae6601a07dbee99aea3fa5504fd6a4b925e4f030cd6785ad30b333add0",
@@ -258,12 +548,12 @@
     "runs/webrtc-research-2026-11-03/browser.mjs": "3e6284a1e92b0c67046a644b045feb51d7b4aa7f6c2bf862efe0ea0dc22188db",
     "runs/webrtc-research-2026-11-03/relay-probe.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "runs/webrtc-research-2026-11-03/gazebo-replay-public-signaling.json": "176bed8a6e65a2a94b42e022dd0733b893e9bdfd9ad6e14b856776e6e3e14147",
-    "runs/webrtc-research-2026-11-03/research_server.py": "f3d841ad93ecdaf90b0fa485dc2ccbeae7aab3c47a1dc0b6517f25b83e31c79d",
+    "runs/webrtc-research-2026-11-03/research_server.py": "b134cdc619ea3b49367713a64d84b4428ebcec10cc7fff1cc09c169275325953",
     "runs/webrtc-research-2026-11-03/research-phone-server.log": "2bb442da4849402067583b6b1b152af6de64006e78b1cc328390a020b86bcc8c",
     "runs/webrtc-research-2026-11-03/codec-probe.log": "0c41c28ef4c9af00534972f8b627b0b3d55b7f5f9ce90a5d3f446e31fa6c4cdb",
     "runs/webrtc-research-2026-11-03/codec-probe.json": "fac23b2dac3305e9148a5f5a42ed0b8bbb80ba2c97a34f12ab605b03b856f799",
     "runs/webrtc-research-2026-11-03/mediamtx-clone.log": "0dfc0fd30939133cac71dd71ffc799ee6d995be40104d5348aa7663d20c68eb2",
-    "runs/webrtc-research-2026-11-03/research.js": "ada233b94a0182ba7f599bcb535f84a477f0578006a0f58011086270b5a1ae9f",
+    "runs/webrtc-research-2026-11-03/research.js": "f3beba11d9c7700ad616822affcab6b7758bbbb16c212b8799665e4126c3bb64",
     "runs/webrtc-research-2026-11-03/browser-public.mjs": "5efe6bfee0b216a0692ebd29289dcd54b2e147e4ae98358e1d325c8fe46bb427",
     "runs/webrtc-research-2026-11-03/filexfer_probe.py": "725e20cade5724f3db513cfa147bd6abde5b1ec0cd6b99e767cd94bf174cd666",
     "runs/webrtc-research-2026-11-03/upstream-testsrc.mp4": "4bfe387169a97bb9080265bae691f3e6205af9227122269af1d93b162bf480c8",
@@ -279,7 +569,7 @@
     "runs/webrtc-research-2026-11-03/ice_probe.py": "bdd4fb4c93df9ba1bc6a8d3eb502b3f05da20643913632bfec08d6f65207b5bb",
     "runs/webrtc-research-2026-11-03/browser-public-v2.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "runs/webrtc-research-2026-11-03/relay-probe.json": "cb372f04250b642b32148af4923808db2f30be03e81a89e361e7d2b747e7ee39",
-    "runs/webrtc-research-2026-11-03/tunnel.log": "a53e563bc806fb1fcf5a82b9619e1d724d1f8a02848593de1989135cf3ee6ae2",
+    "runs/webrtc-research-2026-11-03/tunnel.log": "ef0cffbe5d21d110d32a9cf396a801a949cbd49f1bafbbf22d7a8f7f5df82a9b",
     "runs/webrtc-research-2026-11-03/filexfer-probe.log": "cdb3b04d8182c0e786aa5cee324a37ad6036da97c37a19765c441f2703479fb4",
     "runs/webrtc-research-2026-11-03/gazebo-replay-local.json": "c2590b9dfa7cc0a342b2a372917af276f1b25d75126543ea18292775502d2bc2",
     "runs/webrtc-research-2026-11-03/gazebo-replay-public-signaling.png": "3aac610ff8ead0faf56ed867e5fde73d5a42bf08f1083c6b7b228cb5049e8c52",
@@ -298,18 +588,60 @@
     "runs/webrtc-research-2026-11-03/materials/aiortc-api.html": "f5441130aa343f2decb4654b2cc575f1c8f17b3a264f23ede4df62a7d797dbab",
     "runs/webrtc-research-2026-11-03/materials/mediamtx-release.json": "6947775222b3300cad260d9cb1753e6a8dfb42048c18d885a9b4eb08781bae1e",
     "runs/webrtc-research-2026-11-03/materials/video-frame-callback.html": "a1ec1ba56cf25e1029eede09de4bba5e2ad343b3834d9aab36183f065541726a",
-    "runs/webrtc-research-2026-11-03/expire_research.py": "3cce39475744f7a0a1cf901003711e689aff86a30b1ef603e2ddc1b383bee964",
+    "runs/webrtc-research-2026-11-03/expire_research.py": "070f075dd8b58d9079aa8c69fef1c8143f793289d25ceb04291a8d28d97c35cc",
     "runs/webrtc-research-2026-11-03/check.log": "283861836dfd976cd7c5b0b3d85f1f52996c0f11112ca8e1216fe63436a574d4",
     "runs/webrtc-research-2026-11-03/phone-probe-1793705798368557562.json": "ffe729696269b16742dbaddc9b33d57a64657660ad9d70a65fe032ef53d13a37",
     "runs/webrtc-research-2026-11-03/phone-probe-1793705800456223294.json": "96e700179a30e0005b8c3aedda870b04524473d61fb27e40aafb15a5e8ab104f",
     "runs/webrtc-research-2026-11-03/expiry.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "runs/webrtc-research-2026-11-03/phone-probe-1793705797464065528.json": "a72d99d0e814e9d92eb1f7d8afeb09e863b336abc55735af5fd0d882bcc51cba",
-    "runs/webrtc-research-2026-11-03/endpoint-lifetime.json": "1dcd3c3684e5d10a59e50f0d8eece9218d4b6a50ebb238cc4e06ab692d365472"
+    "runs/webrtc-research-2026-11-03/endpoint-lifetime.json": "de2d9ebddab16f5c8920057cf85798883c32d0335baa9d661579a590123ad041",
+    "runs/webrtc-research-2026-11-03/expiry-v4.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/webrtc-research-2026-11-03/phone-probe-1793706114872068640.json": "801c9eb4884b37cf68066a932d06a6e7e5e0665cb49baf9cfc7d19438bc03d46",
+    "runs/webrtc-research-2026-11-03/browser-ice.json": "aeaa46eafa2cea04354f4a8677a7b92d2ed0a1f071560114a704c4c837de8a5e",
+    "runs/webrtc-research-2026-11-03/phone-probe-1793705920597309567.json": "a07ee69df52f891353db1025a24c74970b5aaa0bf41882b3101541ac023daa3a",
+    "runs/webrtc-research-2026-11-03/research-phone-server-v4.log": "2bb442da4849402067583b6b1b152af6de64006e78b1cc328390a020b86bcc8c",
+    "runs/webrtc-research-2026-11-03/check-followup.log": "192521d903e682459ae49976b1c7914524a60175cc6d3849485aeb30e9b1fcbc",
+    "runs/webrtc-research-2026-11-03/browser-ice.mjs": "68fdc550f6cc04ca7a5560432abd50cc9355c10a200cfc113a75cab55215a49a",
+    "runs/webrtc-research-2026-11-03/research_server-v3.py": "af8b40b2f5beb90ca10a3eb324233b63998e0d335644e4e122de52c4ca63a0e2",
+    "runs/webrtc-research-2026-11-03/browser-revision3.mjs": "b11f4381eba454200c855f726478ce8804529355c839764002056243eb16e38d",
+    "runs/webrtc-research-2026-11-03/browser-ice-long.json": "147c6037d1625e2ec535989b3e17cd99850d9e057a003bc7edf14ad5c1502722",
+    "runs/webrtc-research-2026-11-03/phone-probe-1793706210303018619.json": "646e28fc91dd1cc6dfcb964a279a21073f1d3c73195acc9ce169420cdc3e1b50",
+    "runs/webrtc-research-2026-11-03/phone-probe-1793705996886822499.json": "abeb09331a6a2e774632544ace33ad4c6741d2bd72cd926ae20ab02b0e3d7c26",
+    "runs/webrtc-research-2026-11-03/desktop-revision3.json": "b7690fa04e695199901964e4f96a21dcfe5f7ce661d6f1bf30029659354a33c0",
+    "runs/webrtc-research-2026-11-03/phone-probe-1793706219512163594.json": "770cf9ccbb0d9675286d3e96b8965447c886832574e8952c20838e8def6c006f",
+    "runs/webrtc-research-2026-11-03/client-diagnostic-v4.patch": "1f4f66191c74781fb5aea71ca3fad4798165cc0c7d4f8b9725ec6ea8babf579f",
+    "runs/webrtc-research-2026-11-03/browser-revision4.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/webrtc-research-2026-11-03/research-v2.js": "ada233b94a0182ba7f599bcb535f84a477f0578006a0f58011086270b5a1ae9f",
+    "runs/webrtc-research-2026-11-03/research-phone-server-v3.log": "6059e333c4263aafcf3aa684bbba123881bf6cafb68e0bb1eb24a78d39b903cc",
+    "runs/webrtc-research-2026-11-03/browser-revision3.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/webrtc-research-2026-11-03/research_server-v2.py": "f3d841ad93ecdaf90b0fa485dc2ccbeae7aab3c47a1dc0b6517f25b83e31c79d",
+    "runs/webrtc-research-2026-11-03/browser-ice-long.mjs": "80864f9959b06de3edd889f6d34e47b055e38019e2bd79d9b63a3ae7bc5b8ebc",
+    "runs/webrtc-research-2026-11-03/browser-revision4.mjs": "a2192a2783bceee4864e71d998742bfc5adac98cad74f8bb29633bd32643b6ef",
+    "runs/webrtc-research-2026-11-03/desktop-revision4.json": "f2d237d008d6f5f39a4e7d21ed0e814a67f5798bbda8373cd2ff2cc90c870eaa",
+    "runs/webrtc-research-2026-11-03/coturn-clone.log": "49786256be5e736ca41dda9da06a62adf0cedf6895036413803045f80d284d72",
+    "runs/webrtc-research-2026-11-03/phone-probe-1793706209131654714.json": "30d2ef20ffafb7234bcf5a57bf8f3d33f832ade268a958bfece52c379d973575",
+    "runs/webrtc-research-2026-11-03/client-diagnostic-v4.js": "3828cdf7da40069656762596ef7e3184cea3aad2cef37499f4c32188d284bc32",
+    "runs/webrtc-research-2026-11-03/phone-probe-1793705920408693455.json": "b1deb522fc63994119d94d8de5a54f3edb24b4f66f96be8f59ef156de862b6aa",
+    "runs/webrtc-research-2026-11-03/phone-probe-1793706114719757990.json": "0362dbf3ceb9fa49ce520ae420877f4dafd043578284abbcf239783ea54664e8",
+    "runs/webrtc-research-2026-11-03/browser-ice-long.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/webrtc-research-2026-11-03/phone-probe-1793706070432354443.json": "7be87b8a504245dc2bf3e258856041d3dcdae387a6fb8a1a56e910beabfe9299",
+    "runs/webrtc-research-2026-11-03/phone-probe-1793706134869846878.json": "2691776257ff7b02824cea663d30b8012ddb3e5221467cb16f895dd659bb463b",
+    "runs/webrtc-research-2026-11-03/research-v3.js": "7cda1e741336ef7172ff0dd34d71dc0c03e652092ff5773b3c53af5437b73847",
+    "runs/webrtc-research-2026-11-03/browser-ice.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/webrtc-research-2026-11-03/materials/coturn-release.json": "86be92f61fc5837417c78b9c2ded4db993a9ab4c99b30fcfb98ee2763e1ab63e",
+    ".upstream/coturn-research/LICENSE": "9add1798fa67dba2172d7b160dae18e190470a0ff7f4938fe5aad4122c19dc1f",
+    ".upstream/coturn-research/README.md": "376359ad49b419f9792a6000c25373f6440d7964950d3c88b318a7cf1a4c2da3",
+    ".upstream/coturn-research/README.turnserver": "2dd3ca527390d248f752a64e8ab829f3127eb50b6f365b7f1a34f96a123c7c5d",
+    ".upstream/coturn-research/examples/etc/turnserver.conf": "0a68bda9e8386e63939bcb3f0c8b6c298617d4d9cb56f916e762bf29c89f0b87",
+    "image3.png": "e95913bdabb2e9db2242bad594d74d88a90c4810ddfddad19c5a0a8d7785bcf7",
+    "image4.png": "c1ccc9ee45535c4b14196c1c7344132928062d31e064a7eb1d1213c25cbf58fb",
+    "image5.png": "8456b7c116561b6b11c031a706278bd46b727b36155840390c29e78e91e0fb1f",
+    "image6.png": "3c412a03c02b8ccc2e0d17a1f7ad2577ab083c5efc677aac216d56c4e41eb029"
   },
   "endpoint_lifetime": {
     "owned_processes": {
-      "3665801": [
-        "668452656",
+      "3733473": [
+        "668511834",
         ".venv-webrtc/bin/python -u runs/webrtc-research-2026-11-03/research_server.py "
       ],
       "2965494": [
@@ -318,7 +650,78 @@
       ]
     },
     "purpose": "Bounded read-only phone WebRTC research; no robot commands",
-    "expires_utc": "2026-11-03T11:51:15.140240+00:00"
+    "expires_utc": "2026-11-03T11:58:05.443383+00:00",
+    "cleanup_requested_utc": "2026-11-03T11:46:49.095578+00:00",
+    "reason": "Phone probe screenshots and telemetry preserved; no further selected test; manual cleanup before scheduled expiry."
   },
-  "diagnostic_revision_2": "Desktop smoke connected; phone request pending. Initial phone screenshot is not a connection result."
+  "diagnostic_revision_2": "Desktop smoke connected; phone request pending. Initial phone screenshot is not a connection result.",
+  "browser_ice_probes": {
+    "short": [
+      {
+        "server": "stun:stun.cloudflare.com:3478",
+        "elapsed": 15043.900000572205,
+        "gathering": "gathering",
+        "events": [
+          {
+            "at": 10,
+            "type": "host"
+          },
+          {
+            "at": 55.60000038146973,
+            "type": "srflx"
+          }
+        ]
+      },
+      {
+        "server": "stun:stun.l.google.com:19302",
+        "elapsed": 15048,
+        "gathering": "gathering",
+        "events": [
+          {
+            "at": 14.399999618530273,
+            "type": "host"
+          },
+          {
+            "at": 34.59999942779541,
+            "type": "srflx"
+          }
+        ]
+      }
+    ],
+    "long": [
+      {
+        "server": "stun:stun.cloudflare.com:3478",
+        "elapsed": 39914,
+        "gathering": "complete",
+        "events": [
+          {
+            "at": 12.800000190734863,
+            "type": "host"
+          },
+          {
+            "at": 32.69999980926514,
+            "type": "srflx"
+          },
+          {
+            "at": 39890,
+            "type": "complete"
+          }
+        ]
+      }
+    ]
+  },
+  "revision_3_desktop_failure": {
+    "scope": "unmodified aiortc webcam example; recorded genuine Gazebo replay file; research wrapper calls original upstream example; CPU; same-host browser, not phone/Gazebo integration",
+    "frames": [],
+    "errors": [],
+    "failure": "TimeoutError: page.waitForFunction: Timeout 20000ms exceeded."
+  },
+  "revision_4_desktop": {
+    "frames": 59,
+    "state": "connected",
+    "failure": null,
+    "diagnostic_signaling": "2-second candidate snapshot, Cloudflare STUN; not full trickle"
+  },
+  "cleanup_verified": "Exact research server/tunnel/watchdog PIDs absent after termination.",
+  "screenshot_storage": "User originals remain untracked; hashes identify supplied evidence without republishing phone screenshots."
 }
