@@ -548,6 +548,14 @@ still FAILS at JPEG 80 and explicitly selected JPEG 50. The separate bounded
 camera-WSS design is only a proposal; do not infer phone qualification from the
 older same-host browser passes or from a framework binary echo test.
 
+The user next requested [WebRTC research before deciding](docs/39-webrtc-research-and-decision.md).
+Pinned original aiortc examples/codecs execute on CPU; they are not an integrated
+camera. Its default MediaRelay buffers without a capacity and must not be copied
+into a live-control profile. RTP timestamps have a random sender offset; do not
+guess source identities from PTS. RTP codecs change decoded pixels, so changing
+exact-display JPEG Capture to source-linked evidence requires explicit agreement.
+Physical WebView metadata/ICE and TURN remain unqualified. Preserve the phone FAIL.
+
 ## Android packaging boundary
 
 - The implemented APK profile uses Capacitor 8.6.0 for a packaged Connection

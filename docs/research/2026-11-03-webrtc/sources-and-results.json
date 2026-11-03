@@ -1,0 +1,324 @@
+{
+  "date": "2026-11-03",
+  "production_integration": "not implemented; no agreed transport/evidence revision",
+  "source_pins": {
+    "aiortc": {
+      "url": "https://github.com/aiortc/aiortc",
+      "tag": "1.15.0",
+      "revision": "a1dc5e2546aa7f51a92860f358192590559d7225",
+      "license": "BSD-3-Clause"
+    },
+    "mediamtx": {
+      "url": "https://github.com/bluenviron/mediamtx",
+      "tag": "v1.21.3",
+      "revision": "9540cb6c1d9f1e9351fcc4ded3afc249ffff22bc",
+      "license": "MIT",
+      "executed": false
+    }
+  },
+  "resolved_environment": [
+    "aiohappyeyeballs==2.7.1",
+    "aiohttp==3.14.5",
+    "aioice==0.12.1",
+    "aiortc @ file:///home/nguyentnt/PDWAIA/ecus/hi/.upstream/aiortc-1.15.0",
+    "aiosignal==1.4.0",
+    "attrs==26.1.0",
+    "av==17.1.0",
+    "cffi==2.1.1",
+    "cryptography==50.0.2",
+    "dnspython==2.9.1",
+    "frozenlist==1.8.0",
+    "google-crc32c==1.9.0",
+    "idna==3.20",
+    "ifaddr==0.2.0",
+    "multidict==7.2.1",
+    "numpy==2.4.6",
+    "propcache==0.5.4",
+    "pycparser==3.12",
+    "pyee==16.0.1",
+    "pylibsrtp==1.0.0",
+    "pyopenssl==26.4.0",
+    "typing-extensions==4.16.0",
+    "yarl==1.25.1"
+  ],
+  "upstream_source_patch": "none",
+  "upstream_codec_tests": "2 passed",
+  "browser_runs": {
+    "upstream-local.json": {
+      "failure": null,
+      "frames": 40,
+      "state": "connected",
+      "metadata_keys": [
+        "expectedDisplayTime",
+        "height",
+        "mediaTime",
+        "presentationTime",
+        "presentedFrames",
+        "processingDuration",
+        "receiveTime",
+        "rtpTimestamp",
+        "width",
+        "now"
+      ],
+      "first_rtp_timestamp": 2767800578,
+      "phone": false,
+      "input_scope": "unmodified aiortc webcam example; authored upstream-style testsrc file; CPU; same-host browser, not phone/Gazebo integration"
+    },
+    "gazebo-replay-local.json": {
+      "failure": null,
+      "frames": 33,
+      "state": "connected",
+      "metadata_keys": [
+        "expectedDisplayTime",
+        "height",
+        "mediaTime",
+        "presentationTime",
+        "presentedFrames",
+        "processingDuration",
+        "receiveTime",
+        "rtpTimestamp",
+        "width",
+        "now"
+      ],
+      "first_rtp_timestamp": 1054030717,
+      "phone": false,
+      "input_scope": "unmodified aiortc webcam example; recorded genuine Gazebo replay file; research wrapper calls original upstream example; CPU; same-host browser, not phone/Gazebo integration"
+    },
+    "gazebo-replay-public-signaling.json": {
+      "failure": null,
+      "frames": 37,
+      "state": "connected",
+      "metadata_keys": [
+        "expectedDisplayTime",
+        "height",
+        "mediaTime",
+        "presentationTime",
+        "presentedFrames",
+        "processingDuration",
+        "receiveTime",
+        "rtpTimestamp",
+        "width",
+        "now"
+      ],
+      "first_rtp_timestamp": 3720900589,
+      "phone": false,
+      "input_scope": "unmodified aiortc webcam example; recorded genuine Gazebo replay file; research wrapper calls original upstream example; CPU; same-host browser, not phone/Gazebo integration"
+    }
+  },
+  "codecs": {
+    "VP8": {
+      "encode_ms_quantiles": {
+        "p50": 14.276023022830486,
+        "p95": 17.154808575287458,
+        "max": 26.35842375457287
+      },
+      "encoded_payload_total_bytes": 1826411,
+      "note": "No RTP/SRTP/IP overhead included; static scene only; quality not qualified."
+    },
+    "H264": {
+      "encode_ms_quantiles": {
+        "p50": 6.8842824548482895,
+        "p95": 8.467741543427108,
+        "max": 10.103079490363598
+      },
+      "encoded_payload_total_bytes": 221397,
+      "note": "No RTP/SRTP/IP overhead included; static scene only; quality not qualified."
+    }
+  },
+  "relay_probe": [
+    {
+      "buffered": true,
+      "first_pts": 0,
+      "next_pts_after_consumer_stall": 3000,
+      "queued_frames": 60,
+      "scope": "original upstream synthetic green VideoStreamTrack; queue behavior only"
+    },
+    {
+      "buffered": false,
+      "first_pts": 0,
+      "next_pts_after_consumer_stall": 180000,
+      "queued_frames": null,
+      "scope": "original upstream synthetic green VideoStreamTrack; queue behavior only"
+    }
+  ],
+  "filexfer_probe": {
+    "scope": "original reliable ordered aiortc filexfer example; same-host components, not proposed live datagram scheduler",
+    "bytes": 232576,
+    "input_sha256": "4bfe387169a97bb9080265bae691f3e6205af9227122269af1d93b162bf480c8",
+    "output_sha256": "4bfe387169a97bb9080265bae691f3e6205af9227122269af1d93b162bf480c8",
+    "equal": true
+  },
+  "ice_gather_summary": [
+    {
+      "server": "stun:stun.cloudflare.com:3478",
+      "candidate_types": [
+        "host",
+        "host",
+        "host",
+        "host",
+        "host",
+        "host",
+        "host",
+        "host",
+        "host",
+        "host",
+        "host",
+        "host",
+        "host",
+        "host",
+        "host",
+        "host",
+        "srflx",
+        "srflx",
+        "srflx",
+        "srflx",
+        "srflx",
+        "srflx",
+        "srflx",
+        "srflx",
+        "srflx",
+        "srflx",
+        "srflx",
+        "srflx",
+        "srflx"
+      ],
+      "remote_connectivity_established": false
+    },
+    {
+      "server": "stun:stun.l.google.com:19302",
+      "candidate_types": [
+        "host",
+        "host",
+        "host",
+        "host",
+        "host",
+        "host",
+        "host",
+        "host",
+        "host",
+        "host",
+        "host",
+        "host",
+        "host",
+        "host",
+        "host",
+        "host",
+        "srflx",
+        "srflx",
+        "srflx",
+        "srflx",
+        "srflx",
+        "srflx",
+        "srflx",
+        "srflx",
+        "srflx",
+        "srflx",
+        "srflx",
+        "srflx",
+        "srflx"
+      ],
+      "remote_connectivity_established": false
+    }
+  ],
+  "gazebo_replay": {
+    "frames": 60,
+    "scope": "recorded real Gazebo; fixed 5 FPS playback, not live freshness",
+    "first_frame_id": "3b2d8467-ea73-4051-89e6-9cb451b8af0c:16236",
+    "last_frame_id": "3b2d8467-ea73-4051-89e6-9cb451b8af0c:16333"
+  },
+  "physical_phone": "initial screenshot supplied; actual connection/decoded video not established; revision-2 request pending",
+  "sha256": {
+    ".upstream/aiortc-1.15.0/LICENSE": "bec75b5a59bbf89e979e4cb764775eb7b5d0167c5e907139e6f9953698c811b6",
+    ".upstream/aiortc-1.15.0/examples/webcam/webcam.py": "93215722c31f51955acda213acb47c0fb8ad1f2af14f249a143a3f61c50dc149",
+    ".upstream/aiortc-1.15.0/examples/webcam/client.js": "a1dc36eb56f088c115069affedb500902ba25c1afea18a7a002204fed2779953",
+    ".upstream/aiortc-1.15.0/src/aiortc/contrib/media.py": "04eeb3534b62a54850a4637ef5a2446f0264380ecda6090ce48d3a7d476a1b0b",
+    ".upstream/aiortc-1.15.0/src/aiortc/rtcrtpsender.py": "f90cef75d1f58cbe415ff4329e340bf1425ca8664020e4cb83cb45f06c33c36b",
+    ".upstream/aiortc-1.15.0/src/aiortc/codecs/h264.py": "ae9aeab5332ec453fce4e91ccef46c5c9a7f7a2a017cecee229c56da6d193b91",
+    ".upstream/aiortc-1.15.0/src/aiortc/codecs/vpx.py": "c88488063022e113ba1b87ff5c5a53c2a60bbb6470baeeb4f84796eeac1522ae",
+    ".upstream/aiortc-1.15.0/examples/datachannel-filexfer/filexfer.py": "2f177c27b42fbfbf7860035fa2505b2184cb3f1c7924c5ea0830a42563958bdf",
+    ".upstream/aiortc-1.15.0/tests/test_vpx.py": "359bd4458dcc3fa6ccf7eb67fa8a79c566a4c4c858f18590f9bc13bdf54b74a0",
+    ".upstream/aiortc-1.15.0/tests/test_h264.py": "efe35aa36520ff31df2a0859ed55a9d19490eabd98a990b6629968d58396f4bb",
+    ".upstream/mediamtx-v1.21.3/LICENSE": "ecae73b0a23185a35a1222edc0aae5245bb9739420bad0125b0c42e935301a80",
+    ".upstream/mediamtx-v1.21.3/mediamtx.yml": "47cbbb2b7a7cd9587c15d532f93262f42e771e910c5341a0a687e4ac52f9191d",
+    ".upstream/mediamtx-v1.21.3/docs/2-features/24-webrtc-specific-features.md": "8a4bb55a28387ca6aa73970cc937a8a691152032560bc13c64bd1b48cf1790f3",
+    "runs/webrtc-research-2026-11-03/filexfer-probe.json": "9f28dfe652cc9256418631a042d600639a55cc359df2aeaba80574271aab6515",
+    "runs/webrtc-research-2026-11-03/clone.log": "763fc14fdc25fca08790fc373c9cbe512ce357da3bd5747b2693b272eed7d98a",
+    "runs/webrtc-research-2026-11-03/gazebo-replay.avi": "feec78c9b6a64cd62795455aa085afb489801bfda22aa1c2f8af4393156d7629",
+    "runs/webrtc-research-2026-11-03/research_server-v1.py": "a26b6bd37f2dc15e47b5a48d98fba50e026b48bb7e13d211edcd0ba4611f323e",
+    "runs/webrtc-research-2026-11-03/phone-probe-1793699067820870265.json": "a580bc79c59eadb79c218b30e372264cddd9e8a0de5f3a0965822270cd381246",
+    "runs/webrtc-research-2026-11-03/upstream-local.png": "f5e63d12d85f5a0db851272fe2cabb2aa077c9bc6eaa01a996d2ee8795c7c724",
+    "runs/webrtc-research-2026-11-03/research-phone-server-v2.log": "4942497e5d02a4559b35c1a6efd4eeed53c14d3adecb18d0660570be9356936e",
+    "runs/webrtc-research-2026-11-03/gazebo-replay-local.png": "14560e7adc1509f60045e639b0ac3226f9f5254f768bac88ef05231ace2a908f",
+    "runs/webrtc-research-2026-11-03/env.log": "0379fb5828bfd0ab7216ec4cb0ff08f607f0d098c241fa987de8ea4898f05601",
+    "runs/webrtc-research-2026-11-03/figures.py": "c64763ae6601a07dbee99aea3fa5504fd6a4b925e4f030cd6785ad30b333add0",
+    "runs/webrtc-research-2026-11-03/environment.freeze": "39fcad3769fa76a475907c5f953d0013d6307ea19e820c9f328381e9ee90b2e8",
+    "runs/webrtc-research-2026-11-03/relay_probe.py": "31452c24e83a97df2a5479879136e357254afa7d2a7ffc41860e4fbb57bf6739",
+    "runs/webrtc-research-2026-11-03/upstream-local.json": "b5a7e7993d60b759434ceebf4e0a5cabf666fe4b718e9d02a5901f41a93d9d49",
+    "runs/webrtc-research-2026-11-03/browser-replay.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/webrtc-research-2026-11-03/browser.mjs": "3e6284a1e92b0c67046a644b045feb51d7b4aa7f6c2bf862efe0ea0dc22188db",
+    "runs/webrtc-research-2026-11-03/relay-probe.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/webrtc-research-2026-11-03/gazebo-replay-public-signaling.json": "176bed8a6e65a2a94b42e022dd0733b893e9bdfd9ad6e14b856776e6e3e14147",
+    "runs/webrtc-research-2026-11-03/research_server.py": "f3d841ad93ecdaf90b0fa485dc2ccbeae7aab3c47a1dc0b6517f25b83e31c79d",
+    "runs/webrtc-research-2026-11-03/research-phone-server.log": "2bb442da4849402067583b6b1b152af6de64006e78b1cc328390a020b86bcc8c",
+    "runs/webrtc-research-2026-11-03/codec-probe.log": "0c41c28ef4c9af00534972f8b627b0b3d55b7f5f9ce90a5d3f446e31fa6c4cdb",
+    "runs/webrtc-research-2026-11-03/codec-probe.json": "fac23b2dac3305e9148a5f5a42ed0b8bbb80ba2c97a34f12ab605b03b856f799",
+    "runs/webrtc-research-2026-11-03/mediamtx-clone.log": "0dfc0fd30939133cac71dd71ffc799ee6d995be40104d5348aa7663d20c68eb2",
+    "runs/webrtc-research-2026-11-03/research.js": "ada233b94a0182ba7f599bcb535f84a477f0578006a0f58011086270b5a1ae9f",
+    "runs/webrtc-research-2026-11-03/browser-public.mjs": "5efe6bfee0b216a0692ebd29289dcd54b2e147e4ae98358e1d325c8fe46bb427",
+    "runs/webrtc-research-2026-11-03/filexfer_probe.py": "725e20cade5724f3db513cfa147bd6abde5b1ec0cd6b99e767cd94bf174cd666",
+    "runs/webrtc-research-2026-11-03/upstream-testsrc.mp4": "4bfe387169a97bb9080265bae691f3e6205af9227122269af1d93b162bf480c8",
+    "runs/webrtc-research-2026-11-03/research-v1.js": "1649034331a84f83513bdfbc8bd84bf3b04d755467329be88c399a8f91d70e4a",
+    "runs/webrtc-research-2026-11-03/phone-probe-1793699243377971464.json": "edb604d0bff8f2bd24cb2a6f250bd8b931341872f83028fb2cd56261b300dd70",
+    "runs/webrtc-research-2026-11-03/ice-probe.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/webrtc-research-2026-11-03/upstream-codec-tests.log": "121a8c46dc569fa3abc871d569cfafceb86973dc072049bcc17035cad2deb335",
+    "runs/webrtc-research-2026-11-03/upstream-webcam.log": "350eef914d6b9b5fffd5a3738b69d00deb692b81ffff5ded638e217511ab4fbb",
+    "runs/webrtc-research-2026-11-03/phone-probe-1793705528411189101.json": "a7409ea4bc556aac8b11b0d387b5ca49f364e0e5a5225762a556a58c17eab42f",
+    "runs/webrtc-research-2026-11-03/browser.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/webrtc-research-2026-11-03/research-server.log": "13e7596d80a80d0265fe2b31fdd22ff24a447a2c688c3e4743d5d4b9e6265752",
+    "runs/webrtc-research-2026-11-03/codec_probe.py": "60eeec2285250b7d791646c2cfe315acee48be73ce6a1556057d63dd38055686",
+    "runs/webrtc-research-2026-11-03/ice_probe.py": "bdd4fb4c93df9ba1bc6a8d3eb502b3f05da20643913632bfec08d6f65207b5bb",
+    "runs/webrtc-research-2026-11-03/browser-public-v2.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/webrtc-research-2026-11-03/relay-probe.json": "cb372f04250b642b32148af4923808db2f30be03e81a89e361e7d2b747e7ee39",
+    "runs/webrtc-research-2026-11-03/tunnel.log": "a53e563bc806fb1fcf5a82b9619e1d724d1f8a02848593de1989135cf3ee6ae2",
+    "runs/webrtc-research-2026-11-03/filexfer-probe.log": "cdb3b04d8182c0e786aa5cee324a37ad6036da97c37a19765c441f2703479fb4",
+    "runs/webrtc-research-2026-11-03/gazebo-replay-local.json": "c2590b9dfa7cc0a342b2a372917af276f1b25d75126543ea18292775502d2bc2",
+    "runs/webrtc-research-2026-11-03/gazebo-replay-public-signaling.png": "3aac610ff8ead0faf56ed867e5fde73d5a42bf08f1083c6b7b228cb5049e8c52",
+    "runs/webrtc-research-2026-11-03/gazebo-replay-input.json": "a6786f36d4479217871833e64da99cd722462bc2c705a030f3d3635487f7cf5c",
+    "runs/webrtc-research-2026-11-03/codec-setup.log": "a37b1e9d82bb8a9805da79ac1a6655ae5875d4a18ff8c01bfee8614c617769f1",
+    "runs/webrtc-research-2026-11-03/browser-public.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/webrtc-research-2026-11-03/ice-probe.json": "6843b1ea1c0e0c8838061de20fe48cf5e1ef07bdc698891883bda7b3e921e2da",
+    "runs/webrtc-research-2026-11-03/phone-probe-1793705528602609537.json": "99b58f088a9753075ad391adc2fd0092b591aa2756b92e7284c5bc09a7c269a7",
+    "runs/webrtc-research-2026-11-03/browser-replay.mjs": "f9159ef356ab88af357a9dc9c5b59736420254997b2eedd434346dd48b814b59",
+    "runs/webrtc-research-2026-11-03/materials/turn-server.html": "ca9f701143a52985612c5f275c254aeb1192090840b0fb1fd4c8266bb4b1ecac",
+    "runs/webrtc-research-2026-11-03/materials/webrtc-spec.html": "2418882f073a871e2f0e8244cba317c51afeb87fd0a7ff67acebac953e02e8b1",
+    "runs/webrtc-research-2026-11-03/materials/webrtc-stats.html": "b899c5df0aabf3431027bafcbaae29cb6474dbd9c1f089377c69d0a4db8d67c8",
+    "runs/webrtc-research-2026-11-03/materials/aiortc-pypi.json": "5befefa8f845eeaaba7bdd680324d6354df39a9fe5a7c04d8d8e025021bb72b1",
+    "runs/webrtc-research-2026-11-03/materials/cloudflare-tunnel-protocols.html": "fd717c13fddb5bb2743ab528113ccb958d6efe33aeee8d7bbd87e66381dbdddb",
+    "runs/webrtc-research-2026-11-03/materials/cloudflare-turn.html": "0efb8722d5c02a1fdaacf403b8b1086b256bfc4a9e295f8e5023307e62b04923",
+    "runs/webrtc-research-2026-11-03/materials/aiortc-api.html": "f5441130aa343f2decb4654b2cc575f1c8f17b3a264f23ede4df62a7d797dbab",
+    "runs/webrtc-research-2026-11-03/materials/mediamtx-release.json": "6947775222b3300cad260d9cb1753e6a8dfb42048c18d885a9b4eb08781bae1e",
+    "runs/webrtc-research-2026-11-03/materials/video-frame-callback.html": "a1ec1ba56cf25e1029eede09de4bba5e2ad343b3834d9aab36183f065541726a",
+    "runs/webrtc-research-2026-11-03/expire_research.py": "3cce39475744f7a0a1cf901003711e689aff86a30b1ef603e2ddc1b383bee964",
+    "runs/webrtc-research-2026-11-03/check.log": "283861836dfd976cd7c5b0b3d85f1f52996c0f11112ca8e1216fe63436a574d4",
+    "runs/webrtc-research-2026-11-03/phone-probe-1793705798368557562.json": "ffe729696269b16742dbaddc9b33d57a64657660ad9d70a65fe032ef53d13a37",
+    "runs/webrtc-research-2026-11-03/phone-probe-1793705800456223294.json": "96e700179a30e0005b8c3aedda870b04524473d61fb27e40aafb15a5e8ab104f",
+    "runs/webrtc-research-2026-11-03/expiry.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/webrtc-research-2026-11-03/phone-probe-1793705797464065528.json": "a72d99d0e814e9d92eb1f7d8afeb09e863b336abc55735af5fd0d882bcc51cba",
+    "runs/webrtc-research-2026-11-03/endpoint-lifetime.json": "1dcd3c3684e5d10a59e50f0d8eece9218d4b6a50ebb238cc4e06ab692d365472"
+  },
+  "endpoint_lifetime": {
+    "owned_processes": {
+      "3665801": [
+        "668452656",
+        ".venv-webrtc/bin/python -u runs/webrtc-research-2026-11-03/research_server.py "
+      ],
+      "2965494": [
+        "667818652",
+        "cloudflared tunnel --config /dev/null --no-autoupdate --protocol http2 --edge-ip-version 4 --url http://127.0.0.1:18085 "
+      ]
+    },
+    "purpose": "Bounded read-only phone WebRTC research; no robot commands",
+    "expires_utc": "2026-11-03T11:51:15.140240+00:00"
+  },
+  "diagnostic_revision_2": "Desktop smoke connected; phone request pending. Initial phone screenshot is not a connection result."
+}

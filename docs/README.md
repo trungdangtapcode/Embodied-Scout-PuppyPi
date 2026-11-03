@@ -69,3 +69,5 @@ Use `docs/handoffs/YYYY-MM-DD-handoff.md` for new handoffs. Record actual tests,
 remaining work, assumptions, and the next concrete implementation step.
 
 - [37 Android APK](37-android-apk.md): local setup/build, signing, enter-server-later runtime, native boundaries and actual verification.
+
+- [39 WebRTC research and decision](39-webrtc-research-and-decision.md): executed original CPU components, deployment figure, frame-identity/Capture contracts and open phone gates.

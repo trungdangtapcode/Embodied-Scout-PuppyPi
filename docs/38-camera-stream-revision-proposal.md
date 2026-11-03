@@ -4,6 +4,10 @@ Date: 2026-11-03. Status: **PROPOSED; implementation requires agreement.** The
 current HTTP phone-control path remains FAIL. Neither earlier same-host browser
 passes nor JPEG compression establishes delivery on the user's phone.
 
+The user subsequently requested [WebRTC research](39-webrtc-research-and-decision.md)
+before selecting this WSS proposal. Neither WSS nor WebRTC is approved for
+production implementation by that research request.
+
 ## Requirement and preserved failure
 
 The actual phone must display genuine Gazebo images, Arm, sustain held direction
