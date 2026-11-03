@@ -1,5 +1,6 @@
+import { Checkbox, DisclosureSummary } from "./UIControls";
 import { useEffect, useState } from "preact/hooks";
-import { ScanEye, X } from "lucide-preact";
+import { ArrowLeftRight, ScanEye, X } from "lucide-preact";
 import { api, post, evidence, when } from "./api";
 import { t } from "./i18n";
 import type { ObjectRecord } from "./types";
@@ -103,7 +104,7 @@ export function VisionConsole({ robot }: { robot: Robot }) {
         <legend>{t("Reference objects supplied to the model")}</legend>
         {objects.length === 0 && <p class="muted">{t("Teach an object with cropped reference images in Library first.")}</p>}
         {objects.map(o => <label key={o.id} class="vision-prompt">
-          <input type="checkbox" checked={selected.includes(o.id)}
+          <Checkbox checked={selected.includes(o.id)}
             onChange={() => setSelected(selected.includes(o.id) ? selected.filter(id => id !== o.id) : [...selected, o.id])} />
           <img src={evidence(o.references[0].image_sha)} alt="" />
           <span>{o.name}</span>
@@ -158,7 +159,7 @@ export function VisionConsole({ robot }: { robot: Robot }) {
                     <small>{t(d.reference_comparison.reason === "detector_descriptor_disagreement" ? "The models disagree on the reference class." : d.reference_comparison.reason === "insufficient_reference_similarity" ? "Reference similarity is below the configured threshold." : d.reference_comparison.reason === "ambiguous_reference_comparison" ? "Reference classes are too similar to separate." : "Custom comparison rule passed; exact identity is not confirmed.")}</small>
                     {d.crop_image_sha && <div class="vision-comparison-pair">
                       <a href={evidence(d.crop_image_sha)} target="_blank" rel="noreferrer"><img src={evidence(d.crop_image_sha)} alt={t("Model-generated candidate crop")} /></a>
-                      <span>↔</span>
+                      <ArrowLeftRight size={18} aria-hidden="true" />
                       <a href={evidence(d.reference_comparison.best_reference_sha)} target="_blank" rel="noreferrer"><img src={evidence(d.reference_comparison.best_reference_sha)} alt={t("Closest DINOv2 reference")} /></a>
                       <small>{d.reference_comparison.best_name}</small>
                     </div>}
@@ -174,8 +175,8 @@ export function VisionConsole({ robot }: { robot: Robot }) {
           <small>{when(frame.captured_at)} · {frame.elapsed_s.toFixed(3)} s · {frame.frame_id}</small>
           <p class="room-caveat">{t("This window is historical evidence. It does not establish current location, autonomous navigation or a predictive world model.")}</p>
         </>}
-        {job.result && <details><summary>{t("Executed source and checkpoint")}</summary><pre>{JSON.stringify(job.result.provenance, null, 2)}</pre></details>}
-        <details><summary>{t("Vision execution trace")}</summary><ol>{job.steps.map((step, i) => <li key={i}>{step.stage}{step.message && ` · ${step.message}`}</li>)}</ol></details>
+        {job.result && <details><DisclosureSummary>{t("Executed source and checkpoint")}</DisclosureSummary><pre>{JSON.stringify(job.result.provenance, null, 2)}</pre></details>}
+        <details><DisclosureSummary>{t("Vision execution trace")}</DisclosureSummary><ol>{job.steps.map((step, i) => <li key={i}>{step.stage}{step.message && ` · ${step.message}`}</li>)}</ol></details>
         <a class="text-button" href={`/api/vision/jobs/${encodeURIComponent(job.id)}`} target="_blank" rel="noreferrer">{t("Open run JSON")}</a>
       </div>}
     </section>

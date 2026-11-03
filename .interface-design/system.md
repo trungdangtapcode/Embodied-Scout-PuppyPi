@@ -39,3 +39,23 @@ Inspect actual desktop, 900×420/667×375 landscape and 390×844 portrait screen
 Use the disposable synthetic browser suite; keep native Gazebo screenshots and
 physical-phone claims distinct. A polished interface cannot upgrade a failed
 model, temporal, research-source or physical acceptance gate.
+
+## Shared controls (2026-11-03 audit)
+
+Use `UIControls.tsx` for Select, Checkbox and DisclosureSummary; their semantics
+remain native. Use actual pinned Lucide SVGs for action/status icons, not Unicode
+look-alikes or emoji. Normal punctuation, units and locale text remain unchanged.
+Style controls through `controls.css` and existing semantic palette tokens:
+44px target height, 6px control radius, 18px action icon, 16px chevron, 20px checkbox
+indicator with 14px checkmark. Checkbox focus stays visible on its indicator.
+
+Keep slider/file inputs out of generic text-input styling. Range thumbs/tracks and
+file-selector buttons share the theme; retain native input behavior and form data.
+Native select menus, OS file/date dialogs and number steppers are intentional
+platform interfaces, not a claim of identical appearance across browsers. Avoid
+hand-rolled popup/keyboard behavior just to replace their chrome.
+
+A larger hit target must not push Arm/Stop outside the landscape viewport. The
+900×420 speed cap uses a single label/value/slider row; verify 667×375 too. Current
+control screenshots and limits: `docs/design/2026-11-03-control-audit/report.md`.
+The Observe camera hierarchy remains unresolved by this component repair.

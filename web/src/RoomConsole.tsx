@@ -1,3 +1,4 @@
+import { Select, DisclosureSummary } from "./UIControls";
 import { useEffect, useState } from "preact/hooks";
 import {
   ArrowRight,
@@ -136,7 +137,7 @@ function CandidateCard({
         <span class="eyebrow">{t("CANDIDATE {index}", { index: candidate.index + 1 })}</span>
         <label>
           {t("Suggested object")}
-          <select
+          <Select
             aria-label={t("Candidate object {index}", { index: candidate.index + 1 })}
             value={objectId}
             disabled={disabled || confirmed}
@@ -147,7 +148,7 @@ function CandidateCard({
                 {match.object_name}
               </option>
             ))}
-          </select>
+          </Select>
         </label>
         <small>
           {t("Appearance score {score} · not a probability", {
@@ -279,7 +280,7 @@ export function RoomConsole({
       )}
       <ResearchMemory robot={robot} snapshot={snapshot} onClearSnapshot={onClearSnapshot} />
       <details class="legacy-memory">
-        <summary>{t("Operator assertions and appearance baseline")}</summary>
+        <DisclosureSummary>{t("Operator assertions and appearance baseline")}</DisclosureSummary>
         <p class="muted">
           {t(
             "These comparison tools use operator assertions and a local appearance heuristic. They do not supply Mind Palace answers.",
@@ -353,18 +354,18 @@ export function RoomConsole({
             <form onSubmit={ask}>
               <label>
                 {t("Question")}
-                <select
+                <Select
                   value={kind}
                   onChange={(event) => setKind(event.currentTarget.value as RoomAnswer["kind"])}
                 >
                   <option value="last_seen">{t("Where was it last seen?")}</option>
                   <option value="seen_during">{t("Was it seen here during this time?")}</option>
                   <option value="stayed_at">{t("Did it stay here throughout this time?")}</option>
-                </select>
+                </Select>
               </label>
               <label>
                 {t("Object")}
-                <select
+                <Select
                   required
                   value={objectId}
                   onChange={(event) => setObjectId(event.currentTarget.value)}
@@ -377,7 +378,7 @@ export function RoomConsole({
                       {obj.name}
                     </option>
                   ))}
-                </select>
+                </Select>
               </label>
               {kind !== "last_seen" && (
                 <>
@@ -433,7 +434,7 @@ export function RoomConsole({
             {answer && <AnswerView answer={answer} />}
             {!!room?.recent_queries.length && (
               <details class="recent-answers">
-                <summary>{t("Saved answers")}</summary>
+                <DisclosureSummary>{t("Saved answers")}</DisclosureSummary>
                 {room.recent_queries.map((query) => (
                   <button key={query.id} onClick={() => setAnswer(query)}>
                     <span>

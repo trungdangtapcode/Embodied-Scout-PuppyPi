@@ -1,0 +1,283 @@
+/* Shared control surfaces: native behavior, explicit visual states, existing palette. */
+:root {
+  --control-height: 44px;
+  --control-radius: 6px;
+  --control-icon-size: 18px;
+}
+
+.select-control {
+  display: inline-grid;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  vertical-align: middle;
+}
+.select-control select {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: var(--control-height);
+  padding: 10px 36px 10px 12px;
+  border-radius: var(--control-radius);
+  font: inherit;
+  text-overflow: ellipsis;
+}
+.select-control.language-picker {
+  width: auto;
+  min-width: 0;
+  padding: 0;
+}
+.select-control.language-picker select {
+  padding-inline: 10px 28px;
+}
+.select-chevron {
+  position: absolute;
+  inset-inline-end: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--secondary);
+  pointer-events: none;
+}
+.language-picker .select-chevron {
+  inset-inline-end: 8px;
+}
+.select-control select:hover:not(:disabled),
+input:not([type="range"]):not([type="checkbox"]):not([type="file"]):hover:not(:disabled) {
+  border-color: var(--secondary);
+}
+.select-control select:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.select-control select:disabled + .select-chevron {
+  opacity: 0.4;
+}
+
+.disclosure-summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: var(--control-height);
+  padding-block: 12px;
+  list-style: none;
+  cursor: pointer;
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.disclosure-summary::-webkit-details-marker {
+  display: none;
+}
+.disclosure-summary::marker {
+  content: "";
+}
+.disclosure-summary > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.disclosure-chevron {
+  margin-top: 2px;
+  transition: transform 150ms ease-out;
+}
+details[open] > .disclosure-summary {
+  color: var(--ink);
+}
+details[open] > .disclosure-summary > .disclosure-chevron {
+  transform: rotate(90deg);
+}
+.disclosure-summary:hover {
+  color: var(--ink);
+}
+
+.choice-control {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 var(--control-height);
+  width: var(--control-height);
+  height: var(--control-height);
+  align-items: center;
+  justify-content: center;
+}
+.choice-control input[type="checkbox"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.choice-indicator {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--input-border);
+  border-radius: 4px;
+  background: var(--input-bg);
+  color: var(--paper);
+  pointer-events: none;
+}
+.choice-indicator svg {
+  visibility: hidden;
+  stroke-width: 2;
+}
+.choice-control input:checked + .choice-indicator {
+  background: var(--forest);
+  border-color: var(--forest);
+}
+.choice-control input:checked + .choice-indicator svg {
+  visibility: visible;
+}
+.choice-control input:focus-visible + .choice-indicator {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+.choice-control input:hover:not(:disabled) + .choice-indicator {
+  border-color: var(--forest);
+}
+.choice-control input:disabled {
+  cursor: not-allowed;
+}
+.choice-control input:disabled + .choice-indicator {
+  opacity: 0.45;
+}
+
+input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--control-height);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--control-radius);
+  background: transparent;
+  cursor: pointer;
+  accent-color: var(--forest);
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--input-border);
+}
+input[type="range"]::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--input-border);
+}
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -8px;
+  border: 3px solid var(--paper);
+  border-radius: 50%;
+  background: var(--forest);
+  box-shadow: 0 0 0 1px var(--forest);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--paper);
+  border-radius: 50%;
+  background: var(--forest);
+  box-shadow: 0 0 0 1px var(--forest);
+}
+input[type="range"]:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+input[type="file"] {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--control-height);
+  padding: 0;
+  color: var(--secondary);
+  font: inherit;
+  font-size: 12px;
+}
+input[type="file"]::file-selector-button {
+  min-height: var(--control-height);
+  padding: 10px 14px;
+  margin-inline-end: 12px;
+  border: 1px solid var(--input-border);
+  border-radius: var(--control-radius);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+input[type="file"]::file-selector-button:hover {
+  border-color: var(--forest);
+}
+input[type="file"]:disabled {
+  opacity: 0.45;
+}
+
+/* These remain native OS pickers/steppers, with the current light/dark scheme. */
+input[type="datetime-local"],
+input[type="number"] {
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+  .disclosure-chevron {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .choice-control input[type="checkbox"] {
+    opacity: 1;
+    appearance: auto;
+    accent-color: auto;
+  }
+  .choice-indicator {
+    display: none;
+  }
+  input[type="range"] {
+    appearance: auto;
+  }
+}
+
+.button > .lucide,
+.text-button > .lucide,
+.camera-tools button > .lucide {
+  width: var(--control-icon-size);
+  height: var(--control-icon-size);
+}
+.tracking-tools .button[aria-pressed="true"] {
+  border-color: var(--forest);
+  background: var(--amber-wash);
+  color: var(--ink);
+}
+
+/* Keep the larger slider target in the existing landscape command rail. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .mission-shell .speed-cap {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    align-items: center;
+    height: var(--control-height);
+    gap: 8px;
+    margin: 0;
+  }
+  .mission-shell .speed-cap input {
+    grid-column: auto;
+    min-height: var(--control-height);
+    width: 100%;
+  }
+}
+
+.select-control select:focus-visible,
+.disclosure-summary:focus-visible,
+input:not([type="checkbox"]):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.disclosure-summary:focus-visible {
+  border-radius: 4px;
+}

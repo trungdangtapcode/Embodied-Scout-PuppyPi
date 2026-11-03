@@ -1,5 +1,6 @@
+import { DisclosureSummary } from "./UIControls";
 import { useEffect, useRef, useState } from "preact/hooks";
-import { ScanEye, Square, X } from "lucide-preact";
+import { CirclePlus, CircleMinus, RectangleHorizontal, ScanEye, Square, X } from "lucide-preact";
 import { api, evidence, post } from "./api";
 import { t } from "./i18n";
 import type { Robot } from "./useRobot";
@@ -402,17 +403,18 @@ export function TrackingConsole({ robot }: { robot: Robot }) {
                 <div class="tracking-tools">
                   {(
                     [
-                      ["point", "Add point"],
-                      ["exclude", "Exclude area"],
-                      ["box", "Draw box"],
+                      ["point", "Add point", CirclePlus],
+                      ["exclude", "Exclude area", CircleMinus],
+                      ["box", "Draw box", RectangleHorizontal],
                     ] as const
-                  ).map(([id, name]) => (
+                  ).map(([id, name, Icon]) => (
                     <button
                       class="button secondary"
                       aria-pressed={tool === id}
                       disabled={!selecting}
                       onClick={() => setTool(id)}
                     >
+                      <Icon size={18} aria-hidden="true" />
                       {t(name)}
                     </button>
                   ))}
@@ -430,7 +432,7 @@ export function TrackingConsole({ robot }: { robot: Robot }) {
                   </button>
                 </div>
                 <details>
-                  <summary>{t("Keyboard box input")}</summary>
+                  <DisclosureSummary>{t("Keyboard box input")}</DisclosureSummary>
                   <div class="tracking-box-input">
                     {["Left", "Top", "Right", "Bottom"].map((name, i) => (
                       <label>
@@ -522,7 +524,7 @@ export function TrackingConsole({ robot }: { robot: Robot }) {
             {t("Export tracking evidence")}
           </button>
           <details class="tracking-method">
-            <summary>{t("Method and execution details")}</summary>
+            <DisclosureSummary>{t("Method and execution details")}</DisclosureSummary>
             <p>
               {t(
                 session.profile_version === 3

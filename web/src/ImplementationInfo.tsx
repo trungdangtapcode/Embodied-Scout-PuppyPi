@@ -1,3 +1,4 @@
+import { DisclosureSummary } from "./UIControls";
 import { useEffect, useState } from "preact/hooks";
 import { api } from "./api";
 import { t } from "./i18n";
@@ -45,7 +46,7 @@ export function ImplementationInfo() {
             )}
           </p>
           <details>
-            <summary>{t("Inspect implementations and sources")}</summary>
+            <DisclosureSummary>{t("Inspect implementations and sources")}</DisclosureSummary>
             <p>
               {t(
                 "This is a code/configuration inventory. Per-run model evidence is in job traces; a listed dependency is not proof of inference or research quality.",

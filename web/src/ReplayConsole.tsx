@@ -1,3 +1,4 @@
+import { DisclosureSummary } from "./UIControls";
 import { useEffect, useState } from "preact/hooks";
 import { api, when } from "./api";
 import { t } from "./i18n";
@@ -161,7 +162,7 @@ export function ReplayConsole({ onMemory }: { onMemory: (s: Snapshot) => void })
               </button>
             </div>
             <details open>
-              <summary>{t("Commands and source evidence")}</summary>
+              <DisclosureSummary>{t("Commands and source evidence")}</DisclosureSummary>
               <pre class="evidence-json">
                 {JSON.stringify(
                   {

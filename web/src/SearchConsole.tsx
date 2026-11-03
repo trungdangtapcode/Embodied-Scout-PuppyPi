@@ -1,3 +1,4 @@
+import { Select, DisclosureSummary } from "./UIControls";
 import { useEffect, useState } from "preact/hooks";
 import { Search, CircleStop, Download, MapPin, ChevronRight } from "lucide-preact";
 import { api, evidence, post, when } from "./api";
@@ -165,7 +166,7 @@ export function SearchConsole({ objects }: { objects: ObjectRecord[] }) {
         </p>
         <label class="field">
           Registered target
-          <select
+          <Select
             aria-label="Search target"
             value={objectId}
             onChange={(e) => setTarget(e.currentTarget.value)}
@@ -175,7 +176,7 @@ export function SearchConsole({ objects }: { objects: ObjectRecord[] }) {
                 {o.name}
               </option>
             ))}
-          </select>
+          </Select>
         </label>
         <div class="search-actions">
           <button
@@ -199,7 +200,7 @@ export function SearchConsole({ objects }: { objects: ObjectRecord[] }) {
             : "Search worker unavailable — inference cannot start"}
         </small>
         <details class="search-method">
-          <summary>Method and limitations</summary>
+          <DisclosureSummary>Method and limitations</DisclosureSummary>
           <p>
             Actual YOLOE proposals → DINOv2 gallery comparison → DISK/LightGlue correspondences →
             original AnomalyDINO patch checks. Custom multi-view geometry; calibrated AprilTags and
@@ -229,7 +230,7 @@ export function SearchConsole({ objects }: { objects: ObjectRecord[] }) {
         {!!overview?.runs.length && (
           <label class="field">
             Run
-            <select
+            <Select
               aria-label="Search run"
               value={run?.id || ""}
               onChange={(e) => setSelected(e.currentTarget.value)}
@@ -239,7 +240,7 @@ export function SearchConsole({ objects }: { objects: ObjectRecord[] }) {
                   {when(r.created_at)} · {name(r.object_id)} · {r.status}
                 </option>
               ))}
-            </select>
+            </Select>
           </label>
         )}
         {!run ? (
@@ -294,12 +295,12 @@ export function SearchConsole({ objects }: { objects: ObjectRecord[] }) {
                     <p>{view.candidates.length} model proposals for this target</p>
                     {view.candidates.map((candidate, i) => (
                       <details key={i}>
-                        <summary>
+                        <DisclosureSummary>
                           Candidate {i + 1} ·{" "}
                           {candidate.descriptor_supported
                             ? "descriptor supported"
                             : "descriptor rejected"}
-                        </summary>
+                        </DisclosureSummary>
                         <img
                           class="search-crop"
                           src={evidence(candidate.crop_image_sha)}
@@ -322,7 +323,9 @@ export function SearchConsole({ objects }: { objects: ObjectRecord[] }) {
                         {candidate.matches.map((m) => (
                           <p key={m.reference_index}>
                             Reference {m.reference_index + 1}: {m.inliers}/{m.matches}{" "}
-                            {m.geometry_model === "fundamental_usac_magsac" ? "fundamental-matrix" : "historical geometric"}
+                            {m.geometry_model === "fundamental_usac_magsac"
+                              ? "fundamental-matrix"
+                              : "historical geometric"}
                             inliers · {(m.reference_coverage * 100).toFixed(0)}% coverage ·{" "}
                             {m.supported ? "supported" : "insufficient"}
                             {m.native_error && (

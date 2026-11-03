@@ -1,3 +1,4 @@
+import { Select, DisclosureSummary, Checkbox } from "./UIControls";
 import { render, type ComponentChildren } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import {
@@ -60,6 +61,7 @@ import { ReplayConsole } from "./ReplayConsole";
 import { PhoneObserver } from "./PhoneObserver";
 import { VisionConsole } from "./VisionConsole";
 import "./mission-console.css";
+import "./controls.css";
 
 type Tab = "monitor" | "control" | "inspect" | "library" | "replay";
 const getNavigation = () =>
@@ -246,7 +248,7 @@ function CameraView({ robot, compact = false }: { robot: Robot; compact?: boolea
 
 function LanguagePicker({ value, onChange }: { value: Locale; onChange: (value: Locale) => void }) {
   return (
-    <select
+    <Select
       class="language-picker"
       aria-label={t("Language")}
       value={value}
@@ -254,7 +256,7 @@ function LanguagePicker({ value, onChange }: { value: Locale; onChange: (value: 
     >
       <option value="en">English</option>
       <option value="vi">VI</option>
-    </select>
+    </Select>
   );
 }
 
@@ -618,7 +620,7 @@ function App() {
           {tab === "inspect" && missionView === "search" && (
             <>
               <details class="mission-prerequisites">
-                <summary>{t("Station search prerequisites")}</summary>
+                <DisclosureSummary>{t("Station search prerequisites")}</DisclosureSummary>
                 <p>
                   {t(
                     "Requires the calibrated search-sim backend, registered references and the original model worker. Gazebo imagery is not qualified for this task. The supplied station graph is not a reconstructed room map.",
@@ -944,7 +946,7 @@ function App() {
               <legend>{t("Expected objects")}</legend>
               {objects.map((obj) => (
                 <label class="check-row" key={obj.id}>
-                  <input type="checkbox" name="objects" value={obj.id} />
+                  <Checkbox name="objects" value={obj.id} />
                   <img src={evidence(obj.references[0].image_sha)} alt="" />
                   {obj.name}
                 </label>
@@ -1126,7 +1128,7 @@ function Inspect({
           <div class="run-row">
             <label class="grow">
               Checklist
-              <select
+              <Select
                 value={selectedId || checklists[0]?.id || ""}
                 onChange={(e) => setSelectedId(e.currentTarget.value)}
               >
@@ -1138,7 +1140,7 @@ function Inspect({
                     {c.name}
                   </option>
                 ))}
-              </select>
+              </Select>
             </label>
             <button
               class="button primary"
@@ -1225,13 +1227,13 @@ function Inspect({
             {reports.length > 1 && (
               <label>
                 {t("Saved reports")}
-                <select value={report.id} onChange={(e) => setReportId(e.currentTarget.value)}>
+                <Select value={report.id} onChange={(e) => setReportId(e.currentTarget.value)}>
                   {reports.map((r) => (
                     <option key={r.id} value={r.id}>
                       {when(r.created_at)} · {r.checklist.name}
                     </option>
                   ))}
-                </select>
+                </Select>
               </label>
             )}
           </section>
@@ -1266,14 +1268,14 @@ function Inspect({
         >
           <label>
             {t("Object")}
-            <select name="object" required>
+            <Select name="object" required>
               <option value="">{t("Choose an object")}</option>
               {objects.map((o) => (
                 <option value={o.id} key={o.id}>
                   {o.name}
                 </option>
               ))}
-            </select>
+            </Select>
           </label>
           <label>
             {t("Observed station")}
@@ -1282,18 +1284,18 @@ function Inspect({
           <div class="form-split">
             <label>
               {t("Assertion")}
-              <select name="assertion">
+              <Select name="assertion">
                 <option value="present">{t("Present")}</option>
                 <option value="absent">{t("Absent")}</option>
                 <option value="unknown">{t("Unknown")}</option>
-              </select>
+              </Select>
             </label>
             <label>
               {t("Visibility")}
-              <select name="visibility">
+              <Select name="visibility">
                 <option value="1">{t("Clear view")}</option>
                 <option value="0.3">{t("Obstructed")}</option>
-              </select>
+              </Select>
             </label>
           </div>
           <button

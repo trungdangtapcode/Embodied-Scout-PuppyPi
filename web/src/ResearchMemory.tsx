@@ -1,3 +1,4 @@
+import { Select, DisclosureSummary, Checkbox } from "./UIControls";
 import { useEffect, useState } from "preact/hooks";
 import { Camera, BookOpen, ArrowRight, X, RefreshCw } from "lucide-preact";
 import { api, post, evidence, when } from "./api";
@@ -184,7 +185,7 @@ export function ResearchMemory({
             <Camera size={17} /> {t("Capture memory")}
           </h3>
           <details>
-            <summary>{t("Register a viewpoint")}</summary>
+            <DisclosureSummary>{t("Register a viewpoint")}</DisclosureSummary>
             <label>
               {t("Region name")}
               <input value={region} onInput={(e) => setRegion(e.currentTarget.value)} />
@@ -214,7 +215,7 @@ export function ResearchMemory({
           </details>
           <label>
             {t("Memory viewpoint")}
-            <select
+            <Select
               aria-label={t("Memory viewpoint")}
               value={currentView}
               onChange={(e) => setViewId(e.currentTarget.value)}
@@ -225,7 +226,7 @@ export function ResearchMemory({
                   {v.region_name} · {v.name}
                 </option>
               ))}
-            </select>
+            </Select>
           </label>
           <div class="episode-create">
             <label>
@@ -248,7 +249,7 @@ export function ResearchMemory({
           </div>
           <label>
             {t("Capture episode")}
-            <select
+            <Select
               aria-label={t("Capture episode")}
               value={currentEpisode}
               onChange={(e) => setEpisodeId(e.currentTarget.value)}
@@ -259,7 +260,7 @@ export function ResearchMemory({
                   {e.name}
                 </option>
               ))}
-            </select>
+            </Select>
           </label>
           <button
             class="button primary"
@@ -303,11 +304,7 @@ export function ResearchMemory({
             )}
             {memory.episodes.map((e) => (
               <label class="episode-choice" key={e.id}>
-                <input
-                  type="checkbox"
-                  checked={selected.includes(e.id)}
-                  onChange={() => toggleEpisode(e.id)}
-                />
+                <Checkbox checked={selected.includes(e.id)} onChange={() => toggleEpisode(e.id)} />
                 <span>
                   {e.name}
                   <small>{when(e.created_at)}</small>
@@ -442,7 +439,7 @@ export function ResearchMemory({
                 </small>
               )}
               <details>
-                <summary>{t("Execution trace")}</summary>
+                <DisclosureSummary>{t("Execution trace")}</DisclosureSummary>
                 <ol>
                   {job.steps.map((step, i) => (
                     <li key={i}>
@@ -451,7 +448,7 @@ export function ResearchMemory({
                       {step.http_status != null && ` · HTTP ${step.http_status}`}
                       {step.output != null && (
                         <details>
-                          <summary>{t("Model output")}</summary>
+                          <DisclosureSummary>{t("Model output")}</DisclosureSummary>
                           <pre>{JSON.stringify(step.output, null, 2)}</pre>
                         </details>
                       )}
@@ -465,9 +462,9 @@ export function ResearchMemory({
       )}
       {memory.captures.length > 0 && (
         <details class="memory-capture-history">
-          <summary>
+          <DisclosureSummary>
             {t("Saved memory captures")} ({memory.captures.length})
-          </summary>
+          </DisclosureSummary>
           <div class="memory-contact-sheet">
             {memory.captures.map((c) => (
               <a key={c.id} href={evidence(c.image_sha)} target="_blank" rel="noreferrer">

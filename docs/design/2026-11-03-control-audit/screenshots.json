@@ -1,0 +1,26 @@
+[
+  {
+    "file": "drive-900.png",
+    "source": "runs/control-audit-2026-11-03/after/drive-900.png",
+    "sha256": "f41d57bf21d0dd4ead33ba479b78cbb9c53259ed50061f38c774cc7c56f91106",
+    "scope": "Actual app on disposable synthetic server; viewport screenshot, transitions finished; no learned inference or physical evidence"
+  },
+  {
+    "file": "checkbox-1440.png",
+    "source": "runs/control-audit-2026-11-03/after/checkbox-1440.png",
+    "sha256": "7bc4c3621dd0d242ea483c93e2575692ad8a537bc45fec52c0692b4a8febb257",
+    "scope": "Actual app on disposable synthetic server; viewport screenshot, transitions finished; no learned inference or physical evidence"
+  },
+  {
+    "file": "upload-390.png",
+    "source": "runs/control-audit-2026-11-03/after/upload-390.png",
+    "sha256": "35c1d362e6643abcdb8b6343a7422363b7484f5bb206efdf69f530ee71460d5e",
+    "scope": "Actual app on disposable synthetic server; viewport screenshot, transitions finished; no learned inference or physical evidence"
+  },
+  {
+    "file": "disclosure-900.png",
+    "source": "runs/control-audit-2026-11-03/after/disclosure-900.png",
+    "sha256": "c24e07bd565696bcb221d3a0e7eaff52387b5f026e7b8098b3c5d3234746065c",
+    "scope": "Actual app on disposable synthetic server; viewport screenshot, transitions finished; no learned inference or physical evidence"
+  }
+]

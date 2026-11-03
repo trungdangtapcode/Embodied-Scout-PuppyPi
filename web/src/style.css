@@ -306,7 +306,7 @@ label {
   font-weight: 600;
   margin-bottom: 16px;
 }
-input:not([type="checkbox"]),
+input:not([type="checkbox"]):not([type="range"]):not([type="file"]),
 select {
   width: 100%;
   min-width: 0;
