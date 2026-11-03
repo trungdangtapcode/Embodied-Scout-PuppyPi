@@ -9,5 +9,7 @@
   "docs/research/2026-11-03-tracking-bootstrap-audit/sampling.png": "00bfd80649a515f270e940cfef6c841bc02b7e8817f88b293383b713da15aa8a",
   "docs/research/2026-11-03-tracking-bootstrap-audit/source-manifest.json": "e7fa1e0f7026fb19cb708f5bd5c7fe9fbe213a412029b7a1aea798410c14c318",
   "docs/research/2026-11-03-tracking-bootstrap-audit/timing.png": "3ee19ea413f6691a48ea9be6798e2189b3cea690e61c417ee3664605cab5f9e6",
-  "docs/research/2026-11-03-tracking-bootstrap-audit/trace-metrics.json": "64b0ad1228c62f7cbec5f02e89f3fe98dafc5cb8e5106fba1b98bf1c29475d59"
+  "docs/research/2026-11-03-tracking-bootstrap-audit/trace-metrics.json": "64b0ad1228c62f7cbec5f02e89f3fe98dafc5cb8e5106fba1b98bf1c29475d59",
+  "docs/research/2026-11-03-tracking-bootstrap-audit/architecture-before-after.png": "a8605cb9adf12061822c03af97248039cb33fe7cf7f96fcecedabf078a4b46f4",
+  "runs/tracking-bootstrap-audit-2026-11-03/draw_architecture.py": "d9c17eb92ac6c002788d418f7b02b22ffcbc90bb148216e86bc45e925968b208"
 }

@@ -189,19 +189,62 @@ Evaluate a new **explicit experimental profile**, preserving v2 histories and it
 unmet 5 FPS/five-minute gate. Do not modify the current 0.6/1/10-second budgets
 in place or silently switch profiles when a run fails.
 
-```mermaid
-flowchart LR
-  P[Pin exact source] --> S[Original SAM preview]
-  S --> A[Operator approves exact candidate]
-  A --> I[Original Cutie seed on original anchor]
-  I --> G{Initial gap is inside an evaluated profile?}
-  G -->|Yes| N[Original Cutie on newest actual image]
-  G -->|No| F[Explicit cannot-start result / user may select again]
-  N --> Q{Output fresh and session valid?}
-  Q -->|Yes| L[Live: one in-flight call + one replaceable pending input]
-  Q -->|No| F
-  L --> E[Actual paired image and mask, age, skips, gaps]
-```
+### Before and after: viewable without Mermaid
+
+![Current and proposed tracking architecture; the proposal is not implemented](research/2026-11-03-tracking-bootstrap-audit/architecture-before-after.png)
+
+This is an authored explanatory diagram, not execution evidence. The PNG can be
+opened directly in an image viewer; no Mermaid renderer is required.
+
+| Responsibility | Current architecture | Proposed architecture |
+| --- | --- | --- |
+| Camera, manual control and Stop | Independent from model inference | Remain independent; a slow model cannot hold motion authority |
+| SAM and target approval | Original SAM on the pinned image; operator chooses the mask | Unchanged |
+| Cutie initialization | Original approved mask on the original image | Unchanged; never paste the old mask onto a new image |
+| Transition to current observations | Process retained history until the head is reached | Infer on the newest actual image if its gap is within a separately evaluated startup envelope |
+| Startup failure | Cannot catch up within 10 s → terminal failure | Unsupported initial gap or stale output → explicit cannot-start/failure; no automatic target replacement |
+| Live workload | Latest-only, but only after catching up | Latest-only after the evaluated direct handoff |
+| Presentation | Pair each mask with its actual processed source image | Unchanged; never imply a delayed mask belongs to the live camera image |
+
+The new path changes **input selection and startup lifecycle**, not the model
+architecture. It must be a separate explicit profile because its initial temporal
+assumptions differ from v2. A successful latest-only queue alone does not validate
+tracking quality or the full application.
+
+### Worked example: 0.44 seconds per model call
+
+**Illustrative timing only, not an additional measurement or promised latency.**
+Assume initialization finishes at t=1.90 s, source images are available at the
+shown selection times, each later model call takes exactly 0.44 s, and transport,
+image loading, persistence and display costs are omitted. The actual pipeline has
+those costs and irregular camera arrivals; its latency will differ.
+
+| Time | Proposed action | Correct displayed evidence |
+| --- | --- | --- |
+| 0.00 s | Pin image A; SAM/approval/seed work starts | A is the selection anchor, not a current tracking result |
+| 1.90 s | Seed initialization is complete; check the startup gap, then process the newest image B captured at 1.90 s | Do not display A's mask on B |
+| 1.90–2.34 s | Camera replaces the pending image while Cutie processes B | No FIFO of all intervening frames |
+| 2.34 s | Publish B's newly inferred mask; take newest image C captured at 2.34 s | B + B's mask, approximately 0.44 s old in this idealized example |
+| 2.78 s | Publish C's newly inferred mask; take the newest available image | C + C's mask, approximately 0.44 s old under the same assumptions |
+
+Intermediate unprocessed frames are discarded, so their processing time is not
+added to an ever-growing queue. In real operation, result age also includes source
+age at selection and all other pipeline stages. The raw camera can continue to
+update separately from the slower, explicitly timestamped tracking evidence.
+
+**Critical condition:** the initial 1.90 s gap in this example exceeds the current
+0.6 s contract. The example is feasible only if a new initial-gap profile is
+approved and validated; it is not permission to bypass the existing guard. The
+current design attempts intermediate propagation instead and can fail to catch up.
+The proposed design must fail explicitly if its validated envelope is unavailable.
+
+There is one pending frame at the model boundary, plus separately bounded upstream
+capture/writer resources. This is not a claim of one total buffered image across
+the entire system. Low delivered FPS, bounded latency and segmentation/identity
+quality remain separate measurements.
+
+### Proposed invariants
+
 
 1. Separate the initial anchor-to-live handoff envelope from steady-state sampling.
    Both need empirical validation; the new probe supports running that evaluation,
