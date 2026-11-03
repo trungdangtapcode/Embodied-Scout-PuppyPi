@@ -1,0 +1,22 @@
+{
+  "scope": "Model-versus-model agreement, not benchmark GT accuracy",
+  "source": "runs/interactive-tracking-research-2026-11-02/davis-evaluation/davis2017/metrics.py",
+  "checks": [
+    {
+      "index": 1,
+      "original_davis_db_eval_iou": 1.0
+    },
+    {
+      "index": 2,
+      "original_davis_db_eval_iou": 0.9984017496635262
+    },
+    {
+      "index": 5,
+      "original_davis_db_eval_iou": 0.9989072875514836
+    },
+    {
+      "index": 11,
+      "original_davis_db_eval_iou": 0.9945999833845642
+    }
+  ]
+}

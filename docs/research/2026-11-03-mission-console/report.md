@@ -6,6 +6,12 @@ The interface is functional. **Continuous tracking on the new Gazebo imagery
 still FAILS its freshness gate.** This is not completion of the entire proposal,
 physical acceptance or evidence of superiority over WonderPi.
 
+**Subsequent audit correction:** the 19 tracking outputs reported below include
+one initialization anchor and **18** subsequent images. The original wording
+“19 future-frame observations” overcounts future frames. Raw results are unchanged.
+See the [startup audit and proposed repair](../../35-tracking-bootstrap-audit-and-proposal.md)
+for the measured failure mechanism and a separate original-Cutie diagnostic.
+
 ## Actual interface
 
 These are Chromium screenshots of the real app receiving native Gazebo RGB.

@@ -1,0 +1,44 @@
+[
+  {
+    "name": "cutie",
+    "local_path": "runs/interactive-tracking-research-2026-11-02/cutie",
+    "origin": "https://github.com/hkchengrex/Cutie.git",
+    "revision": "ec5cdd4cf16f75c73ad785a2f96fb97dbad4125a",
+    "tracked_diff": "",
+    "files": {
+      "LICENSE": "8cffbcfb631bbe76caa147bc2515ea47c81042a5dedaeaadce6652bbbbaf7f71",
+      "README.md": "3755e83338cdbb292b8f251bcf304ad6f720165afdfe5dc097ec36f08f4be202",
+      "scripting_demo.py": "6a6d095fc537bb4d86155145080c4d816f40d82fc13cf561e3fd3a1e53fe39b4",
+      "cutie/inference/inference_core.py": "8df9f952195779447baad7087788b071ff48c1f65265c169f1affb9c1d11afdc",
+      "cutie/inference/data/burst_video_reader.py": "d37b92617920517b7104b6ed6e1f7d11daccdc20d821f4118c33c8fa891d0782",
+      "cutie/config/eval_config.yaml": "5fb2311d42ed7e0575e4313037abe7e92e8960d8a130511a4813c817aa370da3"
+    }
+  },
+  {
+    "name": "sam2",
+    "local_path": "runs/interactive-tracking-research-2026-11-02/sam2",
+    "origin": "https://github.com/facebookresearch/sam2.git",
+    "revision": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+    "tracked_diff": "",
+    "files": {
+      "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "sam2/sam2_image_predictor.py": "f13e5f9d94e5c8d9d2c3622dab20c8f334c089ef2ee5ea8e199da7d332b029ba",
+      "sam2/build_sam.py": "856d64d71e44407401297b551884fb4cd1aba8082de0ff5fc60fac3dd42f094d"
+    }
+  },
+  {
+    "name": "davis2017-evaluation",
+    "local_path": "runs/interactive-tracking-research-2026-11-02/davis-evaluation",
+    "license": "BSD-3-Clause",
+    "origin": "https://github.com/davisvideochallenge/davis2017-evaluation.git",
+    "revision": "ac7c43fca936f9722837b7fbd337d284ba37004b",
+    "tracked_diff": "",
+    "files": {
+      "LICENSE": "2d7b036336574a44060c3edbf9b24735ba8336fe30c129ebc25f979e9dcc1e7e",
+      "README.md": "e975e910e774653a36a4ff6fbc13494db25990b4de08138830c907fb21216cff",
+      "evaluation_method.py": "7a9ccafd8bb3b4e6ce8c532e6f87964adaf454ed09830bb5b4c1abf2690a99d1",
+      "davis2017/evaluation.py": "4757da54091a85c98d1b97c2f4f5d85405c6927bbed787d9ced846bc3f03fbc7",
+      "davis2017/metrics.py": "a71bfb6d2da563ebf50251bda9876cf0b4b6193842543b0a3a286190529e26be"
+    }
+  }
+]

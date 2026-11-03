@@ -1,0 +1,13 @@
+{
+  "runs/tracking-bootstrap-audit-2026-11-03/probe.py": "7b1b33a6dc651c736f49e6eabbc58232d9381228ee158f9dee3bf10a49e842f4",
+  "runs/tracking-bootstrap-audit-2026-11-03/analyze.py": "7f99d19aaf7cf5b37114c2334331a8870412a5bfb042708d059d8a85d54241f8",
+  "runs/tracking-bootstrap-audit-2026-11-03/check_metric.py": "12a887f6dbd9d4ea44012feddb614e2b1451126871eeb7a5da7d3fb1b988bc11",
+  "runs/tracking-bootstrap-audit-2026-11-03/materials/cutie-paper.txt": "123d34b74063f64a3a27ac2a31b4bbbb4dc6a3ee3e3e5506666089948ba5f8b6",
+  "docs/research/2026-11-03-tracking-bootstrap-audit/materials-manifest.json": "21715cce66e7250ff3a0cf0fb9485887149f2d2ccf75e7aa8bb7d5efa2be769a",
+  "docs/research/2026-11-03-tracking-bootstrap-audit/original-metric-check.json": "5e19fcb49cecf841452df841bf2c7a519767f1a8a6453be1d489f232016ec83b",
+  "docs/research/2026-11-03-tracking-bootstrap-audit/sampling-probe.json": "7ce5680be7285c0369c72e14862519390c6a5e45dd9ac4b5a4d967dd064ca817",
+  "docs/research/2026-11-03-tracking-bootstrap-audit/sampling.png": "00bfd80649a515f270e940cfef6c841bc02b7e8817f88b293383b713da15aa8a",
+  "docs/research/2026-11-03-tracking-bootstrap-audit/source-manifest.json": "e7fa1e0f7026fb19cb708f5bd5c7fe9fbe213a412029b7a1aea798410c14c318",
+  "docs/research/2026-11-03-tracking-bootstrap-audit/timing.png": "3ee19ea413f6691a48ea9be6798e2189b3cea690e61c417ee3664605cab5f9e6",
+  "docs/research/2026-11-03-tracking-bootstrap-audit/trace-metrics.json": "64b0ad1228c62f7cbec5f02e89f3fe98dafc5cb8e5106fba1b98bf1c29475d59"
+}
