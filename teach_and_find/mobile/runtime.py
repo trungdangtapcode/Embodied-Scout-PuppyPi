@@ -280,8 +280,11 @@ class OperatorRuntime:
 
     def drive(self, owner: str, payload: dict) -> None:
         with self.lock:
+            challenge_age = self.gate.challenge_age(payload["challenge"])
+            frame_age = None
             try:
-                self.frame(payload["frame_id"], require_fresh=True)
+                frame, _ = self.frame(payload["frame_id"], require_fresh=True)
+                frame_age = frame.age()
                 self.gate.drive(
                     owner,
                     payload["epoch"],
@@ -292,6 +295,10 @@ class OperatorRuntime:
                     ready=self._ready(),
                 )
             except AssistantError as error:
+                logging.getLogger(__name__).warning(
+                    "drive_rejected code=%s challenge_age_s=%s challenge_limit_s=%.3f frame_age_s=%s",
+                    error.code, challenge_age, self.settings.mobile.control_challenge_s, frame_age,
+                )
                 self.event("control_rejected", f"{error.code}: {error}")
                 if self.gate.owner == owner:
                     self.gate.stop("rejected_" + error.code.lower())

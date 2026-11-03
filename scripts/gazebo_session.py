@@ -56,7 +56,8 @@ def serve(profile, run, relay_port, app_port):
     cfg = replace(cfg, gazebo=gazebo_profile,
                   edge_relay=replace(cfg.edge_relay, host="127.0.0.1", port=relay_port),
                   assistant=replace(cfg.assistant, data_dir=str(run / "store")),
-                  mobile=replace(cfg.mobile, port=app_port, jpeg_quality=gazebo_profile.stream_jpeg_quality, manual_speed_cm_s=profile["manual_speed_cm_s"],
+                  mobile=replace(cfg.mobile, port=app_port, jpeg_quality=gazebo_profile.stream_jpeg_quality,
+                                 frame_poll_s=1.0 / gazebo_profile.camera_hz, manual_speed_cm_s=profile["manual_speed_cm_s"],
                                  manual_yaw_rate_rad_s=profile["manual_yaw_rad_s"]))
     app = create_app(cfg, runtime=GazeboRuntime(cfg))
     (run / "pairing-code.txt").write_text(app.state.sessions.token)

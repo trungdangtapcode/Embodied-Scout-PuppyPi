@@ -6,9 +6,10 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
-    "test": "playwright test",
+    "test": "npm run test:scheduler && playwright test",
     "format": "prettier --write src tests *.ts *.json",
-    "format:check": "prettier --check src tests *.ts *.json"
+    "format:check": "prettier --check src tests *.ts *.json",
+    "test:scheduler": "node --experimental-strip-types --test scripts/latest-frame.test.mjs"
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "5.3.0",

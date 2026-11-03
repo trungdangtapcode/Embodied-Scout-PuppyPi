@@ -32,20 +32,20 @@ class ControlGate:
         self.challenges: deque[tuple[str, float]] = deque(maxlen=32)
 
     def challenge(self) -> str:
-        now = self.clock()
-        if (
-            not self.challenges
-            or now - self.challenges[-1][1] >= self.settings.mobile.control_tick_s
-        ):
-            self.challenges.append((secrets.token_urlsafe(12), now))
-        return self.challenges[-1][0]
+        # A status must carry a challenge issued for this snapshot. Reusing a
+        # token from an earlier tick spends part of the network budget before
+        # the new status even leaves the host. The ledger remains bounded.
+        token = secrets.token_urlsafe(12)
+        self.challenges.append((token, self.clock()))
+        return token
+
+    def challenge_age(self, challenge: str) -> float | None:
+        return next((self.clock() - issued for token, issued in self.challenges
+                     if token == challenge), None)
 
     def _fresh(self, challenge: str) -> bool:
-        return any(
-            token == challenge
-            and self.clock() - issued <= self.settings.mobile.control_challenge_s
-            for token, issued in self.challenges
-        )
+        age = self.challenge_age(challenge)
+        return age is not None and 0 <= age <= self.settings.mobile.control_challenge_s
 
     def arm(self, owner: str, challenge: str, *, ready: bool) -> str:
         self.tick(ready=ready)

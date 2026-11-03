@@ -363,9 +363,6 @@
   }
 }
 @media (orientation: landscape) and (max-height: 400px) {
-  .drive-authority {
-    display: none;
-  }
   .mission-shell .control-panel .command-readout {
     padding-top: 2px;
     min-height: 24px;
@@ -492,4 +489,34 @@
   .mission-shell .topbar-actions {
     gap: 2px;
   }
+}
+
+/* Authority and held input remain visible on short landscape phones. */
+.mission-shell .drive-authority {
+  display: block;
+  min-height: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.mission-shell .is-armed .drive-authority {
+  color: var(--instrument-amber);
+}
+.mission-shell .direction[aria-pressed="true"] {
+  background: var(--instrument-amber);
+  color: #191c1e;
+  border-color: var(--instrument-amber);
+}
+.drive-failure {
+  margin: 4px 0 0;
+  color: #f2b6af;
+  font-size: 11px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.mission-shell .dpad-center .drive-authority {
+  max-width: 44px;
+  font-size: 9px;
+  line-height: 1.15;
+  text-align: center;
 }

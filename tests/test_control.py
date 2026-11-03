@@ -64,3 +64,17 @@ def test_camera_loss_and_expired_challenge_stop_even_with_recent_lease():
     gate.drive("alice", epoch, 0, gate.challenge(), 1, 0, ready=True)
     assert gate.tick(ready=False).vx_cm_s == 0
     assert gate.owner is None
+
+
+def test_each_status_challenge_has_its_own_unchanged_network_budget():
+    now = [0.0]
+    gate = ControlGate(Settings(), lambda: now[0])
+    old = gate.challenge()
+    now[0] = 0.07
+    fresh = gate.challenge()
+    assert fresh != old
+    now[0] = 0.50
+    assert not gate._fresh(old)
+    assert gate._fresh(fresh)
+    now[0] = 0.53
+    assert not gate._fresh(fresh)

@@ -20,6 +20,18 @@ Its smaller payload did not solve the failure: actual phone drive ages still
 exceeded 1 second. The [next camera-transport revision](38-camera-stream-revision-proposal.md)
 is proposed, not implemented or approved.
 
+A [subsequent HTTP/control repair](research/2026-11-03-http-control-repair/report.md)
+adds bounded parallel image reads and fresh-snapshot control admission. The user
+still failed the first image-only repair; an intervening mixed-client/agent run
+also FAILS and is preserved. A deterministic 400 ms RTT test exposed old nonce
+reuse; new nonce issuance and fresh-status replies fix that test while 600 ms
+remains explicitly rejected. Final-source Chromium touch moved real Gazebo
+6.96 cm, Stop/Capture passed, and 189 Python / 24 browser / 4 scheduler tests pass.
+The new host is deployed for a user-phone trial; **actual phone acceptance is
+pending, not fixed by declaration**. [UI/UX issue #1](https://github.com/trungdangtapcode/Embodied-Scout-PuppyPi/issues/1)
+tracks unclear state/feedback and native evaluation. No WebRTC/TURN/AI or APK
+replacement is required by this repair.
+
 The user then requested [WebRTC research before choosing a transport](39-webrtc-research-and-decision.md).
 Pinned original aiortc CPU examples/codecs and recorded Gazebo replay run in
 same-host Chromium. STUN gathering succeeds. Actual Android 12 / WebView 156 exposes both APIs,

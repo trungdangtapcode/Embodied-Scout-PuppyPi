@@ -1,0 +1,32 @@
+{
+  "scope": "Final same-host Chromium CDP touch through public HTTPS; actual Gazebo, not a physical phone",
+  "failure": null,
+  "websocket_errors": [],
+  "cycles": 1,
+  "nonzero_command_statuses": 61,
+  "capture_http_statuses": [
+    201
+  ],
+  "displacement_m": 0.06963541120106172,
+  "pose_before": {
+    "xyz": [
+      -0.10099029518090959,
+      0.01065157575673368,
+      -0.009049407166144496
+    ],
+    "success": true
+  },
+  "pose_after": {
+    "xyz": [
+      -0.05802993599730037,
+      0.06545483942943285,
+      -0.008732669456289477
+    ],
+    "success": true
+  },
+  "capture_to_paint_proxy_ms": {
+    "p50": 364.572021484375,
+    "p95": 460.397265625,
+    "max": 503.02001953125
+  }
+}

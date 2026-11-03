@@ -32,6 +32,24 @@ export function DrivePad({ robot }: { robot: Robot }) {
     setOffset([x, y]);
     robot.hold(-y * cap, -x * cap, immediate);
   };
+  const acceptedMotion = !!(
+    robot.state?.control.command.vx_cm_s || robot.state?.control.command.yaw_rate_rad_s
+  );
+  const inputLabel =
+    robot.heldInput[0] > 0
+      ? "Forward held"
+      : robot.heldInput[0] < 0
+        ? "Reverse held"
+        : robot.heldInput[1] > 0
+          ? "Turn left held"
+          : robot.heldInput[1] < 0
+            ? "Turn right held"
+            : "Control armed";
+  const feedback = (
+    <span class="drive-authority" role="status" aria-label={t("Control feedback")}>
+      {t(robot.arming ? "Arming…" : robot.armed ? inputLabel : "Controls locked")}
+    </span>
+  );
   const directions = [
     { key: "up", f: 1, turn: 0, icon: ArrowUp, title: "Forward" },
     { key: "left", f: 0, turn: 1, icon: ArrowLeft, title: "Turn left" },
@@ -53,7 +71,6 @@ export function DrivePad({ robot }: { robot: Robot }) {
           </button>
         ))}
       </div>
-      <span class="drive-authority">{t(robot.armed ? "Control armed" : "Controls locked")}</span>
       {mode === "stick" ? (
         <div
           class="drive-stick"
@@ -84,17 +101,24 @@ export function DrivePad({ robot }: { robot: Robot }) {
             class="stick-knob"
             style={{ transform: `translate(${offset[0] * 48}px,${offset[1] * 48}px)` }}
           />
-          <span class="stick-label">{t("Release to stop")}</span>
+          <span class="stick-label">
+            {feedback}
+            {t("Release to stop")}
+          </span>
         </div>
       ) : (
         <div class={`dpad ${robot.moving ? "moving" : ""}`}>
-          <div class="dpad-center">
-            <span class="dot" />
-          </div>
+          <div class="dpad-center">{feedback}</div>
           {directions.map((d) => (
             <button
               class={`direction ${d.key}`}
               aria-label={t(d.title)}
+              aria-pressed={
+                robot.armed &&
+                (d.f !== 0
+                  ? Math.sign(robot.heldInput[0]) === d.f
+                  : Math.sign(robot.heldInput[1]) === d.turn)
+              }
               disabled={!robot.armed || !robot.online}
               onPointerDown={(e) => {
                 if (pointer.current !== null) return;
@@ -138,8 +162,8 @@ export function DrivePad({ robot }: { robot: Robot }) {
           }}
         />
       </label>
-      <div class="command-readout" aria-label={t("Requested command, not measured speed")}>
-        <span>{t("COMMAND")}</span>
+      <div class="command-readout" aria-label={t("Host command, not measured speed")}>
+        <span>{t(acceptedMotion ? "HOST ACCEPTED" : "HOST COMMAND")}</span>
         <strong>
           {robot.state?.control.command.vx_cm_s.toFixed(1) ?? "—"} <small>cm/s</small>
         </strong>
@@ -150,13 +174,19 @@ export function DrivePad({ robot }: { robot: Robot }) {
       <button
         class="button primary wide"
         disabled={
-          !robot.armed && (!robot.online || !robot.state?.control.ready || !robot.displayedFresh)
+          !robot.armed &&
+          (robot.arming || !robot.online || !robot.state?.control.ready || !robot.displayedFresh)
         }
         onClick={() => (robot.armed ? robot.stop() : robot.arm())}
       >
         {robot.armed ? <Square size={16} /> : <LockKeyhole size={16} />}{" "}
-        {t(robot.armed ? "Disarm and stop" : "Arm controls")}
+        {t(robot.arming ? "Arming…" : robot.armed ? "Disarm and stop" : "Arm controls")}
       </button>
+      {robot.controlFailure && (
+        <p class="drive-failure" role="alert">
+          {robot.controlFailure}
+        </p>
+      )}
       {robot.online && robot.imageReady && !robot.displayedFresh && (
         <p role="status" class="hint">
           {t("Displayed image is too old. Waiting for a fresh frame.")}

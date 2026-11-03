@@ -235,10 +235,15 @@ test("phone layout, camera, inspector and static-only offline cache", async ({ p
   });
   // Actual synthetic-server JPEGs, delayed beyond its capture period. A new
   // status must not abort every image or revoke the URL still on screen.
+  let delayedReads = 0;
+  let completedDelayedReads = 0;
   await page.route("**/api/frame.jpg?*", async (route) => {
+    // Bound this fault injection and drain it before removing the route.
+    if (++delayedReads > 4) return route.continue();
     const response = await route.fetch();
     await new Promise((resolve) => setTimeout(resolve, 350));
     await route.fulfill({ response });
+    completedDelayedReads++;
   });
   await enter(page);
   await expect
@@ -255,6 +260,7 @@ test("phone layout, camera, inspector and static-only offline cache", async ({ p
   await page.getByRole("button", { name: "Arm controls", exact: true }).click();
   await expect(page.getByRole("button", { name: "Forward", exact: true })).toBeEnabled();
   await page.getByRole("button", { name: "STOP", exact: true }).click();
+  await expect.poll(() => completedDelayedReads).toBe(4);
   await page.unrouteAll({ behavior: "wait" });
   await page.getByRole("button", { name: "Observe", exact: true }).click();
   await page.evaluate(() => window.scrollTo(0, 0));
@@ -773,4 +779,85 @@ test("fresh host camera cannot enable controls for a stale displayed image", asy
   await expect(
     page.getByText("Displayed image is too old. Waiting for a fresh frame."),
   ).toBeVisible();
+});
+
+test("control replies use fresh status under 400 ms control round trips", async ({ page }) => {
+  test.setTimeout(45000);
+  const timers = new Set<ReturnType<typeof setTimeout>>();
+  const defer = (work: () => void) => {
+    const timer = setTimeout(() => {
+      timers.delete(timer);
+      work();
+    }, 200);
+    timers.add(timer);
+  };
+  await page.routeWebSocket("**/api/live", (socket) => {
+    const server = socket.connectToServer();
+    socket.onMessage((message) => defer(() => server.send(message)));
+    server.onMessage((message) => defer(() => socket.send(message)));
+  });
+  try {
+    await enter(page);
+    await page.getByRole("button", { name: "Drive", exact: true }).click();
+    await page.getByRole("button", { name: "Arm controls", exact: true }).click();
+    const forward = page.getByRole("button", { name: "Forward", exact: true });
+    await expect(forward).toBeEnabled();
+    await forward.hover();
+    await page.mouse.down();
+    await expect
+      .poll(
+        async () => (await (await page.request.get("/api/state")).json()).control.command.vx_cm_s,
+      )
+      .toBeGreaterThan(0);
+    await page.waitForTimeout(2200);
+    const held = await (await page.request.get("/api/state")).json();
+    expect(held.control.armed).toBe(true);
+    expect(held.control.command.vx_cm_s).toBeGreaterThan(0);
+    await page.mouse.up();
+    await expect
+      .poll(
+        async () => (await (await page.request.get("/api/state")).json()).control.command.vx_cm_s,
+      )
+      .toBe(0);
+    await page.getByRole("button", { name: "STOP", exact: true }).click();
+    await expect
+      .poll(async () => (await (await page.request.get("/api/state")).json()).control.armed)
+      .toBe(false);
+  } finally {
+    for (const timer of timers) clearTimeout(timer);
+  }
+});
+
+test("excessive control RTT remains rejected with a persistent actionable error", async ({
+  page,
+}) => {
+  const timers = new Set<ReturnType<typeof setTimeout>>();
+  const defer = (work: () => void) => {
+    const timer = setTimeout(() => {
+      timers.delete(timer);
+      work();
+    }, 300);
+    timers.add(timer);
+  };
+  await page.routeWebSocket("**/api/live", (socket) => {
+    const server = socket.connectToServer();
+    socket.onMessage((message) => defer(() => server.send(message)));
+    server.onMessage((message) => defer(() => socket.send(message)));
+  });
+  try {
+    await enter(page);
+    await page.getByRole("button", { name: "Drive", exact: true }).click();
+    await page.getByRole("button", { name: "Arm controls", exact: true }).click();
+    await expect(page.locator(".drive-failure")).toContainText(/expired|timed out/i);
+    await expect(page.getByRole("button", { name: "Forward", exact: true })).toBeDisabled();
+    await expect
+      .poll(async () => (await (await page.request.get("/api/state")).json()).control.armed)
+      .toBe(false);
+    await page.screenshot({
+      path: "../runs/control-repair-2026-11-03/slow-control-error.png",
+      fullPage: true,
+    });
+  } finally {
+    for (const timer of timers) clearTimeout(timer);
+  }
 });

@@ -6,6 +6,14 @@ import { latestFrameReader } from "./latestFrame";
 
 // Preserve the existing one-second browser liveness contract for image transfer.
 const LIVE_TIMEOUT_MS = 1000;
+const STOP_REASONS: Record<string, string> = {
+  command_expired: "Control lease expired. Release the input and arm again.",
+  stale_command: "Control update expired in transit. Release the input and arm again.",
+  command_connection_lost: "Robot connection lost. Controls locked; reconnect before arming.",
+  camera_or_connection_lost: "Camera or connection unavailable. Controls locked.",
+  operator_stop: "Stopped by operator. Arm again to control.",
+  operator_disconnected: "Control connection closed. Arm again to control.",
+};
 type CameraImage = { url: string; id: string; capturedAt: string | null };
 
 export function useRobot(
@@ -16,6 +24,9 @@ export function useRobot(
   const [state, setState] = useState<State | null>(null);
   const [online, setOnline] = useState(false);
   const [armed, setArmed] = useState(false);
+  const [arming, setArming] = useState(false);
+  const [heldInput, setHeldInput] = useState([0, 0]);
+  const [controlFailure, setControlFailure] = useState("");
   const [image, setImage] = useState<CameraImage | null>(null);
   const [paintedImage, setPaintedImage] = useState<CameraImage | null>(null);
   const images = useRef(new Map<string, CameraImage>());
@@ -27,6 +38,9 @@ export function useRobot(
   const displayed = useRef("");
   const epoch = useRef("");
   const pendingArm = useRef(false);
+  const armSent = useRef(false);
+  const armRequestedAt = useRef(0);
+  const lastDriveAt = useRef(-Infinity);
   const sequence = useRef(0);
   const direction = useRef([0, 0]);
   const readyImage = useRef(false);
@@ -36,8 +50,11 @@ export function useRobot(
   const clear = () => {
     epoch.current = "";
     pendingArm.current = false;
+    armSent.current = false;
     direction.current = [0, 0];
     setArmed(false);
+    setArming(false);
+    setHeldInput([0, 0]);
     setMoving(false);
   };
   const stop = () => {
@@ -65,11 +82,15 @@ export function useRobot(
   const displayedFresh = () =>
     !!latest.current?.camera.fresh && displayedAge() < (latest.current?.camera.max_age_s ?? 0);
   const drive = () => {
-    if (!epoch.current || !latest.current) return;
+    if (!epoch.current || !latest.current?.control.owned) return;
+    // Fresh status is the admission clock. Never buffer a replay of old intent.
+    if (performance.now() - lastDriveAt.current < 120 || socket.current?.bufferedAmount) return;
     if (!displayed.current || !readyImage.current || !displayedFresh()) {
+      setControlFailure(t("Displayed image expired. Controls locked; wait for a fresh image."));
       stop();
       return;
     }
+    lastDriveAt.current = performance.now();
     send({
       type: "drive",
       epoch: epoch.current,
@@ -80,14 +101,18 @@ export function useRobot(
       turn: direction.current[1],
     });
   };
-  const hold = (forward: number, turn: number, immediate = true) => {
+  const hold = (forward: number, turn: number, _immediate = true) => {
     if (!epoch.current) return;
     direction.current = [forward, turn];
     setMoving(!!(forward || turn));
-    if (immediate) drive();
+    setHeldInput([forward, turn]);
+    // Coalesce input until the next fresh status, including neutral release.
+    // Explicit Stop remains immediate on its independent ordered message.
   };
   const arm = () => {
     if (
+      epoch.current ||
+      pendingArm.current ||
       !latest.current?.control.ready ||
       !displayed.current ||
       !readyImage.current ||
@@ -95,7 +120,10 @@ export function useRobot(
     )
       return;
     pendingArm.current = true;
-    send({ type: "arm", challenge: latest.current.control.challenge, frame_id: displayed.current });
+    armSent.current = false;
+    armRequestedAt.current = performance.now();
+    setControlFailure("");
+    setArming(true);
   };
 
   useEffect(() => {
@@ -117,7 +145,32 @@ export function useRobot(
           latest.current = message;
           setState(message);
           setOnline(true);
-          if (!message.control.owned && epoch.current) clear();
+          if (
+            pendingArm.current &&
+            !armSent.current &&
+            message.control.ready &&
+            readyImage.current &&
+            displayedFresh()
+          ) {
+            armSent.current = true;
+            send({
+              type: "arm",
+              challenge: message.control.challenge,
+              frame_id: displayed.current,
+            });
+          }
+          if (!message.control.owned && epoch.current) {
+            setControlFailure(
+              STOP_REASONS[message.control.reason]
+                ? t(STOP_REASONS[message.control.reason])
+                : t("Controls stopped: {reason}", { reason: message.control.reason }),
+            );
+            clear();
+          } else if (epoch.current && message.control.owned) {
+            setArming(false);
+            setArmed(true);
+            drive();
+          }
         } else if (message.type === "armed") {
           if (!pendingArm.current || document.hidden) {
             send({ type: "stop" });
@@ -126,13 +179,22 @@ export function useRobot(
           epoch.current = message.epoch;
           sequence.current = 0;
           pendingArm.current = false;
-          setArmed(true);
+          lastDriveAt.current = -Infinity;
+          // Ownership status following this ACK authorizes the first drive.
+          // A pre-Arm challenge may already have spent two network round trips.
         } else if (message.type === "error") {
+          setControlFailure((previous) =>
+            message.code === "NOT_CONTROLLER" && previous ? previous : message.message,
+          );
           clear();
           onError(message.message);
         }
       };
       ws.onclose = (event) => {
+        if (epoch.current || pendingArm.current)
+          setControlFailure(
+            t("Control connection lost. Controls locked; reconnect and arm again."),
+          );
         clear();
         setOnline(false);
         displayed.current = "";
@@ -153,7 +215,11 @@ export function useRobot(
         clear();
         setOnline(false);
         socket.current.close();
-      } else drive();
+      }
+      if (pendingArm.current && performance.now() - armRequestedAt.current > LIVE_TIMEOUT_MS) {
+        setControlFailure(t("Arm acknowledgement timed out. Controls remain locked."));
+        stop();
+      }
     }, 120);
     const blur = () => {
       if (epoch.current || pendingArm.current) stop();
@@ -188,7 +254,19 @@ export function useRobot(
         const capturedAt = response.headers.get("X-Captured-At");
         if (!response.ok || !frameId || !capturedAt)
           throw new Error("Camera frame unavailable or missing source identity/timestamp");
-        return { blob: await response.blob(), capturedAt, frameId };
+        // MockRobot and RemotePuppyPiClient both construct this project-owned
+        // identity as source-session:source-sequence, independent of HTTP order.
+        const split = frameId.lastIndexOf(":");
+        const session = frameId.slice(0, split);
+        const sequenceText = frameId.slice(split + 1);
+        if (split < 1 || !/^\d+$/.test(sequenceText) || !Number.isSafeInteger(Number(sequenceText)))
+          throw new Error("Camera source identity is invalid");
+        return {
+          blob: await response.blob(),
+          capturedAt,
+          frameId,
+          order: { session, sequence: Number(sequenceText) },
+        };
       },
       (frame) => {
         // Keep the painted URL alive until its replacement actually decodes.
@@ -210,9 +288,13 @@ export function useRobot(
         displayed.current = "";
         readyImage.current = false;
         setPaintedImage(null);
-        if (epoch.current || pendingArm.current) stop();
+        if (epoch.current || pendingArm.current) {
+          setControlFailure(t("Camera transfer failed. Controls locked; wait for a fresh image."));
+          stop();
+        }
       },
       LIVE_TIMEOUT_MS,
+      2,
     );
     reader.current = stream;
     return () => {
@@ -234,11 +316,15 @@ export function useRobot(
     state,
     online,
     armed,
+    arming,
+    heldInput,
+    controlFailure,
     moving,
     image,
     paintedImage,
     imageReady: paintedImage !== null && readyImage.current,
     displayedFresh: paintedImage !== null && readyImage.current && displayedFresh(),
+    cameraTransfer: reader.current?.metrics() ?? null,
     displayed,
     arm,
     stop,

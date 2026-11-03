@@ -556,6 +556,30 @@ guess source identities from PTS. RTP codecs change decoded pixels, so changing
 exact-display JPEG Capture to source-linked evidence requires explicit agreement.
 Physical WebView metadata/ICE and TURN remain unqualified. Preserve the phone FAIL.
 
+The [subsequent HTTP control repair](docs/research/2026-11-03-http-control-repair/report.md)
+retains actual HTTP JPEG/control paths: two bounded operator-camera reads, one
+replaceable pending trigger, source-ordered response delivery and 10 Hz host
+polling for the native 10 Hz Gazebo camera. Phone Observer stays at one read.
+Exact JPEG IDs/Capture and age/lease gates remain intact. Touch-driven Chromium
+through a public tunnel moved the real simulated body 6.9 cm and captured; the
+actual-phone gate is still pending. Do not claim emulator touch is physical touch,
+relax limits, repaint older source responses or transfer AI qualifications.
+
+- Never overlap an autonomous motion probe with a user-phone control trial on
+  the same backend/simulator. A free lease at the instant a probe starts does not
+  establish isolation: the phone may arm later, and Stop is global. Once the user
+  is asked to test, observe only until their result or explicit suspension. Keep
+  multi-client/contaminated runs out of single-phone acceptance claims.
+- A driver ending with `failure: null` is not a pass if mandatory arrays/statuses
+  show errors or no accepted commands. Assert the actual action, command, stop,
+  capture and measured-result gates and preserve incomplete/failed phases.
+- Control snapshots must not reuse an older nonce while implying a new network
+  budget. The current repair mints a new nonce per status, preserving the bounded
+  ledger and 0.45-second expiry; never refresh the timestamp of an old token.
+  Arm/drive admission follows fresh status and actual owned acknowledgement.
+  The 400 ms synthetic RTT case passes; 600 ms remains rejected. These are not
+  physical-phone latency measurements. UI issue #1 stays open until device gates.
+
 ## Android packaging boundary
 
 - The implemented APK profile uses Capacitor 8.6.0 for a packaged Connection

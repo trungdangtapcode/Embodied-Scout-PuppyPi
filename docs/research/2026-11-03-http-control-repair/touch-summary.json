@@ -1,0 +1,35 @@
+{
+  "scope": "Same-host Chromium, actual CDP touch input through public HTTPS, original real Gazebo RGB/native dynamics, no AI; physical-phone verification pending",
+  "input_hold_ms": 4000,
+  "touch_scope": "Chromium touch events; not hardware phone touch",
+  "cycles": 1,
+  "capture_http_statuses": [
+    201
+  ],
+  "nonzero_command_statuses": 68,
+  "websocket_errors": [],
+  "failure": null,
+  "pose_before": {
+    "xyz": [
+      -0.14162080007338249,
+      -0.03851638650469831,
+      -0.009062203594172216
+    ],
+    "success": true
+  },
+  "pose_after": {
+    "xyz": [
+      -0.0959247641119005,
+      0.013785935055016007,
+      -0.008698919907496716
+    ],
+    "success": true
+  },
+  "displacement_m": 0.06945352775896856,
+  "paint_samples": 114,
+  "capture_to_paint_proxy_ms": {
+    "p50": 346.1319580078125,
+    "p95": 420.9793579101562,
+    "max": 487.966064453125
+  }
+}
