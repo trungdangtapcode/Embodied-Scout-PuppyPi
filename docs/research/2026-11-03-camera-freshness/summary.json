@@ -1,0 +1,100 @@
+{
+  "before_local": {
+    "n": 75,
+    "capture_to_paint_proxy_ms": {
+      "p50": 175.465,
+      "p95": 283.451,
+      "max": 314.026
+    }
+  },
+  "before_public": {
+    "n": 53,
+    "capture_to_paint_proxy_ms": {
+      "p50": 591.313,
+      "p95": 754.176,
+      "max": 897.61
+    }
+  },
+  "after_public": {
+    "n": 88,
+    "capture_to_paint_proxy_ms": {
+      "p50": 457.568,
+      "p95": 553.794,
+      "max": 810.759
+    },
+    "cycles": 5,
+    "capture_http_statuses": [
+      201,
+      201,
+      201,
+      201,
+      201
+    ],
+    "nonzero_command_statuses": 34,
+    "ws_errors": [],
+    "failure": null,
+    "pose_before": null,
+    "pose_after": null
+  },
+  "repeat_public": {
+    "n": 83,
+    "capture_to_paint_proxy_ms": {
+      "p50": 462.005,
+      "p95": 614.483,
+      "max": 637.425
+    },
+    "cycles": 5,
+    "capture_http_statuses": [
+      201,
+      201,
+      201,
+      201,
+      201
+    ],
+    "nonzero_command_statuses": 35,
+    "ws_errors": [],
+    "failure": null,
+    "pose_before": {
+      "xyz": [
+        -0.030627501679973683,
+        -0.000731079108266636,
+        -0.009203907869330924
+      ],
+      "success": true
+    },
+    "pose_after": {
+      "xyz": [
+        -0.03828633944904337,
+        -0.0007367154715346646,
+        -0.00913582130732514
+      ],
+      "success": true
+    }
+  },
+  "held_public": {
+    "cycles": 1,
+    "capture_http_statuses": [
+      201
+    ],
+    "nonzero_command_statuses": 67,
+    "errors": [],
+    "failure": null,
+    "pose_before": {
+      "xyz": [
+        -0.03758744688324979,
+        -0.0006512314349961484,
+        -0.008987693035979016
+      ],
+      "success": true
+    },
+    "pose_after": {
+      "xyz": [
+        0.02845000553655675,
+        0.006400257019338446,
+        -0.009206829563794705
+      ],
+      "success": true
+    },
+    "scope": "Native Gazebo GetModelState used exclusively for evaluation"
+  }
+}

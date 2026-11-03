@@ -399,5 +399,6 @@
   "Stop sharing": "Dừng chia sẻ",
   "Add saved capture to episode": "Thêm ảnh đã lưu vào đợt quan sát",
   "Recorded capture selected": "Đã chọn ảnh lưu",
-  "Use live camera instead": "Chuyển sang camera trực tiếp"
+  "Use live camera instead": "Chuyển sang camera trực tiếp",
+  "Displayed image is too old. Waiting for a fresh frame.": "Ảnh hiển thị đã quá cũ. Đang chờ khung hình mới."
 }

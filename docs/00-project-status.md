@@ -12,6 +12,12 @@ installation, native file dialogs, real-phone behavior and latency remain
 unverified. See the [actual build record](research/2026-11-03-android-apk/report.md).
 No AI, simulation or physical-robot gate changes.
 
+The [camera freshness follow-up](research/2026-11-03-camera-freshness/report.md)
+repairs live selection at HTTP arrival and displayed-frame UI readiness. Short
+actual Gazebo/public-tunnel Chromium checks pass 11 captures and a 4-second
+movement with 6.6 cm measured simulator displacement. Physical-phone and sustained
+Internet control remain unqualified; the earlier public failure is preserved.
+
 **Simulation: local directional subset PASS; public-tunnel acceptance FAIL.**
 The new [Gazebo profile](34-hiwonder-simulation-integration.md) executes actual
 Hiwonder VM model/controllers, ROS Noetic/Gazebo dynamics/RGB, original KDL IK and

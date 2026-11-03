@@ -7,6 +7,7 @@ from contextlib import asynccontextmanager, contextmanager
 import hmac
 import io
 import json
+import logging
 from pathlib import Path
 import secrets
 import sqlite3
@@ -954,6 +955,11 @@ def create_app(
                             "INVALID_MESSAGE", "Unsupported operator action."
                         )
                 except (AssistantError, ValidationError) as error:
+                    logging.getLogger(__name__).warning(
+                        "control_rejected action=%s code=%s",
+                        message.get("type") if isinstance(message, dict) else "invalid",
+                        getattr(error, "code", "INVALID_MESSAGE"),
+                    )
                     robot.disconnect(owner)
                     await socket.send_json(
                         {

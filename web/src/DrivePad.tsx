@@ -150,13 +150,18 @@ export function DrivePad({ robot }: { robot: Robot }) {
       <button
         class="button primary wide"
         disabled={
-          !robot.armed && (!robot.online || !robot.state?.control.ready || !robot.imageReady)
+          !robot.armed && (!robot.online || !robot.state?.control.ready || !robot.displayedFresh)
         }
         onClick={() => (robot.armed ? robot.stop() : robot.arm())}
       >
         {robot.armed ? <Square size={16} /> : <LockKeyhole size={16} />}{" "}
         {t(robot.armed ? "Disarm and stop" : "Arm controls")}
       </button>
+      {robot.online && robot.imageReady && !robot.displayedFresh && (
+        <p role="status" class="hint">
+          {t("Displayed image is too old. Waiting for a fresh frame.")}
+        </p>
+      )}
       <small class="drive-limit">{t("Neutral posture · forward / turn only")}</small>
     </div>
   );

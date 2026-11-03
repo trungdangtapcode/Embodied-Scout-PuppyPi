@@ -729,3 +729,48 @@ test("native export sends actual ZIP bytes and reports native failure without br
   expect(Buffer.from(payload.data, "base64").subarray(0, 4)).toEqual(Buffer.from([80, 75, 3, 4]));
   expect(browserDownloads).toBe(0);
 });
+
+test("stale metadata cannot force selection of a stale camera image", async ({ page }) => {
+  const selected: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().includes("/api/frame.jpg")) selected.push(request.url());
+  });
+  // A delayed WS announcement still triggers a GET of the latest host frame.
+  await page.routeWebSocket("**/api/live", (ws) => {
+    const server = ws.connectToServer();
+    server.onMessage((message) => {
+      const value = JSON.parse(String(message));
+      if (value.type === "status") value.camera.frame_id = "expired-" + value.camera.frame_id;
+      ws.send(JSON.stringify(value));
+    });
+  });
+  await enter(page);
+  await expect.poll(() => selected.length).toBeGreaterThan(0);
+  expect(selected.every((url) => !new URL(url).searchParams.has("id"))).toBe(true);
+  await page.getByRole("button", { name: "Drive", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Arm controls", exact: true })).toBeEnabled();
+  await page.getByRole("button", { name: "Capture", exact: true }).click();
+  await expect(page.locator(".capture-saved")).toBeVisible();
+});
+
+test("fresh host camera cannot enable controls for a stale displayed image", async ({ page }) => {
+  await page.route("**/api/frame.jpg?*", async (route) => {
+    const response = await route.fetch();
+    const headers = response.headers();
+    // Explicit transport fixture: preserve bytes but report an old capture time.
+    await route.fulfill({
+      response,
+      headers: { ...headers, "x-captured-at": new Date(Date.now() - 10000).toISOString() },
+    });
+  });
+  await page.goto("/");
+  await page.getByLabel("Pairing code").fill("synthetic-browser-test");
+  await page.getByRole("button", { name: "Open Field Console" }).click();
+  await page.getByAltText("Robot camera view").waitFor();
+  await page.getByRole("button", { name: "Drive", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Arm controls", exact: true })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Capture", exact: true })).toBeDisabled();
+  await expect(
+    page.getByText("Displayed image is too old. Waiting for a fresh frame."),
+  ).toBeVisible();
+});

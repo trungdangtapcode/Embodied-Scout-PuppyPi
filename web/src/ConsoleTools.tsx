@@ -78,7 +78,7 @@ export function CameraTools({
   return (
     <div class="camera-tools" aria-label={t("Camera tools")}>
       <button
-        disabled={busy || !robot.imageReady || !robot.state?.camera.fresh}
+        disabled={busy || !robot.displayedFresh}
         onClick={() =>
           void act(async () => {
             robot.stop();

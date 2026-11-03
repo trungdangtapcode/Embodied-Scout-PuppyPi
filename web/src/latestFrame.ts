@@ -1,6 +1,9 @@
 /** One HTTP image in flight and one replaceable latest request, never a frame queue. */
 export function latestFrameReader(
-  read: (id: string, signal: AbortSignal) => Promise<{ blob: Blob; capturedAt: string | null }>,
+  read: (
+    id: string,
+    signal: AbortSignal,
+  ) => Promise<{ blob: Blob; capturedAt: string | null; frameId: string }>,
   received: (frame: { id: string; blob: Blob; capturedAt: string | null }) => void,
   failed: (error: unknown) => void,
   timeoutMs: number,
@@ -21,8 +24,8 @@ export function latestFrameReader(
     try {
       const frame = await read(id, controller.signal);
       if (!closed && !controller.signal.aborted) {
-        delivered = id;
-        received({ id, ...frame });
+        delivered = frame.frameId;
+        received({ ...frame, id: frame.frameId });
       }
     } catch (error) {
       if (!closed) failed(error);

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections import OrderedDict, deque
 from dataclasses import asdict
+import logging
 import threading
 import time
 from uuid import uuid4
@@ -121,6 +122,11 @@ class OperatorRuntime:
                 )
             result = self.frames[frame_id]
             if require_fresh and not self._fresh(result[0]):
+                logging.getLogger(__name__).warning(
+                    "frame_rejected code=STALE_FRAME frame_id=%s age_s=%.3f max_age_s=%.3f verified=%s",
+                    frame_id, result[0].age(), self.settings.mobile.max_frame_age_s,
+                    result[0].freshness_verified,
+                )
                 raise AssistantError(
                     "STALE_FRAME", "A fresh, timestamped displayed frame is required."
                 )
@@ -342,6 +348,7 @@ class OperatorRuntime:
                     "frame_id": frame.frame_id if frame else None,
                     "captured_at": frame.captured_at if frame else None,
                     "age_s": frame.age() if frame else None,
+                    "max_age_s": self.settings.mobile.max_frame_age_s,
                     "freshness_verified": bool(frame and frame.freshness_verified),
                     "fresh": self._fresh(frame),
                     "provenance": frame.provenance if frame else {},

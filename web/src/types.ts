@@ -5,6 +5,7 @@ export interface State {
     available: boolean;
     frame_id: string | null;
     age_s: number | null;
+    max_age_s: number;
     fresh: boolean;
     captured_at: string | null;
     freshness_verified: boolean;

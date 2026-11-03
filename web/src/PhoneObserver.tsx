@@ -42,7 +42,7 @@ export function PhoneObserver() {
       async (id, signal) => {
         const response = await fetch(`/api/observer/${id}`, { signal });
         if (!response.ok) throw new Error("Observer frame unavailable");
-        return { blob: await response.blob(), capturedAt: null };
+        return { blob: await response.blob(), capturedAt: null, frameId: id };
       },
       (frame) => {
         for (const old of urls.current) {

@@ -528,6 +528,21 @@ are examples of this same general failure, not the boundaries of this rule.
 - Do not commit credentials, downloaded weights, private recordings, or complete
   camera streams. Use ignored `data/`, `recordings/`, and `runs/` directories.
 
+## Camera transport freshness follow-up
+
+- Status-frame IDs are notifications, not permission to retrieve an already-old
+  live image after another network round trip. The supported live camera reads
+  the host's latest frame at HTTP request arrival and carries its actual response
+  ID/timestamp through decode and actions. Keep explicit-ID evidence reads intact.
+- Host camera freshness and displayed-frame freshness are separate. Gate UI on
+  the displayed evidence using host capture clocks and monotonic elapsed time;
+  missing freshness configuration fails closed. The host still decides at action
+  arrival; client estimates cannot guarantee the remaining network budget.
+- Read the [2026-11-03 follow-up](docs/research/2026-11-03-camera-freshness/report.md).
+  Short real-Gazebo/public-tunnel Chromium cycles and a 4-second movement pass;
+  this does not qualify the user's physical phone or sustained Internet control.
+  Never relax the age/lease gates or replace the displayed ID with newer metadata.
+
 ## Android packaging boundary
 
 - The implemented APK profile uses Capacitor 8.6.0 for a packaged Connection
