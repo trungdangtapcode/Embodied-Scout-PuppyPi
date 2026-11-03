@@ -1,3 +1,4 @@
+import { saveURL, showExportError } from "./download";
 import { DisclosureSummary } from "./UIControls";
 import { useEffect, useState } from "preact/hooks";
 import { api, when } from "./api";
@@ -128,7 +129,18 @@ export function ReplayConsole({ onMemory }: { onMemory: (s: Snapshot) => void })
               {detail.dropped_events}
             </p>
             <div class="replay-actions">
-              <a class="button secondary" href={`/api/recordings/${detail.id}/export`} download>
+              <a
+                class="button secondary"
+                href={`/api/recordings/${detail.id}/export`}
+                download
+                onClick={(event) => {
+                  event.preventDefault();
+                  void saveURL(
+                    `/api/recordings/${detail.id}/export`,
+                    `recording-${detail.id}.json`,
+                  ).catch(showExportError);
+                }}
+              >
                 {t("Export metadata")}
               </a>
               {detail.kind === "capture" && sample?.frame_id && (

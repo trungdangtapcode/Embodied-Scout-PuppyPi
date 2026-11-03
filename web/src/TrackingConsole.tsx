@@ -1,3 +1,4 @@
+import { saveJSON, showExportError } from "./download";
 import { DisclosureSummary } from "./UIControls";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { CirclePlus, CircleMinus, RectangleHorizontal, ScanEye, Square, X } from "lucide-preact";
@@ -510,16 +511,9 @@ export function TrackingConsole({ robot }: { robot: Robot }) {
           )}
           <button
             class="button secondary"
-            onClick={() => {
-              const u = URL.createObjectURL(
-                new Blob([JSON.stringify(session, null, 2)], { type: "application/json" }),
-              );
-              const a = document.createElement("a");
-              a.href = u;
-              a.download = `tracking-${session.id}.json`;
-              a.click();
-              setTimeout(() => URL.revokeObjectURL(u), 1000);
-            }}
+            onClick={() =>
+              void saveJSON(session, `tracking-${session.id}.json`).catch(showExportError)
+            }
           >
             {t("Export tracking evidence")}
           </button>

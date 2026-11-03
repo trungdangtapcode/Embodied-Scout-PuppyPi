@@ -1,3 +1,4 @@
+import { saveJSON, showExportError } from "./download";
 import { Select, DisclosureSummary } from "./UIControls";
 import { useEffect, useState } from "preact/hooks";
 import {
@@ -48,16 +49,9 @@ const localInput = (date: Date) =>
   new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 19);
 
 function AnswerView({ answer }: { answer: RoomAnswer }) {
-  const download = () => {
-    const url = URL.createObjectURL(
-      new Blob([JSON.stringify(answer, null, 2)], { type: "application/json" }),
-    );
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `room-answer-${answer.id}.json`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  };
+  const download = () =>
+    void saveJSON(answer, `room-answer-${answer.id}.json`).catch(showExportError);
+
   return (
     <section
       class={`room-answer ${answer.status}`}

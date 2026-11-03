@@ -3,6 +3,15 @@
 Status date: 2026-11-03. This is the current entry point for interpreting the
 original prototype documents and the expanded R&D roadmap.
 
+**Android packaging: build PASS; device workflow unverified.** The
+[APK setup/build scripts](37-android-apk.md) produce a signed debug APK with a
+local server selector, separate host-origin console, file-picker/export adapters
+and explicit lifecycle handling. Java and browser checks pass; the attempted
+software Android emulator did not reach usable package/activity services, so
+installation, native file dialogs, real-phone behavior and latency remain
+unverified. See the [actual build record](research/2026-11-03-android-apk/report.md).
+No AI, simulation or physical-robot gate changes.
+
 **Simulation: local directional subset PASS; public-tunnel acceptance FAIL.**
 The new [Gazebo profile](34-hiwonder-simulation-integration.md) executes actual
 Hiwonder VM model/controllers, ROS Noetic/Gazebo dynamics/RGB, original KDL IK and

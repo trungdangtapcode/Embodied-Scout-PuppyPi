@@ -1,0 +1,41 @@
+{
+  "framework": {
+    "url": "https://github.com/ionic-team/capacitor",
+    "tag": "8.6.0",
+    "revision": "ef3ce6e4edfbc90b678f37138f387d1f524d6b35",
+    "license": "MIT",
+    "checkout": ".upstream/capacitor-8.6.0"
+  },
+  "reused": [
+    "Original cap add android template and Gradle wrapper",
+    "Original Capacitor BridgeActivity and Plugin/PluginCall implementation",
+    "Original AndroidX WebViewCompat.addWebMessageListener and Android Storage Access Framework"
+  ],
+  "project_code": [
+    "Local Preact Connection screen",
+    "ScoutHostPlugin, ServerAddress, ConsoleActivity, DocumentExport",
+    "Build orchestration and bounded web download adapter"
+  ],
+  "sources": [
+    "https://capacitorjs.com/docs/android/custom-code",
+    "https://capacitorjs.com/docs/getting-started/environment-setup",
+    "https://developer.android.com/reference/android/webkit/WebViewClient",
+    "https://developer.android.com/reference/android/webkit/WebChromeClient",
+    "https://dl.google.com/dl/android/maven2/androidx/webkit/webkit/1.14.0/webkit-1.14.0-sources.jar"
+  ],
+  "source_sha256": {
+    ".upstream/capacitor-8.6.0/LICENSE": "9c6ebf3e5ab832ba4d5af38f340978e1fedbfee6e3d23662dfdb8917a9d864dd",
+    ".upstream/capacitor-8.6.0/android/capacitor/src/main/java/com/getcapacitor/BridgeActivity.java": "344dda9fcee959138cbd70fbe2f66f73938727048455d1082188527266297c67",
+    ".upstream/capacitor-8.6.0/android/capacitor/src/main/java/com/getcapacitor/plugin/WebView.java": "731da01c6b51895d7b81e0588a835e12ed65f4a3aa85e5db411b221754f18e96",
+    ".upstream/capacitor-8.6.0/android/capacitor/build.gradle": "2b03df6b575178a8de490b4db114cc84647c06a580342046a2e5f9f797920717",
+    "mobile/package-lock.json": "8886d74fbd2ee40af400db59675d706cb3f093f558565b11a4cb616d04070b55",
+    "mobile/android/gradle/wrapper/gradle-wrapper.jar": "7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f66902da64df296172",
+    "runs/android-apk-2026-11-03/materials/JavaScriptReplyProxy.java": "0ac99b41972b5906743e02fa2a94dd35793584c41b4d9fb4a51148472932a6bc",
+    "runs/android-apk-2026-11-03/materials/WebViewCompat.java": "89e40b803ac6194b3c0aefbcb8865c0a4c063c58686b11b78e4cc6f5aa7f629b",
+    "runs/android-apk-2026-11-03/materials/capacitor-environment.html": "a7dcff4270d5074ae1f623b3330deb48e1cc49dbad2d369b90766db600faa765",
+    "runs/android-apk-2026-11-03/materials/webkit-sources.jar": "714bc9cebdba29d5e336e026367c50ff235bd0090e1949efcbd81537a213176e",
+    "runs/android-apk-2026-11-03/materials/jdk.json": "5934ca7248ee0ff84bd18d65de89aa679b141f21ad805746399b1aac94450da8",
+    "runs/android-apk-2026-11-03/materials/android-repository.xml": "be0bea1fc993ec75ce69c929927ef0b3fb3b67ecb857a95095b34e1fcd7a1312",
+    "runs/android-apk-2026-11-03/materials/capacitor-custom-code.html": "5c035e288a1408286b285e8455d84e0154f5dfaaa6506e8401c8bf0418d1a0a2"
+  }
+}

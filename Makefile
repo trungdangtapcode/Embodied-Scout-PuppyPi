@@ -112,3 +112,20 @@ phone-stop:
 
 phone-benchmark: phone-setup
 	.venv-dev/bin/python scripts/benchmark_phone.py
+
+# SDK setup accepts Google's Android SDK licenses; review docs/37-android-apk.md.
+.PHONY: apk-doctor apk-setup apk apk-release apk-install
+apk-doctor:
+	python3 scripts/android_app.py doctor
+
+apk-setup:
+	python3 scripts/android_app.py setup --accept-licenses
+
+apk:
+	python3 scripts/android_app.py build
+
+apk-release:
+	python3 scripts/android_app.py build --variant release
+
+apk-install:
+	python3 scripts/android_app.py install --serial "$(ANDROID_SERIAL)"

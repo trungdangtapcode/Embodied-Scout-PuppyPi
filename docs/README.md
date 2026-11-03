@@ -41,7 +41,7 @@ Python versus native code, and venv versus Docker/ROS before the research plans.
 | [20 Executed upstream validation](20-room-memory-upstream-validation.md) | Mind Palace + GPT-4o/GPT-6 Luna component replays, actual outputs/reproducer, failed reference benchmark and ReMEmbR profile; no app integration claim |
 | [21 Mind Palace fix proposal](21-mind-palace-integration-fix-proposal.md) | Source-backed contract defects, reproduced offline probes, tested Huey worker mechanism and accepted historical design; implementation/evidence in document 22 |
 | [22 Recorded-memory app](22-mind-palace-app.md) | Actual pinned Mind Palace worker/API/UI integration, scoped synthetic model evidence and remaining gates |
-| [23 Mobile runtime proposal](23-mobile-runtime-decision.md) | PWA/Capacitor/native tradeoffs; APK remains unimplemented |
+| [23 Mobile runtime proposal](23-mobile-runtime-decision.md) | Historical PWA/Capacitor/native proposal; updated with APK build evidence and open device gates |
 | [24 Executed visual inspection](24-yoloe-vision.md) | Actual YOLOE/DINOv2/ByteTrack recorded-window profile, provenance and unresolved identity quality |
 | [25 Visual identity proposal](25-visual-identity-fix-proposal.md) | Historical accepted dual-model revision and scoped execution evidence |
 | [26 Interactive target tracking](26-interactive-target-tracking.md) | Proposed point/box → SAM 2.1 → Cutie live sessions; ten-repository audit, application contracts, failure/recovery gates and [design figures](research/2026-11-02-interactive-tracking/design-figures.pdf); not implemented |
@@ -67,3 +67,5 @@ claims must be read alongside [current evidence status](00-project-status.md).
 
 Use `docs/handoffs/YYYY-MM-DD-handoff.md` for new handoffs. Record actual tests,
 remaining work, assumptions, and the next concrete implementation step.
+
+- [37 Android APK](37-android-apk.md): local setup/build, signing, enter-server-later runtime, native boundaries and actual verification.

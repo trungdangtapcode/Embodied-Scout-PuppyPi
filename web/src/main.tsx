@@ -1,3 +1,4 @@
+import { saveURL, showExportError } from "./download";
 import { Select, DisclosureSummary, Checkbox } from "./UIControls";
 import { render, type ComponentChildren } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
@@ -1171,6 +1172,13 @@ function Inspect({
                 class="icon-button"
                 aria-label={t("Download report ZIP")}
                 href={`/api/reports/${report.id}/download`}
+                onClick={(event) => {
+                  event.preventDefault();
+                  void saveURL(
+                    `/api/reports/${report.id}/download`,
+                    `puppypi-report-${report.id}.zip`,
+                  ).catch(showExportError);
+                }}
               >
                 <Download size={20} />
               </a>

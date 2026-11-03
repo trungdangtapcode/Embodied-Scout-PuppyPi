@@ -1,3 +1,4 @@
+import { saveJSON, showExportError } from "./download";
 import { Select, DisclosureSummary } from "./UIControls";
 import { useEffect, useState } from "preact/hooks";
 import { Search, CircleStop, Download, MapPin, ChevronRight } from "lucide-preact";
@@ -140,14 +141,7 @@ export function SearchConsole({ objects }: { objects: ObjectRecord[] }) {
       setError(String(reason));
       return;
     }
-    const url = URL.createObjectURL(
-      new Blob([JSON.stringify(exported, null, 2)], { type: "application/json" }),
-    );
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `search-${run.id}.json`;
-    link.click();
-    URL.revokeObjectURL(url);
+    await saveJSON(exported, `search-${run.id}.json`).catch(showExportError);
   }
   return (
     <div class="search-console">

@@ -1,0 +1,28 @@
+{
+  "name": "embodied-scout-android",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "sync": "cap sync android",
+    "format": "prettier --plugin=prettier-plugin-java --write src 'android/app/src/**/*.java' '*.json' '*.js'",
+    "format:check": "prettier --plugin=prettier-plugin-java --check src 'android/app/src/**/*.java' '*.json' '*.js'"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.6.0",
+    "@capacitor/core": "8.6.0",
+    "@fontsource/barlow-condensed": "5.3.0",
+    "@fontsource/manrope": "5.3.0",
+    "lucide-preact": "1.65.0",
+    "preact": "11.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.0",
+    "@preact/preset-vite": "2.10.6",
+    "prettier": "3.9.10",
+    "prettier-plugin-java": "2.11.0",
+    "typescript": "7.0.2",
+    "vite": "8.3.5"
+  }
+}

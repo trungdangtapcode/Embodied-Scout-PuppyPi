@@ -528,6 +528,24 @@ are examples of this same general failure, not the boundaries of this rule.
 - Do not commit credentials, downloaded weights, private recordings, or complete
   camera streams. Use ignored `data/`, `recordings/`, and `runs/` directories.
 
+## Android packaging boundary
+
+- The implemented APK profile uses Capacitor 8.6.0 for a packaged Connection
+  screen and a separate native WebView for the host-served console. Preserve
+  exact-origin pairing/API/WebSocket behavior; do not broaden CORS or bypass TLS.
+  The APK does not bundle Python, ROS, model workers or the full offline console.
+- Use `make apk-setup`, `make apk-doctor`, `make apk`; see
+  [the build and signing guide](docs/37-android-apk.md). JDK/SDK/cache stay in ignored
+  `.toolchains/`; never commit signing keys, APKs, pairing tokens or model keys.
+- The [first build report](docs/research/2026-11-03-android-apk/report.md) establishes
+  assembly/signature and Java/browser tests only. Software emulator boot/install
+  did not complete. Native pairing, file dialogs, lifecycle and physical-phone
+  operation remain unverified; do not promote packaged code to device acceptance.
+- Preserve one bounded native export, exact-origin/main-frame checks, explicit
+  errors, Android-selected destinations and independent control disarm. Ordinary
+  background/lock discards the console page; never restore old motion authority.
+  Browser bridge fixtures and screenshots must be labeled as browser evidence.
+
 ## Verification and commits
 
 - Use `make setup` and the isolated `.venv-dev/`; preserve an existing `.venv/`.

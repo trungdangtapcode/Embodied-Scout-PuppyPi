@@ -4,6 +4,18 @@ An application and R&D platform for **Hiwonder PuppyPi**, built on the existing
 **Teach and Find** Python core. The roadmap combines object search, temporal
 memory, interactive clarification, workspace inspection, and active vision.
 
+## Android APK
+
+```bash
+make apk-setup  # Local JDK/SDK setup; accepts Android SDK licenses
+make apk        # Build, test and verify dist/android/embodied-scout-debug.apk
+```
+
+Install first, enter your host/tunnel address afterward, then pair in the console.
+The host must be running when connecting. See [configuration and signing](docs/37-android-apk.md)
+and [actual build/verification limits](docs/research/2026-11-03-android-apk/report.md).
+Physical-phone operation remains unverified; packaging does not run AI on Android.
+
 ## Current capability
 
 A separate [Gazebo simulation profile](docs/34-hiwonder-simulation-integration.md)

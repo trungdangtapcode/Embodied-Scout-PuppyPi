@@ -1,0 +1,7 @@
+{
+  "appId": "io.embodiedscout.puppypi",
+  "appName": "Embodied Scout PuppyPi",
+  "webDir": "dist",
+  "android": { "allowMixedContent": false, "webContentsDebuggingEnabled": false },
+  "server": { "androidScheme": "https" }
+}

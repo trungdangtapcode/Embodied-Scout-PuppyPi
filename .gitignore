@@ -54,3 +54,15 @@ outputs/*
 !outputs/mission_replay_preview.png
 !outputs/camera_frames/
 !outputs/apriltags_36h11/
+
+# Android SDK, Gradle, signing material and generated Capacitor assets
+.toolchains/
+mobile/dist/
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/android/capacitor-cordova-android-plugins/
+mobile/android/app/src/main/assets/
+*.keystore
+*.jks
+*.apk
+*.aab

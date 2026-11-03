@@ -681,3 +681,51 @@ test("phone observer streams browser camera with unknown synchronization and sto
     await browser.close();
   }
 });
+
+test("native export sends actual ZIP bytes and reports native failure without browser fallback", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const state = window as unknown as {
+      exported: { name: string; mime: string; data: string } | null;
+      ScoutExport: {
+        postMessage: (message: string) => void;
+        onmessage: ((event: { data: string }) => void) | null;
+      };
+    };
+    state.exported = null;
+    state.ScoutExport = {
+      onmessage: null,
+      postMessage(message) {
+        state.exported = JSON.parse(message);
+        queueMicrotask(() =>
+          state.ScoutExport.onmessage?.({
+            data: '{"error":"Native save was rejected for this test."}',
+          }),
+        );
+      },
+    };
+  });
+  let browserDownloads = 0;
+  page.on("download", () => browserDownloads++);
+  await enter(page);
+  const seeded = await page.request.post("/api/demo");
+  expect([200, 409]).toContain(seeded.status());
+  if (seeded.status() === 409)
+    expect((await seeded.json()).detail).toBe("Demo data requires an empty library.");
+  await page.getByRole("button", { name: "Missions", exact: true }).click();
+  await page.getByRole("button", { name: "Checklists", exact: true }).click();
+  const dialog = page.waitForEvent("dialog");
+  await page.getByLabel("Download report ZIP").click();
+  const error = await dialog;
+  expect(error.message()).toBe("Native save was rejected for this test.");
+  await error.dismiss();
+  const payload = await page.evaluate(
+    () =>
+      (window as unknown as { exported: { name: string; mime: string; data: string } }).exported,
+  );
+  expect(payload.name).toMatch(/^puppypi-report-.*\.zip$/);
+  expect(payload.mime).toBe("application/zip");
+  expect(Buffer.from(payload.data, "base64").subarray(0, 4)).toEqual(Buffer.from([80, 75, 3, 4]));
+  expect(browserDownloads).toBe(0);
+});

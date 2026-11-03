@@ -1,0 +1,12 @@
+{
+  "environment": "Google APIs Android 35 x86_64 revision 9, emulator 37.2.13, software TCG + SwiftShader",
+  "serial": "emulator-5568",
+  "kvm": "/dev/kvm access denied for current user",
+  "boot_completed": "not observed",
+  "package_service": "not found in recorded probe",
+  "apk_install": "timeout after 30 seconds; exit 124",
+  "apk_launch": "not executed",
+  "physical_phone": "not tested",
+  "raw_logs": "runs/android-apk-2026-11-03/",
+  "status": "UNVERIFIED: emulator boot did not reach a usable package/activity service"
+}

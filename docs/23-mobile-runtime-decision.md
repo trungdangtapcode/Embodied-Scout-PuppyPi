@@ -1,5 +1,13 @@
 # Mobile runtime: PWA, Capacitor APK and native Android
 
+**Implementation update, 2026-11-03:** a debug APK and repeatable build/setup
+scripts now exist. [Current architecture and commands](37-android-apk.md) use a
+packaged Capacitor Connection screen plus a separate host-origin Android WebView.
+[Actual evidence](research/2026-11-03-android-apk/report.md) distinguishes build and
+browser checks from the still-unverified Android/physical workflows. The earlier
+proposal below is preserved as historical context; its full acceptance gates
+have not passed merely because assembly succeeds.
+
 Date: 2026-11-01. Status: **Proposal; Android packaging is not implemented.**
 This records the mobile-runtime discussion. It does not authorize a framework
 migration or promote an unimplemented feature. The existing
