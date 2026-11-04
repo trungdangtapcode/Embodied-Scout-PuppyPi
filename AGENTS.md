@@ -648,6 +648,30 @@ relax limits, repaint older source responses or transfer AI qualifications.
   schema-v2 epoch/rearm/cause fixes are tested separately from the active v1
   phone pilot. Do not reinterpret v1 cross-rearm neutral timing as qualified v2 data.
 
+## Telemetry Console integrity and lifecycle
+
+- Read [the implementation contract](docs/44-telemetry-console-implementation.md)
+  and [actual app evidence](docs/research/2026-11-05-telemetry-app/report.md).
+  Use original vendored uPlot and pinned MCAP/psutil dependencies; preserve the
+  author licenses and declaration-only reserved-label repair. Never relabel a
+  standalone specimen, old bundle or current phone v1 as the deployed new workspace.
+- Telemetry is read-only with respect to motion. Opening Health explicitly stops;
+  import/history/zoom/export/closing never replay commands, mint authority or rearm.
+  No hashing, disk/network/model initialization or process enumeration under the
+  runtime control lock. Preserve separate bounded collector, admission and writer.
+- Live history must jump to the latest bounded page, not catch an advancing spool.
+  Count view omissions separately from archive drops. Keep original frame IDs,
+  retained exact JPEGs, client monotonic durations and host receipt clocks separate.
+  A latest-known event image is not proof it depicts the event. Missing images,
+  process collectors and first CPU samples remain explicitly unavailable.
+- Archive loss/resource failure must remain visible and produce incomplete/failed
+  session evidence. Keep the byte bound as well as item capacity; an item count
+  alone permits excessive retained image memory. MCAP import's explicit 16 MiB
+  path limit must agree with HTTP middleware; do not relax all upload routes.
+- Distinguish software, native simulator, sustained recorder and actual Android
+  acceptance, plus exact loaded code/bundle revisions. Same-phone off/on latency,
+  touch/picker/background and physical robot gates remain unverified until run.
+
 ## Android packaging boundary
 
 - The implemented APK profile uses Capacitor 8.6.0 for a packaged Connection

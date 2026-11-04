@@ -1,0 +1,1483 @@
+[
+  {
+    "elapsed_s": 1.0076910257339478e-05,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 0,
+    "dropped": 0,
+    "rss_bytes": 103976960,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 32768
+      }
+    ]
+  },
+  {
+    "elapsed_s": 10.001421031542122,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 120832000,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 270336
+      }
+    ]
+  },
+  {
+    "elapsed_s": 20.003629551269114,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 120991744,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 524288
+      }
+    ]
+  },
+  {
+    "elapsed_s": 30.006196161732078,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 118751232,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 761856
+      }
+    ]
+  },
+  {
+    "elapsed_s": 40.00725309178233,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121131008,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 1007616
+      }
+    ]
+  },
+  {
+    "elapsed_s": 50.00834130309522,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 118919168,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 1257472
+      }
+    ]
+  },
+  {
+    "elapsed_s": 60.01041191443801,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 119050240,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 1499136
+      }
+    ]
+  },
+  {
+    "elapsed_s": 70.01168786920607,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121413632,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 1740800
+      }
+    ]
+  },
+  {
+    "elapsed_s": 80.01301678549498,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 119103488,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 1986560
+      }
+    ]
+  },
+  {
+    "elapsed_s": 90.01410336513072,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121450496,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 2232320
+      }
+    ]
+  },
+  {
+    "elapsed_s": 100.0151477009058,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121470976,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 2473984
+      }
+    ]
+  },
+  {
+    "elapsed_s": 110.01651952601969,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121491456,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 2719744
+      }
+    ]
+  },
+  {
+    "elapsed_s": 120.01810273621231,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 119033856,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 2965504
+      }
+    ]
+  },
+  {
+    "elapsed_s": 130.01984685380012,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121491456,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 3207168
+      }
+    ]
+  },
+  {
+    "elapsed_s": 140.0218380978331,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121495552,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 3448832
+      }
+    ]
+  },
+  {
+    "elapsed_s": 150.0238327756524,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121495552,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 3694592
+      }
+    ]
+  },
+  {
+    "elapsed_s": 160.02535017021,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121495552,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 3940352
+      }
+    ]
+  },
+  {
+    "elapsed_s": 170.0269181318581,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121499648,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 4186112
+      }
+    ]
+  },
+  {
+    "elapsed_s": 180.02815812453628,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121516032,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 4423680
+      }
+    ]
+  },
+  {
+    "elapsed_s": 190.02938991598785,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121516032,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 4669440
+      }
+    ]
+  },
+  {
+    "elapsed_s": 200.0306347468868,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 117350400,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 4919296
+      }
+    ]
+  },
+  {
+    "elapsed_s": 210.03205835353583,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121520128,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 5160960
+      }
+    ]
+  },
+  {
+    "elapsed_s": 220.0334418118,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 119209984,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 5406720
+      }
+    ]
+  },
+  {
+    "elapsed_s": 230.03505540359765,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121536512,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 5648384
+      }
+    ]
+  },
+  {
+    "elapsed_s": 240.03633303008974,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121536512,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 5898240
+      }
+    ]
+  },
+  {
+    "elapsed_s": 250.0378926070407,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 117366784,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 6139904
+      }
+    ]
+  },
+  {
+    "elapsed_s": 260.03916755411774,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121552896,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 6381568
+      }
+    ]
+  },
+  {
+    "elapsed_s": 270.04089351557195,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 119095296,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 6631424
+      }
+    ]
+  },
+  {
+    "elapsed_s": 280.042660436593,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121552896,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 6877184
+      }
+    ]
+  },
+  {
+    "elapsed_s": 290.0446861991659,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121552896,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 7114752
+      }
+    ]
+  },
+  {
+    "elapsed_s": 300.04711383767426,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121552896,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 7360512
+      }
+    ]
+  },
+  {
+    "elapsed_s": 310.04904773365706,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121569280,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 7602176
+      }
+    ]
+  },
+  {
+    "elapsed_s": 320.05090272706,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 117399552,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 7852032
+      }
+    ]
+  },
+  {
+    "elapsed_s": 330.0527062891051,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121569280,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 8093696
+      }
+    ]
+  },
+  {
+    "elapsed_s": 340.0544998468831,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 119111680,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 8335360
+      }
+    ]
+  },
+  {
+    "elapsed_s": 350.05662269424647,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121585664,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 8581120
+      }
+    ]
+  },
+  {
+    "elapsed_s": 360.0580445770174,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121585664,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 8826880
+      }
+    ]
+  },
+  {
+    "elapsed_s": 370.05979955289513,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121585664,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 9068544
+      }
+    ]
+  },
+  {
+    "elapsed_s": 380.0613869605586,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121602048,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 9314304
+      }
+    ]
+  },
+  {
+    "elapsed_s": 390.06299638096243,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121618432,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 9555968
+      }
+    ]
+  },
+  {
+    "elapsed_s": 400.0662309024483,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121618432,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 9801728
+      }
+    ]
+  },
+  {
+    "elapsed_s": 410.0677362335846,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 119160832,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 10047488
+      }
+    ]
+  },
+  {
+    "elapsed_s": 420.0740316864103,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121618432,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 10289152
+      }
+    ]
+  },
+  {
+    "elapsed_s": 430.0759503990412,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121634816,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 10534912
+      }
+    ]
+  },
+  {
+    "elapsed_s": 440.0780419697985,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121634816,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 10776576
+      }
+    ]
+  },
+  {
+    "elapsed_s": 450.0799693604931,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121634816,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 11022336
+      }
+    ]
+  },
+  {
+    "elapsed_s": 460.0819296184927,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121634816,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 11268096
+      }
+    ]
+  },
+  {
+    "elapsed_s": 470.08449094649404,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121634816,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 11509760
+      }
+    ]
+  },
+  {
+    "elapsed_s": 480.0867054834962,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 119500800,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 11751424
+      }
+    ]
+  },
+  {
+    "elapsed_s": 490.0953638777137,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121651200,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 11997184
+      }
+    ]
+  },
+  {
+    "elapsed_s": 500.09840341005474,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121651200,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 12238848
+      }
+    ]
+  },
+  {
+    "elapsed_s": 510.1024258499965,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121651200,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 12484608
+      }
+    ]
+  },
+  {
+    "elapsed_s": 520.1039811614901,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121651200,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 12726272
+      }
+    ]
+  },
+  {
+    "elapsed_s": 530.1055848402902,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121655296,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 12980224
+      }
+    ]
+  },
+  {
+    "elapsed_s": 540.1071832850575,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121659392,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 13225984
+      }
+    ]
+  },
+  {
+    "elapsed_s": 550.1100631318986,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 119513088,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 13467648
+      }
+    ]
+  },
+  {
+    "elapsed_s": 560.1117669604719,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121663488,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 13713408
+      }
+    ]
+  },
+  {
+    "elapsed_s": 570.1139239380136,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121663488,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 13959168
+      }
+    ]
+  },
+  {
+    "elapsed_s": 580.115595090203,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121663488,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 14200832
+      }
+    ]
+  },
+  {
+    "elapsed_s": 590.1182498540729,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121663488,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 14446592
+      }
+    ]
+  },
+  {
+    "elapsed_s": 600.1200079312548,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121663488,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 14684160
+      }
+    ]
+  },
+  {
+    "elapsed_s": 610.1226280331612,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121663488,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 14934016
+      }
+    ]
+  },
+  {
+    "elapsed_s": 620.1249807626009,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 119529472,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 15179776
+      }
+    ]
+  },
+  {
+    "elapsed_s": 630.1271651824936,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121679872,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 15421440
+      }
+    ]
+  },
+  {
+    "elapsed_s": 640.1299107680097,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121679872,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 15663104
+      }
+    ]
+  },
+  {
+    "elapsed_s": 650.1321173226461,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121679872,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 15921152
+      }
+    ]
+  },
+  {
+    "elapsed_s": 660.1344036748633,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121679872,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 16162816
+      }
+    ]
+  },
+  {
+    "elapsed_s": 670.1361536141485,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121696256,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 16404480
+      }
+    ]
+  },
+  {
+    "elapsed_s": 680.1381031414494,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121696256,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 16646144
+      }
+    ]
+  },
+  {
+    "elapsed_s": 690.1409920537844,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 119549952,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 16896000
+      }
+    ]
+  },
+  {
+    "elapsed_s": 700.1440721657127,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121700352,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 17141760
+      }
+    ]
+  },
+  {
+    "elapsed_s": 710.1470964131877,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121700352,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 17379328
+      }
+    ]
+  },
+  {
+    "elapsed_s": 720.1500291433185,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121700352,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 17625088
+      }
+    ]
+  },
+  {
+    "elapsed_s": 730.1528769247234,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121700352,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 17870848
+      }
+    ]
+  },
+  {
+    "elapsed_s": 740.1551567493007,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121700352,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 18112512
+      }
+    ]
+  },
+  {
+    "elapsed_s": 750.157697500661,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121700352,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 18354176
+      }
+    ]
+  },
+  {
+    "elapsed_s": 760.1594862388447,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 119549952,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 18599936
+      }
+    ]
+  },
+  {
+    "elapsed_s": 770.1615639254451,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121700352,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 18845696
+      }
+    ]
+  },
+  {
+    "elapsed_s": 780.1637197202072,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121700352,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 19091456
+      }
+    ]
+  },
+  {
+    "elapsed_s": 790.1659415019676,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121700352,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 19329024
+      }
+    ]
+  },
+  {
+    "elapsed_s": 800.1678529754281,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121700352,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 19574784
+      }
+    ]
+  },
+  {
+    "elapsed_s": 810.1696904078126,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121700352,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 19824640
+      }
+    ]
+  },
+  {
+    "elapsed_s": 820.171672665514,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121700352,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 20066304
+      }
+    ]
+  },
+  {
+    "elapsed_s": 830.1739317206666,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 119549952,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 20307968
+      }
+    ]
+  },
+  {
+    "elapsed_s": 840.1778939189389,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121700352,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 20549632
+      }
+    ]
+  },
+  {
+    "elapsed_s": 850.1809134855866,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121700352,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 20799488
+      }
+    ]
+  },
+  {
+    "elapsed_s": 860.1867923000827,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121700352,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 21045248
+      }
+    ]
+  },
+  {
+    "elapsed_s": 870.1897305641323,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121700352,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 21282816
+      }
+    ]
+  },
+  {
+    "elapsed_s": 880.1943486779928,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121700352,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 21528576
+      }
+    ]
+  },
+  {
+    "elapsed_s": 890.1979109486565,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 121700352,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 21778432
+      }
+    ]
+  },
+  {
+    "elapsed_s": 900.2054562838748,
+    "error": null,
+    "queue": 0,
+    "reserved_bytes": 0,
+    "max_depth": 2,
+    "dropped": 0,
+    "rss_bytes": 119549952,
+    "threads": 196,
+    "database_files": [
+      {
+        "name": "telemetry.sqlite3",
+        "bytes": 22016000
+      }
+    ]
+  },
+  {
+    "final_session": {
+      "id": "0ba57826-1b9d-470c-a5c1-b1191fb5e4a3",
+      "started_ns": 1793803793264433051,
+      "ended_ns": 1793804703588208804,
+      "status": "completed",
+      "origin": "host",
+      "manifest": {
+        "schema_version": 1,
+        "mode": "synthetic",
+        "method": "sampled actual runtime, original psutil, exact JPEG when retained",
+        "period_s": 0.25,
+        "resource_period_s": 1.0,
+        "clock": "host receipt Unix ns; separate client monotonic durations; no clock synchronization",
+        "mcap_version": "1.6.0",
+        "psutil_version": "8.0.0",
+        "camera": "existing selected runtime, unchanged compression/transport"
+      },
+      "dropped": 0,
+      "reason": "host_shutdown",
+      "bytes": 20677270
+    },
+    "records": 1000,
+    "threads_stopped": true
+  }
+]

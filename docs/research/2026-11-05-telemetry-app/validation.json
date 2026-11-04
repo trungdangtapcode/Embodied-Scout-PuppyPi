@@ -1,0 +1,41 @@
+{
+  "scope": "software validation; physical-phone gates separate",
+  "checks": {
+    "Python tests": {
+      "status": "PASS",
+      "result": "227 passed; one dependency warning",
+      "raw_log": "runs/telemetry-console-implementation-2026-11-04/python-final.log",
+      "sha256": "6533d91e80ce66c5d90c3395fe0593acc3daea53ffdf4cb1a514c3d8ada89542"
+    },
+    "Browser tests": {
+      "status": "PASS",
+      "result": "38 passed on isolated disposable server",
+      "raw_log": "runs/telemetry-console-implementation-2026-11-04/browser-final.log",
+      "sha256": "d47501ca78162a685cc7c263a957f552ded347986725b58d2083fbb284f27c4f"
+    },
+    "Scheduler diagnostics": {
+      "status": "PASS",
+      "result": "8 passed",
+      "raw_log": "runs/telemetry-console-implementation-2026-11-04/scheduler.log",
+      "sha256": "85fa1e683a59fe52f0627625207e7a9e875f2f41b310140a9f0d84dd8ee28435"
+    },
+    "Frontend build": {
+      "status": "PASS",
+      "result": "TypeScript/Vite pass; served static unchanged",
+      "raw_log": "runs/telemetry-console-implementation-2026-11-04/frontend-build.log",
+      "sha256": "08d52a9daaf0175dbd64ebc62e8177b471cb8b27cef5271dec532ed3bd09c8aa"
+    },
+    "Package build": {
+      "status": "PASS",
+      "result": "wheel/sdist built; full frontend-to-wheel and Python byte comparison PASS, upstream/font licenses included",
+      "raw_log": "runs/telemetry-console-implementation-2026-11-04/package.log",
+      "sha256": "89eab6f3b15b0395a5fec38850790168bba172ffc2d4ce4f13964ee7274bbd42"
+    },
+    "Repository checks": {
+      "status": "PASS",
+      "result": "ruff, docs, commit subjects, whitespace",
+      "raw_log": "runs/telemetry-console-implementation-2026-11-04/check-final.log",
+      "sha256": "a47a0ff46b4c2465f6a177c57d5736eac88736d95ffe8dc0780b7375f3366e3f"
+    }
+  }
+}

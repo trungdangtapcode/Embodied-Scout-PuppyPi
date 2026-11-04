@@ -1,0 +1,11 @@
+{
+  "removed_owned_containers": [
+    "puppypi-gazebo-20261104-235053-058d4eec",
+    "puppypi-gazebo-20261104-235645-418f754a"
+  ],
+  "preserved_user_containers": [
+    "puppypi-gazebo-20261104-221859-1b9d447c",
+    "puppypi-gazebo-20261103-180419-79c9a70d"
+  ],
+  "scope": "Only exact owned native probes stopped; user phone session and unrelated services retained; no global prune"
+}

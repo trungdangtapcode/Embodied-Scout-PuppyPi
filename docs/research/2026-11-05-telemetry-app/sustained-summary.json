@@ -1,0 +1,37 @@
+{
+  "scope": "15-minute isolated synthetic app recorder, not Android/native/control off-on qualification",
+  "duration_s": 910.323775753,
+  "sample_interval_s": 10,
+  "sample_count": 91,
+  "session_status": "completed",
+  "dropped": 0,
+  "max_queue_depth_counter": 2,
+  "max_sampled_reserved_bytes": 0,
+  "warm_rss_mib_min_max": [
+    111.9140625,
+    116.0625
+  ],
+  "warm_threads_min_max": [
+    196,
+    196
+  ],
+  "logical_archive_bytes": 20677270,
+  "threads_stopped": true,
+  "sample_errors": [],
+  "inspected_first_page_records": 1000,
+  "total_record_count": "not retained; first bounded page is not the full archive count",
+  "source_snapshot": {
+    "teach_and_find/telemetry.py": "1e534beea57b7938ba480a4a27ed8b94756134471b8b42c6c4e0ddc987ffff6d",
+    "teach_and_find/telemetry_store.py": "b9c74e2ef30d2b6ca044d34ff86415f9a426c3b84ed8e0b8106609c66012561c",
+    "teach_and_find/telemetry_mcap.py": "6ef313db3b90a8d90d88e1bc32b0cecee0e82b576ed21ed3e0bcf6ad6769f4b8",
+    "teach_and_find/mobile/telemetry_api.py": "cf85648c0a7fac9d7e40c79a31b503c9f678b0d430194d0e1e9fc36485b3feb3",
+    "teach_and_find/mobile/api.py": "1f9b5b7832832a7ad25a8028f720f1fc8884c716014d00471f1836aa537bec34",
+    "teach_and_find/mobile/runtime.py": "ef400b9903ce41cee917f2f62f91849fe4231f9d4413f3f9115d49f8ee909f84",
+    "teach_and_find/config.py": "aaa00361621ff8c6748c8508f7703cf61e39173e0f781b41f2a3b8fa9314aa32"
+  },
+  "limits": [
+    "No sustained browser reader/control workload in this recorder test",
+    "Exact loaded source retained before subsequent history-tail/API-boundary changes; final query/UI revisions have separate regression evidence",
+    "Disk file-stat sampling tolerates observed WAL deletion with explicit null provenance"
+  ]
+}

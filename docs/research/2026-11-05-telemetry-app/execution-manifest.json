@@ -1,0 +1,114 @@
+{
+  "base_revision": "38a1013632575800999009c9f91091404e99379f",
+  "scope": "Final source/bundle inventory, not retrospective full native app/bundle provenance",
+  "deployment": "Prepared and tested in isolated paths. Explicit user keep-running phone session remains v1.",
+  "code_sha256": {
+    "pyproject.toml": "f1f4dd44ea16b2dc633239b229d8d1d2acc1fb332fc94a1d834687f8c27b9900",
+    "uv.lock": "76a6a62af45ad9c0e326979fb50816fcd49f52c3489d5636d59b093e16e63802",
+    "teach_and_find/config.py": "aaa00361621ff8c6748c8508f7703cf61e39173e0f781b41f2a3b8fa9314aa32",
+    "teach_and_find/mobile/api.py": "7bc84b11b046b0208bb144a4bffd630139efbe65e89456bd658430770d3485d5",
+    "teach_and_find/mobile/runtime.py": "ef400b9903ce41cee917f2f62f91849fe4231f9d4413f3f9115d49f8ee909f84",
+    "teach_and_find/mobile/telemetry_api.py": "2df1afd3c343c1bf829db848a61af60d4bfb3d3b519d5fdfbb62241ec4f2bc6a",
+    "teach_and_find/telemetry.py": "b543a3c3c24ee54fdb2fd2b6717a0b20ea7b693e4eaa29bd8190e52fff0a3205",
+    "teach_and_find/telemetry_store.py": "265c5960b43d789ab38eec7df0ee7fb3e848a1c1ea75bd7a7a686a8fb3df9d65",
+    "teach_and_find/telemetry_mcap.py": "ca855ac559ae769b4a48288d985e9a873b21d5e4972822737ba440deaa1be6d4",
+    "tests/test_telemetry.py": "1c3e644135d543d01f88e7965f859a482f270eea8d87b7c422cef28733dd778a",
+    "web/src/main.tsx": "ad096a1a3a0a6800409837e1175db088a347a2e233e38be0a38468f744b5827c",
+    "web/src/useRobot.ts": "c48e0d4b6c2f05b6c708b85beaf22b21c7bcc6092953edd0d8ff2a95a09137b2",
+    "web/src/TelemetryConsole.tsx": "2552f0f5634a97bbbf5c44acbefa7fa88c92cbe4bc20dda41ce911c6f9e3cecc",
+    "web/src/TelemetryPlot.tsx": "f65c5c9032857c3dd2b231241bada9a34d1d9227fdfcc3053da7f10b26233235",
+    "web/src/useTelemetrySession.ts": "994a2406e7e7c81927c39b2658bbbe1da50a8bbce621773f35198c9edb367fee",
+    "web/src/telemetry.css": "968d4cebd2b5dbe424a3f56e46cc97af6279b27ea062cec900feaa0006241c5b",
+    "web/src/types.ts": "ca5e99d650def4e89b39a4651f99cf5bd596dc5c9947ea512a4e131736be8702",
+    "web/src/locales/vi.json": "14f4f7a6bb79c13d9483d501f867c83bfe8a7d923c7e90f79937191c28457e82",
+    "web/tests/telemetry.spec.ts": "b42816d56f8b284b628f93c20f7d37b09b68a8aa660525fa6f05229881a9824f",
+    "web/public/uplot-LICENSE.txt": "8f989229699b4fe2f1a0432d0e9edc338a8a911e250e2d1b01ecd770a5f5b1bd"
+  },
+  "upstreams": {
+    "uplot": {
+      "path": ".upstream/telemetry-uplot",
+      "revision": "e9066c18f29593bf60e7b635fe08d271b434b42d"
+    },
+    "mcap": {
+      "path": ".upstream/telemetry-mcap",
+      "revision": "23d6c627a27ac089d418d9e7f8cdcef9ed86dac1"
+    },
+    "psutil": {
+      "path": ".upstream/telemetry-psutil",
+      "revision": "1186ee265daba1d6f57139c2e39a0daf5e0cdb66"
+    }
+  },
+  "native_image_id": "sha256:c8e809095affb8cd77d4d3c2f67bc9cdab3ef8e1d72ed72d4219c8d43f9c1f61",
+  "native_app_bundle_hash": "not independently captured at browser load; screenshots/results precede final presentation fixes",
+  "sustained_exact_loaded_sources": {
+    "teach_and_find/telemetry.py": "1e534beea57b7938ba480a4a27ed8b94756134471b8b42c6c4e0ddc987ffff6d",
+    "teach_and_find/telemetry_store.py": "b9c74e2ef30d2b6ca044d34ff86415f9a426c3b84ed8e0b8106609c66012561c",
+    "teach_and_find/telemetry_mcap.py": "6ef313db3b90a8d90d88e1bc32b0cecee0e82b576ed21ed3e0bcf6ad6769f4b8",
+    "teach_and_find/mobile/telemetry_api.py": "cf85648c0a7fac9d7e40c79a31b503c9f678b0d430194d0e1e9fc36485b3feb3",
+    "teach_and_find/mobile/api.py": "1f9b5b7832832a7ad25a8028f720f1fc8884c716014d00471f1836aa537bec34",
+    "teach_and_find/mobile/runtime.py": "ef400b9903ce41cee917f2f62f91849fe4231f9d4413f3f9115d49f8ee909f84",
+    "teach_and_find/config.py": "aaa00361621ff8c6748c8508f7703cf61e39173e0f781b41f2a3b8fa9314aa32"
+  },
+  "later_soak_source_changes": "History tail/API upload, MCAP conflicting-frame validation and failed-recorder active_id presentation. Collector/writer unchanged; final APIs and image-integrity paths separately tested.",
+  "frameworks": {
+    "mcap": {
+      "version": "1.6.0",
+      "source": {
+        "url": "https://github.com/foxglove/mcap.git",
+        "vcs_info": {
+          "vcs": "git",
+          "commit_id": "23d6c627a27ac089d418d9e7f8cdcef9ed86dac1",
+          "requested_revision": "23d6c627a27ac089d418d9e7f8cdcef9ed86dac1"
+        },
+        "subdirectory": "python/mcap"
+      }
+    },
+    "psutil": {
+      "version": "8.0.0",
+      "source": {
+        "url": "https://github.com/giampaolo/psutil.git",
+        "vcs_info": {
+          "vcs": "git",
+          "commit_id": "1186ee265daba1d6f57139c2e39a0daf5e0cdb66",
+          "requested_revision": "1186ee265daba1d6f57139c2e39a0daf5e0cdb66"
+        }
+      }
+    }
+  },
+  "vendor_identity": {
+    "uPlot.esm.js": "b4fbcc28a4a0ea4a51ea324f8dc95bed4a77fdf54962035f805879ef13ef9e84",
+    "uPlot.min.css": "30cdf86bb02dbcf8affb7b3b03b201999b25a740515ca0a52d6c09ed5419fda1",
+    "declaration_patch": "renamed to match ESM; reserved tuple label enum -> values only; no runtime patch"
+  },
+  "isolated_bundle_sha256": {
+    "index-AQuF1dZt.js": "b378b268aa23258de910032f3e362c993530a45b86bfe754883e9210f19e66d6",
+    "index-BGL2gYPB.css": "d2b397227e9d998bf7fc069e02e01518abd51edf003b6bbd63088e12fe867b89"
+  },
+  "live_static_sha256": {
+    "index-DmPDHhkK.css": "df672418291fe261a147a107dffabad018dc887cc7b663fc786737108b00eddc",
+    "index-B9O43IEx.js": "e9c387c38632c1d182b8f229653a63f5f78139eac994bcdec40ba5017eb4a033"
+  },
+  "artifact_sha256": {
+    "native-signals-900.png": "9f3de972dc52116024c491da063d85a94d748c3c704e6a86107ac42c5d687512",
+    "validation.json": "80c1b504927acdd09679f9d198a5c824f936544f6f0bf330e6867d22167943d5",
+    "app-signals-390.png": "03220c643b857b9340d4587ffdd3aa1d45fc12202e35d05acadabb38c62b929e",
+    "cleanup.json": "328e085b1369077d13d449385a96c04ba399681295c79f978e8bf0ffe9c94390",
+    "native-processes-900.png": "cae3354955b70cba681fe36595c0287343cb7e9da12b1b045020094de81b203b",
+    "sustained-summary.json": "c59d21f610266ae786433288126ce71b353203c0e639cc8523d87240c83ece11",
+    "app-signals-900.png": "f56ed0e9b63fefb247e1ac8f2fa7e9dfcae0a096bff86cc7216162b482cf7b96",
+    "native-sessions-900.png": "3240a034932f5bc6700baaaf8962bc713a66a2285f8e2838a9c44e9b1e5ec0b8",
+    "app-processes-1440.png": "c5bec5a9d241cdbc136b2d1226314d0c2e3bf2f1da4b2fb0a83e7e47caec5043",
+    "native-event-900.png": "70dbd895d188bb18f67d5fdaf8984a6713ca28c4cedcd3b16ffef81a6b3c12f6",
+    "app-signals-667.png": "c257b449302bdb903fc235a787801ecfb94e66e6f0463334c4bfb88eaa55f191",
+    "app-signals-1440.png": "225a43b5466b09b45209d3432e9dc92bc0544acfc5b6f133d296712e7abf34db",
+    "report.md": "4e255d491c21bb86157380de23ad23a6d1698de483d8fd4e298869cea8fa5d6e",
+    "sustained-measurements.png": "fbacd765cbe8341ff5b0e58d980e7a1a51d4b28fdf38b116f65f2dd3261a69aa",
+    "native-results.json": "e608a9d0a77e9762989eab8e07b6ffb3dcc1a2aaf0ba551415bf4b5f194ad0fa",
+    "sustained-raw-measurements.json": "1e6de0b490a8b7c0441c8244e7a5931d63dec56da890e448ac8b95ba255b3a98",
+    "app-processes-667.png": "a9e6404de56e41c892c44adda3c9adf58e7521068bfc03540efdbaad0d707225",
+    "preserved-failures.json": "49327d377a787c98eb46555dab21267c8f32bf760918c69a44dc117020cd33f2",
+    "app-processes-900.png": "08053fd3ad0d5ed498405813c8b794a9012e891bc9f885437ab32222c8b7a12f",
+    "app-processes-390.png": "b5a103d70a31547b56a1238c76b56fbf4ee1ff4105b1d210a8f0a2c9b034736e"
+  },
+  "wheel_sha256": "3787c0e1efea46a2521e13b4c0b9bc1306a2cc4e7aed4addba8f94eb4c779c7b"
+}

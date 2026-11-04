@@ -53,10 +53,15 @@ actual phone. Issue #1 remains OPEN pending an isolated user-phone trial.
 The subsequent pilot passes initial movement/release-to-stop only; its captured
 rejection and the pending schema-v2 patch remain explicit in that report.
 
-The requested [Telemetry Console research](43-telemetry-console-research.md)
-executes original uPlot, MCAP and psutil component probes and prepares a visual
-Signals/Events/Processes proposal. It is not an integrated dashboard, durable
-history service or process-monitoring application feature yet.
+The approved [Telemetry Console implementation](44-telemetry-console-implementation.md)
+now integrates original uPlot, MCAP and psutil into Health: Signals, Events,
+Processes, Sessions and Connection. Actual native simulator execution records
+movement, correlated commands, original event images and successful MCAP import.
+Durable bounded history, explicit archive gaps and independent Stop have software
+regressions. See [actual app evidence and limits](research/2026-11-05-telemetry-app/report.md).
+The earlier [research specimen](43-telemetry-console-research.md) remains historical.
+New code is not deployed into the user's explicitly retained phone session;
+actual Android telemetry interaction and same-phone off/on latency remain unverified.
 
 The user then requested [WebRTC research before choosing a transport](39-webrtc-research-and-decision.md).
 Pinned original aiortc CPU examples/codecs and recorded Gazebo replay run in

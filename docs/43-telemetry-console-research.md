@@ -1,5 +1,10 @@
 # Telemetry Console: signals, events, processes and recorded sessions
 
+**Later approved implementation:** the user subsequently authorized implementation.
+Read [the contract](44-telemetry-console-implementation.md) and
+[actual app execution](research/2026-11-05-telemetry-app/report.md). The proposal
+and component-only states below describe the original research turn.
+
 Date: 2026-11-04 JST. **Research proposal and separate component prototypes;
 not an implemented app workspace.** The user asked for historical signal
 monitoring like a task manager while testing issue #1. The active phone app is

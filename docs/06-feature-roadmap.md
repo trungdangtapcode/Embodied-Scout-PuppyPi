@@ -14,6 +14,13 @@ path that cannot run is FAIL, with no fallback. Heuristics may be delivered only
 when declared as the intended method from the outset; a research-repository claim
 requires actual reuse and execution of that implementation.
 
+The approved [Telemetry Console](44-telemetry-console-implementation.md) has an
+integrated app/native-simulator subset: original uPlot signals, original psutil
+host resources, event/source inspection, durable bounded sessions and original
+MCAP export/import. [Actual evidence](research/2026-11-05-telemetry-app/report.md)
+does not qualify physical-phone interactions, all workers/Pi/container resources
+or same-phone latency impact. The active phone app has not been redeployed.
+
 ## Status and priority
 
 - **Prototype**: implemented in the current library, synthetic harness, or mock

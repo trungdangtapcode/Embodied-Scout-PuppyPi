@@ -1,0 +1,27 @@
+{
+  "scope": "isolated native Gazebo, loopback Chromium; not phone or off/on comparison",
+  "errors": [],
+  "measured_shift_cm": 5.1932003996683545,
+  "rejections": [],
+  "archive_error": null,
+  "dropped": 0,
+  "queue_depth": 0,
+  "record_kinds": {
+    "resources": 68,
+    "host": 337,
+    "event": 4,
+    "command": 19,
+    "client": 9
+  },
+  "command_generations": [
+    "1d35db7b0267"
+  ],
+  "imported": {
+    "id": "28f412c4-ddf1-44b2-a9ce-ecc29f09a1ca",
+    "records": 440,
+    "origin": "imported",
+    "authority": "none"
+  },
+  "success": true,
+  "phone_qualified": false
+}

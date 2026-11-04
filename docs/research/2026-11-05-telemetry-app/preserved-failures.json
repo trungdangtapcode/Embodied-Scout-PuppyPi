@@ -1,0 +1,29 @@
+{
+  "initial_layout": {
+    "result": "4 viewport failures; original renderer height excluded external legend and select flex sizing collapsed the first control",
+    "raw_log": "runs/telemetry-console-implementation-2026-11-04/browser-telemetry.log"
+  },
+  "initial_upstream_types": {
+    "result": "TypeScript parse error: reserved tuple label enum in original declaration; declaration-only repair, unchanged JS/CSS",
+    "raw_log": "runs/telemetry-console-implementation-2026-11-04/upstream-types-failure.log"
+  },
+  "first_soak_driver": {
+    "result": "FAIL driver after saved 580 seconds; WAL removed between listing and stat. Recorder had no recorded failure in saved samples. Not a 15-minute pass.",
+    "raw_log": "runs/telemetry-console-implementation-2026-11-04/initial-sustained.log"
+  },
+  "first_native_driver": {
+    "result": "FAIL before motion: missing Playwright baseURL for relative API request",
+    "artifact": "runs/telemetry-console-implementation-2026-11-04/initial-native-results.json"
+  },
+  "first_native_full_chain": {
+    "result": "FAIL after 5.82 cm movement: genuine 7.4 MiB MCAP rejected by general 6 MiB middleware. Explicit telemetry-only 16 MiB bound and real >6 MiB regression repair it.",
+    "artifact": "runs/telemetry-console-implementation-2026-11-04/large-import-failed-native-results.json"
+  },
+  "unit_label_review": {
+    "result": "Selected control plot retained FPS legend from camera mode. Renderer lifecycle now recreates on unit change; regression checks ms on both actual legends. Old screenshot stays private and is not final UI evidence."
+  },
+  "package_asset_verification": {
+    "result": "The built wheel omitted the existing nested font-license folder. Explicit package-data inclusion repairs the packaged UI distribution; original upstream uPlot license is also retained.",
+    "verification": "Full isolated frontend-to-wheel byte comparison, not build exit alone."
+  }
+}
