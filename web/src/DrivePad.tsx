@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import { ArrowUp, ArrowDown, ArrowLeft, ArrowRight, LockKeyhole, Square } from "lucide-preact";
 import { t } from "./i18n";
 import type { Robot } from "./useRobot";
+import { driveFeedback } from "./DriveStatus";
 
 export function DrivePad({ robot }: { robot: Robot }) {
   const [cap, setCap] = useState(0.6);
@@ -35,19 +36,9 @@ export function DrivePad({ robot }: { robot: Robot }) {
   const acceptedMotion = !!(
     robot.state?.control.command.vx_cm_s || robot.state?.control.command.yaw_rate_rad_s
   );
-  const inputLabel =
-    robot.heldInput[0] > 0
-      ? "Forward held"
-      : robot.heldInput[0] < 0
-        ? "Reverse held"
-        : robot.heldInput[1] > 0
-          ? "Turn left held"
-          : robot.heldInput[1] < 0
-            ? "Turn right held"
-            : "Control armed";
   const feedback = (
     <span class="drive-authority" role="status" aria-label={t("Control feedback")}>
-      {t(robot.arming ? "Arming…" : robot.armed ? inputLabel : "Controls locked")}
+      {t(robot.armed ? driveFeedback(robot) : robot.arming ? "Arming…" : "Locked")}
     </span>
   );
   const directions = [
@@ -101,10 +92,7 @@ export function DrivePad({ robot }: { robot: Robot }) {
             class="stick-knob"
             style={{ transform: `translate(${offset[0] * 48}px,${offset[1] * 48}px)` }}
           />
-          <span class="stick-label">
-            {feedback}
-            {t("Release to stop")}
-          </span>
+          <span class="stick-label">{t("Release to stop")}</span>
         </div>
       ) : (
         <div class={`dpad ${robot.moving ? "moving" : ""}`}>
@@ -127,9 +115,15 @@ export function DrivePad({ robot }: { robot: Robot }) {
                 e.currentTarget.setPointerCapture(e.pointerId);
                 robot.hold(d.f * cap, d.turn * cap);
               }}
-              onPointerUp={neutral}
-              onPointerCancel={neutral}
-              onLostPointerCapture={neutral}
+              onPointerUp={(e) => {
+                if (pointer.current === e.pointerId) neutral();
+              }}
+              onPointerCancel={(e) => {
+                if (pointer.current === e.pointerId) neutral();
+              }}
+              onLostPointerCapture={(e) => {
+                if (pointer.current === e.pointerId) neutral();
+              }}
               onKeyDown={(e) => {
                 if ((e.key === " " || e.key === "Enter") && !e.repeat) {
                   e.preventDefault();
@@ -175,18 +169,17 @@ export function DrivePad({ robot }: { robot: Robot }) {
         class="button primary wide"
         disabled={
           !robot.armed &&
-          (robot.arming || !robot.online || !robot.state?.control.ready || !robot.displayedFresh)
+          (robot.arming ||
+            !robot.online ||
+            !robot.state?.control.ready ||
+            !robot.displayedFresh ||
+            !!robot.state?.control.armed)
         }
         onClick={() => (robot.armed ? robot.stop() : robot.arm())}
       >
         {robot.armed ? <Square size={16} /> : <LockKeyhole size={16} />}{" "}
         {t(robot.arming ? "Arming…" : robot.armed ? "Disarm and stop" : "Arm controls")}
       </button>
-      {robot.controlFailure && (
-        <p class="drive-failure" role="alert">
-          {robot.controlFailure}
-        </p>
-      )}
       {robot.online && robot.imageReady && !robot.displayedFresh && (
         <p role="status" class="hint">
           {t("Displayed image is too old. Waiting for a fresh frame.")}

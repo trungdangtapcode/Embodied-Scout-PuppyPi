@@ -3,6 +3,7 @@ import { post } from "./api";
 import { t } from "./i18n";
 import type { State } from "./types";
 import { latestFrameReader } from "./latestFrame";
+import { DriveDiagnostics, frameAgeBound } from "./driveDiagnostics";
 
 // Preserve the existing one-second browser liveness contract for image transfer.
 const LIVE_TIMEOUT_MS = 1000;
@@ -14,7 +15,14 @@ const STOP_REASONS: Record<string, string> = {
   operator_stop: "Stopped by operator. Arm again to control.",
   operator_disconnected: "Control connection closed. Arm again to control.",
 };
-type CameraImage = { url: string; id: string; capturedAt: string | null };
+type CameraImage = {
+  url: string;
+  id: string;
+  capturedAt: string | null;
+  transferMs?: number;
+  hostAgeAtResponseMs?: number;
+  bodyReadyAt?: number;
+};
 
 export function useRobot(
   paired: boolean,
@@ -27,6 +35,9 @@ export function useRobot(
   const [arming, setArming] = useState(false);
   const [heldInput, setHeldInput] = useState([0, 0]);
   const [controlFailure, setControlFailure] = useState("");
+  const [controlErrorCode, setControlErrorCode] = useState("");
+  const diagnostics = useRef<DriveDiagnostics | null>(null);
+  if (!diagnostics.current) diagnostics.current = new DriveDiagnostics();
   const [image, setImage] = useState<CameraImage | null>(null);
   const [paintedImage, setPaintedImage] = useState<CameraImage | null>(null);
   const images = useRef(new Map<string, CameraImage>());
@@ -69,15 +80,14 @@ export function useRobot(
       );
   };
   // Host capture clocks only: phone wall-clock skew must never select freshness.
-  // This is a lower-bound estimate; the host remains authoritative at receipt.
+  // Request duration conservatively bounds response transit; the host remains
+  // authoritative at action receipt, including any later uplink delay.
   const displayedAge = () => {
-    const s = latest.current;
     const frame = images.current.get(displayed.current);
-    if (!frame?.capturedAt || !s?.camera.captured_at || s.camera.age_s == null) return Infinity;
+    // Same-host response/capture clocks plus a conservative full-request
+    // duration. No phone wall clock, and no newer status substitutes its age.
     const age =
-      (Date.parse(s.camera.captured_at) - Date.parse(frame.capturedAt)) / 1000 +
-      s.camera.age_s +
-      (performance.now() - statusReceivedAt.current) / 1000;
+      frameAgeBound(frame?.hostAgeAtResponseMs, frame?.transferMs, frame?.bodyReadyAt) / 1000;
     return Number.isFinite(age) ? Math.max(0, age) : Infinity;
   };
   const displayedFresh = () =>
@@ -87,11 +97,13 @@ export function useRobot(
     // Fresh status is the admission clock. Never buffer a replay of old intent.
     if (performance.now() - lastDriveAt.current < 120 || socket.current?.bufferedAmount) return;
     if (!displayed.current || !readyImage.current || !displayedFresh()) {
+      setControlErrorCode("DISPLAYED_FRAME_EXPIRED");
       setControlFailure(t("Displayed image expired. Controls locked; wait for a fresh image."));
       stop();
       return;
     }
     lastDriveAt.current = performance.now();
+    diagnostics.current!.sent();
     send({
       type: "drive",
       epoch: epoch.current,
@@ -100,10 +112,13 @@ export function useRobot(
       frame_id: displayed.current,
       forward: direction.current[0],
       turn: direction.current[1],
+      intent_id: diagnostics.current!.intent?.id,
     });
   };
   const hold = (forward: number, turn: number, _immediate = true) => {
     if (!epoch.current) return;
+    if (direction.current[0] === forward && direction.current[1] === turn) return;
+    diagnostics.current!.begin();
     direction.current = [forward, turn];
     setMoving(!!(forward || turn));
     setHeldInput([forward, turn]);
@@ -121,9 +136,11 @@ export function useRobot(
     )
       return;
     pendingArm.current = true;
+    diagnostics.current!.resetForArm();
     armSent.current = false;
     armRequestedAt.current = performance.now();
     setControlFailure("");
+    setControlErrorCode("");
     setArming(true);
   };
 
@@ -146,6 +163,7 @@ export function useRobot(
           latest.current = message;
           setState(message);
           setOnline(true);
+          diagnostics.current!.status(message.control.trace);
           if (
             pendingArm.current &&
             !armSent.current &&
@@ -166,6 +184,7 @@ export function useRobot(
                 ? t(STOP_REASONS[message.control.reason])
                 : t("Controls stopped: {reason}", { reason: message.control.reason }),
             );
+            setControlErrorCode(message.control.reason);
             clear();
           } else if (epoch.current && message.control.owned) {
             setArming(false);
@@ -178,24 +197,36 @@ export function useRobot(
             return;
           }
           epoch.current = message.epoch;
+          diagnostics.current!.armReply = performance.now() - armRequestedAt.current;
           sequence.current = 0;
           pendingArm.current = false;
           lastDriveAt.current = -Infinity;
           // Ownership status following this ACK authorizes the first drive.
           // A pre-Arm challenge may already have spent two network round trips.
         } else if (message.type === "error") {
+          setControlErrorCode((previous) =>
+            message.code === "NOT_CONTROLLER" && previous ? previous : message.code,
+          );
           setControlFailure((previous) =>
-            message.code === "NOT_CONTROLLER" && previous ? previous : message.message,
+            message.code === "NOT_CONTROLLER" && previous
+              ? previous
+              : `${message.code}: ${
+                  message.code === "NOT_CONTROLLER" && STOP_REASONS[message.control_reason]
+                    ? t(STOP_REASONS[message.control_reason])
+                    : message.message
+                }`,
           );
           clear();
           onError(message.message);
         }
       };
       ws.onclose = (event) => {
-        if (epoch.current || pendingArm.current)
+        if (epoch.current || pendingArm.current) {
+          setControlErrorCode("CONTROL_CONNECTION_LOST");
           setControlFailure(
             t("Control connection lost. Controls locked; reconnect and arm again."),
           );
+        }
         clear();
         setOnline(false);
         displayed.current = "";
@@ -218,6 +249,7 @@ export function useRobot(
         socket.current.close();
       }
       if (pendingArm.current && performance.now() - armRequestedAt.current > LIVE_TIMEOUT_MS) {
+        setControlErrorCode("ARM_TIMEOUT");
         setControlFailure(t("Arm acknowledgement timed out. Controls remain locked."));
         stop();
       }
@@ -243,18 +275,81 @@ export function useRobot(
     };
   }, [paired]);
 
+  useEffect(() => {
+    if (!paired) return;
+    let reporting = false;
+    let disposed = false;
+    let controller: AbortController | null = null;
+    const timer = setInterval(async () => {
+      const connection = latest.current?.control.diagnostic_connection_id;
+      if (reporting || disposed || document.hidden || !connection) return;
+      reporting = true;
+      controller = new AbortController();
+      const deadline = setTimeout(() => controller?.abort(), 2000);
+      const d = diagnostics.current!,
+        s = d.snapshot(),
+        camera = reader.current?.metrics();
+      try {
+        await fetch("/api/control-observations", {
+          method: "POST",
+          signal: controller.signal,
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            client_id: d.clientId,
+            connection_id: connection,
+            intent_id: s.intentId,
+            user_agent: navigator.userAgent.slice(0, 512),
+            elapsed_ms: performance.now() - d.started,
+            display_fps: s.displayFps,
+            painted_frame_id: d.lastPaintId,
+            input_to_send_ms: s.inputToSendMs,
+            input_to_host_reply_ms: s.inputToHostReplyMs,
+            input_to_adapter_reply_ms: s.inputToAdapterReplyMs,
+            input_to_new_paint_ms: s.inputToNewPaintMs,
+            arm_reply_ms: s.armReplyMs,
+            status_gap_ms: performance.now() - statusReceivedAt.current,
+            camera_in_flight: camera?.inFlight ?? 0,
+            camera_pending: camera?.pending ?? 0,
+            camera_replacements: camera?.replacements ?? 0,
+            error_code: controlErrorCode || null,
+            image_transfer_ms: images.current.get(displayed.current)?.transferMs ?? null,
+            image_age_bound_ms: Number.isFinite(displayedAge()) ? displayedAge() * 1000 : null,
+            input_to_motion_reply_ms: s.inputToMotionReplyMs,
+            input_to_motion_frame_ms: s.inputToMotionFrameMs,
+          }),
+        });
+      } catch {
+        /* Best-effort diagnostics never renew/retry motion or block Stop. */
+      } finally {
+        clearTimeout(deadline);
+        reporting = false;
+      }
+    }, 1000);
+    return () => {
+      disposed = true;
+      clearInterval(timer);
+      controller?.abort();
+    };
+  }, [paired, controlErrorCode]);
+
   const frameId = online && state?.camera.available ? state.camera.frame_id : null;
   useEffect(() => {
     if (!paired || !online) return;
     const stream = latestFrameReader(
       async (id, signal) => {
+        const requestStarted = performance.now();
         const response = await fetch("/api/frame.jpg?trigger=" + encodeURIComponent(id), {
           signal,
         });
         const frameId = response.headers.get("X-Frame-Id");
         const capturedAt = response.headers.get("X-Captured-At");
+        const hostSent = response.headers.get("X-Host-Sent-Unix-Ms");
         if (!response.ok || !frameId || !capturedAt)
           throw new Error("Camera frame unavailable or missing source identity/timestamp");
+        const hostAgeAtResponseMs =
+          hostSent === null ? NaN : Number(hostSent) - Date.parse(capturedAt);
+        if (!Number.isFinite(hostAgeAtResponseMs) || hostAgeAtResponseMs < 0)
+          throw new Error("Camera host response/capture clock is unavailable or inconsistent");
         // MockRobot and RemotePuppyPiClient both construct this project-owned
         // identity as source-session:source-sequence, independent of HTTP order.
         const split = frameId.lastIndexOf(":");
@@ -262,8 +357,13 @@ export function useRobot(
         const sequenceText = frameId.slice(split + 1);
         if (split < 1 || !/^\d+$/.test(sequenceText) || !Number.isSafeInteger(Number(sequenceText)))
           throw new Error("Camera source identity is invalid");
+        const blob = await response.blob();
+        const bodyReadyAt = performance.now();
         return {
-          blob: await response.blob(),
+          blob,
+          hostAgeAtResponseMs,
+          bodyReadyAt,
+          transferMs: bodyReadyAt - requestStarted,
           capturedAt,
           frameId,
           order: { session, sequence: Number(sequenceText) },
@@ -281,6 +381,9 @@ export function useRobot(
           url: URL.createObjectURL(frame.blob),
           id: frame.id,
           capturedAt: frame.capturedAt,
+          hostAgeAtResponseMs: frame.hostAgeAtResponseMs,
+          transferMs: frame.transferMs,
+          bodyReadyAt: frame.bodyReadyAt,
         };
         images.current.set(next.id, next);
         setImage(next);
@@ -290,6 +393,7 @@ export function useRobot(
         readyImage.current = false;
         setPaintedImage(null);
         if (epoch.current || pendingArm.current) {
+          setControlErrorCode("CAMERA_TRANSFER_FAILED");
           setControlFailure(t("Camera transfer failed. Controls locked; wait for a fresh image."));
           stop();
         }
@@ -320,6 +424,13 @@ export function useRobot(
     arming,
     heldInput,
     controlFailure,
+    controlErrorCode,
+    diagnostics: diagnostics.current.snapshot(),
+    displayedAgeBoundMs: Number.isFinite(displayedAge()) ? displayedAge() * 1000 : null,
+    imagePainted: (id: string) => {
+      if (id === displayed.current)
+        diagnostics.current!.painted(id, images.current.get(id)?.capturedAt);
+    },
     moving,
     image,
     paintedImage,

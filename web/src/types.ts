@@ -1,3 +1,23 @@
+export interface ControlTrace {
+  intent_id: string;
+  last_sequence: number;
+  last_ack_sequence: number | null;
+  first_adapter_ack_ms: number | null;
+  first_motion_threshold_ms?: number | null;
+  first_motion_sample_unix_ms?: number | null;
+  host_to_adapter_ack_ms: number | null;
+  command: { vx_cm_s: number; yaw_rate_rad_s: number };
+  measured_shift_cm: number | null;
+  measured_yaw_delta_deg: number | null;
+  rejected: { code: string; message: string } | null;
+}
+export interface MotionObservation {
+  fresh: boolean;
+  source: string;
+  age_s: number;
+  pose: { x_m: number; y_m: number; yaw_rad: number };
+  twist: { vx_m_s: number; vy_m_s: number; yaw_rad_s: number };
+}
 export interface State {
   mode: "synthetic" | "simulation" | "physical";
   connected: boolean;
@@ -22,7 +42,11 @@ export interface State {
     lease_s: number;
     max_forward_cm_s: number;
     max_yaw_rad_s: number;
+    stop_acknowledged?: boolean;
+    trace?: ControlTrace | null;
+    diagnostic_connection_id?: string | null;
   };
+  telemetry?: { measured_pose: MotionObservation | null; reason: string };
   events: { id: string; at: string; kind: string; message: string }[];
 }
 export interface ObjectRecord {

@@ -9,7 +9,7 @@
     "test": "npm run test:scheduler && playwright test",
     "format": "prettier --write src tests *.ts *.json",
     "format:check": "prettier --check src tests *.ts *.json",
-    "test:scheduler": "node --experimental-strip-types --test scripts/latest-frame.test.mjs"
+    "test:scheduler": "node --experimental-strip-types --test scripts/latest-frame.test.mjs scripts/drive-diagnostics.test.mjs"
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "5.3.0",

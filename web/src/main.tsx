@@ -57,6 +57,7 @@ import { SearchConsole } from "./SearchConsole";
 import { TrackingConsole } from "./TrackingConsole";
 import { ImplementationInfo } from "./ImplementationInfo";
 import { DrivePad } from "./DrivePad";
+import { DriveStatus, DriveFailure, driveFeedback } from "./DriveStatus";
 import { CameraTools, HealthPanel, type Snapshot } from "./ConsoleTools";
 import { ReplayConsole } from "./ReplayConsole";
 import { PhoneObserver } from "./PhoneObserver";
@@ -64,6 +65,7 @@ import { VisionConsole } from "./VisionConsole";
 import { EnrollmentConsole, type AppendTarget } from "./EnrollmentConsole";
 import "./mission-console.css";
 import "./controls.css";
+import "./teleoperation.css";
 
 type Tab = "monitor" | "control" | "inspect" | "library" | "replay";
 const getNavigation = () =>
@@ -162,7 +164,17 @@ function Modal({
     </dialog>
   );
 }
-function CameraView({ robot, compact = false }: { robot: Robot; compact?: boolean }) {
+function CameraView({
+  robot,
+  compact = false,
+  driving = false,
+  onDiagnostics,
+}: {
+  robot: Robot;
+  compact?: boolean;
+  driving?: boolean;
+  onDiagnostics?: () => void;
+}) {
   const { state, online, image, paintedImage } = robot;
   const live = online && state?.camera.available;
   const displayedAge =
@@ -174,8 +186,9 @@ function CameraView({ robot, compact = false }: { robot: Robot; compact?: boolea
   return (
     <div class={`camera ${compact ? "compact" : ""}`}>
       <div class="camera-head">
-        <span>
-          <span class={`dot ${live ? "live" : ""}`} /> ROBOT VIEW
+        <span class={driving ? "drive-camera-authority" : ""}>
+          <span class={`dot ${(driving ? robot.armed : live) ? "live" : ""}`} />{" "}
+          {driving ? t(driveFeedback(robot)) : "ROBOT VIEW"}
         </span>
         <span class="camera-source">
           {state?.mode === "synthetic"
@@ -187,6 +200,7 @@ function CameraView({ robot, compact = false }: { robot: Robot; compact?: boolea
                 : t("Source unavailable")}
         </span>
       </div>
+      {driving && <DriveFailure robot={robot} />}
       <div class="camera-image">
         {image && live ? (
           <img
@@ -195,7 +209,9 @@ function CameraView({ robot, compact = false }: { robot: Robot; compact?: boolea
             onLoad={() => {
               robot.imageLoaded(image.id);
               requestAnimationFrame(() =>
-                requestAnimationFrame(() =>
+                requestAnimationFrame(() => {
+                  if (robot.displayed.current !== image.id) return;
+                  robot.imagePainted(image.id);
                   window.dispatchEvent(
                     new CustomEvent("puppypi-camera-painted", {
                       detail: {
@@ -204,8 +220,8 @@ function CameraView({ robot, compact = false }: { robot: Robot; compact?: boolea
                         painted_client_unix_ms: performance.timeOrigin + performance.now(),
                       },
                     }),
-                  ),
-                ),
+                  );
+                }),
               );
             }}
             onError={robot.imageFailed}
@@ -232,18 +248,22 @@ function CameraView({ robot, compact = false }: { robot: Robot; compact?: boolea
           </span>
         </div>
       </div>
-      <div class="frame-strip">
-        <span>
-          <Fingerprint size={14} /> {paintedImage?.id.slice(-12) || "—"}
-        </span>
-        <span>
-          {live && displayedAge != null && Number.isFinite(displayedAge)
-            ? t("{age} ms at host · displayed frame", {
-                age: Math.max(0, Math.round(displayedAge)),
-              })
-            : t("No timestamp available")}
-        </span>
-      </div>
+      {driving ? (
+        <DriveStatus robot={robot} onDiagnostics={onDiagnostics} />
+      ) : (
+        <div class="frame-strip">
+          <span>
+            <Fingerprint size={14} /> {paintedImage?.id.slice(-12) || "—"}
+          </span>
+          <span>
+            {live && displayedAge != null && Number.isFinite(displayedAge)
+              ? t("{age} ms at host · displayed frame", {
+                  age: Math.max(0, Math.round(displayedAge)),
+                })
+              : t("No timestamp available")}
+          </span>
+        </div>
+      )}
     </div>
   );
 }
@@ -683,7 +703,7 @@ function App() {
                 {tab === "control" && (
                   <CameraTools robot={robot} onSaved={setSnapshot} onError={setNotice} />
                 )}
-                <CameraView robot={robot} />
+                <CameraView robot={robot} driving={tab === "control"} onDiagnostics={openHealth} />
               </section>
               <aside class="operation-side">
                 {tab === "monitor" ? (
@@ -869,7 +889,7 @@ function App() {
           </footer>
         </main>
       </div>
-      {notice && (
+      {notice && !(tab === "control" && robot.controlFailure) && (
         <div class="toast" role="status">
           <span>{notice}</span>
           <button aria-label={t("Dismiss notification")} onClick={() => setNotice("")}>

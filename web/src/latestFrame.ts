@@ -8,8 +8,18 @@ export function latestFrameReader(
     capturedAt: string | null;
     frameId: string;
     order?: { session: string; sequence: number };
+    transferMs?: number;
+    hostAgeAtResponseMs?: number;
+    bodyReadyAt?: number;
   }>,
-  received: (frame: { id: string; blob: Blob; capturedAt: string | null }) => void,
+  received: (frame: {
+    id: string;
+    blob: Blob;
+    capturedAt: string | null;
+    transferMs?: number;
+    hostAgeAtResponseMs?: number;
+    bodyReadyAt?: number;
+  }) => void,
   failed: (error: unknown) => void,
   timeoutMs: number,
   capacity = 1,

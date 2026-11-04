@@ -1,0 +1,113 @@
+import { Activity, Check, Clock3 } from "lucide-preact";
+import { t } from "./i18n";
+import type { Robot } from "./useRobot";
+
+export function driveFeedback(robot: Robot): string {
+  if (!robot.online) return "Disconnected";
+  if (robot.arming) return "Arming…";
+  if (robot.armed) {
+    if (robot.heldInput[0] > 0) return "Forward held";
+    if (robot.heldInput[0] < 0) return "Reverse held";
+    if (robot.heldInput[1] > 0) return "Turn left held";
+    if (robot.heldInput[1] < 0) return "Turn right held";
+    return "Control armed";
+  }
+  if (robot.state?.control.armed) return "Another operator has control";
+  if (!robot.imageReady || !robot.displayedFresh) return "Waiting for fresh camera";
+  if (!robot.state?.control.ready) return "Robot unavailable";
+  if (robot.state.control.stop_acknowledged && robot.state.control.last_ack_at)
+    return "Stopped · zero acknowledged";
+  return "Controls locked";
+}
+
+export function DriveFailure({ robot }: { robot: Robot }) {
+  if (!robot.controlFailure) return null;
+  const code = robot.controlErrorCode;
+  const recovery =
+    code.includes("STALE_FRAME") || code.includes("FRAME_EXPIRED")
+      ? "Release the input. Wait for a fresh displayed image, then arm again."
+      : code.includes("STALE_CONTROL") ||
+          code.includes("stale_command") ||
+          code.includes("command_expired")
+        ? "Release the input. The control update expired; wait for the connection to recover, then arm again."
+        : "Release the input. Check camera and connection status, then arm explicitly.";
+  return (
+    <div class="drive-failure" role="alert">
+      <strong>
+        {code && !robot.controlFailure.startsWith(code) ? `${code}: ` : ""}
+        {robot.controlFailure}
+      </strong>
+      <span>{t(recovery)}</span>
+    </div>
+  );
+}
+
+export function DriveStatus({
+  robot,
+  onDiagnostics,
+}: {
+  robot: Robot;
+  onDiagnostics?: () => void;
+}) {
+  const trace = robot.state?.control.trace;
+  const current = !!trace && trace.intent_id === robot.diagnostics.intentId;
+  const accepted = current && !trace.rejected;
+  const acked = accepted && trace.last_ack_sequence === trace.last_sequence;
+  const motion = robot.state?.telemetry?.measured_pose;
+  const displacement = current && motion?.fresh ? trace.measured_shift_cm : null;
+  return (
+    <section class="drive-stages" aria-label={t("Command delivery stages")}>
+      <div class={`drive-stage ${accepted && robot.armed ? "stage-confirmed" : ""}`}>
+        <span>{t(robot.armed ? "HOST" : "LAST HOST")}</span>
+        <strong>
+          {accepted ? (
+            <>
+              <Check size={12} />
+              {t("Accepted")} #{trace.last_sequence}
+            </>
+          ) : (
+            <>
+              <Clock3 size={12} />
+              {t(robot.moving ? "Waiting" : "No input")}
+            </>
+          )}
+        </strong>
+      </div>
+      <div class={`drive-stage ${acked && robot.armed ? "stage-confirmed" : ""}`}>
+        <span>{t(robot.armed ? "ADAPTER" : "LAST ADAPTER")}</span>
+        <strong>
+          {current && trace.last_ack_sequence !== null
+            ? `ACK #${trace.last_ack_sequence}${acked ? "" : " · " + t(robot.armed ? "Pending" : "Last command unacknowledged")}`
+            : t("No matching ACK")}
+        </strong>
+      </div>
+      <div class="drive-stage">
+        <span>{t(robot.armed ? "SIMULATED MOTION" : "LAST SIM SHIFT")}</span>
+        <strong>
+          {displacement !== null
+            ? `${displacement.toFixed(1)} cm · ${(trace?.measured_yaw_delta_deg ?? 0).toFixed(1)}°`
+            : t("Unavailable")}
+        </strong>
+      </div>
+      <div class="drive-cadence">
+        <span>
+          {robot.online ? robot.diagnostics.displayFps.toFixed(1) : "—"} {t("display FPS")}
+        </span>
+        <span>
+          {t("Image age bound")}: {robot.displayedAgeBoundMs?.toFixed(0) ?? "—"} ms
+        </span>
+        <span>
+          {t("Input → ACK reply")}: {robot.diagnostics.inputToAdapterReplyMs?.toFixed(0) ?? "—"} ms
+        </span>
+      </div>
+      <button
+        class="drive-diagnostics-button"
+        aria-label={t("Control diagnostics")}
+        title={t("Control diagnostics")}
+        onClick={onDiagnostics}
+      >
+        <Activity size={18} />
+      </button>
+    </section>
+  );
+}

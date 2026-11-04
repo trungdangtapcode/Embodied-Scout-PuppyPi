@@ -67,13 +67,14 @@ for (const viewport of [
       true,
     );
     if (viewport.width === 900) {
-      const area = await image.evaluate((node: HTMLImageElement) => {
-        const r = node.getBoundingClientRect();
-        const scale = Math.min(r.width / node.naturalWidth, r.height / node.naturalHeight);
-        return node.naturalWidth * node.naturalHeight * scale * scale;
-      });
+      const area = () =>
+        image.evaluate((node: HTMLImageElement) => {
+          const r = node.getBoundingClientRect();
+          const scale = Math.min(r.width / node.naturalWidth, r.height / node.naturalHeight);
+          return node.naturalWidth * node.naturalHeight * scale * scale;
+        });
       // Mission tools consume one row; whole-frame area still exceeds old 266x200.
-      expect(area).toBeGreaterThan(70_000);
+      await expect.poll(area).toBeGreaterThan(70_000);
     }
     await page.getByRole("button", { name: "Arm controls", exact: true }).click();
     const forward = page.getByRole("button", { name: "Forward", exact: true });
@@ -85,7 +86,9 @@ for (const viewport of [
         async () => (await (await page.request.get("/api/state")).json()).control.command.vx_cm_s,
       )
       .toBeGreaterThan(0);
-    await forward.dispatchEvent("pointercancel");
+    // Mouse PointerEvents use id 1. An unspecified synthetic id 0 does not
+    // represent cancellation of the browser-owned active pointer.
+    await forward.dispatchEvent("pointercancel", { pointerId: 1 });
     await expect
       .poll(
         async () => (await (await page.request.get("/api/state")).json()).control.command.vx_cm_s,
@@ -831,6 +834,7 @@ test("control replies use fresh status under 400 ms control round trips", async 
 test("excessive control RTT remains rejected with a persistent actionable error", async ({
   page,
 }) => {
+  await page.setViewportSize({ width: 667, height: 375 });
   const timers = new Set<ReturnType<typeof setTimeout>>();
   const defer = (work: () => void) => {
     const timer = setTimeout(() => {
@@ -849,6 +853,13 @@ test("excessive control RTT remains rejected with a persistent actionable error"
     await page.getByRole("button", { name: "Drive", exact: true }).click();
     await page.getByRole("button", { name: "Arm controls", exact: true }).click();
     await expect(page.locator(".drive-failure")).toContainText(/expired|timed out/i);
+    await expect(page.locator(".drive-failure")).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole("button", { name: "STOP", exact: true })).toBeInViewport({
+      ratio: 1,
+    });
+    await expect(page.getByRole("button", { name: "Arm controls", exact: true })).toBeInViewport({
+      ratio: 1,
+    });
     await expect(page.getByRole("button", { name: "Forward", exact: true })).toBeDisabled();
     await expect
       .poll(async () => (await (await page.request.get("/api/state")).json()).control.armed)

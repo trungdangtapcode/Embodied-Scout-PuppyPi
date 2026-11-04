@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from "preact/hooks";
+import { useEffect, useState } from "preact/hooks";
 import { Camera, Maximize, Circle, Square } from "lucide-preact";
 import { api, post } from "./api";
 import { t } from "./i18n";
 import type { Robot } from "./useRobot";
+import { saveURL, showExportError } from "./download";
 export type Snapshot = { id: string; frame_id: string; captured_at: string };
 export type Recording = {
   id: string;
@@ -128,26 +129,7 @@ export function CameraTools({
   );
 }
 export function HealthPanel({ robot }: { robot: Robot }) {
-  const [fps, setFps] = useState<number | null>(null);
-  const times = useRef<number[]>([]);
-  useEffect(() => {
-    const painted = () => {
-      const now = performance.now();
-      times.current = times.current.filter((x) => now - x < 5000);
-      times.current.push(now);
-    };
-    window.addEventListener("puppypi-camera-painted", painted);
-    const timer = setInterval(() => {
-      const now = performance.now();
-      times.current = times.current.filter((x) => now - x < 5000);
-      const a = times.current;
-      setFps(a.length > 1 ? ((a.length - 1) * 1000) / (now - a[0]) : null);
-    }, 1000);
-    return () => {
-      clearInterval(timer);
-      window.removeEventListener("puppypi-camera-painted", painted);
-    };
-  }, []);
+  const fps = robot.online ? robot.diagnostics.displayFps : null;
   const state = robot.state;
   const age =
     robot.paintedImage?.capturedAt && state?.camera.captured_at && state.camera.age_s != null
@@ -193,9 +175,46 @@ export function HealthPanel({ robot }: { robot: Robot }) {
       </dl>
       <p class="muted">
         {t(
-          "Frame age is not end-to-end input latency. Adapter acknowledgement is not measured motion. Battery, measured pose and network RTT are unavailable.",
+          "Frame age is not end-to-end input latency. Adapter acknowledgement is not measured motion. Battery and one-way network latency are unavailable.",
         )}
       </p>
+      <h3>{t("Control diagnostics")}</h3>
+      <dl class="facts">
+        {(
+          [
+            ["Input → send", robot.diagnostics.inputToSendMs],
+            ["Input → host reply", robot.diagnostics.inputToHostReplyMs],
+            ["Input → ACK reply", robot.diagnostics.inputToAdapterReplyMs],
+            ["Input → next painted image after ACK", robot.diagnostics.inputToNewPaintMs],
+            ["Host admission → adapter ACK", state?.control.trace?.host_to_adapter_ack_ms],
+            ["Arm request → reply", robot.diagnostics.armReplyMs],
+            ["Image request → body complete", robot.paintedImage?.transferMs],
+            ["Image age bound", robot.displayedAgeBoundMs],
+            ["Input → measured-shift reply", robot.diagnostics.inputToMotionReplyMs],
+            ["Input → post-motion source frame painted", robot.diagnostics.inputToMotionFrameMs],
+          ] as const
+        ).map(([label, value]) => (
+          <div>
+            <dt>{t(label)}</dt>
+            <dd>{value?.toFixed(1) ?? "—"} ms</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="muted">
+        {t(
+          "Reply times include network and status sampling. The next image after ACK does not prove visible movement. Simulator pose is read-only Gazebo world-state evidence; physical robot motion remains unverified.",
+        )}
+      </p>
+      <button
+        class="button secondary"
+        onClick={() =>
+          void saveURL("/api/control-diagnostics", "scout-control-diagnostics.json").catch(
+            showExportError,
+          )
+        }
+      >
+        {t("Export control diagnostics")}
+      </button>
       <h3>{t("Recent events")}</h3>
       {state?.events.slice(0, 8).map((e) => (
         <p class="health-event" key={e.id}>
