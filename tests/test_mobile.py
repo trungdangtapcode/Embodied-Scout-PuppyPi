@@ -523,3 +523,28 @@ def test_search_prevents_manual_takeover_and_global_stop_cancels(configured):
             with pytest.raises(Exception, match="no longer running"):
                 service.finish(identifier, {"verdict": "confirmed"})
             assert service.overview()["sightings"] == []
+
+
+def test_explicit_stop_sends_zero_even_without_previous_motion(configured):
+    cfg = configured
+    device = Device()
+    zero_started, zero_release = threading.Event(), threading.Event()
+    def send(command):
+        assert not command.vx_cm_s and not command.yaw_rate_rad_s
+        zero_started.set()
+        assert zero_release.wait(2)
+        device.commands.append(command)
+    device.send_command = send
+    runtime = OperatorRuntime(cfg, device)
+    runtime.start()
+    try:
+        runtime.stop()
+        assert zero_started.wait(1)
+        assert not runtime.motion_stopped.is_set()
+        zero_release.set()
+        wait_until(runtime.motion_stopped.is_set)
+        assert runtime.last_ack_at is not None
+        assert runtime.gate.owner is None
+    finally:
+        zero_release.set()
+        runtime.close()

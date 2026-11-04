@@ -176,3 +176,22 @@ def test_simulation_schema_migration_preserves_existing_confirmation_fk(tmp_path
         assert store.db.execute("SELECT mode FROM observations").fetchone()[0] == "synthetic"
         store.db.execute("UPDATE observations SET mode='simulation'")
         assert store.db.execute("SELECT mode FROM observations").fetchone()[0] == "simulation"
+
+
+def test_acknowledged_unarmed_halt_closes_idle_command_channel():
+    from teach_and_find.config import Settings
+    from teach_and_find.sim.gazebo_device import GazeboRobot, GazeboControlGate
+    class Channel:
+        closed = False
+        def close(self): self.closed = True
+    cfg = Settings()
+    device = GazeboRobot(cfg)
+    channel = Channel()
+    device.command_socket = channel
+    calls = []
+    device._rpc = calls.append
+    gate = GazeboControlGate(cfg, device)
+    device.send_command(gate.command)
+    assert calls == [{'op': 'halt'}]
+    assert channel.closed and device.command_socket is None
+    assert device.wanted_epoch is None

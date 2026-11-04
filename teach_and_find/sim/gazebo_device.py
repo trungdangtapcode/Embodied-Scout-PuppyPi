@@ -113,6 +113,12 @@ class GazeboRobot(RelayRobot):
             self._rpc({"op": "drive", "epoch": epoch, "sequence": sequence,
                        "velocity_fields": {"x": command.vx_cm_s, "y": 0, "yaw_rate": command.yaw_rate_rad_s}}
                       if epoch else {"op": "halt"})
+            if not epoch and self.command_socket:
+                # Halt was acknowledged. Do not retain an idle RPC channel
+                # beyond the relay's idle timeout; the next explicit Stop opens
+                # its own connection, never retries movement or restores Arm.
+                self.command_socket.close()
+                self.command_socket = None
 
     def close(self):
         self.revoke()

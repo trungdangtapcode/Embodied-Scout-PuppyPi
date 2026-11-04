@@ -44,6 +44,7 @@ class OperatorRuntime:
         self.motion_stopped = threading.Event()
         self.motion_stopped.set()
         self.zero_requested = threading.Event()
+        self.enrollment_active = threading.Event()
         self.frames: OrderedDict[str, tuple[CameraFrame, bytes]] = OrderedDict()
         self.events: deque[dict] = deque(maxlen=settings.mobile.event_limit)
         self.latest: CameraFrame | None = None
@@ -250,6 +251,8 @@ class OperatorRuntime:
         self, owner: str, challenge: str, frame_id: str, motion_generation=None
     ) -> dict:
         with self.lock:
+            if self.enrollment_active.is_set():
+                raise AssistantError("ENROLLMENT_STATIONARY_ONLY", "Pause object registration before arming motion.")
             if (
                 motion_generation is not None
                 and motion_generation != self.motion_generation
@@ -315,6 +318,8 @@ class OperatorRuntime:
 
     def stop(self, reason: str = "operator_stop") -> None:
         with self.lock:
+            self.motion_stopped.clear()
+            self.zero_requested.set()
             self.motion_generation = str(uuid4())
             self.gate.stop(reason)
             self.event("control_stopped", reason)
@@ -373,6 +378,7 @@ class OperatorRuntime:
                     "challenge": self.gate.challenge(),
                     "command": asdict(self.gate.command),
                     "last_ack_at": self.last_ack_at,
+                    "stop_acknowledged": self.motion_stopped.is_set(),
                     "ack_meaning": "accepted_by_adapter_not_measured_motion",
                     "lease_s": self.settings.mobile.command_lease_s,
                     "max_forward_cm_s": self.settings.mobile.manual_speed_cm_s,
