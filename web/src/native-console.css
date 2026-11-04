@@ -854,6 +854,7 @@
   margin: 0;
 }
 .native-console .task-memory .research-memory {
+  margin: 0;
   border: 0;
   padding: 0;
   background: transparent;

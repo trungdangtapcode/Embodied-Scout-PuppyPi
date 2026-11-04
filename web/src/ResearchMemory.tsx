@@ -126,7 +126,7 @@ export function ResearchMemory({
     <section class="research-memory panel" aria-label={t("Mind Palace memory")}>
       <div class="section-title">
         <div>
-          <strong>{t("Mind Palace · recorded observations")}</strong>
+          <strong>{t("Mind Palace")}</strong>
         </div>
         <span class={`badge ${memory.worker?.alive ? "green" : "amber"}`}>
           {t(memory.worker?.alive ? "Worker online" : "Worker unavailable")}
