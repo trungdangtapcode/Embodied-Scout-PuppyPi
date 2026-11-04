@@ -13,6 +13,7 @@ from datetime import datetime
 from teach_and_find.control_trace import command_record
 from teach_and_find.errors import AssistantError
 from teach_and_find.telemetry_store import TelemetryStore
+from teach_and_find.telemetry_live import LiveTelemetry
 
 
 class ProcessSampler:
@@ -118,6 +119,8 @@ class Telemetry:
         self.workers = []
         self.last_image_at = 0
         self.accepting = False
+        self.live_records = LiveTelemetry(self.cfg)
+        self.started_ns = time.time_ns()
 
     def start(self):
         try:
@@ -132,15 +135,20 @@ class Telemetry:
                 "camera": "existing selected runtime, unchanged compression/transport",
             })
             self.accepting = True
-            for target, name in ((self._write, "telemetry-writer"), (self._collect, "telemetry-collector")):
-                thread = threading.Thread(target=target, name=name, daemon=True)
-                self.threads.append(thread)
-                thread.start()
         except (OSError, sqlite3.Error, AssistantError) as error:
             self.failure = str(error)
+        # A full/unavailable archive must not prevent current collection starting.
+        targets = [(self._collect, "telemetry-collector")]
+        if self.accepting:
+            targets.insert(0, (self._write, "telemetry-writer"))
+        for target, name in targets:
+            thread = threading.Thread(target=target, name=name, daemon=True)
+            self.threads.append(thread)
+            thread.start()
 
     def offer(self, kind, payload, frame_id=None, jpeg=None):
         """Nonblocking control hook: immutable references, no serialization/I/O."""
+        self.live_records.offer(kind, payload, frame_id)
         if not self.accepting:
             return
         if jpeg and len(jpeg) > self.cfg.max_image_bytes:
@@ -221,6 +229,7 @@ class Telemetry:
                 self.failure = f"{type(error).__name__}: {error}"
                 self.dropped += 1
                 self.offer("collector_error", {"error": self.failure[:1000]})
+            self.live_records.collect()
             self.done.wait(max(0, self.cfg.period_s - (time.monotonic() - started)))
         self.collect_done.set()
 
@@ -270,12 +279,24 @@ class Telemetry:
                 "sessions": self.store.sessions(summary=True), "max_bytes": self.cfg.max_bytes,
                 "method": "original psutil; project-owned telemetry; MCAP interchange; no authority"}
 
+    def live_page(self, after=-1, limit=500, stream=None):
+        """No database/history calls: even blocked SQLite cannot gate Live."""
+        page = self.live_records.page(after, limit, stream)
+        with self.state_lock:
+            current = deepcopy(self.last)
+        return {**page, "schema_version": 1, "runtime_session_id": self.ident,
+                "started_ns": self.started_ns,
+                "current": current, "resources": self.resources, "workers": self.workers,
+                "server_ns": time.time_ns(), "error": self.failure,
+                "recording": self.accepting, "archive_dropped": self.dropped,
+                "max_bytes": self.cfg.max_bytes}
+
     def close(self):
         self.accepting = False
         self.done.set()
         if not self.threads:
             return
-        self.threads[1].join(timeout=2)
-        self.threads[0].join(timeout=3)
+        for thread in reversed(self.threads):
+            thread.join(timeout=3)
         if any(t.is_alive() for t in self.threads):
             self.failure = "Telemetry shutdown deadline exceeded; archive incomplete"

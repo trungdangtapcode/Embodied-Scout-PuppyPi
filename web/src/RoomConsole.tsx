@@ -258,13 +258,16 @@ export function RoomConsole({
     <div class="room-console">
       <div class="room-intro">
         <div>
-          <span class="eyebrow">{t("PLACES / OBJECTS / TIME")}</span>
           <h2>{t("Room memory")}</h2>
-          <p>{t("Follow the evidence from a place to a moment.")}</p>
         </div>
-        <button class="button secondary" disabled={disabled} onClick={() => void run(load)}>
-          <RefreshCw size={16} />
-          {t("Refresh memory")}
+        <button
+          class="icon-button"
+          aria-label={t("Refresh memory")}
+          title={t("Refresh memory")}
+          disabled={disabled}
+          onClick={() => void run(load)}
+        >
+          <RefreshCw size={18} />
         </button>
       </div>
       {error && (

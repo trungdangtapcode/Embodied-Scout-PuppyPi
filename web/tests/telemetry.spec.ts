@@ -7,7 +7,7 @@ async function enter(page: Page) {
   await expect(page.getByAltText("Robot camera view")).toBeVisible();
   await page.getByRole("button", { name: "Health", exact: true }).click();
   await expect(page.getByRole("dialog", { name: "Telemetry Console", exact: true })).toBeVisible();
-  await expect(page.locator(".telemetry-state")).not.toContainText("0 records");
+  await expect(page.locator(".telemetry-state")).not.toContainText(/\b0 records\b/);
 }
 
 test("actual app telemetry pause, original events, MCAP export/import and unmount", async ({
@@ -22,6 +22,14 @@ test("actual app telemetry pause, original events, MCAP export/import and unmoun
   await page.waitForTimeout(600);
   expect(await panel.locator(".telemetry-state").textContent()).toBe(frozen);
   await panel.getByRole("button", { name: "Resume telemetry", exact: true }).click();
+  const historyOption = panel
+    .getByRole("combobox", { name: "Telemetry session" })
+    .locator("option")
+    .filter({ hasText: "History" })
+    .first();
+  await panel
+    .getByRole("combobox", { name: "Telemetry session" })
+    .selectOption((await historyOption.getAttribute("value"))!);
   await panel.getByRole("button", { name: "Events", exact: true }).click();
   await expect(panel.locator(".telemetry-event-list button").first()).toBeVisible();
   await panel.locator(".telemetry-event-list button").first().click();
@@ -35,8 +43,11 @@ test("actual app telemetry pause, original events, MCAP export/import and unmoun
   for (const plot of await panel.locator(".uplot").all()) {
     await expect(plot.locator(".u-label").last()).toHaveText("ms");
   }
+  const historyId = await panel.getByRole("combobox", { name: "Telemetry session" }).inputValue();
+  await panel.getByRole("combobox", { name: "Telemetry session" }).selectOption("@live");
   await panel.getByRole("button", { name: "Processes", exact: true }).click();
   await expect(panel.getByText("host_api", { exact: false }).first()).toBeVisible();
+  await panel.getByRole("combobox", { name: "Telemetry session" }).selectOption(historyId);
   await panel.getByRole("button", { name: "Sessions", exact: true }).click();
   const downloading = page.waitForEvent("download");
   await panel.getByRole("button", { name: "Export this page · MCAP", exact: true }).click();

@@ -185,7 +185,6 @@ export function DrivePad({ robot }: { robot: Robot }) {
           {t("Displayed image is too old. Waiting for a fresh frame.")}
         </p>
       )}
-      <small class="drive-limit">{t("Neutral posture · forward / turn only")}</small>
     </div>
   );
 }

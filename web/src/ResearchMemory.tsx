@@ -65,6 +65,7 @@ export function ResearchMemory({
   snapshot?: Snapshot | null;
   onClearSnapshot?: () => void;
 }) {
+  const [tool, setTool] = useState<"capture" | "question" | "runs">("capture");
   const [memory, setMemory] = useState<Overview | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -125,38 +126,47 @@ export function ResearchMemory({
     <section class="research-memory panel" aria-label={t("Mind Palace memory")}>
       <div class="section-title">
         <div>
-          <span class="eyebrow">{t("RECORDED MEMORY / MIND PALACE")}</span>
-          <h2>{t("Capture. Recall. Inspect.")}</h2>
+          <strong>{t("Mind Palace · recorded observations")}</strong>
         </div>
         <span class={`badge ${memory.worker?.alive ? "green" : "amber"}`}>
           {t(memory.worker?.alive ? "Worker online" : "Worker unavailable")}
         </span>
       </div>
-      <p class="muted">
-        {t(
-          "Ask about saved camera captures. Answers do not establish current room state or continuous presence.",
-        )}
-      </p>
-      <small>
-        {memory.model} · {memory.mode}
-      </small>
-      <p class="muted">
-        {t(
-          "Uses pinned Mind Palace source for retrieval and reasoning with a VLM API. Regions and viewpoints are operator registered; no automatic 3D map, tracking or learned world model.",
-        )}
-      </p>
-      {!memory.enabled && (
-        <p class="banner">
+      <details class="memory-method">
+        <DisclosureSummary>{t("Method and limitations")}</DisclosureSummary>
+        <p class="muted">
           {t(
-            "Research memory is disabled on this host. Enable and start the memory worker; no fallback is used.",
+            "Ask about saved camera captures. Answers do not establish current room state or continuous presence.",
           )}
         </p>
+        <small>
+          {memory.model} · {memory.mode}
+        </small>
+        <p class="muted">
+          {t(
+            "Uses pinned Mind Palace source for retrieval and reasoning with a VLM API. Regions and viewpoints are operator registered; no automatic 3D map, tracking or learned world model.",
+          )}
+        </p>
+      </details>
+      <nav class="memory-task-tabs" aria-label={t("Memory task")}>
+        {(
+          [
+            ["capture", "Capture"],
+            ["question", "Ask memory"],
+            ["runs", "Execution history"],
+          ] as const
+        ).map(([key, text]) => (
+          <button aria-pressed={tool === key} onClick={() => setTool(key)}>
+            {t(text)}
+          </button>
+        ))}
+      </nav>
+      {!memory.enabled && (
+        <p class="banner">{t("Memory is disabled on this host. No inference is available.")}</p>
       )}
       {memory.enabled && !memory.worker?.alive && (
         <p class="room-caveat">
-          {t(
-            "Captures can queue while the worker is offline. They will not receive a synthetic answer.",
-          )}{" "}
+          {t("Worker offline. Captures queue; inference is unavailable.")}{" "}
           {memory.worker?.error_code}
         </p>
       )}
@@ -180,7 +190,7 @@ export function ResearchMemory({
         </div>
       )}
       <div class="research-workspace">
-        <div class="memory-capture-form">
+        <div class="memory-capture-form" hidden={tool !== "capture"}>
           <h3>
             <Camera size={17} /> {t("Capture memory")}
           </h3>
@@ -228,25 +238,28 @@ export function ResearchMemory({
               ))}
             </Select>
           </label>
-          <div class="episode-create">
-            <label>
-              {t("New episode name")}
-              <input value={episodeName} onInput={(e) => setEpisodeName(e.currentTarget.value)} />
-            </label>
-            <button
-              class="button secondary"
-              disabled={disabled || !episodeName.trim()}
-              onClick={() =>
-                void run(async () => {
-                  const episode = await post<Episode>("/memory/episodes", { name: episodeName });
-                  setEpisodeId(episode.id);
-                  setEpisodeName("");
-                })
-              }
-            >
-              {t("Create episode")}
-            </button>
-          </div>
+          <details class="episode-setup">
+            <DisclosureSummary>{t("Create an episode")}</DisclosureSummary>
+            <div class="episode-create">
+              <label>
+                {t("New episode name")}
+                <input value={episodeName} onInput={(e) => setEpisodeName(e.currentTarget.value)} />
+              </label>
+              <button
+                class="button secondary"
+                disabled={disabled || !episodeName.trim()}
+                onClick={() =>
+                  void run(async () => {
+                    const episode = await post<Episode>("/memory/episodes", { name: episodeName });
+                    setEpisodeId(episode.id);
+                    setEpisodeName("");
+                  })
+                }
+              >
+                {t("Create episode")}
+              </button>
+            </div>
+          </details>
           <label>
             {t("Capture episode")}
             <Select
@@ -281,6 +294,7 @@ export function ResearchMemory({
                   request_key: crypto.randomUUID(),
                 });
                 setOpenJob(job.id);
+                setTool("runs");
               })
             }
           >
@@ -293,7 +307,7 @@ export function ResearchMemory({
             )}
           </small>
         </div>
-        <div class="memory-question-form">
+        <div class="memory-question-form" hidden={tool !== "question"}>
           <h3>
             <BookOpen size={17} /> {t("Ask memory")}
           </h3>
@@ -333,6 +347,7 @@ export function ResearchMemory({
                   scope: "recorded_memory",
                 });
                 setOpenJob(job.id);
+                setTool("runs");
               })
             }
           >
@@ -348,7 +363,7 @@ export function ResearchMemory({
         </p>
       )}
       {memory.jobs.length > 0 && (
-        <div class="memory-run-layout">
+        <div class="memory-run-layout" hidden={tool !== "runs"}>
           <div class="memory-run-list" aria-label={t("Memory runs")}>
             {memory.jobs.map((j) => (
               <button
@@ -460,7 +475,7 @@ export function ResearchMemory({
           )}
         </div>
       )}
-      {memory.captures.length > 0 && (
+      {tool === "runs" && memory.captures.length > 0 && (
         <details class="memory-capture-history">
           <DisclosureSummary>
             {t("Saved memory captures")} ({memory.captures.length})

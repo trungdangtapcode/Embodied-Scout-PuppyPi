@@ -17,7 +17,10 @@ for (const viewport of [
     await page.goto("/");
     await page.getByLabel("Pairing code").fill("synthetic-browser-test");
     await page.getByRole("button", { name: "Open Field Console", exact: true }).click();
-    await expect(page.getByRole("heading", { name: "Observe.", exact: true })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Observe", level: 1, exact: true }),
+    ).toBeVisible();
+    await page.getByText("Evidence notebook and activity", { exact: true }).click();
     if (!(await (await page.request.get("/api/objects")).json()).length) {
       await page.getByRole("button", { name: "Load demo data", exact: true }).click();
     }

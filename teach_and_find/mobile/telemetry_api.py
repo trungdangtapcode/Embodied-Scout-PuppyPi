@@ -9,11 +9,13 @@ from teach_and_find.telemetry_mcap import export_mcap, import_mcap
 
 def telemetry_router(telemetry, authorized, failure=None):
     admission = asyncio.Semaphore(4)
+    live_admission = asyncio.Semaphore(2)
 
-    async def bounded_readers():
-        if admission.locked():
+    async def bounded_readers(request: Request):
+        gate = live_admission if request.url.path == "/api/telemetry/live" else admission
+        if gate.locked():
             raise HTTPException(429, "Telemetry reader capacity reached; retry later.")
-        async with admission:
+        async with gate:
             yield
 
     router = APIRouter(prefix="/api/telemetry", dependencies=[Depends(bounded_readers)])
@@ -27,6 +29,12 @@ def telemetry_router(telemetry, authorized, failure=None):
     @router.get("")
     def overview(session=Depends(authorized)):
         return require().overview()
+
+    @router.get("/live")
+    def live(after: int = Query(-1, ge=-1), limit: int = Query(500, ge=1, le=1000),
+             stream: str | None = Query(None, max_length=100),
+             session=Depends(authorized)):
+        return require().live_page(after, limit, stream)
 
     @router.get("/sessions/{ident}/records")
     def records(ident: str, after: int = Query(-1, ge=-1), limit: int = Query(500, ge=1, le=1000),

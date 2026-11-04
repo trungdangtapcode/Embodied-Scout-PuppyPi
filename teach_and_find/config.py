@@ -215,6 +215,9 @@ class TelemetrySettings:
     lock_timeout_s: float = 0.003
     queue_capacity: int = 4096
     queue_max_bytes: int = 8 * 1024 * 1024
+    live_pending_capacity: int = 32
+    live_capacity: int = 1000
+    live_max_bytes: int = 4 * 1024 * 1024
     batch_size: int = 64
     max_item_bytes: int = 256 * 1024
     max_image_bytes: int = 1024 * 1024

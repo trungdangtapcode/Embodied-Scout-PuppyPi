@@ -7,7 +7,7 @@ async function enter(page: Page) {
   await page.goto("/");
   await page.getByLabel("Pairing code").fill("synthetic-browser-test");
   await page.getByRole("button", { name: "Open Field Console" }).click();
-  await expect(page.getByRole("heading", { name: "Observe." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Observe", level: 1, exact: true })).toBeVisible();
   await expect(page.getByAltText("Robot camera view")).toBeVisible();
   await expect(page.getByText("Ready to observe")).toBeVisible();
 }
@@ -121,7 +121,7 @@ test("English default ignores browser locale; explicit localization persists and
     const page = await context.newPage();
     await page.goto("/");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
-    await expect(page.getByRole("heading", { name: "Welcome, operator." })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Pair with PuppyPi" })).toBeVisible();
     await page.getByRole("combobox", { name: "Language" }).selectOption("vi");
     await expect(page.locator("html")).toHaveAttribute("lang", "vi");
     await page.getByLabel(vietnamese["Pairing code"]).fill("synthetic-browser-test");
@@ -130,18 +130,24 @@ test("English default ignores browser locale; explicit localization persists and
     await page.reload();
     await expect(page.getByRole("button", { name: vietnamese.Memory, exact: true })).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("lang", "vi");
+    await page.getByRole("button", { name: "Console settings", exact: true }).click();
     await page.getByRole("combobox", { name: vietnamese.Language }).selectOption("en");
+    await page.getByRole("button", { name: "Close", exact: true }).click();
     await page.getByRole("button", { name: "Drive", exact: true }).click();
     await page.getByRole("button", { name: "Arm controls" }).click();
     await expect(page.getByRole("button", { name: "Forward", exact: true })).toBeEnabled();
+    await page.getByRole("button", { name: "Console settings", exact: true }).click();
     await page.getByRole("combobox", { name: "Language" }).selectOption("vi");
+    await page.getByRole("button", { name: vietnamese.Close, exact: true }).click();
     await expect(
       page.getByRole("button", { name: vietnamese.Forward, exact: true }),
     ).toBeDisabled();
     await expect
       .poll(async () => (await (await page.request.get("/api/state")).json()).control.armed)
       .toBe(false);
+    await page.getByRole("button", { name: "Console settings", exact: true }).click();
     await page.getByRole("combobox", { name: vietnamese.Language }).selectOption("en");
+    await page.getByRole("button", { name: "Close", exact: true }).click();
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await page.reload();
     await expect(page.getByRole("button", { name: "Memory", exact: true })).toBeVisible();
@@ -155,6 +161,7 @@ test("desktop library, evidence assessment, portable export and screenshots", as
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await enter(page);
+  await page.getByText("Evidence notebook and activity", { exact: true }).click();
   await page.getByRole("button", { name: "Load demo data" }).click();
   await expect(page.locator(".memory-count strong")).toHaveText("3");
   await mkdir("../runs/mobile-preview", { recursive: true });
@@ -398,6 +405,7 @@ test("recorded-memory captures queue without a worker, cancel and survive reload
   await memory.getByLabel("Region name", { exact: true }).fill("Browser region");
   await memory.getByLabel("Viewpoint name", { exact: true }).fill("Front");
   await memory.getByRole("button", { name: "Save viewpoint", exact: true }).click();
+  await memory.locator("summary", { hasText: "Create an episode" }).click();
   await memory.getByLabel("New episode name", { exact: true }).fill("Browser memory episode");
   await memory.getByRole("button", { name: "Create episode", exact: true }).click();
   await expect(
@@ -411,6 +419,7 @@ test("recorded-memory captures queue without a worker, cancel and survive reload
   await page.reload();
   await page.getByRole("button", { name: "Memory", exact: true }).click();
   await page.getByRole("button", { name: "Room memory", exact: true }).click();
+  await memory.getByRole("button", { name: "Execution history", exact: true }).click();
   await expect(page.getByText("Saved memory captures", { exact: false })).toBeVisible();
   await expect(
     page
@@ -533,7 +542,7 @@ test("station search exposes mandatory worker failure without a simulated succes
   await page.setViewportSize({ width: 844, height: 390 });
   const target = await page.getByRole("combobox", { name: "Search target" }).boundingBox();
   await expect(page.getByRole("button", { name: "Memory", exact: true })).toBeVisible();
-  const camera = await page.locator(".search-camera .camera-image").boundingBox();
+  const camera = await page.locator(".task-search .workspace-camera .camera-image").boundingBox();
   expect(target && target.y + target.height).toBeLessThanOrEqual(390);
   expect(camera && camera.y + camera.height).toBeLessThanOrEqual(390);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -613,7 +622,11 @@ test("capture persists into Memory and read-only Replay, session records command
   const response = page.waitForResponse(
     (r) => r.url().endsWith("/api/captures") && r.request().method() === "POST",
   );
-  await page.getByRole("button", { name: "Capture", exact: true }).click();
+  await page.getByRole("button", { name: "Camera tools", exact: true }).click();
+  await page
+    .getByRole("dialog", { name: "Camera tools", exact: true })
+    .getByRole("button", { name: "Capture", exact: true })
+    .click();
   const capture = await (await response).json();
   await page.getByRole("button", { name: "Use capture in memory", exact: true }).click();
   await expect(page.getByAltText("Selected recorded capture")).toHaveAttribute(
@@ -622,9 +635,11 @@ test("capture persists into Memory and read-only Replay, session records command
   );
   await expect(page.getByRole("button", { name: "Add saved capture to episode" })).toBeVisible();
   await page.getByRole("button", { name: "Drive", exact: true }).click();
+  await page.getByRole("button", { name: "Camera tools", exact: true }).click();
   await page.getByRole("button", { name: "Record session", exact: true }).click();
   await expect(page.getByRole("button", { name: "Finish recording", exact: true })).toBeVisible();
   const id = (await (await page.request.get("/api/recordings")).json()).active_id;
+  await page.getByRole("button", { name: "Close", exact: true }).click();
   await page.getByRole("button", { name: "Arm controls", exact: true }).click();
   const forward = page.getByRole("button", { name: "Forward", exact: true });
   await expect(forward).toBeEnabled();
@@ -634,7 +649,9 @@ test("capture persists into Memory and read-only Replay, session records command
     .poll(async () => (await (await page.request.get("/api/state")).json()).control.command.vx_cm_s)
     .toBeGreaterThan(0);
   await page.mouse.up();
+  await page.getByRole("button", { name: "Camera tools", exact: true }).click();
   await page.getByRole("button", { name: "Finish recording", exact: true }).click();
+  await page.getByRole("button", { name: "Close", exact: true }).click();
   await expect
     .poll(async () => (await (await page.request.get(`/api/recordings/${id}`)).json()).status)
     .toBe("completed");
@@ -758,7 +775,11 @@ test("stale metadata cannot force selection of a stale camera image", async ({ p
   expect(selected.every((url) => !new URL(url).searchParams.has("id"))).toBe(true);
   await page.getByRole("button", { name: "Drive", exact: true }).click();
   await expect(page.getByRole("button", { name: "Arm controls", exact: true })).toBeEnabled();
-  await page.getByRole("button", { name: "Capture", exact: true }).click();
+  await page.getByRole("button", { name: "Camera tools", exact: true }).click();
+  await page
+    .getByRole("dialog", { name: "Camera tools", exact: true })
+    .getByRole("button", { name: "Capture", exact: true })
+    .click();
   await expect(page.locator(".capture-saved")).toBeVisible();
 });
 
@@ -778,7 +799,12 @@ test("fresh host camera cannot enable controls for a stale displayed image", asy
   await page.getByAltText("Robot camera view").waitFor();
   await page.getByRole("button", { name: "Drive", exact: true }).click();
   await expect(page.getByRole("button", { name: "Arm controls", exact: true })).toBeDisabled();
-  await expect(page.getByRole("button", { name: "Capture", exact: true })).toBeDisabled();
+  await page.getByRole("button", { name: "Camera tools", exact: true }).click();
+  await expect(
+    page
+      .getByRole("dialog", { name: "Camera tools", exact: true })
+      .getByRole("button", { name: "Capture", exact: true }),
+  ).toBeDisabled();
   await expect(
     page.getByText("Displayed image is too old. Waiting for a fresh frame."),
   ).toBeVisible();

@@ -271,3 +271,70 @@ def test_import_cannot_replace_pixels_under_an_existing_frame_id(tmp_path):
     with pytest.raises(AssistantError,match='Conflicting original pixels'):
         import_mcap(store,stream.getvalue())
     assert store.sessions()==[]
+
+
+def test_live_continues_after_quota_and_does_not_read_archive(tmp_path, monkeypatch):
+    app = create_app(settings(tmp_path, max_bytes=3000))
+    with TestClient(app) as client:
+        assert client.get('/api/telemetry/live').status_code == 401
+        client.post('/api/session', json={'token': app.state.sessions.token}).raise_for_status()
+        service = app.state.telemetry
+        await_value(lambda: service.failure)
+        first = await_value(lambda: (p if (p := client.get('/api/telemetry/live').json())['current'] else None))
+        assert first['error'] and not first['recording']
+        def broken(*args, **kwargs):
+            raise AssertionError('Live must not read any archive method')
+        for name in ['sessions', 'page', 'tail', 'detail', 'image']:
+            monkeypatch.setattr(service.store, name, broken)
+        runtime = app.state.runtime
+        runtime.event('after_archive_failed', 'Explicit synthetic diagnostic event')
+        second = await_value(lambda: (p if (p := client.get('/api/telemetry/live').json())['next_after'] > first['next_after'] else None))
+        assert second['current']['received_ns'] >= first['current']['received_ns']
+        await_value(lambda: any(r['payload'].get('kind') == 'after_archive_failed' for r in client.get('/api/telemetry/live').json()['records']))
+        runtime.stop('operator_stop')
+        assert runtime.gate.owner is None
+        assert second['ring_bytes'] <= service.cfg.live_max_bytes
+
+
+def test_live_ring_byte_bound_slow_viewer_and_independent_admission(tmp_path):
+    from teach_and_find.telemetry_live import LiveTelemetry
+    cfg = settings(tmp_path, live_capacity=3, live_max_bytes=1200, live_pending_capacity=2).telemetry
+    live = LiveTelemetry(cfg)
+    for i in range(30):
+        live.offer('client', {'sequence': i, 'text': 'x' * 100}, None)
+        live.collect()
+    page = live.page(after=1, limit=2)
+    assert len(page['records']) == 2
+    assert page['skipped_in_live_view'] > 0 and page['ring_replaced'] > 0
+    assert page['ring_bytes'] <= 1200
+    for _ in range(10): live.offer('client', {'value': 1}, None)
+    assert live.pending.qsize() == 2 and live.dropped == 8
+    live.collect()
+    returned = live.page(-1, 2)
+    returned['records'][0]['payload']['value'] = 'changed externally'
+    assert live.page(-1, 2)['records'][0]['payload']['value'] == 1
+
+
+
+def test_live_restart_epoch_discards_old_viewer_cursor(tmp_path):
+    from teach_and_find.telemetry_live import LiveTelemetry
+    cfg = settings(tmp_path).telemetry
+    old, restarted = LiveTelemetry(cfg), LiveTelemetry(cfg)
+    restarted.offer('host', {'actual_test_input': 1}, None)
+    restarted.collect()
+    page = restarted.page(100_000, 500, old.stream_id)
+    assert page['stream_id'] != old.stream_id
+    assert page['records'][0]['ordinal'] == 1
+    assert page['skipped_in_live_view'] == 0
+
+
+def test_live_rejects_oversize_nonprimitive_and_cyclic_metadata_before_admission(tmp_path):
+    from teach_and_find.telemetry_live import LiveTelemetry
+    live = LiveTelemetry(settings(tmp_path).telemetry)
+    cycle = {}; cycle['self'] = cycle
+    for value in [{'data': 'x' * 300_000}, {'image': b'JPEG'}, cycle, {'nodes': list(range(3000))}]:
+        live.offer('event', value, None)
+    assert live.pending.empty() and live.dropped == 4
+    live.offer('client', {'display_fps': 4.1, 'rejected': False, 'timing': None}, None)
+    live.collect()
+    assert live.page(-1, 10)['records'][0]['payload']['display_fps'] == 4.1

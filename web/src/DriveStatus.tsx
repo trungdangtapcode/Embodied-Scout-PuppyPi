@@ -1,4 +1,4 @@
-import { Activity, Check, Clock3 } from "lucide-preact";
+import { Activity, Check, Clock3, ChevronRight } from "lucide-preact";
 import { t } from "./i18n";
 import type { Robot } from "./useRobot";
 
@@ -56,58 +56,71 @@ export function DriveStatus({
   const motion = robot.state?.telemetry?.measured_pose;
   const displacement = current && motion?.fresh ? trace.measured_shift_cm : null;
   return (
-    <section class="drive-stages" aria-label={t("Command delivery stages")}>
-      <div class={`drive-stage ${accepted && robot.armed ? "stage-confirmed" : ""}`}>
-        <span>{t(robot.armed ? "HOST" : "LAST HOST")}</span>
-        <strong>
-          {accepted ? (
-            <>
-              <Check size={12} />
-              {t("Accepted")} #{trace.last_sequence}
-            </>
-          ) : (
-            <>
-              <Clock3 size={12} />
-              {t(robot.moving ? "Waiting" : "No input")}
-            </>
-          )}
-        </strong>
-      </div>
-      <div class={`drive-stage ${acked && robot.armed ? "stage-confirmed" : ""}`}>
-        <span>{t(robot.armed ? "ADAPTER" : "LAST ADAPTER")}</span>
-        <strong>
-          {current && trace.last_ack_sequence !== null
-            ? `ACK #${trace.last_ack_sequence}${acked ? "" : " · " + t(robot.armed ? "Pending" : "Last command unacknowledged")}`
-            : t("No matching ACK")}
-        </strong>
-      </div>
-      <div class="drive-stage">
-        <span>{t(robot.armed ? "SIMULATED MOTION" : "LAST SIM SHIFT")}</span>
-        <strong>
-          {displacement !== null
-            ? `${displacement.toFixed(1)} cm · ${(trace?.measured_yaw_delta_deg ?? 0).toFixed(1)}°`
-            : t("Unavailable")}
-        </strong>
-      </div>
-      <div class="drive-cadence">
+    <details class="drive-stages" aria-label={t("Command delivery stages")}>
+      <summary class="drive-status-summary">
         <span>
-          {robot.online ? robot.diagnostics.displayFps.toFixed(1) : "—"} {t("display FPS")}
+          {acked ? `ACK #${trace.last_ack_sequence}` : t(accepted ? "Accepted" : "No input")}
         </span>
         <span>
-          {t("Image age bound")}: {robot.displayedAgeBoundMs?.toFixed(0) ?? "—"} ms
+          {robot.online ? robot.diagnostics.displayFps.toFixed(1) : "—"} FPS ·{" "}
+          {robot.displayedAgeBoundMs?.toFixed(0) ?? "—"} ms
         </span>
-        <span>
-          {t("Input → ACK reply")}: {robot.diagnostics.inputToAdapterReplyMs?.toFixed(0) ?? "—"} ms
-        </span>
+        <ChevronRight size={16} />
+      </summary>
+      <div class="drive-stage-details">
+        <div class={`drive-stage ${accepted && robot.armed ? "stage-confirmed" : ""}`}>
+          <span>{t(robot.armed ? "HOST" : "LAST HOST")}</span>
+          <strong>
+            {accepted ? (
+              <>
+                <Check size={12} />
+                {t("Accepted")} #{trace.last_sequence}
+              </>
+            ) : (
+              <>
+                <Clock3 size={12} />
+                {t(robot.moving ? "Waiting" : "No input")}
+              </>
+            )}
+          </strong>
+        </div>
+        <div class={`drive-stage ${acked && robot.armed ? "stage-confirmed" : ""}`}>
+          <span>{t(robot.armed ? "ADAPTER" : "LAST ADAPTER")}</span>
+          <strong>
+            {current && trace.last_ack_sequence !== null
+              ? `ACK #${trace.last_ack_sequence}${acked ? "" : " · " + t(robot.armed ? "Pending" : "Last command unacknowledged")}`
+              : t("No matching ACK")}
+          </strong>
+        </div>
+        <div class="drive-stage">
+          <span>{t(robot.armed ? "SIMULATED MOTION" : "LAST SIM SHIFT")}</span>
+          <strong>
+            {displacement !== null
+              ? `${displacement.toFixed(1)} cm · ${(trace?.measured_yaw_delta_deg ?? 0).toFixed(1)}°`
+              : t("Unavailable")}
+          </strong>
+        </div>
+        <div class="drive-cadence">
+          <span>
+            {robot.online ? robot.diagnostics.displayFps.toFixed(1) : "—"} {t("display FPS")}
+          </span>
+          <span>
+            {t("Image age bound")}: {robot.displayedAgeBoundMs?.toFixed(0) ?? "—"} ms
+          </span>
+          <span>
+            {t("Input → ACK reply")}: {robot.diagnostics.inputToAdapterReplyMs?.toFixed(0) ?? "—"}{" "}
+            ms
+          </span>
+        </div>
+        <button
+          class="drive-diagnostics-button"
+          aria-label={t("Control diagnostics")}
+          title={t("Control diagnostics")}
+          onClick={onDiagnostics}
+        >
+          <Activity size={18} />
+        </button>
       </div>
-      <button
-        class="drive-diagnostics-button"
-        aria-label={t("Control diagnostics")}
-        title={t("Control diagnostics")}
-        onClick={onDiagnostics}
-      >
-        <Activity size={18} />
-      </button>
-    </section>
+    </details>
   );
 }

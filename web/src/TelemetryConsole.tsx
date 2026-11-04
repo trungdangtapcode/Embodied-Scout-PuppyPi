@@ -17,7 +17,12 @@ import { saveURL } from "./download";
 import { t } from "./i18n";
 import type { Robot } from "./useRobot";
 import "./telemetry.css";
-import { useTelemetrySession, type Payload, type RecordRow } from "./useTelemetrySession";
+import {
+  LIVE_SESSION,
+  useTelemetrySession,
+  type Payload,
+  type RecordRow,
+} from "./useTelemetrySession";
 
 type View = "Signals" | "Events" | "Processes" | "Sessions" | "Connection";
 const stamp = (ns: number) => new Date(ns / 1e6).toLocaleTimeString("en-GB");
@@ -26,6 +31,9 @@ export function TelemetryConsole({ robot, onClose }: { robot: Robot; onClose: ()
   const [tab, setTab] = useState<View>("Signals");
   const {
     overview,
+    livePage,
+    ageMs,
+    archiveError,
     session,
     setSession,
     records,
@@ -45,8 +53,7 @@ export function TelemetryConsole({ robot, onClose }: { robot: Robot; onClose: ()
   const [windowSeconds, setWindowSeconds] = useState(60);
   const root = useRef<HTMLDialogElement>(null);
   const selectedSession = overview?.sessions.find((s) => s.id === session);
-  const live =
-    !!session && session === overview?.active_id && selectedSession?.status === "recording";
+  const live = session === LIVE_SESSION;
   useEffect(() => {
     root.current!.showModal();
     return () => root.current?.close();
@@ -59,6 +66,7 @@ export function TelemetryConsole({ robot, onClose }: { robot: Robot; onClose: ()
   };
   const fail = (e: unknown) => setError(String(e));
   const origin =
+    (live ? livePage?.started_ns : null) ||
     selectedSession?.manifest.original_session_started_ns ||
     selectedSession?.started_ns ||
     records[0]?.received_ns ||
@@ -86,9 +94,9 @@ export function TelemetryConsole({ robot, onClose }: { robot: Robot; onClose: ()
       ? points(clientRows, (p) => p.display_fps ?? null)
       : points(hostRows, (p) => p.control?.trace?.host_to_adapter_ack_ms ?? null);
   const resources = live
-    ? overview?.resources
+    ? livePage?.resources
     : [...records].reverse().find((r) => r.kind === "resources")?.payload;
-  const workers: Payload[] = live ? overview?.workers || [] : resources?.workers || [];
+  const workers: Payload[] = live ? livePage?.workers || [] : resources?.workers || [];
   const events = records.filter(
     (r) =>
       ["event", "gap", "collector_error"].includes(r.kind) ||
@@ -164,11 +172,10 @@ export function TelemetryConsole({ robot, onClose }: { robot: Robot; onClose: ()
           value={session}
           onChange={(e) => chooseSession(e.currentTarget.value)}
         >
-          {!overview?.sessions.length && <option value="">{t("No recorded sessions")}</option>}
+          <option value={LIVE_SESSION}>{t("Live · current diagnostics")}</option>
           {overview?.sessions.map((s) => (
             <option value={s.id}>
-              {s.id === overview.active_id ? t("Live") : t("History")} · {stamp(s.started_ns)} ·{" "}
-              {s.origin} · {s.status}
+              {t("History")} · {stamp(s.started_ns)} · {s.origin} · {s.status}
             </option>
           ))}
         </Select>
@@ -188,10 +195,29 @@ export function TelemetryConsole({ robot, onClose }: { robot: Robot; onClose: ()
         >
           <RefreshCw size={16} />
         </button>
-        <span class="telemetry-state">
+        <span class="telemetry-state" data-sample-ns={livePage?.current?.received_ns}>
           {t(paused ? "Paused" : live ? "Live" : "History")} · {records.length} {t("records")}
+          {live && !paused && (
+            <span>
+              {" "}
+              ·{" "}
+              {ageMs == null
+                ? t("No current sample")
+                : `${Math.round(ageMs)} ms · ${t(ageMs > 2000 ? "Stale" : "Current")}`}
+            </span>
+          )}
         </span>
       </div>
+      {(archiveError || (live && livePage?.error)) && (
+        <div class="telemetry-error" role="alert">
+          {t(
+            livePage?.recording === false
+              ? "Recording unavailable; Live is independent."
+              : "Archive / collector warning; Live is independent.",
+          )}{" "}
+          {livePage?.error || archiveError}
+        </div>
+      )}
       {error && (
         <div class="telemetry-error" role="alert">
           {error}
@@ -286,7 +312,13 @@ export function TelemetryConsole({ robot, onClose }: { robot: Robot; onClose: ()
                       alt={t("Original telemetry frame")}
                     />
                   ) : (
-                    <p>{t("Not recorded")}</p>
+                    <p>
+                      {t(
+                        live
+                          ? "Live includes frame references; inspect History for retained images."
+                          : "Not recorded",
+                      )}
+                    </p>
                   )}
                   <small>{active.frame_id || t("No source frame")}</small>
                   <button
@@ -380,7 +412,7 @@ export function TelemetryConsole({ robot, onClose }: { robot: Robot; onClose: ()
                   </option>
                 ))}
               </Select>
-              <button disabled={!records.length} onClick={() => void doExport()}>
+              <button disabled={live || !records.length} onClick={() => void doExport()}>
                 <Download size={16} />
                 {t("Export this page · MCAP")}
               </button>
@@ -402,7 +434,7 @@ export function TelemetryConsole({ robot, onClose }: { robot: Robot; onClose: ()
             </div>
             <p>
               {t(
-                "Read-only imports never replay commands. Export contains only the selected raw page and retained original images.",
+                "Read-only imports never replay commands. Select a History session to inspect original images or export its raw page. Live has frame references, not retained images.",
               )}
             </p>
             {overview?.sessions.map((s) => (
@@ -432,7 +464,7 @@ export function TelemetryConsole({ robot, onClose }: { robot: Robot; onClose: ()
                         void fetch(`/api/telemetry/sessions/${s.id}`, { method: "DELETE" })
                           .then((r) => {
                             if (!r.ok) throw new Error(`HTTP ${r.status}`);
-                            chooseSession(overview.active_id || "");
+                            chooseSession(LIVE_SESSION);
                             setRevision((v) => v + 1);
                           })
                           .catch(fail);
@@ -470,9 +502,15 @@ export function TelemetryConsole({ robot, onClose }: { robot: Robot; onClose: ()
           {t("Archive queue")} {overview?.queue_depth ?? "—"}/{overview?.queue_capacity ?? "—"} ·{" "}
           {overview?.dropped ?? "—"} {t("gaps")}
         </span>
+        {live && (
+          <span>
+            {t("Live admission drops")}: {livePage?.live_dropped ?? "—"} · {t("Ring replacements")}:{" "}
+            {livePage?.ring_replaced ?? "—"}
+          </span>
+        )}
         {!!skipped && (
           <span>
-            {skipped} {t("older records omitted from Live; retained in History")}
+            {skipped} {t("older Live samples omitted; archive availability is separate")}
           </span>
         )}
         <span>{t("Read-only diagnostics · no motion authority")}</span>

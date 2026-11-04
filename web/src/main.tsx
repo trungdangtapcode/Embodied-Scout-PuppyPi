@@ -67,8 +67,11 @@ import { EnrollmentConsole, type AppendTarget } from "./EnrollmentConsole";
 import "./mission-console.css";
 import "./controls.css";
 import "./teleoperation.css";
+import "./native-console.css";
+import { WorkspaceShell } from "./WorkspaceShell";
+import { useConsoleNavigation, type Tab } from "./useConsoleNavigation";
+import { useNativeNavigation } from "./useNativeNavigation";
 
-type Tab = "monitor" | "control" | "inspect" | "library" | "replay";
 const getNavigation = () =>
   [
     { id: "control", label: t("Drive"), icon: SlidersHorizontal, subtitle: t("Manual movement") },
@@ -149,12 +152,23 @@ function Modal({
   children: ComponentChildren;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const mounted = useRef(true);
   useEffect(() => {
+    mounted.current = true;
     ref.current?.showModal();
-    return () => ref.current?.close();
+    return () => {
+      mounted.current = false;
+      ref.current?.close();
+    };
   }, []);
   return (
-    <dialog ref={ref} onClose={onClose} aria-label={title}>
+    <dialog
+      ref={ref}
+      onClose={() => {
+        if (mounted.current) onClose();
+      }}
+      aria-label={title}
+    >
       <div class="modal-head">
         <h2>{title}</h2>
         <button class="icon-button" onClick={() => ref.current?.close()} aria-label={t("Close")}>
@@ -292,21 +306,28 @@ function App() {
   const [token, setToken] = useState("");
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
-  const [tab, setTab] = useState<Tab>("monitor");
-  const [monitorView, setMonitorView] = useState<"live" | "track" | "detect" | "phone">("live");
-  const [memoryView, setMemoryView] = useState<"objects" | "room">("objects");
-  const [missionView, setMissionView] = useState<"search" | "checklists">("search");
+  const {
+    tab,
+    setTab,
+    monitorView,
+    setMonitorView,
+    memoryView,
+    setMemoryView,
+    missionView,
+    setMissionView,
+    modal,
+    setModal,
+    selected,
+    setSelected,
+    registration,
+    setRegistration,
+    backDestination,
+  } = useConsoleNavigation();
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
   const [objects, setObjects] = useState<ObjectRecord[]>([]);
   const [checklists, setChecklists] = useState<Checklist[]>([]);
   const [reports, setReports] = useState<Report[]>([]);
-  const [modal, setModal] = useState<"teach" | "checklist" | "source" | "health" | null>(null);
-  const [selected, setSelected] = useState<ObjectRecord | null>(null);
   const [history, setHistory] = useState<History | null>(null);
-  const [registration, setRegistration] = useState<{
-    capture: Snapshot | null;
-    target: AppendTarget | null;
-  } | null>(null);
   const robot = useRobot(auth === "paired", setNotice, () => {
     setAuth("unpaired");
     setNotice(t("Your session expired. Enter the host pairing code again."));
@@ -363,6 +384,7 @@ function App() {
     target: AppendTarget | null = null,
   ) => {
     robot.stop();
+    ++historyGeneration.current;
     setSelected(null);
     setModal(null);
     setRegistration({ capture, target });
@@ -379,41 +401,47 @@ function App() {
     robot.stop();
     setMonitorView(view);
   };
+  const historyGeneration = useRef(0);
   const openHistory = async (obj: ObjectRecord) => {
+    const generation = ++historyGeneration.current;
     setHistory(null);
     setSelected(obj);
     try {
-      setHistory(await api<History>(`/objects/${obj.id}/history`));
+      const value = await api<History>(`/objects/${obj.id}/history`);
+      if (generation === historyGeneration.current) setHistory(value);
     } catch (error) {
       setNotice(String(error));
     }
   };
+  useNativeNavigation(() => {
+    robot.stop();
+    if (auth !== "paired") return "exit";
+    ++historyGeneration.current;
+    const dialogs = [...document.querySelectorAll<HTMLDialogElement>("dialog[open]")];
+    const top = dialogs.at(-1);
+    if (top) {
+      if (top.dispatchEvent(new Event("cancel", { cancelable: true })) && top.open) top.close();
+      return "handled";
+    }
+    return backDestination();
+  }, setNotice);
   const navigation = getNavigation();
   const selectedNav = navigation.find((n) => n.id === tab)!;
 
   if (auth !== "paired")
     return (
-      <main class="pair-page">
-        <div class="pair-art">
+      <main class="pair-page field-mode native-pair">
+        <header class="pair-app-header">
           <img src="/icon.svg" alt="" />
-          <span class="eyebrow">PUPPYPI / FIELD CONSOLE</span>
-          <h1>
-            A little robot.
-            <br />A closer look.
-          </h1>
-          <p>{t("Observe. Control. Verify.")}</p>
-          <div class="pair-orbit" aria-hidden="true">
-            <ScanLine size={120} />
-          </div>
-          <span class="pair-footer">One workspace for every discovery.</span>
-        </div>
+          <strong>SCOUT / PuppyPi</strong>
+        </header>
         <section class="pair-form">
           <div class="pair-language">{languagePicker}</div>
           <Badge tone="green">
             <LockKeyhole size={14} />
             {t("Private host connection")}
           </Badge>
-          <h2>{t("Welcome, operator.")}</h2>
+          <h2>{t("Pair with PuppyPi")}</h2>
           <p>
             {t("Enter the pairing code shown in the PuppyPi host terminal to open the console.")}
           </p>
@@ -459,7 +487,7 @@ function App() {
 
   return (
     <div
-      class={`shell mission-shell field-mode${tab === "control" ? " control-mode" : ""}${tab === "monitor" ? " observe-mode" : ""}${tab === "inspect" && missionView === "search" ? " search-mode" : ""}`}
+      class={`shell mission-shell native-console field-mode${tab === "control" ? " control-mode" : ""}${tab === "monitor" ? " observe-mode" : ""}${tab === "inspect" && missionView === "search" ? " search-mode" : ""}`}
     >
       <aside class="sidebar">
         <a class="brand" href="/" aria-label="PuppyPi home">
@@ -516,13 +544,7 @@ function App() {
       <div class="workspace">
         <header class="topbar">
           <div class="console-identity">
-            <span class="console-name">
-              SCOUT<span class="console-model"> / PuppyPi</span>
-            </span>
-            <h1 class="instrument-title">
-              {selectedNav.label}
-              <span class="heading-dot">.</span>
-            </h1>
+            <h1 class="instrument-title">{selectedNav.label}</h1>
           </div>
           <div class="topbar-actions">
             <button
@@ -543,8 +565,30 @@ function App() {
               onClick={openHealth}
             >
               <Activity size={16} />
+              <span>{t("Telemetry")}</span>
             </button>
-            {languagePicker}
+            <button
+              class="source-button"
+              aria-label={t("Camera tools")}
+              title={t("Camera tools")}
+              onClick={() => {
+                robot.stop();
+                setModal("camera");
+              }}
+            >
+              <Camera size={18} />
+            </button>
+            <button
+              class="source-button"
+              aria-label={t("Console settings")}
+              title={t("Console settings")}
+              onClick={() => {
+                robot.stop();
+                setModal("settings");
+              }}
+            >
+              <SlidersHorizontal size={18} />
+            </button>
             <span class={`connection ${robot.online ? "" : "offline"}`}>
               {robot.online ? <Wifi size={16} /> : <WifiOff size={16} />}
               <span>{robot.online ? "Host online" : t("Disconnected")}</span>
@@ -555,40 +599,13 @@ function App() {
           </div>
         </header>
         <main class="content" data-tab={tab}>
-          <div class="page-heading">
-            <div>
-              <span class="eyebrow">
-                {tab === "inspect"
-                  ? "EVIDENCE / ASSESSMENT"
-                  : tab === "library"
-                    ? "VISUAL MEMORY"
-                    : "PUPPYPI / OPERATIONS"}
-              </span>
-              <h1>
-                {selectedNav.label}
-                <span class="heading-dot">.</span>
-              </h1>
-              <p>{selectedNav.subtitle}</p>
-            </div>
-            <Badge tone={robot.state?.mode !== "physical" ? "amber" : "green"}>
-              <span class="dot" />
-              {robot.state?.mode === "synthetic"
-                ? "Synthetic demo"
-                : robot.state?.mode === "simulation"
-                  ? t("Gazebo simulation")
-                  : robot.state
-                    ? "Robot relay"
-                    : t("Connecting")}
-            </Badge>
-          </div>
-
           {!robot.online && (
             <div class="banner">
               <WifiOff size={18} />
               {t("Host disconnected. Controls are locked; reconnecting.")}
             </div>
           )}
-          {tab === "monitor" && (
+          {tab === "monitor" && monitorView !== "live" && (
             <div class="workspace-tabs" aria-label={t("Observe tools")}>
               {(
                 [
@@ -633,16 +650,8 @@ function App() {
               </button>
             </div>
           )}
-          {tab === "monitor" && monitorView !== "phone" && (
-            <CameraTools
-              robot={robot}
-              onSaved={setSnapshot}
-              onError={setNotice}
-              onRegister={() => openRegistration()}
-            />
-          )}
           {snapshot && (tab === "monitor" || tab === "control") && (
-            <div class="capture-saved">
+            <div class="capture-saved" role="status">
               <span>
                 {t("Saved capture")}: {snapshot.frame_id}
               </span>
@@ -667,7 +676,7 @@ function App() {
             />
           )}
           {tab === "inspect" && missionView === "search" && (
-            <>
+            <WorkspaceShell kind="search" camera={<CameraView robot={robot} compact />}>
               <details class="mission-prerequisites">
                 <DisclosureSummary>{t("Station search prerequisites")}</DisclosureSummary>
                 <p>
@@ -676,19 +685,11 @@ function App() {
                   )}
                 </p>
               </details>
-              <div class="search-workspace">
-                <div class="search-camera">
-                  <CameraView robot={robot} compact />
-                </div>
-                <SearchConsole objects={objects} />
-              </div>
-            </>
+              <SearchConsole objects={objects} />
+            </WorkspaceShell>
           )}
           {tab === "library" && memoryView === "room" && (
-            <>
-              <div class="memory-camera-preview">
-                <CameraView robot={robot} compact />
-              </div>
+            <WorkspaceShell kind="memory" camera={<CameraView robot={robot} compact />}>
               <RoomConsole
                 robot={robot}
                 objects={objects}
@@ -696,143 +697,144 @@ function App() {
                 snapshot={snapshot}
                 onClearSnapshot={() => setSnapshot(null)}
               />
-            </>
+            </WorkspaceShell>
           )}
           {((tab === "monitor" && monitorView === "live") || tab === "control") && (
-            <div class="operations-grid">
-              <section class="drive-camera-column">
-                {tab === "control" && (
-                  <CameraTools robot={robot} onSaved={setSnapshot} onError={setNotice} />
-                )}
+            <WorkspaceShell
+              kind={tab === "control" ? "drive" : "observe"}
+              camera={
                 <CameraView robot={robot} driving={tab === "control"} onDiagnostics={openHealth} />
-              </section>
-              <aside class="operation-side">
-                {tab === "monitor" ? (
-                  <>
-                    <div class="panel session-panel">
-                      <div class="section-title">
-                        <h2>{t("Observation session")}</h2>
-                        <Radio size={18} />
-                      </div>
-                      <div class="session-state">
-                        <span
-                          class={`status-ring ${robot.state?.camera.fresh && robot.online ? "ready" : ""}`}
-                        />
-                        <div>
-                          <strong>
-                            {robot.online && robot.state?.camera.fresh
-                              ? t("Ready to observe")
-                              : t("Waiting for signal")}
-                          </strong>
-                          <small>{t("Front camera \u00b7 RGB")}</small>
-                        </div>
-                      </div>
-                      <dl class="facts">
-                        <div>
-                          <dt>{t("Control")}</dt>
-                          <dd>
-                            {robot.state?.control.armed ? t("Operator in control") : t("Locked")}
-                          </dd>
-                        </div>
-                        <div>
-                          <dt>{t("Battery")}</dt>
-                          <dd>{t("Unavailable")}</dd>
-                        </div>
-                        <div>
-                          <dt>{t("Measured position")}</dt>
-                          <dd>{t("Unavailable")}</dd>
-                        </div>
-                      </dl>
-                      <button class="button primary wide" onClick={() => switchTab("control")}>
-                        {t("Open controls")}
-                        <ArrowUpRight size={18} />
-                      </button>
+              }
+            >
+              {tab === "control" ? (
+                <DrivePad robot={robot} />
+              ) : (
+                <>
+                  {tab === "monitor" && monitorView === "live" && (
+                    <div class="workspace-tabs" aria-label={t("Observe tools")}>
+                      {(
+                        [
+                          ["live", "Camera"],
+                          ["track", "Track target"],
+                          ["detect", "Compare objects"],
+                          ["phone", "Phone camera"],
+                        ] as const
+                      ).map(([id, name]) => (
+                        <button aria-pressed={monitorView === id} onClick={() => openObserve(id)}>
+                          {t(name)}
+                        </button>
+                      ))}
                     </div>
-                    <button class="button secondary wide inspect-shortcut" onClick={openInspect}>
-                      <ScanLine size={18} />
-                      {t("Open Inspect")}
-                    </button>
-                  </>
-                ) : (
-                  <DrivePad robot={robot} />
-                )}
-              </aside>
-            </div>
-          )}
-          {tab === "monitor" && monitorView === "live" && (
-            <div class="lower-grid">
-              <section class="panel">
-                <div class="section-title">
-                  <h2>{t("Evidence notebook")}</h2>
-                  <FolderOpen size={18} />
-                </div>
-                <div class="memory-count">
-                  <strong>{objects.length}</strong>
-                  <div>
-                    {t("taught objects")}
-                    <small>
-                      {t("{reports} recent reports · {checklists} checklists", {
-                        reports: reports.length,
-                        checklists: checklists.length,
-                      })}
-                    </small>
-                  </div>
-                </div>
-                <div class="reference-strip">
-                  {objects.slice(0, 5).map((obj) => (
-                    <button key={obj.id} onClick={() => void openHistory(obj)} title={obj.name}>
-                      <img src={evidence(obj.references[0].image_sha)} alt={obj.name} />
-                    </button>
-                  ))}
-                </div>
-                {!objects.length && (
-                  <>
-                    <p class="muted">
+                  )}
+                  <div class="observe-task-heading">
+                    <h2>{t("Observe")}</h2>
+                    <span class="badge">
                       {t(
-                        "Register an object from the camera, upload references, or load the labeled demo dataset.",
+                        robot.online && robot.displayedFresh
+                          ? "Ready to observe"
+                          : "Waiting for signal",
                       )}
-                    </p>
-                    <button class="button secondary" onClick={() => setModal("teach")}>
-                      <Plus size={16} />
-                      {t("Upload references")}
-                    </button>
-                    {robot.state?.mode === "synthetic" && (
-                      <button
-                        class="text-button"
-                        disabled={busy}
-                        onClick={() =>
-                          void act(async () => {
-                            await post("/demo");
-                            await refresh();
-                          }, t("Scripted Python/OpenCV demo: 3 fixture objects and authored assertions. No model inference."))
-                        }
-                      >
-                        <Layers size={16} />
-                        {t("Load demo data")}
-                      </button>
-                    )}
-                  </>
-                )}
-              </section>
-              <section class="panel activity-panel">
-                <div class="section-title">
-                  <h2>{t("Session activity")}</h2>
-                  <Activity size={18} />
-                </div>
-                <div class="event-list">
-                  {robot.state?.events.slice(0, 4).map((event) => (
-                    <div class="event" key={event.id}>
-                      <span class="event-dot" />
-                      <div>
-                        <strong>{label(event.kind)}</strong>
-                        <small>{event.message}</small>
-                      </div>
-                      <time>{timeOf(event.at)}</time>
+                    </span>
+                  </div>
+                  <p class="muted">
+                    {t("Freeze the displayed frame, select an object, then save a reference.")}
+                  </p>
+                  <button class="button primary wide" onClick={() => openRegistration()}>
+                    <Camera size={18} />
+                    {t("Register object")}
+                  </button>
+                  <CameraTools robot={robot} onSaved={setSnapshot} onError={setNotice} />
+                  <button class="button secondary wide" onClick={() => switchTab("control")}>
+                    {t("Open controls")}
+                    <ArrowUpRight size={18} />
+                  </button>
+                  <button class="button secondary wide inspect-shortcut" onClick={openInspect}>
+                    <ScanLine size={18} />
+                    {t("Open Inspect")}
+                  </button>
+                  <details class="observation-details">
+                    <DisclosureSummary>{t("Evidence notebook and activity")}</DisclosureSummary>
+                    <div class="lower-grid">
+                      <section class="panel">
+                        <div class="section-title">
+                          <h2>{t("Evidence notebook")}</h2>
+                          <FolderOpen size={18} />
+                        </div>
+                        <div class="memory-count">
+                          <strong>{objects.length}</strong>
+                          <div>
+                            {t("taught objects")}
+                            <small>
+                              {t("{reports} recent reports · {checklists} checklists", {
+                                reports: reports.length,
+                                checklists: checklists.length,
+                              })}
+                            </small>
+                          </div>
+                        </div>
+                        <div class="reference-strip">
+                          {objects.slice(0, 5).map((obj) => (
+                            <button
+                              key={obj.id}
+                              onClick={() => void openHistory(obj)}
+                              title={obj.name}
+                            >
+                              <img src={evidence(obj.references[0].image_sha)} alt={obj.name} />
+                            </button>
+                          ))}
+                        </div>
+                        {!objects.length && (
+                          <>
+                            <p class="muted">
+                              {t(
+                                "Register an object from the camera, upload references, or load the labeled demo dataset.",
+                              )}
+                            </p>
+                            <button class="button secondary" onClick={() => setModal("teach")}>
+                              <Plus size={16} />
+                              {t("Upload references")}
+                            </button>
+                            {robot.state?.mode === "synthetic" && (
+                              <button
+                                class="text-button"
+                                disabled={busy}
+                                onClick={() =>
+                                  void act(async () => {
+                                    await post("/demo");
+                                    await refresh();
+                                  }, t("Scripted Python/OpenCV demo: 3 fixture objects and authored assertions. No model inference."))
+                                }
+                              >
+                                <Layers size={16} />
+                                {t("Load demo data")}
+                              </button>
+                            )}
+                          </>
+                        )}
+                      </section>
+                      <section class="panel activity-panel">
+                        <div class="section-title">
+                          <h2>{t("Session activity")}</h2>
+                          <Activity size={18} />
+                        </div>
+                        <div class="event-list">
+                          {robot.state?.events.slice(0, 4).map((event) => (
+                            <div class="event" key={event.id}>
+                              <span class="event-dot" />
+                              <div>
+                                <strong>{label(event.kind)}</strong>
+                                <small>{event.message}</small>
+                              </div>
+                              <time>{timeOf(event.at)}</time>
+                            </div>
+                          ))}
+                        </div>
+                      </section>
                     </div>
-                  ))}
-                </div>
-              </section>
-            </div>
+                  </details>
+                </>
+              )}
+            </WorkspaceShell>
           )}
           {tab === "inspect" && missionView === "checklists" && (
             <Inspect
@@ -860,7 +862,11 @@ function App() {
                 </button>
               </div>
               {objects.length ? (
-                <div class="object-grid">
+                <div
+                  class="object-grid workspace-list"
+                  tabIndex={0}
+                  aria-label={t("Saved objects")}
+                >
                   {objects.map((obj, i) => (
                     <button class="object-card" key={obj.id} onClick={() => void openHistory(obj)}>
                       <div class="object-picture">
@@ -898,6 +904,63 @@ function App() {
           </button>
         </div>
       )}
+      {modal === "camera" && (
+        <Modal title={t("Camera tools")} onClose={() => setModal(null)}>
+          <CameraTools
+            robot={robot}
+            onSaved={(capture) => {
+              setSnapshot(capture);
+              setModal(null);
+            }}
+            onError={setNotice}
+            onRegister={() => openRegistration()}
+          />
+          {snapshot && (
+            <>
+              <p>
+                {t("Saved capture")}: {snapshot.frame_id}
+              </p>
+              <button
+                class="button secondary"
+                onClick={() => {
+                  setModal(null);
+                  openMemoryCapture(snapshot);
+                }}
+              >
+                {t("Use capture in memory")}
+              </button>
+              <button class="button secondary" onClick={() => openRegistration(snapshot)}>
+                {t("Register object from capture")}
+              </button>
+            </>
+          )}
+        </Modal>
+      )}
+      {modal === "settings" && (
+        <Modal title={t("Console settings")} onClose={() => setModal(null)}>
+          <label>
+            {t("Language")}
+            {languagePicker}
+          </label>
+          <p class="muted">
+            {t("UI context is restored; controls always require explicit arming.")}
+          </p>
+          <button
+            class="button secondary"
+            onClick={() =>
+              void act(async () => {
+                robot.stop();
+                await api("/session", { method: "DELETE" });
+                setModal(null);
+                setAuth("unpaired");
+              })
+            }
+          >
+            <LogOut size={18} />
+            {t("Sign out this device")}
+          </button>
+        </Modal>
+      )}
       {modal === "health" && <TelemetryConsole robot={robot} onClose={() => setModal(null)} />}
       {modal === "source" && (
         <Modal title={t("Source and implementation")} onClose={() => setModal(null)}>
@@ -923,6 +986,7 @@ function App() {
               { seconds: robot.state?.control.lease_s || 0.45 },
             )}
           </p>
+          <p class="hint">{t("Neutral posture · forward / turn only")}</p>
           <ImplementationInfo />
         </Modal>
       )}
