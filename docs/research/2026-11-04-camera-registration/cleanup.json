@@ -1,0 +1,43 @@
+{
+  "scope": "Exact owned registration probes, no global prune; app left off by user request",
+  "managed_sessions": [
+    {
+      "run": "/home/nguyentnt/PDWAIA/ecus/hi/runs/gazebo/20261104-190042-f0c2cdf1",
+      "container_name": "puppypi-gazebo-20261104-190042-f0c2cdf1",
+      "removed": true
+    },
+    {
+      "run": "/home/nguyentnt/PDWAIA/ecus/hi/runs/gazebo/20261104-192854-34a7bb2e",
+      "container_name": "puppypi-gazebo-20261104-192854-34a7bb2e",
+      "removed": true
+    },
+    {
+      "run": "/home/nguyentnt/PDWAIA/ecus/hi/runs/gazebo/20261104-193529-ac865452",
+      "container_name": "puppypi-gazebo-20261104-193529-ac865452",
+      "removed": true
+    },
+    {
+      "run": "/home/nguyentnt/PDWAIA/ecus/hi/runs/gazebo/20261104-193833-92e6b319",
+      "container_name": "puppypi-gazebo-20261104-193833-92e6b319",
+      "removed": true
+    }
+  ],
+  "remaining_registration_or_managed_app_processes": [],
+  "ports": {
+    "18081": "closed",
+    "18082": "closed",
+    "18083": "closed",
+    "18084": "closed",
+    "18766": "closed",
+    "18768": "closed",
+    "18769": "closed"
+  },
+  "retained_previous_user_container": {
+    "name": "puppypi-gazebo-20261103-180419-79c9a70d",
+    "running": true
+  },
+  "unrelated_services": "untouched",
+  "preexisting_model_source_image_and_environments": "preserved",
+  "new_paid_api_calls": 0,
+  "gpu_inference_runs": 0
+}

@@ -1,0 +1,14 @@
+{
+  "scope": "Actual running original SAM call cancelled and explicitly purged; no new reference; worker remained ready",
+  "observed_running": true,
+  "worker": {
+    "status": "ready",
+    "error": null,
+    "alive": true
+  },
+  "object_count": 1,
+  "reference_count": 1,
+  "remaining_job_states": {
+    "ready": 1
+  }
+}

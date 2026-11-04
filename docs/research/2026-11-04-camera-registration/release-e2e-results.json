@@ -1,0 +1,162 @@
+{
+  "scope": "Supported --registration --tunnel launcher, original SAM worker, native Gazebo and Chromium touch over actual public HTTPS; not physical phone",
+  "model_mask_ready_gate_ms": 2400.77012,
+  "object": {
+    "id": "2ec1d3f7-460d-4803-8359-1e56d5f08f1e",
+    "name": "Final camera registration",
+    "name_key": "final camera registration",
+    "encoder_signature": "spatial-appearance:v1:crop=96",
+    "embedding_dim": 422,
+    "created_at": "2026-11-04T10:36:10.459159+00:00",
+    "updated_at": "2026-11-04T10:36:10.459159+00:00",
+    "archived_at": null,
+    "gallery_revision": 1,
+    "references": [
+      {
+        "ordinal": 0,
+        "image_sha": "646e1037545a09c58b0f6d1a7c55261621f0e16b89813f8f1122e269604096c7",
+        "angle_deg": null,
+        "lineage": {
+          "ordinal": 0,
+          "image_id": "b4a14314-d601-4d24-afb3-9d789c59a357",
+          "source": {
+            "kind": "camera_exact_jpeg",
+            "frame_id": "c74825ef-1930-4c1c-b3c6-d35d302ee3a6:228",
+            "captured_at": "2026-11-04T10:36:05.134858+00:00",
+            "mode": "simulation",
+            "source_age_at_pin_s": 0.43585092667490244,
+            "freshness_verified": true,
+            "received_monotonic": 6767572.153975075,
+            "age_at_receipt_s": 0.17697162739932537,
+            "capture_clock_uncertainty_s": null,
+            "provenance": {
+              "sequence": 228,
+              "age_s": 0.171206231,
+              "freshness_verified": true,
+              "timestamp_basis": "gazebo_render_callback_wall_clock",
+              "source": "gazebo_classic_rgb_original_ros_camera_with_clock_wrapper",
+              "calibration_id": "authored_gazebo_camera_mount_v1",
+              "intrinsics": {
+                "width": 960,
+                "height": 720,
+                "K": [
+                  701.614054597489,
+                  0,
+                  480.5,
+                  0,
+                  701.614054597489,
+                  360.5,
+                  0,
+                  0,
+                  1
+                ],
+                "D": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "frame_id": "virtual_camera_optical",
+                "provenance": "actual_gazebo_ros_camera_info_virtual_mount_v1"
+              },
+              "simulation": {
+                "profile": "hiwonder_vm_gazebo_classic_v1",
+                "scene": "furnished_room_v1",
+                "backend": "custom_kdl_trot_v1",
+                "method": "project_classical_planar_trot_with_original_kdl_ik_v1",
+                "model": "hiwonder_vm_puppy_description",
+                "physics_render": "gazebo_classic",
+                "ready": true,
+                "fault": null,
+                "authority_epoch": null,
+                "authority_reason": "stop_or_transport_loss",
+                "joint_age_s": 0.0029904283583164215,
+                "targets_sent": 1470,
+                "unpaired_replacements": 57,
+                "max_control_gap_s": 0.040000000000000924,
+                "control_failure_context": null
+              },
+              "schema_version": 2,
+              "sim_stamp_ns": 29527000000,
+              "capture_unix_ns": 1793788565132313900,
+              "clock_basis": "gazebo_render_callback_wall_clock",
+              "camera_id": "robot_rgb",
+              "session_id": "c74825ef-1930-4c1c-b3c6-d35d302ee3a6",
+              "transport_rtt_s": 0.005765396170318127,
+              "capture_time_basis": "host_receive_minus_conservative_age",
+              "cross_device_clock_synchronized": false,
+              "operator_encoding": {
+                "codec": "jpeg",
+                "quality": 80,
+                "width": 960,
+                "height": 720
+              }
+            },
+            "source_jpeg_sha": "d63ee0a048e3d2c28ebbcfdd2c6c810ad97e5acfacd3235872dcdff2ec9c876c",
+            "canonical_sha": "267f22ea0cd03a0d39a09700b69c6c2bce0e7fe729d1c3711184455839ce4bb4",
+            "rgb_pixel_sha": "70a1c19c9f37ebf9cff5350e69249f18e8f9af7a593ef77fe7e69359fe35b093",
+            "decoder": "Pillow 13.0.0:JPEG.convert(RGB), EXIF orientation not applied",
+            "width": 960,
+            "height": 720,
+            "pinned_at": "2026-11-04T10:36:05.815907+00:00"
+          },
+          "prompt": {
+            "points": [],
+            "labels": [],
+            "box": [
+              460.0000216053651,
+              287.9999805551714,
+              571.9999978394636,
+              409.99999459865876
+            ]
+          },
+          "prompt_revision": 2,
+          "mask_sha": "4ffe57589833b3ece78babe2c2f99f4c4556c6aa8d32e6842392bbca535b0816",
+          "crop_sha": "91d027753c574aebca34d0db3f35fec1bd200a94b8d0f5c816c90d0d3cf6583c",
+          "bbox": [
+            463,
+            291,
+            566,
+            407
+          ],
+          "raw_mask_scores": [
+            0.9696834087371826,
+            0.9730041027069092,
+            0.9792445302009583
+          ],
+          "candidate": 2,
+          "inference": {
+            "source_revision": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+            "checkpoint_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+            "config": "configs/sam2.1/sam2.1_hiera_t.yaml",
+            "config_sha256": "f932eac1c6241e910031b2f000a81cd9f8a8d4896e2277ab5ffb721f378b188d",
+            "method": "original_sam21_tiny_image_predictor",
+            "precision": "float32",
+            "postprocessing": "dynamic_multimask_disabled;holes=0;sprinkles=0",
+            "entrypoint_file": "/home/nguyentnt/PDWAIA/ecus/hi/.upstream/enrollment-sam2/sam2/sam2_image_predictor.py",
+            "entrypoint_sha256": "f13e5f9d94e5c8d9d2c3622dab20c8f334c089ef2ee5ea8e199da7d332b029ba",
+            "device": "cpu",
+            "torch_version": "2.6.0+cu124",
+            "torch_threads": 4
+          },
+          "logits_sha": "a576af0542ae20abfdd14d6ddf01601944888fe411370f244d61c6ea8d9f6713",
+          "approved_by": "e03c4584cfc899cc9e149cf9814da4c4efd76b2145137cd707d61c15f52280d8",
+          "approved_at": "2026-11-04T10:36:10.015542+00:00",
+          "identity_source": "operator",
+          "view_grouping_source": "operator",
+          "angle_deg": null,
+          "evidence_bytes": 3586,
+          "registration_id": "9e0634fd-b491-4340-b37d-ba2a06a9e5ec",
+          "descriptor_method": "spatial-appearance:v1:crop=96"
+        }
+      }
+    ]
+  },
+  "commit": 201,
+  "reload": true,
+  "page_errors": [],
+  "frontend_script_urls": [
+    "/assets/index-D3ZDuZs1.js"
+  ]
+}

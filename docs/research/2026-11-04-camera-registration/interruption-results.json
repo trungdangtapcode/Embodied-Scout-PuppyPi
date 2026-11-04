@@ -1,0 +1,11 @@
+{
+  "job_status": "interrupted",
+  "error": {
+    "code": "ENROLLMENT_CANCELLED",
+    "message": "Worker stopped before model completion."
+  },
+  "worker_gone": true,
+  "children_gone": true,
+  "owned_container_removed": true,
+  "saved_object_count": 1
+}

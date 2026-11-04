@@ -1,0 +1,32 @@
+{
+  "scope": "Software validation; optional original model/native runs documented independently",
+  "checks": {
+    "make test": {
+      "status": "PASS",
+      "raw_log": "runs/camera-registration-implementation-2026-11-04/python-release.log",
+      "log_sha256": "d7e26caace17fd3779ad308d3a1e9ba2630e92e08f850cbe24771da580b734d7",
+      "result": "206 passed, 1 dependency deprecation warning"
+    },
+    "make app-build": {
+      "status": "PASS",
+      "raw_log": "runs/camera-registration-implementation-2026-11-04/frontend-release.log",
+      "log_sha256": "b8ed9fc6cbd570f2fcfe42451f24caf364a3ff2c2316910fd5d3f00ae48f221f"
+    },
+    "make app-test": {
+      "status": "PASS",
+      "raw_log": "runs/camera-registration-implementation-2026-11-04/browser-release.log",
+      "log_sha256": "de6c4c639de4b983bf1b0e71e932e883207f53d8cacff01f54ecfe32c6a59fa3",
+      "result": "30 browser + 4 scheduler passed"
+    },
+    "make build": {
+      "status": "PASS",
+      "raw_log": "runs/camera-registration-implementation-2026-11-04/package-release.log",
+      "log_sha256": "aa046c0710078bbc001ce52708b8ff4a4035c77f48a6ad93f7784f107a9a52fa"
+    },
+    "make check": {
+      "status": "PASS",
+      "raw_log": "runs/camera-registration-implementation-2026-11-04/check-release.log",
+      "log_sha256": "98d46b3f8ff6ee813247afd675d05a5873fe9def1aa470bab06f62b7151f521e"
+    }
+  }
+}

@@ -340,6 +340,41 @@ are examples of this same general failure, not the boundaries of this rule.
   Consult `docs/22-mind-palace-app.md` and its actual execution report before
   promoting this profile's status or claiming a research advantage.
 
+## Camera registration
+
+- The user approved the original SAM 2.1 tiny image-registration method on
+  2026-11-04. Read [the operating guide](docs/41-camera-object-registration.md)
+  and [actual execution](docs/research/2026-11-04-camera-registration/report.md).
+  Registration is operator-guided region selection and reference management;
+  object names and multi-view grouping are human assertions, not inferred identity.
+- Keep the exact source JPEG, canonical RGB/decoder/pixel hash, full prompt,
+  selected original mask/scores/logits, crop, actual imported upstream file/hash
+  and approving actor together. Never select a newer image behind the editor.
+  Mask/crop approval requires load readiness for the current image, job, candidate
+  and rendering generation; delayed callbacks cannot authorize another candidate.
+- Use the separate SAM-only supervised worker via `make enrollment-setup` and
+  `make phone-gazebo-register` (or local `make gazebo-register`). It shares the
+  pinned SAM adapter with tracking preview, not Cutie/video scheduling. One native
+  computation plus one replaceable full prompt, explicit quotas/deadlines and
+  no source/checkpoint/device fallback. Keep Torch out of the API/supervisor;
+  metadata sent over the process boundary must use primitive types.
+- Registration requires acknowledged Stop; editing excludes Arm. Pausing permits
+  a later explicit Drive session, never automatic repositioning/rearm. Explicit
+  Stop must request a new zero acknowledgement even if already disarmed. Close
+  idle native halt channels after ACK rather than retrying a movement command.
+- Registration defaults to durable `data/gazebo-registration/`; an explicit
+  `--data-dir`/`TEACH_FIND_DATA_DIR` takes precedence. Managed hosts acquire the
+  per-store lock before starting processes. Preserve saved lineage independently
+  of Replay/draft cleanup; never globally delete blobs still referenced by it.
+- Same-origin device cookies preserve unsaved-draft ownership across restart and
+  re-pairing; a new temporary tunnel origin is a different owner. Do not silently
+  transfer a draft. Saved Library references remain shared to authorized sessions.
+- Native Gazebo/Chromium software execution and paired original masks passed;
+  the 20-scene segmentation set, 30-sequence phone latency and physical-phone
+  acceptance remain unverified. Keep new gallery revisions unqualified for search
+  until their own matching certificate exists. Legacy spatial descriptors remain
+  disclosed compatibility artifacts, not SAM/DINO inference or fallback.
+
 ## Visual perception worker
 
 - The optional app vision profile requires the pinned YOLOE author SAVPE model,

@@ -1,6 +1,13 @@
 # Camera object registration: source-backed research and implementation proposal
 
 Date: 2026-11-04 JST. **PROPOSED; application implementation not started.**
+Historical research-stage status above is retained. The user subsequently
+approved this method and requested implementation, then asked to stop the app
+while implementing. See the [implemented workflow](41-camera-object-registration.md)
+and [actual execution report](research/2026-11-04-camera-registration/report.md).
+The acceptance gates below are unchanged; software execution does not close the
+independent segmentation-quality, full phone-latency or physical-device gates.
+
 The user requested replacing upload-only Teach with camera capture, object
 selection, naming and reference storage. Component CPU inference was executed;
 this does not establish an integrated registration workflow or identity quality.

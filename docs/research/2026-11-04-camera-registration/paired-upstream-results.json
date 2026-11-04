@@ -1,0 +1,98 @@
+{
+  "scope": "Original SAM tiny/CPU example plus paired image adapter; no full notebook/demo, Cutie temporal run, identity or phone qualification",
+  "provenance": {
+    "source_revision": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+    "checkpoint_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+    "config": "configs/sam2.1/sam2.1_hiera_t.yaml",
+    "config_sha256": "f932eac1c6241e910031b2f000a81cd9f8a8d4896e2277ab5ffb721f378b188d",
+    "method": "original_sam21_tiny_image_predictor",
+    "precision": "float32",
+    "postprocessing": "dynamic_multimask_disabled;holes=0;sprinkles=0",
+    "entrypoint_file": "/home/nguyentnt/PDWAIA/ecus/hi/.upstream/enrollment-sam2/sam2/sam2_image_predictor.py",
+    "entrypoint_sha256": "f13e5f9d94e5c8d9d2c3622dab20c8f334c089ef2ee5ea8e199da7d332b029ba",
+    "device": "cpu",
+    "torch_version": "2.6.0+cu124",
+    "torch_threads": 4
+  },
+  "pairs": [
+    {
+      "input": "canonical.png",
+      "sha256": "6d9fb6c9dd1c002a35deb44f83a33267ab0434e82a34ab692e19b90fb3433378",
+      "prompt": {
+        "points": [],
+        "labels": [],
+        "box": [
+          210,
+          135,
+          727,
+          704
+        ]
+      },
+      "masks_bit_identical": true,
+      "score_max_absolute_difference": 0.0,
+      "logits_max_absolute_difference": 0.0,
+      "shared_tracking_preview_masks_identical": true,
+      "metrics": {
+        "cache_hit": false,
+        "encode_s": 1.2800239194184542,
+        "predict_s": 0.04528198018670082,
+        "total_s": 1.3253102116286755
+      }
+    },
+    {
+      "input": "canonical.png",
+      "sha256": "6d9fb6c9dd1c002a35deb44f83a33267ab0434e82a34ab692e19b90fb3433378",
+      "prompt": {
+        "points": [
+          [
+            780,
+            600
+          ]
+        ],
+        "labels": [
+          0
+        ],
+        "box": [
+          210,
+          135,
+          727,
+          704
+        ]
+      },
+      "masks_bit_identical": true,
+      "score_max_absolute_difference": 0.0,
+      "logits_max_absolute_difference": 0.0,
+      "shared_tracking_preview_masks_identical": true,
+      "metrics": {
+        "cache_hit": false,
+        "encode_s": 1.3441007062792778,
+        "predict_s": 0.04878569394350052,
+        "total_s": 1.3928865492343903
+      }
+    },
+    {
+      "input": "second-canonical.png",
+      "sha256": "e74b359e59d36bb2e978fd6a580fb90be1f2a5e0c7404341cd285439728eb6db",
+      "prompt": {
+        "points": [],
+        "labels": [],
+        "box": [
+          140,
+          125,
+          660,
+          690
+        ]
+      },
+      "masks_bit_identical": true,
+      "score_max_absolute_difference": 0.0,
+      "logits_max_absolute_difference": 0.0,
+      "shared_tracking_preview_masks_identical": true,
+      "metrics": {
+        "cache_hit": false,
+        "encode_s": 1.3992647640407085,
+        "predict_s": 0.06869987864047289,
+        "total_s": 1.4679649751633406
+      }
+    }
+  ]
+}

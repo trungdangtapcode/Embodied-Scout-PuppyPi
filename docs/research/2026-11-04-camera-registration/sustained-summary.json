@@ -1,0 +1,28 @@
+{
+  "scope": "Sustained real-SAM direct-API offered load, 20-second draft cycles with explicit cancellation/cleanup and configured budget rejection. Not a phone or segmentation-quality test.",
+  "duration_s": 600.0542194992304,
+  "cycles": 30,
+  "accepted_prompts": 7680,
+  "explicit_budget_rejections": 7070,
+  "peak_pending": 1,
+  "peak_running": 1,
+  "worker_statuses": [
+    "ready"
+  ],
+  "rss_mib_peak": 1249.65625,
+  "rss_mib_first_median_last_median": [
+    1121.39453125,
+    1121.39453125
+  ],
+  "camera_age_s_p50_p95_max": [
+    0.14165601413697004,
+    0.2621421334333718,
+    0.3291457574814558
+  ],
+  "combined_sample_s_p50_p95_max": [
+    0.019432510249316692,
+    0.027708361390978098,
+    0.044078154489398
+  ],
+  "peak_blob_bytes": 2248517
+}

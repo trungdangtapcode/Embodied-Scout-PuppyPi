@@ -40,10 +40,13 @@ removes bootstrap replay in an explicit experimental profile. Actual original-mo
 Gazebo runs enter live, then fail the unchanged steady gap gate. This improves the
 startup mechanism; it does not complete F40 or qualify continuous tracking.
 
-The [camera registration research](40-camera-object-registration-proposal.md)
-proposes a camera/replay input path, original SAM region selection and durable
-reference provenance. Its upstream component probe ran on CPU; the application
-workflow remains **Planned**, pending method confirmation and end-to-end gates.
+The approved [camera registration workflow](41-camera-object-registration.md)
+is integrated: exact camera/replay source, original SAM image selection,
+operator-approved multi-view crops, durable provenance and true Library append.
+[Native Gazebo / Chromium execution](research/2026-11-04-camera-registration/report.md)
+includes public HTTPS save/reload and 600-second sustained offered load. Independent
+segmentation quality, complete phone latency and physical-phone gates remain open;
+this does not qualify automatic identity, navigation or continuous tracking.
 
 ## Feature inventory
 
@@ -63,7 +66,7 @@ source inspection. It does not add an autonomous capability or hardware status.
 
 | ID | Feature | Current status | Priority | Demonstration and acceptance evidence | Depends on |
 | --- | --- | --- | --- | --- | --- |
-| F01 | Teach an object from several views | Integrated: persistent CLI enrollment and candidate matching | P0 | Enroll references; find the taught object; reject an empty reference set | — |
+| F01 | Teach an object from several views | Integrated registration: camera/replay → original SAM → operator-approved references, reload/append; arbitrary recognition unqualified | P0 | [Actual registration evidence](research/2026-11-04-camera-registration/report.md); legacy candidate matching and downstream identity gates remain separate | — |
 | F02 | Search stations for a taught object | Integrated in the evaluated known-map simulator profile; real-room/hardware unverified | P0 | [13/13 repeated cases plus actual qualified publication/history](research/2026-11-02-geometry-fix/report.md); default gate remains closed for unqualified profiles/galleries | F01 |
 | F03 | Reject look-alike objects through multiple views | Evaluated simulator subset passes: original appearance veto + native fundamental geometry; arbitrary identity unverified | P0 | [Executed veto, native repair, failures and final evidence](research/2026-11-02-geometry-fix/report.md); no IEVE or physical identity claim | F01 |
 | F04 | Recover station localization after tag loss | Prototype: FSM and synthetic input | P0 | Recover a visible tag or stop/skip after timeout; record outcome | F02 |

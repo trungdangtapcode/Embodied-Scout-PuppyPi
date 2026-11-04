@@ -1,0 +1,6 @@
+{
+  "run": "/home/nguyentnt/PDWAIA/ecus/hi/runs/gazebo/20261104-193529-ac865452",
+  "container_name": "puppypi-gazebo-20261104-193529-ac865452",
+  "image_id": "sha256:841393c71b679ec51e6d7b690e6a5eef60bc53094fddf71f6db416afa9f822f6",
+  "data_dir": "/home/nguyentnt/PDWAIA/ecus/hi/runs/gazebo/20261104-190042-f0c2cdf1/store"
+}

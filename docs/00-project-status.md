@@ -95,12 +95,17 @@ the explicit 4-second initial envelope is experimental, not quality-qualified.
 Default v2 and its historical failures remain intact. The historical bootstrap
 count is one seed plus 18 subsequent observations.
 
-The [camera object registration proposal](40-camera-object-registration-proposal.md)
-researches Freeze → original SAM 2.1 selection → operator-approved multi-view
-references, replacing upload-only UX. Original/adapter CPU masks and scores match
-on three historical Gazebo prompt cases; the registration endpoints, worker,
-provenance migration and phone workflow are **not implemented**. This component
-probe does not qualify recognition or alter any existing phone/tracking FAIL.
+The user-approved [camera registration implementation](41-camera-object-registration.md)
+now executes Freeze → original SAM 2.1 tiny → operator-approved crop → named
+multi-view references → durable Library reload/append. The isolated CPU worker,
+revision/ownership gates, appended provenance migration and full-viewport task
+are integrated. Native Gazebo plus Chromium touch over public HTTPS passed a
+recorded save/reload; paired upstream masks/scores/logits match on three prompts.
+A sustained 600-second real-model offered-load run retained at most one running
+and one pending prompt. [Actual evidence and open gates](research/2026-11-04-camera-registration/report.md)
+separate these results from the unrun 20-scene quality set, 30-sequence latency
+qualification and physical-phone acceptance. Registration does not qualify new
+galleries for identity/search or resolve the prior phone-control/tracking FAIL.
 
 ## Mandatory critical review: OPEN / FAIL
 

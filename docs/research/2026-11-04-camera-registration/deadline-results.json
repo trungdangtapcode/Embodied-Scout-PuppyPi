@@ -1,0 +1,10 @@
+{
+  "scope": "Forced 1ms startup budget on the original supervised SAM child; not a performance measurement",
+  "exit_code": 1,
+  "status": "error",
+  "error": {
+    "code": "SAM_DEADLINE_EXCEEDED",
+    "message": "SAM computation exceeded its deadline; process will be terminated."
+  },
+  "remaining_children": 0
+}

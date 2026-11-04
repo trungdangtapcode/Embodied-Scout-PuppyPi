@@ -1,0 +1,25 @@
+{
+  "duration_s": 600.6878906805068,
+  "accepted_prompts": 256,
+  "rejections": {
+    "ENROLLMENT_CAPACITY": 244
+  },
+  "peak_pending": 1,
+  "peak_running": 1,
+  "worker_statuses": [
+    "ready"
+  ],
+  "camera_age_s_p50_p95_max": [
+    0.14709453703835607,
+    0.2606615093536675,
+    0.31959402561187744
+  ],
+  "state_request_s_p50_p95_max": [
+    0.00644500320777297,
+    0.008743242360651493,
+    0.027289219200611115
+  ],
+  "peak_worker_family_rss_mib": 1476.8359375,
+  "last_job_status": "ready",
+  "scope": "600-second real-model direct-API overload and explicit capacity rejection; not a phone/quality test"
+}
