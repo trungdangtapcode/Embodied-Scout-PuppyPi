@@ -32,7 +32,7 @@ select = ["E9", "F63", "F7", "F82"]
 include = ["teach_and_find*"]
 
 [tool.setuptools.package-data]
-"teach_and_find.mobile" = ["static/*", "static/assets/*"]
+"teach_and_find.mobile" = ["static/*", "static/assets/*", "static/licenses/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

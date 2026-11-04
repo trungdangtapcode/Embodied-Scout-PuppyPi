@@ -298,6 +298,7 @@ export function useRobot(
             client_id: d.clientId,
             connection_id: connection,
             intent_id: s.intentId,
+            command_session_id: latest.current?.control.trace?.command_session_id ?? null,
             user_agent: navigator.userAgent.slice(0, 512),
             elapsed_ms: performance.now() - d.started,
             display_fps: s.displayFps,

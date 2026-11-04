@@ -1,4 +1,5 @@
 export interface ControlTrace {
+  command_session_id?: string;
   intent_id: string;
   last_sequence: number;
   last_ack_sequence: number | null;

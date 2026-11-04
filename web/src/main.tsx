@@ -58,7 +58,8 @@ import { TrackingConsole } from "./TrackingConsole";
 import { ImplementationInfo } from "./ImplementationInfo";
 import { DrivePad } from "./DrivePad";
 import { DriveStatus, DriveFailure, driveFeedback } from "./DriveStatus";
-import { CameraTools, HealthPanel, type Snapshot } from "./ConsoleTools";
+import { CameraTools, type Snapshot } from "./ConsoleTools";
+import { TelemetryConsole } from "./TelemetryConsole";
 import { ReplayConsole } from "./ReplayConsole";
 import { PhoneObserver } from "./PhoneObserver";
 import { VisionConsole } from "./VisionConsole";
@@ -897,11 +898,7 @@ function App() {
           </button>
         </div>
       )}
-      {modal === "health" && (
-        <Modal title={t("Health")} onClose={() => setModal(null)}>
-          <HealthPanel robot={robot} />
-        </Modal>
-      )}
+      {modal === "health" && <TelemetryConsole robot={robot} onClose={() => setModal(null)} />}
       {modal === "source" && (
         <Modal title={t("Source and implementation")} onClose={() => setModal(null)}>
           <div class="camera-note">
