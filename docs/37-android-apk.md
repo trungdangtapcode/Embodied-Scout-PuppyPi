@@ -7,6 +7,11 @@ The broader [mobile acceptance contract](23-mobile-runtime-decision.md) remains
 open until its device and feature gates pass. APK packaging changes no AI,
 tracking, simulation or physical-robot qualification.
 
+The 2026-11-05 console/navigation revision is specified in
+[the implementation contract](47-console-implementation-contract.md). It keeps
+ordinary background page destruction and restores only whitelisted UI context.
+Native Back/IME still require a real device trial; Java/browser checks are separate.
+
 ## Build on this machine
 
 ```bash
@@ -60,8 +65,8 @@ The build script never automatically chooses or installs on a discovered device.
 [Configuration reference](../mobile/build.env.example): export only the variables
 you need. An explicit `JAVA_HOME` selects the JDK; without it the downloaded JDK
 is used. `PUPPYPI_ANDROID_SDK`, then `ANDROID_HOME`/`ANDROID_SDK_ROOT`, override the
-local SDK path. `SCOUT_VERSION_CODE` and `SCOUT_VERSION_NAME` default to `1` and
-`0.1.0`. Increase version code for release updates.
+local SDK path. `SCOUT_VERSION_CODE` and `SCOUT_VERSION_NAME` default to `2` and
+`0.2.0`. Increase version code for release updates.
 
 Create a private release key using JDK `keytool`; it prompts for passwords:
 
@@ -108,8 +113,10 @@ its disclosed custom kinematic renderer. Do not confuse these runtime paths.
    and the firewall must permit it. `localhost` on a phone is the phone itself.
 4. Pair inside the host console using its current pairing code. Controls remain
    locked until the normal fresh-frame/explicit Arm conditions pass.
-5. Android Back returns to Connection. Change the URL when a temporary tunnel
-   changes. No APK rebuild is needed. Sign out in the console to end the host
+5. APK 0.2.0 coordinates Back with the console: dismiss the keyboard/overlay,
+   leave the tool, return to Drive, then Connection. It never restores motion.
+   Change the URL when a temporary tunnel changes; a URL change alone needs no
+   APK rebuild. Sign out in the console to end the host
    session; changing the saved address does not revoke sessions on old hosts.
 
 Public HTTP, credentials in URLs, invalid ports and non-root URLs are rejected.

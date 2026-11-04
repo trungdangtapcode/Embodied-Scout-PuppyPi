@@ -1,7 +1,7 @@
 import { render } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { Capacitor, registerPlugin } from "@capacitor/core";
-import { ArrowRight, Radio, Server, ShieldCheck } from "lucide-preact";
+import { ArrowRight, Server, ShieldCheck } from "lucide-preact";
 import "@fontsource/manrope/latin-400.css";
 import "@fontsource/manrope/latin-600.css";
 import "@fontsource/barlow-condensed/latin-600.css";
@@ -48,18 +48,9 @@ function Connection() {
       </header>
       <div class="connection-layout">
         <section class="intro">
-          <Radio size={32} aria-hidden="true" />
-          <p class="eyebrow">YOUR ROBOT. YOUR CONNECTION.</p>
-          <h1>
-            Connect to
-            <br />
-            your workspace.
-          </h1>
-          <p>Use a local server on your Wi-Fi or an HTTPS tunnel when you are away.</p>
-          <div class="boundary">
-            <ShieldCheck size={18} />
-            <span>Pair on the host. Controls start locked.</span>
-          </div>
+          <Server size={24} aria-hidden="true" />
+          <h1>Connect to PuppyPi</h1>
+          <p>Enter your running host address.</p>
         </section>
         <section class="connection-panel">
           <h2>
@@ -94,21 +85,21 @@ function Connection() {
               <ArrowRight size={18} />
             </button>
           </form>
-          <div class="steps">
-            <strong>After connecting</strong>
+          <details class="steps">
+            <summary>Connection help</summary>
             <p>
-              Enter the pairing code shown by your running host. Android Back returns here to change
-              servers.
+              Pair using the code shown by your host. Back closes console tools before returning to
+              this screen.
             </p>
             <p>
-              The host serves the console and runs simulation or robot services. The APK does not
-              run AI models.
+              The host must stay running. The APK connects to its services; it does not run robot
+              models.
             </p>
-          </div>
+          </details>
         </section>
       </div>
       <footer>
-        Your last server address is saved. Sign out in the console to end your paired session.
+        <ShieldCheck size={16} /> Controls always start locked. Your last server address is saved.
       </footer>
     </main>
   );

@@ -25,7 +25,7 @@
 
         </activity>
 
-        <activity android:name=".ConsoleActivity" android:exported="false" android:screenOrientation="sensorLandscape" android:theme="@style/AppTheme.NoActionBar" />
+        <activity android:name=".ConsoleActivity" android:windowSoftInputMode="adjustResize" android:exported="false" android:screenOrientation="sensorLandscape" android:theme="@style/AppTheme.NoActionBar" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

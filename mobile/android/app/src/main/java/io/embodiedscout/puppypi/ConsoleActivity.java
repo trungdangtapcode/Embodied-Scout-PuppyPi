@@ -21,6 +21,7 @@ public class ConsoleActivity extends AppCompatActivity {
 
   private WebView web;
   private DocumentExport exports;
+  private ConsoleNavigation navigation;
   private String origin;
   private ValueCallback<Uri[]> fileResult;
   private PermissionRequest cameraRequest;
@@ -61,6 +62,16 @@ public class ConsoleActivity extends AppCompatActivity {
     CookieManager.getInstance().setAcceptThirdPartyCookies(web, false);
     web.setWebViewClient(
       new WebViewClient() {
+        @Override
+        public void onPageStarted(WebView view, String url, android.graphics.Bitmap icon) {
+          if (navigation != null) navigation.reset();
+        }
+
+        @Override
+        public void onPageFinished(WebView view, String url) {
+          if (navigation != null && ServerAddress.sameOrigin(url, origin)) navigation.challenge();
+        }
+
         @Override
         public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest request) {
           String url = request.getUrl().toString();
@@ -178,6 +189,15 @@ public class ConsoleActivity extends AppCompatActivity {
     );
     try {
       exports = new DocumentExport(this, web, origin);
+      navigation = new ConsoleNavigation(
+        web,
+        origin,
+        () -> {
+          blur();
+          finish();
+        },
+        this::problem
+      );
     } catch (IllegalStateException error) {
       // Do not let Retry load a console without its required export adapter.
       new AlertDialog.Builder(this)
@@ -200,7 +220,15 @@ public class ConsoleActivity extends AppCompatActivity {
         @Override
         public void handleOnBackPressed() {
           blur();
-          finish();
+          WindowInsetsCompat insets = ViewCompat.getRootWindowInsets(web);
+          if (insets != null && insets.isVisible(WindowInsetsCompat.Type.ime())) {
+            new androidx.core.view.WindowInsetsControllerCompat(getWindow(), web).hide(
+              WindowInsetsCompat.Type.ime()
+            );
+            return;
+          }
+          if (navigation != null) navigation.back();
+          else problem("Console navigation is unavailable. Return to Servers and retry.");
         }
       }
     );
@@ -292,6 +320,7 @@ public class ConsoleActivity extends AppCompatActivity {
       cameraRequest.deny();
       cameraRequest = null;
     }
+    if (navigation != null) navigation.close();
     if (exports != null) exports.close();
     if (web != null) {
       web.stopLoading();
