@@ -243,8 +243,12 @@ class SearchService:
                     )
                 for sha in refs:
                     self.store.image_bytes(sha)
+                registered = [json.loads(r[0]) for r in self.store.db.execute("SELECT record_json FROM reference_lineage WHERE object_id=? ORDER BY ordinal", (obj["id"],))]
+                registration_ids = sorted({r["registration_id"] for r in registered if r.get("registration_id")})
                 references.append(
-                    {"object_id": obj["id"], "name": obj["name"], "image_shas": refs}
+                    {"object_id": obj["id"], "name": obj["name"], "image_shas": refs,
+                     "registration_ids": registration_ids,
+                     "gallery_revision": (self.store.db.execute("SELECT revision FROM object_galleries WHERE object_id=?", (obj["id"],)).fetchone() or [1])[0]}
                 )
             target = next((r for r in references if r["object_id"] == object_id), None)
             if (

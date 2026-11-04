@@ -2,9 +2,11 @@
 """Build/start/stop an owned Gazebo session; never prune unrelated Docker data."""
 
 import argparse
+import fcntl
 from dataclasses import asdict, replace
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -42,7 +44,25 @@ def setup(config):
     (ROOT / config.run_dir / "built-image.json").write_text(json.dumps({"image_id": image["Id"], "sources": sources}, indent=2))
 
 
-def serve(profile, run, relay_port, app_port):
+def session_data_dir(profile, run, explicit=None):
+    selected = explicit or os.getenv("TEACH_FIND_DATA_DIR")
+    if selected is None:
+        selected = profile.get("registration_data_dir", Settings().gazebo.registration_data_dir) if profile.get("registration_enabled") else run / "store"
+    return Path(selected).expanduser().resolve()
+
+
+def lock_session_store(data_dir):
+    data_dir.mkdir(parents=True, exist_ok=True)
+    handle = (data_dir / "gazebo-session.lock").open("a")
+    try:
+        fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        handle.close()
+        raise RuntimeError("Another managed Gazebo app owns this evidence store; stop it or select a different --data-dir") from None
+    return handle
+
+
+def serve(profile, run, relay_port, app_port, data_dir=None):
     import uvicorn
     from teach_and_find.mobile.api import create_app
     from teach_and_find.sim.gazebo_device import GazeboRuntime
@@ -54,8 +74,9 @@ def serve(profile, run, relay_port, app_port):
             not 1 <= gazebo_profile.stream_jpeg_quality <= 100):
         raise ValueError("JPEG quality must be an integer between 1 and 100")
     cfg = replace(cfg, gazebo=gazebo_profile,
+                  enrollment=replace(cfg.enrollment, enabled=cfg.enrollment.enabled or gazebo_profile.registration_enabled),
                   edge_relay=replace(cfg.edge_relay, host="127.0.0.1", port=relay_port),
-                  assistant=replace(cfg.assistant, data_dir=str(run / "store")),
+                  assistant=replace(cfg.assistant, data_dir=str(session_data_dir(profile, run, data_dir))),
                   mobile=replace(cfg.mobile, port=app_port, jpeg_quality=gazebo_profile.stream_jpeg_quality,
                                  frame_poll_s=1.0 / gazebo_profile.camera_hz, manual_speed_cm_s=profile["manual_speed_cm_s"],
                                  manual_yaw_rate_rad_s=profile["manual_yaw_rad_s"]))
@@ -76,6 +97,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["setup", "run"])
     parser.add_argument("--observation-experiments", action="store_true", help="Allow explicitly enabled stationary tracking/recorded memory; quality unqualified")
+    parser.add_argument("--registration", action="store_true", help="Start original SAM 2.1 image registration in an isolated worker")
+    parser.add_argument("--data-dir", type=Path, help="Explicit persistent evidence store; registration defaults to data/gazebo-registration")
     parser.add_argument("--relay-port", type=int, default=cfg.relay_port)
     parser.add_argument("--app-port", type=int, default=cfg.app_port)
     parser.add_argument("--scene", default=cfg.scene,
@@ -89,10 +112,11 @@ def main():
     if not 1 <= args.jpeg_quality <= 100:
         parser.error("--jpeg-quality must be between 1 and 100")
     cfg = replace(cfg, scene=args.scene, observation_experiments=args.observation_experiments,
+                  registration_enabled=args.registration,
                   stream_jpeg_quality=args.jpeg_quality)
     if args.serve:
         profile = json.loads((args.serve / "profile.json").read_text())
-        serve(profile, args.serve, args.relay_port, args.app_port)
+        serve(profile, args.serve, args.relay_port, args.app_port, args.data_dir)
         return
     if args.action == "setup":
         setup(cfg)
@@ -105,9 +129,10 @@ def main():
     run = ROOT / cfg.run_dir / (time.strftime("%Y%m%d-%H%M%S") + "-" + uuid4().hex[:8])
     run.mkdir(parents=True)
     profile = asdict(replace(cfg, relay_port=args.relay_port, app_port=args.app_port))
+    data_dir = session_data_dir(profile, run, args.data_dir)
     (run / "profile.json").write_text(json.dumps(profile, indent=2))
     name = "puppypi-gazebo-" + run.name
-    manifest = {"container_name": name, "image_id": identity["Id"], "profile": profile,
+    manifest = {"container_name": name, "image_id": identity["Id"], "profile": profile, "data_dir":str(data_dir),
                 "schema_version": 1, "git_head": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                 "built_image": built,
                 "sources": {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
@@ -115,9 +140,12 @@ def main():
                             for p in folder.rglob("*") if p.is_file() and "__pycache__" not in str(p)}}
     (run / "manifest.json").write_text(json.dumps(manifest, indent=2))
     app = None
+    store_lock = None
+    registration_worker = None
     tunnel = None
     tunnel_log = None
     try:
+        store_lock = lock_session_store(data_dir)
         subprocess.run(["docker", "run", "--detach", "--rm", "--name", name,
                         "--label", "io.puppypi.owner=embodied-scout",
                         "--publish", "127.0.0.1:{}:{}".format(args.relay_port, args.relay_port),
@@ -125,7 +153,14 @@ def main():
                         "--shm-size", "256m", "--cpus", str(cfg.cpu_limit), "--memory", cfg.memory_limit,
                         identity["Id"]], check=True, stdout=subprocess.DEVNULL)
         app = subprocess.Popen([sys.executable, str(Path(__file__).resolve()), "run", "--serve", str(run),
-                                "--relay-port", str(args.relay_port), "--app-port", str(args.app_port)], cwd=ROOT)
+                                "--relay-port", str(args.relay_port), "--app-port", str(args.app_port),
+                                "--data-dir", str(data_dir)], cwd=ROOT)
+        if cfg.registration_enabled:
+            worker_python = ROOT / ".venv-tracking/bin/python"
+            if not worker_python.is_file():
+                raise RuntimeError("Run make enrollment-setup before registration")
+            registration_worker = subprocess.Popen([str(worker_python), "-m", "teach_and_find.enrollment_worker"],
+                cwd=ROOT, env=dict(os.environ, PUPPYPI_ENROLLMENT_ENABLED="1", TEACH_FIND_DATA_DIR=str(data_dir)))
         if args.tunnel:
             executable = shutil.which("cloudflared")
             if not executable:
@@ -137,6 +172,8 @@ def main():
                                       stdout=tunnel_log, stderr=subprocess.STDOUT)
         print("Session artifacts: " + str(run), flush=True)
         while app.poll() is None:
+            if registration_worker and registration_worker.poll() is not None:
+                raise RuntimeError("Required SAM registration worker stopped; no fallback")
             if tunnel:
                 if tunnel.poll() is not None:
                     raise RuntimeError("Requested tunnel stopped; session is stopping")
@@ -156,6 +193,13 @@ def main():
         if app.returncode:
             raise RuntimeError("Console exited with status {}".format(app.returncode))
     finally:
+        if registration_worker and registration_worker.poll() is None:
+            registration_worker.terminate()
+            try:
+                registration_worker.wait(timeout=8)
+            except subprocess.TimeoutExpired:
+                registration_worker.kill()
+                registration_worker.wait(timeout=3)
         if tunnel and tunnel.poll() is None:
             tunnel.terminate()
             try:
@@ -176,6 +220,8 @@ def main():
         (run / "container.log").write_text(logs.stdout + logs.stderr)
         # Exact owned name only; no docker system/image/volume prune.
         subprocess.run(["docker", "stop", "--time", "8", name], capture_output=True)
+        if store_lock:
+            store_lock.close()
 
 
 if __name__ == "__main__":

@@ -30,6 +30,13 @@ def implementation_summary(settings: Settings, mode: str) -> dict:
     )
     components = [
         {
+            "name": "Camera reference registration",
+            "implementation": "optional_original_sam21_image_predictor",
+            "description": "Original pinned SAM 2.1 tiny selects regions in an isolated worker. Names and grouping are operator assertions; registration does not qualify identity. The default Library descriptor remains the separately disclosed handcrafted baseline. Inventory is not per-run execution evidence.",
+            "source": "teach_and_find/sam_image.py; teach_and_find/enrollment_worker.py",
+            "research_repository": "https://github.com/facebookresearch/sam2",
+        },
+        {
             "name": "Camera and motion preview",
             "implementation": "scripted_python_opencv_renderer"
             if mode == "synthetic"

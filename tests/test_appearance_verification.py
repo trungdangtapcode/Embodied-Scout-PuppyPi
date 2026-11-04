@@ -138,3 +138,18 @@ def test_unit_certificate_cannot_qualify_an_unevaluated_gallery(tmp_path):
     state = qualification_state(cfg, calibration, changed)
     assert not state["qualified"]
     assert state["reason"] == "REFERENCE_SET_NOT_QUALIFIED"
+    registered = copy.deepcopy(payload)
+    registered["references"][0].update(
+        object_id="unit-object", gallery_revision=2, registration_ids=["unit-registration"]
+    )
+    state = qualification_state(cfg, calibration, registered)
+    assert not state["qualified"]
+    assert state["reason"] == "REGISTRATION_GALLERY_NOT_QUALIFIED"
+    record["evaluated_registration_galleries"] = [[{
+        "object_id": "unit-object", "gallery_revision": 2,
+        "registration_ids": ["unit-registration"],
+    }]]
+    path.write_text(json.dumps(record))
+    assert qualification_state(cfg, calibration, registered)["qualified"]
+    registered["references"][0]["gallery_revision"] = 3
+    assert not qualification_state(cfg, calibration, registered)["qualified"]

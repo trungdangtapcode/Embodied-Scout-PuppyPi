@@ -360,6 +360,31 @@ class TrackingSettings:
 
 
 @dataclass(frozen=True)
+class EnrollmentSettings:
+    """Explicit original SAM-only image registration, independent of tracking."""
+
+    enabled: bool = field(default_factory=lambda: os.getenv("PUPPYPI_ENROLLMENT_ENABLED", "0") == "1")
+    source: str = field(default_factory=lambda: os.getenv("PUPPYPI_ENROLLMENT_SOURCE", ".upstream/enrollment-sam2"))
+    checkpoint: str = field(default_factory=lambda: os.getenv("PUPPYPI_ENROLLMENT_CHECKPOINT", "data/models/tracking/sam2.1_hiera_tiny.pt"))
+    device: str = field(default_factory=lambda: os.getenv("PUPPYPI_ENROLLMENT_DEVICE", "cpu"))
+    threads: int = 4
+    cuda_budget_mib: int = 768
+    max_views: int = 8
+    max_points: int = 32
+    idle_s: float = 1800.0
+    evidence_bytes: int = 64 * 1024 * 1024
+    storage_bytes: int = 256 * 1024 * 1024
+    max_drafts: int = 32
+    max_revisions: int = 256
+    max_images: int = 32
+    job_timeout_s: float = 30.0
+    heartbeat_s: float = 1.0
+    worker_stale_s: float = 6.0
+    polling_s: float = 0.05
+    profile: str = "sam21_image_registration_v1"
+
+
+@dataclass(frozen=True)
 class SearchSettings:
     """Explicit optional learned verification and known-map simulator profile."""
 
@@ -491,6 +516,8 @@ class GazeboSettings:
     backend: str = "custom_kdl_trot_v1"
     profile: str = "hiwonder_vm_gazebo_classic_v1"
     observation_experiments: bool = False
+    registration_enabled: bool = False
+    registration_data_dir: str = "data/gazebo-registration"
     scene: str = "furnished_room_v1"
     source_dir: str = "robot_runtime/vendor/puppy_description"
     run_dir: str = "runs/gazebo"
@@ -548,6 +575,7 @@ class Settings:
     memory: MemorySettings = field(default_factory=MemorySettings)
     vision: VisionSettings = field(default_factory=VisionSettings)
     tracking: TrackingSettings = field(default_factory=TrackingSettings)
+    enrollment: EnrollmentSettings = field(default_factory=EnrollmentSettings)
     search: SearchSettings = field(default_factory=SearchSettings)
     search_sim: SearchSimSettings = field(default_factory=SearchSimSettings)
     phone: PhoneSessionSettings = field(default_factory=PhoneSessionSettings)

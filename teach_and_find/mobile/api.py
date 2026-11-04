@@ -255,6 +255,8 @@ def create_app(
         return session
 
     app.include_router(console_router(recordings, observer, authorized))
+    from teach_and_find.mobile.enrollment_api import enrollment_router
+    app.include_router(enrollment_router(cfg, robot, recordings, authorized))
 
     @app.middleware("http")
     async def boundary(request: Request, call_next):
@@ -282,9 +284,9 @@ def create_app(
     async def assistant_error(request, error):
         status = (
             503
-            if error.code == "TRACKING_WORKER_UNAVAILABLE"
+            if error.code in {"TRACKING_WORKER_UNAVAILABLE", "ENROLLMENT_WORKER_UNAVAILABLE"}
             else 403
-            if error.code == "TRACKING_OWNERSHIP"
+            if error.code in {"TRACKING_OWNERSHIP", "ENROLLMENT_OWNERSHIP"}
             else 409
             if error.code
             in {
@@ -403,6 +405,8 @@ def create_app(
     @app.post("/api/tracking/anchors", status_code=202)
     def tracking_anchor(body: TrackingAnchorRequest, session=Depends(authorized)):
         with robot.lock:
+            if robot.enrollment_active.is_set():
+                raise AssistantError("ENROLLMENT_BUSY", "Pause object registration before selecting a tracking target.")
             if robot.gate.owner is not None:
                 raise AssistantError(
                     "TRACKING_STATIONARY_ONLY",
@@ -552,7 +556,11 @@ def create_app(
 
         def enroll():
             with services() as (library, _):
-                return library.teach(name, images)
+                return library.teach(name, images, lineage=[
+                    {"source": "user_file_upload", "identity_source": "operator",
+                     "view_grouping_source": "operator", "capture_time": None,
+                     "descriptor_method": library.signature} for _ in images
+                ])
 
         result = await run_in_threadpool(enroll)
         robot.event("object_taught", f"Enrolled {result['name']}.")

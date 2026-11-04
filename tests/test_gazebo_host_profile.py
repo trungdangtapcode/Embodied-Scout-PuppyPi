@@ -37,3 +37,25 @@ def test_host_rejects_invalid_encoding_without_starting_a_runtime(tmp_path, qual
     with pytest.raises(ValueError, match='JPEG quality'):
         serve({**asdict(Settings().gazebo), 'stream_jpeg_quality': quality}, tmp_path, 18767, 18082)
     assert not (tmp_path / 'pairing-code.txt').exists()
+
+
+def test_registration_store_is_stable_and_explicit_paths_are_respected(tmp_path, monkeypatch):
+    from scripts.gazebo_session import session_data_dir
+    monkeypatch.delenv('TEACH_FIND_DATA_DIR', raising=False)
+    profile = {'registration_enabled': True, 'registration_data_dir': str(tmp_path / 'durable')}
+    assert session_data_dir(profile, tmp_path / 'run-one') == session_data_dir(profile, tmp_path / 'run-two')
+    monkeypatch.setenv('TEACH_FIND_DATA_DIR', str(tmp_path / 'existing-library'))
+    assert session_data_dir(profile, tmp_path / 'run') == tmp_path / 'existing-library'
+    assert session_data_dir(profile, tmp_path / 'run', tmp_path / 'explicit') == tmp_path / 'explicit'
+
+
+def test_managed_hosts_cannot_mutate_the_same_store_concurrently(tmp_path):
+    from scripts.gazebo_session import lock_session_store
+    first = lock_session_store(tmp_path)
+    try:
+        with pytest.raises(RuntimeError, match='owns this evidence store'):
+            lock_session_store(tmp_path)
+    finally:
+        first.close()
+    resumed = lock_session_store(tmp_path)
+    resumed.close()

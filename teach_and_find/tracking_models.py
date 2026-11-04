@@ -132,17 +132,12 @@ class TrackingModels:
             )
         self.model = self.model.to(self.device)
         del state
-        sys.path.insert(0, str(source / "sam2"))
-        from sam2.build_sam import build_sam2
-        from sam2.sam2_image_predictor import SAM2ImagePredictor
+        from teach_and_find.sam_image import SamImageModel
 
-        sam = build_sam2(
-            "configs/sam2.1/sam2.1_hiera_t.yaml",
-            str(weights / "sam2.1_hiera_tiny.pt"),
-            device=str(self.device),
-            apply_postprocessing=False,
-        )
-        self.predictor = SAM2ImagePredictor(sam, max_hole_area=0, max_sprinkle_area=0)
+        self.sam = SamImageModel(source / "sam2", weights / "sam2.1_hiera_tiny.pt",
+                                 str(self.device), cfg.threads, cfg.cuda_budget_mib,
+                                 configure_torch=False)
+        self.predictor = self.sam.predictor
         self.provenance["cutie_configuration"] = OmegaConf.to_container(
             self.cfg, resolve=True
         )
@@ -154,28 +149,9 @@ class TrackingModels:
             self.torch.cuda.synchronize(self.device)
 
     def preview(self, image_bgr, prompt):
-        start = time.perf_counter()
-        rgb = image_bgr[:, :, ::-1].copy()
-        points = (
-            np.asarray(prompt["points"], dtype=np.float32) if prompt["points"] else None
-        )
-        labels = (
-            np.asarray(prompt["labels"], dtype=np.int32) if prompt["points"] else None
-        )
-        box = (
-            np.asarray(prompt["box"], dtype=np.float32)
-            if prompt["box"] is not None
-            else None
-        )
-        with self.torch.inference_mode():
-            self.predictor.set_image(rgb)
-            masks, scores, _ = self.predictor.predict(
-                point_coords=points, point_labels=labels, box=box, multimask_output=True
-            )
-        self.sync()
-        return [
-            (mask.astype(np.uint8), float(score)) for mask, score in zip(masks, scores)
-        ], time.perf_counter() - start
+        started = time.perf_counter()
+        masks, _, metrics = self.sam.select(image_bgr, prompt)
+        return masks, time.perf_counter() - started
 
     def reset(self):
         self.processor = self.core_type(self.model, cfg=self.cfg)

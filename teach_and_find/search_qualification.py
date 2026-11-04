@@ -151,6 +151,14 @@ def qualification_state(settings, calibration, payload=None):
             "reason": "QUALIFICATION_EVIDENCE_UNAVAILABLE",
             "detail": str(error)[:300],
         }
+    # A historical fixture certificate cannot qualify camera-selected galleries,
+    # even if their decoded crops happen to hash to old fixture images.
+    if payload and any(r.get("registration_ids") for r in payload.get("references", [])):
+        required = [{"object_id": r["object_id"], "gallery_revision": r["gallery_revision"],
+                     "registration_ids": r.get("registration_ids", [])}
+                    for r in payload["references"] if r.get("registration_ids")]
+        if required not in record.get("evaluated_registration_galleries", []):
+            return {"qualified": False, "reason": "REGISTRATION_GALLERY_NOT_QUALIFIED"}
     valid = (
         record.get("schema_version") == 1
         and record.get("profile_signature") == expected

@@ -23,6 +23,19 @@ gazebo:
 phone-gazebo:
 	$(UV_RUN) --extra app python scripts/gazebo_session.py run --tunnel
 
+.PHONY: enrollment-setup enrollment-worker gazebo-register phone-gazebo-register
+enrollment-setup:
+	$(UV_RUN) python scripts/setup_enrollment.py
+
+enrollment-worker:
+	PUPPYPI_ENROLLMENT_ENABLED=1 PYTHONPATH=. .venv-tracking/bin/python -m teach_and_find.enrollment_worker
+
+gazebo-register:
+	$(UV_RUN) --extra app python scripts/gazebo_session.py run --registration
+
+phone-gazebo-register:
+	$(UV_RUN) --extra app python scripts/gazebo_session.py run --registration --tunnel
+
 check:
 	$(UV_RUN) ruff check teach_and_find scripts tests robot_runtime
 	$(UV_RUN) python scripts/check_docs.py

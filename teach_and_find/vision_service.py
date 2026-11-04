@@ -108,6 +108,7 @@ class VisionService:
                     "name": obj[0],
                     "image_shas": refs,
                     "label_source": "enrollment_input_not_inferred_identity",
+                    "gallery_revision": (self.store.db.execute("SELECT revision FROM object_galleries WHERE object_id=?", (oid,)).fetchone() or [1])[0],
                 }
             )
         with self.store.db:

@@ -305,7 +305,8 @@ def main():
     status = {"value": "loading", "error": None}
     signal.signal(signal.SIGTERM, lambda *_: stopped.set())
     signal.signal(signal.SIGINT, lambda *_: stopped.set())
-    with (root / "tracking-worker.lock").open("a") as lock:
+    with (root / "tracking-worker.lock").open("a") as lock, (root / "interactive-model.lock").open("a") as model_lock:
+        fcntl.flock(model_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         with EvidenceStore(root) as store:
             for r in store.db.execute(

@@ -96,6 +96,8 @@ class ObjectLibrary:
         if row is None or (row["archived_at"] and not include_archived):
             raise AssistantError("OBJECT_NOT_FOUND", "Object is missing or archived.")
         result = dict(row)
+        gallery = self.store.db.execute("SELECT revision FROM object_galleries WHERE object_id=?", (object_id,)).fetchone()
+        result["gallery_revision"] = gallery[0] if gallery else 1
         result["references"] = [
             dict(item)
             for item in self.store.db.execute(
@@ -103,6 +105,9 @@ class ObjectLibrary:
                 (object_id,),
             )
         ]
+        for reference in result["references"]:
+            lineage = self.store.db.execute("SELECT record_json FROM reference_lineage WHERE object_id=? AND ordinal=?", (object_id, reference["ordinal"])).fetchone()
+            reference["lineage"] = json.loads(lineage[0]) if lineage else {"source": "legacy_source_unknown"}
         return result
 
     def list(self, *, include_archived: bool = False) -> list[dict]:
@@ -131,6 +136,9 @@ class ObjectLibrary:
         angles: list[float] | None = None,
         *,
         object_id: str | None = None,
+        lineage: list[dict] | None = None,
+        append: bool = False,
+        expected_revision: int | None = None,
     ) -> dict:
         name = label(name)
         if not images:
@@ -143,8 +151,13 @@ class ObjectLibrary:
             raise AssistantError(
                 "INVALID_ANGLES", "Provide one finite angle per reference image."
             )
-        if object_id:
-            self._compatible(self.get(object_id))
+        if lineage is not None and len(lineage) != len(images):
+            raise AssistantError("REFERENCE_LINEAGE_INVALID", "One lineage record is required per view.")
+        if append and not object_id:
+            raise AssistantError("OBJECT_NOT_FOUND", "Append requires an existing object.")
+        existing = self.get(object_id) if object_id else None
+        if existing:
+            self._compatible(existing)
         prepared = []
         for index, image in enumerate(images):
             digest = self.store.save_image(image)
@@ -170,15 +183,26 @@ class ObjectLibrary:
         now = utc_now()
         new_id = object_id or str(uuid4())
         try:
-            with self.store.db:
+            with (nullcontext() if self.store.db.in_transaction else self.store.db):
+                # Serialize revision validation with gallery mutation, including
+                # callers composing an enrollment transaction.
+                if not self.store.db.in_transaction:
+                    self.store.db.execute("BEGIN IMMEDIATE")
+                current = self.get(object_id) if object_id else None
+                if current and expected_revision is not None and current["gallery_revision"] != expected_revision:
+                    raise AssistantError("GALLERY_REVISION_CONFLICT", "Reference gallery changed; refresh before saving.")
+                offset = len(current["references"]) if current and append else 0
+                if offset + len(prepared) > self.settings.enrollment.max_views:
+                    raise AssistantError("REFERENCES_REQUIRED", "The reference gallery supports at most eight views.")
                 if object_id:
                     self.store.db.execute(
                         "UPDATE objects SET name=?, name_key=?, updated_at=? WHERE id=?",
                         (name, name.casefold(), now, new_id),
                     )
-                    self.store.db.execute(
-                        "DELETE FROM reference_views WHERE object_id=?", (new_id,)
-                    )
+                    if not append:
+                        self.store.db.execute(
+                            "DELETE FROM reference_views WHERE object_id=?", (new_id,)
+                        )
                 else:
                     self.store.db.execute(
                         "INSERT INTO objects VALUES (?, ?, ?, ?, ?, ?, ?, NULL)",
@@ -194,8 +218,16 @@ class ObjectLibrary:
                     )
                 self.store.db.executemany(
                     "INSERT INTO reference_views VALUES (?, ?, ?, ?, ?)",
-                    [(new_id, *item) for item in prepared],
+                    [(new_id, item[0] + offset, *item[1:]) for item in prepared],
                 )
+                self.store.db.execute("INSERT INTO object_galleries VALUES(?,?) ON CONFLICT(object_id) DO UPDATE SET revision=excluded.revision", (new_id, current["gallery_revision"] + 1 if current else 1))
+                self.store.db.executemany("INSERT INTO reference_lineage VALUES(?,?,?)", [
+                    (new_id, index + offset, json.dumps(record))
+                    for index, record in enumerate(lineage if lineage is not None else [
+                        {"source": "caller_supplied_image", "identity_source": "caller_assertion_not_inferred", "capture_time": None,
+                         "descriptor_method": self.signature} for _ in images
+                    ])
+                ])
         except sqlite3.IntegrityError as error:
             raise AssistantError(
                 "OBJECT_NAME_EXISTS", "An active object already uses this name."
