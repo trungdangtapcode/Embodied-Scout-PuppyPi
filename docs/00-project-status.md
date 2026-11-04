@@ -1,13 +1,22 @@
 # PuppyPi capability and evidence status
 
-Status date: 2026-11-04. This is the current entry point for interpreting the
+Status date: 2026-11-05. This is the current entry point for interpreting the
 original prototype documents and the expanded R&D roadmap.
 
 **Latest phone result:** the user confirms real Android movement and release-to-stop
 on the explicit JPEG-50 remote-only profile. Logs corroborate adapter ACKs and
 measured native Gazebo motion. The saved pilot also contains one `NOT_CONTROLLER`
-with unresolved prior cause. Issue #1 stays OPEN; a schema-v2 diagnostic/session
-patch is tested separately and is not deployed while the user continues testing.
+with unresolved prior cause. Issue #1 stays OPEN. On 2026-11-05 the user explicitly
+authorized restart; schema-v2 diagnostics and Telemetry are now deployed. New
+phone workflow/ergonomic acceptance is still unverified. See
+[the restart and controller/monitor UX audit](45-controller-monitor-ux-audit.md).
+
+**Later operational failure:** the new native Telemetry archive reached 64 MiB
+and stopped recording. Current collection continues, but the UI's Live path
+incorrectly depends on archive readiness. Camera/control remain running. The
+[preserved evidence and proposed repair](45-controller-monitor-ux-audit.md#newly-observed-deployed-failure-archive-quota-couples-back-into-live)
+keep ongoing recording and live/archive isolation **FAIL**; no automatic deletion
+or quota change was used to hide the limit.
 See [the actual phone pilot and follow-up](research/2026-11-04-teleoperation/report.md).
 
 **Android packaging: build PASS; device workflow unverified.** The
@@ -60,7 +69,7 @@ movement, correlated commands, original event images and successful MCAP import.
 Durable bounded history, explicit archive gaps and independent Stop have software
 regressions. See [actual app evidence and limits](research/2026-11-05-telemetry-app/report.md).
 The earlier [research specimen](43-telemetry-console-research.md) remains historical.
-New code is not deployed into the user's explicitly retained phone session;
+The user subsequently authorized a restart and the new host code is deployed;
 actual Android telemetry interaction and same-phone off/on latency remain unverified.
 
 The user then requested [WebRTC research before choosing a transport](39-webrtc-research-and-decision.md).

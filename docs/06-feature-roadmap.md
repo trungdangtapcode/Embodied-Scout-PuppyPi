@@ -19,7 +19,12 @@ integrated app/native-simulator subset: original uPlot signals, original psutil
 host resources, event/source inspection, durable bounded sessions and original
 MCAP export/import. [Actual evidence](research/2026-11-05-telemetry-app/report.md)
 does not qualify physical-phone interactions, all workers/Pi/container resources
-or same-phone latency impact. The active phone app has not been redeployed.
+or same-phone latency impact. The host is redeployed following the user's explicit
+2026-11-05 restart request. The [controller/monitor audit](45-controller-monitor-ux-audit.md)
+records measured wider UX defects and proposed repairs, not a completed redesign.
+The subsequent native archive fills at 64 MiB after 28.4 minutes; ongoing recording
+and Live/archive isolation are **FAIL**. The audit preserves that counterexample
+and proposes independent Live data plus a separately reviewed retention revision.
 
 ## Status and priority
 

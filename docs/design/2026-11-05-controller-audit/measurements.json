@@ -1,0 +1,1066 @@
+{
+  "scope": "Disposable synthetic app, 30 workspace observations across three viewport sizes. No model jobs, actual phone input or deployed-phone control.",
+  "fixture": "Temporary app store with explicit authored /api/demo references; initial refresh timing differs across contexts. Layout evidence, not perception or reference quality.",
+  "measurements": [
+    {
+      "id": "900-observe",
+      "viewport": {
+        "width": 900,
+        "height": 420
+      },
+      "document": {
+        "client": 420,
+        "scroll": 1004,
+        "width": 900
+      },
+      "camera": {
+        "top": 193,
+        "bottom": 664,
+        "left": 72,
+        "right": 700,
+        "width": 628,
+        "height": 471
+      },
+      "outside_viewport": [
+        {
+          "name": "Open controls",
+          "top": 413.578125,
+          "bottom": 457.578125,
+          "disabled": false
+        },
+        {
+          "name": "Open Inspect",
+          "top": 648,
+          "bottom": 692,
+          "disabled": false
+        },
+        {
+          "name": "Upload references",
+          "top": 930.5625,
+          "bottom": 974.5625,
+          "disabled": false
+        },
+        {
+          "name": "Load demo data",
+          "top": 930.5625,
+          "bottom": 974.5625,
+          "disabled": false
+        }
+      ],
+      "small_targets": [],
+      "javascript_errors": []
+    },
+    {
+      "id": "900-observe-track-target",
+      "viewport": {
+        "width": 900,
+        "height": 420
+      },
+      "document": {
+        "client": 420,
+        "scroll": 513,
+        "width": 900
+      },
+      "camera": null,
+      "outside_viewport": [
+        {
+          "name": "Select target",
+          "top": 423.9375,
+          "bottom": 467.9375,
+          "disabled": true
+        }
+      ],
+      "small_targets": [],
+      "javascript_errors": []
+    },
+    {
+      "id": "900-observe-compare-objects",
+      "viewport": {
+        "width": 900,
+        "height": 420
+      },
+      "document": {
+        "client": 420,
+        "scroll": 691,
+        "width": 900
+      },
+      "camera": null,
+      "outside_viewport": [
+        {
+          "name": "Analyze camera window",
+          "top": 542.734375,
+          "bottom": 586.734375,
+          "disabled": true
+        }
+      ],
+      "small_targets": [],
+      "javascript_errors": []
+    },
+    {
+      "id": "900-observe-phone-camera",
+      "viewport": {
+        "width": 900,
+        "height": 420
+      },
+      "document": {
+        "client": 420,
+        "scroll": 473,
+        "width": 900
+      },
+      "camera": null,
+      "outside_viewport": [],
+      "small_targets": [],
+      "javascript_errors": []
+    },
+    {
+      "id": "900-drive",
+      "viewport": {
+        "width": 900,
+        "height": 420
+      },
+      "document": {
+        "client": 420,
+        "scroll": 420,
+        "width": 900
+      },
+      "camera": {
+        "top": 132,
+        "bottom": 363,
+        "left": 72,
+        "right": 700,
+        "width": 628,
+        "height": 231
+      },
+      "outside_viewport": [],
+      "small_targets": [],
+      "javascript_errors": []
+    },
+    {
+      "id": "900-missions-station-search",
+      "viewport": {
+        "width": 900,
+        "height": 420
+      },
+      "document": {
+        "client": 420,
+        "scroll": 441,
+        "width": 900
+      },
+      "camera": {
+        "top": 201,
+        "bottom": 365,
+        "left": 72,
+        "right": 476,
+        "width": 404,
+        "height": 164
+      },
+      "outside_viewport": [
+        {
+          "name": "Export run",
+          "top": 542.375,
+          "bottom": 586.375,
+          "disabled": true
+        }
+      ],
+      "small_targets": [],
+      "javascript_errors": []
+    },
+    {
+      "id": "900-missions-checklists",
+      "viewport": {
+        "width": 900,
+        "height": 420
+      },
+      "document": {
+        "client": 420,
+        "scroll": 1447,
+        "width": 900
+      },
+      "camera": {
+        "top": 729.9375,
+        "bottom": 1029.9375,
+        "left": 282,
+        "right": 682,
+        "width": 400,
+        "height": 300
+      },
+      "outside_viewport": [
+        {
+          "name": "Choose an object",
+          "top": 1109.125,
+          "bottom": 1153.125,
+          "disabled": false
+        },
+        {
+          "name": "",
+          "top": 1196.3125,
+          "bottom": 1240.3125,
+          "disabled": false
+        },
+        {
+          "name": "PresentAbsentUnknown",
+          "top": 1283.5,
+          "bottom": 1327.5,
+          "disabled": false
+        },
+        {
+          "name": "Clear viewObstructed",
+          "top": 1283.5,
+          "bottom": 1327.5,
+          "disabled": false
+        },
+        {
+          "name": "Capture & record",
+          "top": 1343.5,
+          "bottom": 1387.5,
+          "disabled": true
+        }
+      ],
+      "small_targets": [
+        {
+          "name": "Create new",
+          "width": 91,
+          "height": 27.1875
+        }
+      ],
+      "javascript_errors": []
+    },
+    {
+      "id": "900-memory-library",
+      "viewport": {
+        "width": 900,
+        "height": 420
+      },
+      "document": {
+        "client": 420,
+        "scroll": 420,
+        "width": 900
+      },
+      "camera": null,
+      "outside_viewport": [],
+      "small_targets": [],
+      "javascript_errors": []
+    },
+    {
+      "id": "900-memory-room-memory",
+      "viewport": {
+        "width": 900,
+        "height": 420
+      },
+      "document": {
+        "client": 420,
+        "scroll": 1530,
+        "width": 900
+      },
+      "camera": {
+        "top": 145,
+        "bottom": 430,
+        "left": 72,
+        "right": 452,
+        "width": 380,
+        "height": 285
+      },
+      "outside_viewport": [
+        {
+          "name": "Refresh memory",
+          "top": 505.59375,
+          "bottom": 549.59375,
+          "disabled": false
+        },
+        {
+          "name": "Memory viewpoint",
+          "top": 1044.5,
+          "bottom": 1088.5,
+          "disabled": false
+        },
+        {
+          "name": "",
+          "top": 1143.6875,
+          "bottom": 1187.6875,
+          "disabled": false
+        },
+        {
+          "name": "Create episode",
+          "top": 1159.6875,
+          "bottom": 1203.6875,
+          "disabled": true
+        },
+        {
+          "name": "Capture episode",
+          "top": 1242.875,
+          "bottom": 1286.875,
+          "disabled": false
+        },
+        {
+          "name": "Capture displayed frame",
+          "top": 1314.875,
+          "bottom": 1358.875,
+          "disabled": true
+        },
+        {
+          "name": "Ask Mind Palace",
+          "top": 1229.875,
+          "bottom": 1273.875,
+          "disabled": true
+        }
+      ],
+      "small_targets": [],
+      "javascript_errors": []
+    },
+    {
+      "id": "900-replay",
+      "viewport": {
+        "width": 900,
+        "height": 420
+      },
+      "document": {
+        "client": 420,
+        "scroll": 420,
+        "width": 900
+      },
+      "camera": null,
+      "outside_viewport": [],
+      "small_targets": [],
+      "javascript_errors": []
+    },
+    {
+      "id": "667-observe",
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "document": {
+        "client": 375,
+        "scroll": 1069,
+        "width": 667
+      },
+      "camera": {
+        "top": -260,
+        "bottom": 40.578125,
+        "left": 72,
+        "right": 467,
+        "width": 395,
+        "height": 300.578125
+      },
+      "outside_viewport": [
+        {
+          "name": "Camera",
+          "top": -393,
+          "bottom": -349,
+          "disabled": false
+        },
+        {
+          "name": "Track target",
+          "top": -393,
+          "bottom": -349,
+          "disabled": false
+        },
+        {
+          "name": "Compare objects",
+          "top": -393,
+          "bottom": -349,
+          "disabled": false
+        },
+        {
+          "name": "Phone camera",
+          "top": -393,
+          "bottom": -349,
+          "disabled": false
+        },
+        {
+          "name": "Register object",
+          "top": -336,
+          "bottom": -292,
+          "disabled": false
+        },
+        {
+          "name": "Capture",
+          "top": -336,
+          "bottom": -292,
+          "disabled": false
+        },
+        {
+          "name": "Record session",
+          "top": -336,
+          "bottom": -292,
+          "disabled": false
+        },
+        {
+          "name": "Fullscreen",
+          "top": -336,
+          "bottom": -292,
+          "disabled": false
+        },
+        {
+          "name": "Open controls",
+          "top": -39.421875,
+          "bottom": 4.578125,
+          "disabled": false
+        }
+      ],
+      "small_targets": [],
+      "javascript_errors": []
+    },
+    {
+      "id": "667-observe-track-target",
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "document": {
+        "client": 375,
+        "scroll": 560,
+        "width": 667
+      },
+      "camera": null,
+      "outside_viewport": [
+        {
+          "name": "Select target",
+          "top": 439.921875,
+          "bottom": 483.921875,
+          "disabled": true
+        }
+      ],
+      "small_targets": [],
+      "javascript_errors": []
+    },
+    {
+      "id": "667-observe-compare-objects",
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "document": {
+        "client": 375,
+        "scroll": 742,
+        "width": 667
+      },
+      "camera": null,
+      "outside_viewport": [
+        {
+          "name": "",
+          "top": 387.53125,
+          "bottom": 431.53125,
+          "disabled": false
+        },
+        {
+          "name": "",
+          "top": 387.53125,
+          "bottom": 431.53125,
+          "disabled": false
+        },
+        {
+          "name": "",
+          "top": 387.53125,
+          "bottom": 431.53125,
+          "disabled": false
+        },
+        {
+          "name": "Analyze camera window",
+          "top": 558.71875,
+          "bottom": 602.71875,
+          "disabled": true
+        }
+      ],
+      "small_targets": [],
+      "javascript_errors": []
+    },
+    {
+      "id": "667-observe-phone-camera",
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "document": {
+        "client": 375,
+        "scroll": 492,
+        "width": 667
+      },
+      "camera": null,
+      "outside_viewport": [
+        {
+          "name": "Share this phone camera",
+          "top": 371.96875,
+          "bottom": 415.96875,
+          "disabled": false
+        },
+        {
+          "name": "Stop sharing",
+          "top": 371.96875,
+          "bottom": 415.96875,
+          "disabled": true
+        }
+      ],
+      "small_targets": [],
+      "javascript_errors": []
+    },
+    {
+      "id": "667-drive",
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "document": {
+        "client": 375,
+        "scroll": 375,
+        "width": 667
+      },
+      "camera": {
+        "top": 132,
+        "bottom": 318,
+        "left": 72,
+        "right": 467,
+        "width": 395,
+        "height": 186
+      },
+      "outside_viewport": [],
+      "small_targets": [],
+      "javascript_errors": []
+    },
+    {
+      "id": "667-missions-station-search",
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "document": {
+        "client": 375,
+        "scroll": 396,
+        "width": 667
+      },
+      "camera": {
+        "top": 201,
+        "bottom": 320,
+        "left": 72,
+        "right": 359.5,
+        "width": 287.5,
+        "height": 119
+      },
+      "outside_viewport": [
+        {
+          "name": "Start station search",
+          "top": 367.578125,
+          "bottom": 411.578125,
+          "disabled": true
+        },
+        {
+          "name": "Cancel and stop",
+          "top": 419.578125,
+          "bottom": 463.578125,
+          "disabled": true
+        },
+        {
+          "name": "Export run",
+          "top": 634.359375,
+          "bottom": 678.359375,
+          "disabled": true
+        }
+      ],
+      "small_targets": [],
+      "javascript_errors": []
+    },
+    {
+      "id": "667-missions-checklists",
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "document": {
+        "client": 375,
+        "scroll": 1837,
+        "width": 667
+      },
+      "camera": {
+        "top": 1119.984375,
+        "bottom": 1419.984375,
+        "left": 165.5,
+        "right": 565.5,
+        "width": 400,
+        "height": 300
+      },
+      "outside_viewport": [
+        {
+          "name": "Choose an objectBlue Tool CaseEmerald Med KitSecret Box #1",
+          "top": 1499.171875,
+          "bottom": 1543.171875,
+          "disabled": false
+        },
+        {
+          "name": "",
+          "top": 1586.359375,
+          "bottom": 1630.359375,
+          "disabled": false
+        },
+        {
+          "name": "PresentAbsentUnknown",
+          "top": 1673.546875,
+          "bottom": 1717.546875,
+          "disabled": false
+        },
+        {
+          "name": "Clear viewObstructed",
+          "top": 1673.546875,
+          "bottom": 1717.546875,
+          "disabled": false
+        },
+        {
+          "name": "Capture & record",
+          "top": 1733.546875,
+          "bottom": 1777.546875,
+          "disabled": false
+        }
+      ],
+      "small_targets": [
+        {
+          "name": "Create new",
+          "width": 91,
+          "height": 27.1875
+        }
+      ],
+      "javascript_errors": []
+    },
+    {
+      "id": "667-memory-library",
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "document": {
+        "client": 375,
+        "scroll": 824,
+        "width": 667
+      },
+      "camera": null,
+      "outside_viewport": [
+        {
+          "name": "01Blue Tool Case5 reference images",
+          "top": 185,
+          "bottom": 494.484375,
+          "disabled": false
+        },
+        {
+          "name": "02Emerald Med Kit5 reference images",
+          "top": 185,
+          "bottom": 494.484375,
+          "disabled": false
+        },
+        {
+          "name": "03Secret Box #15 reference images",
+          "top": 506.484375,
+          "bottom": 815.96875,
+          "disabled": false
+        }
+      ],
+      "small_targets": [],
+      "javascript_errors": []
+    },
+    {
+      "id": "667-memory-room-memory",
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "document": {
+        "client": 375,
+        "scroll": 1920,
+        "width": 667
+      },
+      "camera": {
+        "top": 145,
+        "bottom": 430,
+        "left": 72,
+        "right": 452,
+        "width": 380,
+        "height": 285
+      },
+      "outside_viewport": [
+        {
+          "name": "Refresh memory",
+          "top": 503.984375,
+          "bottom": 547.984375,
+          "disabled": false
+        },
+        {
+          "name": "Memory viewpoint",
+          "top": 1057.28125,
+          "bottom": 1101.28125,
+          "disabled": false
+        },
+        {
+          "name": "",
+          "top": 1156.46875,
+          "bottom": 1200.46875,
+          "disabled": false
+        },
+        {
+          "name": "Create episode",
+          "top": 1172.46875,
+          "bottom": 1216.46875,
+          "disabled": true
+        },
+        {
+          "name": "Capture episode",
+          "top": 1255.65625,
+          "bottom": 1299.65625,
+          "disabled": false
+        },
+        {
+          "name": "Capture displayed frame",
+          "top": 1327.65625,
+          "bottom": 1371.65625,
+          "disabled": true
+        },
+        {
+          "name": "Ask Mind Palace",
+          "top": 1755,
+          "bottom": 1799,
+          "disabled": true
+        }
+      ],
+      "small_targets": [],
+      "javascript_errors": []
+    },
+    {
+      "id": "667-replay",
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "document": {
+        "client": 375,
+        "scroll": 375,
+        "width": 667
+      },
+      "camera": null,
+      "outside_viewport": [],
+      "small_targets": [],
+      "javascript_errors": []
+    },
+    {
+      "id": "390-observe",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document": {
+        "client": 844,
+        "scroll": 1644,
+        "width": 390
+      },
+      "camera": {
+        "top": 297.796875,
+        "bottom": 572.296875,
+        "left": 12,
+        "right": 378,
+        "width": 366,
+        "height": 274.5
+      },
+      "outside_viewport": [
+        {
+          "name": "Open controls",
+          "top": 912.875,
+          "bottom": 956.875,
+          "disabled": false
+        },
+        {
+          "name": "Open Inspect",
+          "top": 980.875,
+          "bottom": 1024.875,
+          "disabled": false
+        },
+        {
+          "name": "",
+          "top": 1189.0625,
+          "bottom": 1241.0625,
+          "disabled": false
+        },
+        {
+          "name": "",
+          "top": 1189.0625,
+          "bottom": 1241.0625,
+          "disabled": false
+        },
+        {
+          "name": "",
+          "top": 1189.0625,
+          "bottom": 1241.0625,
+          "disabled": false
+        }
+      ],
+      "small_targets": [],
+      "javascript_errors": []
+    },
+    {
+      "id": "390-observe-track-target",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document": {
+        "client": 844,
+        "scroll": 844,
+        "width": 390
+      },
+      "camera": null,
+      "outside_viewport": [],
+      "small_targets": [],
+      "javascript_errors": []
+    },
+    {
+      "id": "390-observe-compare-objects",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document": {
+        "client": 844,
+        "scroll": 1190,
+        "width": 390
+      },
+      "camera": null,
+      "outside_viewport": [
+        {
+          "name": "Analyze camera window",
+          "top": 896.671875,
+          "bottom": 940.671875,
+          "disabled": true
+        }
+      ],
+      "small_targets": [],
+      "javascript_errors": []
+    },
+    {
+      "id": "390-observe-phone-camera",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document": {
+        "client": 844,
+        "scroll": 844,
+        "width": 390
+      },
+      "camera": null,
+      "outside_viewport": [],
+      "small_targets": [],
+      "javascript_errors": []
+    },
+    {
+      "id": "390-drive",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document": {
+        "client": 844,
+        "scroll": 926,
+        "width": 390
+      },
+      "camera": {
+        "top": 195.984375,
+        "bottom": 432.296875,
+        "left": 12,
+        "right": 378,
+        "width": 366,
+        "height": 236.3125
+      },
+      "outside_viewport": [],
+      "small_targets": [],
+      "javascript_errors": []
+    },
+    {
+      "id": "390-missions-station-search",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document": {
+        "client": 844,
+        "scroll": 1471,
+        "width": 390
+      },
+      "camera": {
+        "top": 273.796875,
+        "bottom": 548.296875,
+        "left": 12,
+        "right": 378,
+        "width": 366,
+        "height": 274.5
+      },
+      "outside_viewport": [
+        {
+          "name": "Start station search",
+          "top": 803.671875,
+          "bottom": 847.671875,
+          "disabled": true
+        },
+        {
+          "name": "Cancel and stop",
+          "top": 859.671875,
+          "bottom": 903.671875,
+          "disabled": true
+        },
+        {
+          "name": "Export run",
+          "top": 1052.0625,
+          "bottom": 1096.0625,
+          "disabled": true
+        }
+      ],
+      "small_targets": [],
+      "javascript_errors": []
+    },
+    {
+      "id": "390-missions-checklists",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document": {
+        "client": 844,
+        "scroll": 1966,
+        "width": 390
+      },
+      "camera": {
+        "top": 1210.65625,
+        "bottom": 1453.65625,
+        "left": 33,
+        "right": 357,
+        "width": 324,
+        "height": 243
+      },
+      "outside_viewport": [
+        {
+          "name": "Choose an objectBlue Tool CaseEmerald Med KitSecret Box #1",
+          "top": 1536.84375,
+          "bottom": 1580.84375,
+          "disabled": false
+        },
+        {
+          "name": "",
+          "top": 1624.03125,
+          "bottom": 1668.03125,
+          "disabled": false
+        },
+        {
+          "name": "PresentAbsentUnknown",
+          "top": 1711.21875,
+          "bottom": 1755.21875,
+          "disabled": false
+        },
+        {
+          "name": "Clear viewObstructed",
+          "top": 1711.21875,
+          "bottom": 1755.21875,
+          "disabled": false
+        },
+        {
+          "name": "Capture & record",
+          "top": 1771.21875,
+          "bottom": 1815.21875,
+          "disabled": false
+        }
+      ],
+      "small_targets": [
+        {
+          "name": "Create new",
+          "width": 91,
+          "height": 27.1875
+        }
+      ],
+      "javascript_errors": []
+    },
+    {
+      "id": "390-memory-library",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document": {
+        "client": 844,
+        "scroll": 844,
+        "width": 390
+      },
+      "camera": null,
+      "outside_viewport": [],
+      "small_targets": [],
+      "javascript_errors": []
+    },
+    {
+      "id": "390-memory-room-memory",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document": {
+        "client": 844,
+        "scroll": 2169,
+        "width": 390
+      },
+      "camera": {
+        "top": 197.796875,
+        "bottom": 472.296875,
+        "left": 12,
+        "right": 378,
+        "width": 366,
+        "height": 274.5
+      },
+      "outside_viewport": [
+        {
+          "name": "Memory viewpoint",
+          "top": 1214.734375,
+          "bottom": 1258.734375,
+          "disabled": false
+        },
+        {
+          "name": "",
+          "top": 1313.921875,
+          "bottom": 1357.921875,
+          "disabled": false
+        },
+        {
+          "name": "Create episode",
+          "top": 1329.921875,
+          "bottom": 1373.921875,
+          "disabled": true
+        },
+        {
+          "name": "Capture episode",
+          "top": 1413.109375,
+          "bottom": 1457.109375,
+          "disabled": false
+        },
+        {
+          "name": "Capture displayed frame",
+          "top": 1485.109375,
+          "bottom": 1529.109375,
+          "disabled": true
+        },
+        {
+          "name": "Ask Mind Palace",
+          "top": 1931.640625,
+          "bottom": 1975.640625,
+          "disabled": true
+        }
+      ],
+      "small_targets": [],
+      "javascript_errors": []
+    },
+    {
+      "id": "390-replay",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document": {
+        "client": 844,
+        "scroll": 844,
+        "width": 390
+      },
+      "camera": null,
+      "outside_viewport": [],
+      "small_targets": [],
+      "javascript_errors": []
+    }
+  ]
+}

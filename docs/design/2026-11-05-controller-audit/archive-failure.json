@@ -1,0 +1,21 @@
+{
+  "scope": "Actual deployed native Gazebo session; source preserved, no cleanup or quota change",
+  "status": "failed",
+  "error": "AssistantError: Telemetry storage is full; recording is incomplete.",
+  "duration_until_failure_s": 1701.438038805,
+  "logical_bytes": 67078373,
+  "quota_bytes": 67108864,
+  "retained_frame_count": 1694,
+  "retained_jpeg_bytes": 56887940,
+  "record_counts": {
+    "event": 1,
+    "host": 6800,
+    "resources": 1360
+  },
+  "dropped": 2,
+  "live_collector_current_sample_ns": 1793808918771337877,
+  "last_archived_host_ns": 1793808913009559998,
+  "collector_ahead_of_archive_s": 5.761777879,
+  "implementation_gap": "Collector still supplies current measured snapshots, but UI gates Live on recorder active_id and queries SQLite records; failed archive makes it choose historical data.",
+  "acceptance": "FAIL for ongoing durable recording and proposed live/archive isolation. Camera/control service remains running; no fresh phone-control pass inferred."
+}

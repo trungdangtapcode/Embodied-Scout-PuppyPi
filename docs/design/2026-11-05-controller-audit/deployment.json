@@ -1,0 +1,24 @@
+{
+  "scope": "User-authorized restart of native Gazebo/public-tunnel phone app; no agent movement on this backend after invitation",
+  "revision": "9140f78",
+  "mode": "simulation",
+  "diagnostic_schema": 2,
+  "telemetry_active": true,
+  "telemetry_error": null,
+  "camera_available": true,
+  "armed_at_verification": false,
+  "public_https_static_get": "PASS, final JS asset present",
+  "build_log": "runs/2026-11-05-controller-ux-audit/deploy-build.log",
+  "old_container_removed": "puppypi-gazebo-20261104-221859-1b9d447c",
+  "new_user_container": "puppypi-gazebo-20261105-004650-0c8d94da",
+  "preserved_old_container": "puppypi-gazebo-20261103-180419-79c9a70d",
+  "private_ready_file": "runs/2026-11-05-controller-ux-audit/phone-ready.json",
+  "phone_touch_and_new_telemetry_workflow": "awaiting user result; no APK rebuild required for this deployment",
+  "initial_snapshot_only": true,
+  "later_state": {
+    "archive": "FAIL after 1701.438 seconds: 64 MiB quota reached",
+    "live_archive_isolation": "FAIL: UI Live depends on archive active_id",
+    "camera_control_service": "running at read-only follow-up; no fresh phone control pass inferred",
+    "evidence": "archive-failure.json"
+  }
+}

@@ -1,0 +1,104 @@
+[
+  {
+    "size": {
+      "width": 900,
+      "height": 420
+    },
+    "view": "Observe",
+    "cameraBox": {
+      "top": 193,
+      "bottom": 664,
+      "width": 628,
+      "height": 471
+    },
+    "natural": [
+      640,
+      480
+    ],
+    "renderedArea": 295788,
+    "viewportArea": 378000,
+    "scrollY": 0,
+    "chain": [
+      {
+        "tag": "HTML",
+        "class": "",
+        "client": 420,
+        "scroll": 1010,
+        "scrollTop": 0,
+        "overflow": "visible"
+      }
+    ]
+  },
+  {
+    "size": {
+      "width": 900,
+      "height": 420
+    },
+    "view": "Drive",
+    "cameraBox": {
+      "top": 132,
+      "bottom": 363,
+      "width": 628,
+      "height": 231
+    },
+    "natural": [
+      640,
+      480
+    ],
+    "renderedArea": 71148,
+    "viewportArea": 378000,
+    "scrollY": 0,
+    "chain": []
+  },
+  {
+    "size": {
+      "width": 667,
+      "height": 375
+    },
+    "view": "Observe",
+    "cameraBox": {
+      "top": -260,
+      "bottom": 40.578125,
+      "width": 395,
+      "height": 300.578125
+    },
+    "natural": [
+      640,
+      480
+    ],
+    "renderedArea": 117018.75,
+    "viewportArea": 250125,
+    "scrollY": 453,
+    "chain": [
+      {
+        "tag": "HTML",
+        "class": "",
+        "client": 375,
+        "scroll": 1069,
+        "scrollTop": 453,
+        "overflow": "visible"
+      }
+    ]
+  },
+  {
+    "size": {
+      "width": 667,
+      "height": 375
+    },
+    "view": "Drive",
+    "cameraBox": {
+      "top": 132,
+      "bottom": 318,
+      "width": 395,
+      "height": 186
+    },
+    "natural": [
+      640,
+      480
+    ],
+    "renderedArea": 46128,
+    "viewportArea": 250125,
+    "scrollY": 0,
+    "chain": []
+  }
+]

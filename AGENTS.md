@@ -147,6 +147,23 @@ are examples of this same general failure, not the boundaries of this rule.
   source age, processing time, delivered rate and latency over time; averaging a
   short run can conceal growing backlog. Distinguish scheduler stability, model
   quality, throughput and physical evidence.
+- UI acceptance must cover the supported workspaces, tasks and transitions,
+  including pending/error/offline states, overlays, focus, Back, keyboard and
+  background/return. A passing Drive view does not qualify Room/Observe/Inspect.
+  Root scroll-height clamps do not establish that child content/actions fit;
+  inspect actual rectangles, scroll ownership and contained image pixels.
+  Preserve agreed whole-frame/target-size criteria instead of hiding overflow.
+- Keep native shell navigation, web route/overlay state and motion authority
+  separate. An intentional old Back/background policy may need a reviewed UX
+  revision; do not call it an implementation error or change it silently.
+  Restore only validated non-motion context, never old leases or held commands.
+- Express resource capacity as an operational time budget using measured input
+  byte/work rates. A finite queue/quota and explicit failure do not establish a
+  usable session duration. When live operation and recording are separate agreed
+  workloads, recorder failure must not silently turn current monitoring into
+  historical playback. Keep current data age, recording health and evidence gaps
+  distinct; never delete evidence or change an agreed retention policy to conceal
+  the failure. See the actual native archive failure in document 45.
 - Remember the 2026-11-02 failure: an ordered inference spool accumulated stale
   frames until TRACKING_CATCHUP_EXCEEDED. This was a live scheduling design defect,
   not merely insufficient hardware and not an accuracy metric. A safety cutoff

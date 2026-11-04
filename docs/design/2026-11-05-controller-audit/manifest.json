@@ -1,0 +1,142 @@
+{
+  "date": "2026-11-05",
+  "project_revision": "9140f789a0cf245e9bb579b35f681dc21cd43ea2",
+  "scope": "Read-only controller/monitor UX research, not upstream controller integration or a redesigned product release",
+  "upstreams": [
+    {
+      "name": "Cockpit",
+      "path": ".upstream/ui-cockpit",
+      "url": "https://github.com/bluerobotics/cockpit",
+      "revision": "6612c5bf414d8f46cf03f35ca913ac7fb35019d3",
+      "read_sha256": {
+        "package.json": "b68ed5905f62148e65bd86a8c626f8dccee2de17cf2c3c15ed6e6bca36d540a1",
+        "LICENSE.md": "25fbf310fb1b36c3c20ddf4f68a1ab75d7d4ed9894be99a1d9df9ca518a41397",
+        "src/views/WidgetsView.vue": "6257ec099b181e91cce13c023f5220530b496ec63e36999be068a4d6e8d301af",
+        "src/composables/menuRouting.ts": "1cb79ba0317c1afc93a2ad9c57304819eda80a93f2399d643da9f98a71b2693a",
+        "src/components/VideoPlayerStatsForNerds.vue": "94b9bd1056f97ed014f2c621df8d37bcfa2cf8ea62192c644c434fed45fd13fc"
+      },
+      "changes": "none; no source copied into app"
+    },
+    {
+      "name": "QGroundControl",
+      "path": ".upstream/ui-qgroundcontrol",
+      "url": "https://github.com/mavlink/qgroundcontrol",
+      "revision": "36436db319c731b70ab25dd3178896c4c22c75f6",
+      "read_sha256": {
+        "LICENSE-APACHE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "LICENSE-GPL": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+        "src/FlyView/FlyView.qml": "867b4a304315703904c003dd4a73350d3f5b92fc457372da6da4edee9dee6c9c",
+        "src/FlyView/FlyViewOccluders.qml": "c5c8e1aa3f1a9ffd563ca7f6893dfe3b7d13864c5b8bace1a86c4ad1f37391a4",
+        "src/FlyView/GuidedActionConfirm.qml": "43f3c1c62a4046c67c8fb0cc71a818d770c730bfc1f4fac74c31074a83bc0335"
+      },
+      "changes": "none; no source copied into app"
+    }
+  ],
+  "materials": [
+    {
+      "name": "qgc-fly",
+      "url": "https://docs.qgroundcontrol.com/Stable_V5.0/en/qgc-user-guide/fly_view/fly_view.html",
+      "path": "runs/2026-11-05-controller-ux-audit/materials/qgc-fly.html",
+      "sha256": "4b0d26d31e34647ab099656883066154493fce287eb5c40562b5aed0bc93a64a",
+      "bytes": 160866
+    },
+    {
+      "name": "qgc-hud",
+      "url": "https://docs.qgroundcontrol.com/Stable_V5.0/en/qgc-user-guide/fly_view/hud.html",
+      "path": "runs/2026-11-05-controller-ux-audit/materials/qgc-hud.html",
+      "sha256": "6313a69b67615f81cb9a8df7e3224862314945b7c317813d8576b035ec7a0145",
+      "bytes": 188791
+    },
+    {
+      "name": "cockpit-overview",
+      "url": "https://blueos.cloud/cockpit/docs/latest/usage/overview/",
+      "path": "runs/2026-11-05-controller-ux-audit/materials/cockpit-overview.html",
+      "sha256": "6970f075473f1c71504dbc4d2e77e85e78c05ff30df3c9558e9067380b472119",
+      "bytes": 39918
+    },
+    {
+      "name": "cockpit-product",
+      "url": "https://bluerobotics.com/cockpit/",
+      "path": "runs/2026-11-05-controller-ux-audit/materials/cockpit-product.html",
+      "sha256": "f01389ea3fa78632e5378117d29b3f9d549387258d55cb6a05c5884d967f7503",
+      "bytes": 195666
+    },
+    {
+      "name": "foxglove-teleop",
+      "url": "https://docs.foxglove.dev/docs/visualization/panels/teleop",
+      "path": "runs/2026-11-05-controller-ux-audit/materials/foxglove-teleop.html",
+      "sha256": "e765a841ad40547b1264b8982e726a4fe4574b78cf6fbfa002b11cc2f9ef566f",
+      "bytes": 37329
+    },
+    {
+      "name": "foxglove-states",
+      "url": "https://docs.foxglove.dev/docs/visualization/panels/state-transitions",
+      "path": "runs/2026-11-05-controller-ux-audit/materials/foxglove-states.html",
+      "sha256": "383f4266da79b1d046807c32b8b42ae1a44bb0ba6853cc53149e9b285f8cc173",
+      "bytes": 66507
+    },
+    {
+      "name": "hiwonder-control",
+      "url": "https://docs.hiwonder.com/projects/PuppyPi/en/latest/docs/2.Quick_User_Experience.html",
+      "path": "runs/2026-11-05-controller-ux-audit/materials/hiwonder-control.html",
+      "sha256": "8053f84d4b60682e7741c9ab29fecf2c97958827da36d81050542b5c6c6e56d2",
+      "bytes": 40268
+    },
+    {
+      "name": "android-back",
+      "url": "https://developer.android.com/guide/navigation/navigation-custom-back",
+      "path": "runs/2026-11-05-controller-ux-audit/materials/android-back.html",
+      "sha256": "28f651b9f8c0c26b959857ed6b755a7f47708099b71c5b87ae7566d9732a6de4",
+      "bytes": 261489
+    },
+    {
+      "name": "spot-manual",
+      "url": "https://d3cjkvgbik1jtv.cloudfront.net/translations/spot-5_1/spot-user-manual-en.pdf",
+      "path": "runs/2026-11-05-controller-ux-audit/materials/spot-manual.pdf",
+      "sha256": "1b08b3f51ae90bcdef8febb435dc7c688a25ee61b55f734d5c2fc11cf2583836",
+      "bytes": 15518118
+    },
+    {
+      "name": "qgc-fly-v5.1",
+      "url": "https://docs.qgroundcontrol.com/Stable_V5.1/en/qgc-user-guide/fly_view/fly_view.html",
+      "path": "runs/2026-11-05-controller-ux-audit/materials/qgc-fly-v5.1.html",
+      "bytes": 178933,
+      "sha256": "2c4f19966344809921259aba71950926a7753a6f43ce2cb713a352559f666c5d"
+    }
+  ],
+  "local_sources": {
+    "web/src/main.tsx": "ad096a1a3a0a6800409837e1175db088a347a2e233e38be0a38468f744b5827c",
+    "web/src/style.css": "207d266c014fbcc3c3208032bfcb385048de0595168b6b3a3871e5ef2b23e3c6",
+    "web/src/field-console.css": "f01fce63cd467b94dcf8b114640aff65368d04076536ae92cde68d795b51d074",
+    "web/src/mission-console.css": "8340ab7cbb0bc48a860e76ab87c0e81ededeaefd415f4696e44f87eb3241584d",
+    "web/src/TelemetryConsole.tsx": "2552f0f5634a97bbbf5c44acbefa7fa88c92cbe4bc20dda41ce911c6f9e3cecc",
+    "web/src/useRegistration.ts": "cb52d111129a2b7010e88f6747b84dbe9d32a957d0953020df0537aa1126106e",
+    "mobile/src/main.tsx": "67c05680e70122b9d3721bd20f64185212887cc65cc9e4a66b30998a2f84d702",
+    "mobile/android/app/src/main/java/io/embodiedscout/puppypi/ConsoleActivity.java": "61aba71e76f4c4a10026b85d24c079e0ef4866b0b779239b06221b36cad137bf",
+    "teach_and_find/telemetry.py": "b543a3c3c24ee54fdb2fd2b6717a0b20ea7b693e4eaa29bd8190e52fff0a3205",
+    "teach_and_find/telemetry_store.py": "265c5960b43d789ab38eec7df0ee7fb3e848a1c1ea75bd7a7a686a8fb3df9d65",
+    "web/src/useTelemetrySession.ts": "994a2406e7e7c81927c39b2658bbbe1da50a8bbce621773f35198c9edb367fee"
+  },
+  "limitations": [
+    "QGroundControl source inspected, not built or connected",
+    "Cockpit Lite initial UI/onboarding rendered with WebSockets and private-address HTTP blocked; no connected vehicle or video/control qualification",
+    "Spot manual downloaded/extracted, no commercial app/hardware execution",
+    "Hiwonder app guide inspected; advanced-control image request returned HTTP 403",
+    "Registration/keyboard probe hit a cross-device active-draft conflict: cannot establish keyboard ergonomics or a same-owner resume defect. Existing same-owner resume was confirmed in source.",
+    "Actual deployed archive filled at 64 MiB after 28.4 minutes; ongoing recording and live/archive isolation FAIL. No retention change or data deletion applied."
+  ],
+  "artifact_sha256": {
+    "390-memory-library.png": "4a25c2615cb33544a8646429e665825b97fd63cad2ccbba1f7147ba38bb8bad1",
+    "667-missions-station-search.png": "f3abd88c33dccad4e990db412f8f3a846e9d4bf8a2b52b984002fa225d2d4b71",
+    "900-drive.png": "69639305b42a3286a3b899003bec91861f6ae25914bf3a37c7d3314d9990f1e1",
+    "900-memory-room-memory.png": "ef9fef647f01205c9e9a97869086c1fb0af6ee540dea43a37168b4e745b71dfd",
+    "900-missions-checklists.png": "301ebb4a1f76f979b84e065808753ee6abbff97a535a5956ec005406b2d3f4a5",
+    "900-observe.png": "63341768c10f05c7bcc72d9ac669ea914782969743f857ed11ce326091fe390c",
+    "900-registration.png": "74350573487b2f9af1037d52611a28f2ec41105b9be79b3becdf6125ea3703b9",
+    "900-telemetry-signals.png": "40c6ff398c9fb731b795b092a2bb2bc96c095fb7017a6e3c5cd7ed30d478a6d3",
+    "archive-failure.json": "eb041baf9e135c50b7e90b161708b6c92e97336737a50391047f83d561b1b74e",
+    "camera-geometry.json": "9ac16e8aa146ba2ff0c61dd441318d4baf47928da18142e1284c205f53c002a1",
+    "deployment.json": "d1823abd00fe70ded98539e9ba5f269b21e0a71b82c5f3fb21eeb8e45780247e",
+    "measurements.json": "5dcabab4ce1c14387caecf6739f60ba4c779388c20daebbe7e2d7409f3fbb1d4"
+  }
+}

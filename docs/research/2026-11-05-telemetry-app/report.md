@@ -1,5 +1,12 @@
 # Telemetry Console: actual application implementation
 
+**Later deployed failure, 2026-11-05:** the native user session subsequently
+filled the 64 MiB archive after 28.4 minutes. Ongoing recording and independent
+Live/archive behavior are FAIL; the earlier component/synthetic results below do
+not qualify that workload. See [the later audit and preserved counterexample](../../45-controller-monitor-ux-audit.md#newly-observed-deployed-failure-archive-quota-couples-back-into-live).
+No prior run results are rewritten by this correction; the deployment restriction
+below describes the earlier test phase, before the user's explicit restart.
+
 Started 2026-11-04; continued across midnight into 2026-11-05 JST.
 The user approved implementing [the researched proposal](../../43-telemetry-console-research.md).
 [The implementation contract](../../44-telemetry-console-implementation.md) was
