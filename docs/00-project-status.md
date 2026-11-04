@@ -1,6 +1,6 @@
 # PuppyPi capability and evidence status
 
-Status date: 2026-11-03. This is the current entry point for interpreting the
+Status date: 2026-11-04. This is the current entry point for interpreting the
 original prototype documents and the expanded R&D roadmap.
 
 **Android packaging: build PASS; device workflow unverified.** The
@@ -94,6 +94,13 @@ Continuous tracking and the five-minute/5 FPS/quality gates remain **OPEN / FAIL
 the explicit 4-second initial envelope is experimental, not quality-qualified.
 Default v2 and its historical failures remain intact. The historical bootstrap
 count is one seed plus 18 subsequent observations.
+
+The [camera object registration proposal](40-camera-object-registration-proposal.md)
+researches Freeze → original SAM 2.1 selection → operator-approved multi-view
+references, replacing upload-only UX. Original/adapter CPU masks and scores match
+on three historical Gazebo prompt cases; the registration endpoints, worker,
+provenance migration and phone workflow are **not implemented**. This component
+probe does not qualify recognition or alter any existing phone/tracking FAIL.
 
 ## Mandatory critical review: OPEN / FAIL
 

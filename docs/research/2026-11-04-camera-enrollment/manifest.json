@@ -1,0 +1,113 @@
+{
+  "date": "2026-11-04",
+  "project_revision_inspected": "90ea9f4c82dfea13efd84fc4adc4f815ec7443d0",
+  "scope": "Research proposal, original CPU component diagnostic and authored design figures; app registration not implemented",
+  "sources": [
+    {
+      "name": "SAM2",
+      "url": "https://github.com/facebookresearch/sam2",
+      "path": ".upstream/enrollment-sam2",
+      "revision": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+      "clean": true,
+      "license": "Apache-2.0",
+      "inspected_file_sha256": {
+        "README.md": "eea69ee1042fb30933c5ca5019fbf0f6f9366cec5e792109281b5023a4f1589c",
+        "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "sam2/sam2_image_predictor.py": "f13e5f9d94e5c8d9d2c3622dab20c8f334c089ef2ee5ea8e199da7d332b029ba",
+        "sam2/build_sam.py": "856d64d71e44407401297b551884fb4cd1aba8082de0ff5fc60fac3dd42f094d",
+        "sam2/utils/transforms.py": "ba3a64f4600c62f209206a6df3b40e3fcf133edae32fad658831bb0c2a6d1146",
+        "sam2/configs/sam2.1/sam2.1_hiera_t.yaml": "f932eac1c6241e910031b2f000a81cd9f8a8d4896e2277ab5ffb721f378b188d",
+        "notebooks/image_predictor_example.ipynb": "8a2d5ee499707c86afcdebe2d73654b89937fb79c85ff5433cba4632909d450b",
+        "demo/README.md": "7cae4abc8d11c440dad473fe216ae301f6ecab7f04ee4751f8be7610e8d08764",
+        "demo/backend/server/inference/predictor.py": "5a084d3182d3ce7407ebd2e523cc43fbbf598c35738f02c897c6e06d8a8c8fbb",
+        "demo/frontend/src/common/components/video/layers/InteractionLayer.tsx": "b18124986c64ffab65c08d7e5dff1636a05a6960eb6f2a315ec90099506bfa67",
+        "demo/frontend/src/common/components/video/editor/VideoEditorUtils.ts": "c2c9c9c4adfbc5777fa0506658122e488c51c1b7b50936a1b45173dd340bc6e1"
+      }
+    },
+    {
+      "name": "CropperJS",
+      "url": "https://github.com/fengyuanchen/cropperjs",
+      "path": ".upstream/camera-enrollment-cropperjs",
+      "revision": "268be1a7f91fffa9d6676388f3e6d636780466dc",
+      "clean": true,
+      "license": "MIT",
+      "inspected_file_sha256": {
+        "LICENSE": "eb917650781dcf06a60b97cba9b05bf583931ec2d311d8a5548a8dca90a57e0f",
+        "README.md": "914ff672e7493bc11053d8e9322a2fbcb19a9dd92c68c449843df05a272b696e",
+        "packages/element-selection/src/index.ts": "6e88663e7d33daddb370d8099a9875070dabbd1989fcbaa8b2d8f750c1c33d2e",
+        "packages/element-canvas/src/index.ts": "35be6eec1bc3c13e129c4ac90a127c2ffb37623bc27c167c3133750fa9b929ef",
+        "docs/api/cropper-selection.md": "c0abd37ef6ff952eac43cdc9c770305b5222536510536e29b3184d509eae3bd7"
+      }
+    }
+  ],
+  "materials": [
+    {
+      "url": "https://raw.githubusercontent.com/facebookresearch/sam2/2b90b9f5ceec907a1c18123530e92e794ad901a4/demo/README.md",
+      "path": "runs/camera-enrollment-2026-11-04/sam2-demo-readme.md",
+      "sha256": "7cae4abc8d11c440dad473fe216ae301f6ecab7f04ee4751f8be7610e8d08764",
+      "status": "fetched"
+    },
+    {
+      "url": "https://fengyuanchen.github.io/cropperjs/v2/api/cropper-selection.html",
+      "path": "runs/camera-enrollment-2026-11-04/cropper-selection-doc.html",
+      "sha256": "5b40cb03a42d76496d3e74bbdd85578961059630e3513dd6c9162e85dbc049bb",
+      "status": "fetched"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events",
+      "path": "runs/camera-enrollment-2026-11-04/pointer-events.html",
+      "sha256": "1c034e35fa1bd57154ca19af3760343c7f1ea86fc9229a194659d409bcd10bc7",
+      "status": "fetched"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/SVGGraphicsElement/getScreenCTM",
+      "path": "runs/camera-enrollment-2026-11-04/svg-coordinate-doc.html",
+      "sha256": "05ce82abd6ef0da6fb593984c16092f3e113f468c98c803f594072f4c2bbff38",
+      "status": "fetched"
+    },
+    {
+      "url": "https://arxiv.org/html/2408.00714v2",
+      "path": "runs/camera-enrollment-2026-11-04/sam2-paper.html",
+      "sha256": "a88187eabeaf623a7d660cb1afa8cddabcfdd056b1257fdec2e6057c8c3cbdb2",
+      "status": "fetched"
+    }
+  ],
+  "run_command": "CUDA_VISIBLE_DEVICES=-1 .venv-tracking/bin/python runs/camera-enrollment-2026-11-04/probe.py",
+  "diagnostic_script_sha256": "98dc33c2ba38a85ffbd6cdc86e48c3663fb79b2aed071138a586dca670b7cd75",
+  "run_artifact_sha256": {
+    "runs/camera-enrollment-2026-11-04/probe.py": "98dc33c2ba38a85ffbd6cdc86e48c3663fb79b2aed071138a586dca670b7cd75",
+    "runs/camera-enrollment-2026-11-04/probe-results.json": "9e3026b177cc81477dbd420ba5acfb464e530d0523e3fb510fe00a807cf6c3ca",
+    "runs/camera-enrollment-2026-11-04/probe.log": "9e3026b177cc81477dbd420ba5acfb464e530d0523e3fb510fe00a807cf6c3ca",
+    "runs/camera-enrollment-2026-11-04/figures.py": "b2b72f40cce0cafd444840cc667296ec4e6032b254ad5eef2c6cde92e7cbcd5f",
+    "runs/camera-enrollment-2026-11-04/original-notebook-extract.txt": "e4f7c04975437b8a2a018d77ef2cd47c3971cbe87959f0d64b7929f8941c6c9b",
+    "runs/camera-enrollment-2026-11-04/materials.json": "930d00f84426fb3d347cd9d3e7fcdc37c6f3a9b9b3bafe7ed4689e7e15b85dbd",
+    "runs/camera-enrollment-2026-11-04/sam2-source.json": "8deb2e5db8ba306e2ef5d3b08456421565dc5151ca6e753f2a51a6f0052edeb5",
+    "runs/camera-enrollment-2026-11-04/cropperjs-source.json": "92a05731a601ed6c155549bbb790702c40c2abbe6e1cf46eb9398189f77d709c",
+    "runs/camera-enrollment-2026-11-04/upstream_truck-0.npz": "a7198cf710bf93ff6af38a53790913df671a64e59fbf0550f1ab78ed882ddbc7",
+    "runs/camera-enrollment-2026-11-04/recorded_gazebo-0.npz": "7eee78689a3b0f4a16bc200f5e89997e08349242e51883227254e8e761b8aabe",
+    "runs/camera-enrollment-2026-11-04/recorded_gazebo-1.npz": "ca463784fd8a126a47f6d5fdd057f0ebf97d80621f354b70772ec90499d0efd6",
+    "runs/camera-enrollment-2026-11-04/recorded_gazebo-2.npz": "7d8cbd1c6c4f92904a565ddd7e07490b0e9fb12b0ac1911b94fc9f0be2acfb4b",
+    "runs/camera-enrollment-2026-11-04/recorded_gazebo-2-mask.png": "30bdf9d01943cd6550df336a62677fd3cec619667e4a18e45948d92e9118fc88",
+    "runs/camera-enrollment-2026-11-04/recorded_gazebo-0-mask.png": "2937544f721b86907061af5457bad4fc70299903ff63b85fb3f1cc58749461d8",
+    "runs/camera-enrollment-2026-11-04/upstream_truck-0-mask.png": "13a48e884b0f15bf9c0be00d7512a1c78b74eef4be527df7b81040a425b34cae",
+    "runs/camera-enrollment-2026-11-04/recorded_gazebo-1-mask.png": "88a77f018a68b68d4b5445de3688314367de79a81080e3869e3d3f13b49135fe"
+  },
+  "selected_artifact_sha256": {
+    "docs/research/2026-11-04-camera-enrollment/architecture.png": "e1e77374b82125c9a12d3fbb8bba2fe3e66c6ee157710be1c67fa8b46fdb9962",
+    "docs/research/2026-11-04-camera-enrollment/probe-results.json": "9e3026b177cc81477dbd420ba5acfb464e530d0523e3fb510fe00a807cf6c3ca",
+    "docs/research/2026-11-04-camera-enrollment/registration-proposal.html": "50d597b1f682d5f59ceec31848e3014842889c5d59a4d1c747c098f02d8ff70e",
+    "docs/research/2026-11-04-camera-enrollment/registration-proposal.png": "f24c89d91f7e058aed289d4ab284f966ce4d5c5adf7b15f3a28cfda7cc248e3a",
+    "docs/research/2026-11-04-camera-enrollment/sam-preview.png": "e820add73aa1ffae6e9bb8addad877c468e1675e86a6ee67ce63795bae142741",
+    "docs/research/2026-11-04-camera-enrollment/selection-diagnostic.png": "822b8f24d7c5e79e839b433683e3c9aff02d84f88638e293da4c17659dad0b39"
+  },
+  "gates": {
+    "source_acquisition": "PASS: pinned original SAM2 and CropperJS clones; materials fetched",
+    "upstream_example": "PASS: original notebook truck prompt via original predictor, explicit tiny/CPU profile; full notebook/demo not run",
+    "paired_component": "PASS: all three original/actual existing preview mask sets exactly equal; score difference zero",
+    "app_enrollment": "NOT IMPLEMENTED",
+    "segmentation_quality": "NOT EVALUATED",
+    "phone_workflow": "NOT RUN",
+    "downstream_identity_quality": "UNQUALIFIED for new galleries"
+  },
+  "resource_effects": "CPU process exited; no paid API, new Docker, host changes, background model service or motion commands"
+}

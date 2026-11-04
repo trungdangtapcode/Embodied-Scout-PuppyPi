@@ -1,0 +1,192 @@
+{
+  "scope": "Component diagnostic only; no app enrollment, physical phone or quality qualification",
+  "device": "cpu",
+  "torch": "2.6.0+cu124",
+  "threads": 4,
+  "precision": "float32",
+  "source_path": ".upstream/enrollment-sam2",
+  "source_revision": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+  "weights_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+  "postprocessing": "Existing approved profile: dynamic postprocessing disabled, no CUDA hole/sprinkle processing",
+  "model_load_s": 1.0400928864255548,
+  "cases": [
+    {
+      "name": "upstream_truck",
+      "input_path": ".upstream/enrollment-sam2/notebooks/images/truck.jpg",
+      "input_sha256": "941715e721c8864324a1425b445ea4dde0498b995c45ddce0141a58971c6ff99",
+      "shape": [
+        1200,
+        1800,
+        3
+      ],
+      "prompt_origin": "Original notebook point",
+      "prompts": [
+        {
+          "prompt": {
+            "points": [
+              [
+                500,
+                375
+              ]
+            ],
+            "labels": [
+              1
+            ],
+            "box": null
+          },
+          "predict_cached_s": 0.08401366509497166,
+          "scores": [
+            0.04215333238244057,
+            0.9520050883293152,
+            0.49307557940483093
+          ],
+          "foreground_pixels": [
+            631270,
+            22109,
+            46102
+          ],
+          "display_candidate_index": 1,
+          "bbox_of_displayed_mask": [
+            423,
+            319,
+            624,
+            444
+          ]
+        }
+      ],
+      "encode_s": 1.4243240244686604
+    },
+    {
+      "name": "recorded_gazebo",
+      "input_path": "docs/research/2026-11-03-mission-console/saved-gazebo.jpg",
+      "input_sha256": "3d1235f5286f421b2746ee4ac616d170ae6a0a6099b395382d83b1a613a7ca64",
+      "shape": [
+        720,
+        960,
+        3
+      ],
+      "prompt_origin": "Researcher-selected pixel prompts on a historical authored Gazebo image; not inferred identity",
+      "prompts": [
+        {
+          "prompt": {
+            "points": [],
+            "labels": [],
+            "box": [
+              459,
+              288,
+              570,
+              409
+            ]
+          },
+          "predict_cached_s": 0.051400610245764256,
+          "scores": [
+            0.9708544611930847,
+            0.9760105013847351,
+            0.9805678725242615
+          ],
+          "foreground_pixels": [
+            11846,
+            11337,
+            11531
+          ],
+          "display_candidate_index": 2,
+          "bbox_of_displayed_mask": [
+            463,
+            289,
+            566,
+            405
+          ],
+          "existing_preview_total_s": 1.320845645852387,
+          "paired_masks_equal": true,
+          "paired_score_max_absolute_difference": 0.0
+        },
+        {
+          "prompt": {
+            "points": [
+              [
+                512,
+                345
+              ]
+            ],
+            "labels": [
+              1
+            ],
+            "box": [
+              459,
+              288,
+              570,
+              409
+            ]
+          },
+          "predict_cached_s": 0.05360554717481136,
+          "scores": [
+            0.9660313725471497,
+            0.9520499110221863,
+            0.9788722395896912
+          ],
+          "foreground_pixels": [
+            11867,
+            10658,
+            11512
+          ],
+          "display_candidate_index": 2,
+          "bbox_of_displayed_mask": [
+            463,
+            290,
+            566,
+            405
+          ],
+          "existing_preview_total_s": 1.3916184036061168,
+          "paired_masks_equal": true,
+          "paired_score_max_absolute_difference": 0.0
+        },
+        {
+          "prompt": {
+            "points": [
+              [
+                512,
+                345
+              ],
+              [
+                610,
+                345
+              ]
+            ],
+            "labels": [
+              1,
+              0
+            ],
+            "box": [
+              459,
+              288,
+              570,
+              409
+            ]
+          },
+          "predict_cached_s": 0.05401772167533636,
+          "scores": [
+            0.9636711478233337,
+            0.9469590187072754,
+            0.9743378162384033
+          ],
+          "foreground_pixels": [
+            11839,
+            10510,
+            11495
+          ],
+          "display_candidate_index": 2,
+          "bbox_of_displayed_mask": [
+            463,
+            290,
+            566,
+            405
+          ],
+          "existing_preview_total_s": 1.3471384774893522,
+          "paired_masks_equal": true,
+          "paired_score_max_absolute_difference": 0.0
+        }
+      ],
+      "encode_s": 1.3014789205044508
+    }
+  ]
+}

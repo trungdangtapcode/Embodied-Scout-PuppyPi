@@ -40,6 +40,11 @@ removes bootstrap replay in an explicit experimental profile. Actual original-mo
 Gazebo runs enter live, then fail the unchanged steady gap gate. This improves the
 startup mechanism; it does not complete F40 or qualify continuous tracking.
 
+The [camera registration research](40-camera-object-registration-proposal.md)
+proposes a camera/replay input path, original SAM region selection and durable
+reference provenance. Its upstream component probe ran on CPU; the application
+workflow remains **Planned**, pending method confirmation and end-to-end gates.
+
 ## Feature inventory
 
 The separate [Gazebo app profile](34-hiwonder-simulation-integration.md) now
