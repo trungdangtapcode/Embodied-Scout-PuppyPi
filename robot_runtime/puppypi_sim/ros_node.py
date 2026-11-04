@@ -26,6 +26,7 @@ from puppypi_sim.camera_mailbox import CameraMailbox
 from puppypi_sim.gait import create_backend
 from puppypi_sim.kinematics import urdf_leg_solvers
 from puppypi_sim.motion_observer import MotionObserver
+from puppypi_sim.startup import startup_call
 
 
 class SimulationBridge:
@@ -169,19 +170,39 @@ class SimulationBridge:
 
     def run(self):
         timeout = self.config["startup_timeout_s"]
-        rospy.wait_for_service("/gazebo/unpause_physics", timeout=timeout)
-        rospy.ServiceProxy("/gazebo/unpause_physics", Empty)()
-        rospy.wait_for_service("/puppy/controller_manager/list_controllers", timeout=timeout)
-        listing = rospy.ServiceProxy("/puppy/controller_manager/list_controllers", ListControllers)
         deadline = time.monotonic() + timeout
+        def remaining():
+            budget = deadline - time.monotonic()
+            if budget <= 0:
+                raise RuntimeError("SIMULATION_STARTUP_TIMEOUT: controllers/feedback unavailable")
+            return budget
+
+        print("Simulation startup: waiting for loaded control plugin", flush=True)
+        rospy.wait_for_service("/gazebo/unpause_physics", timeout=remaining())
+        rospy.wait_for_service("/puppy/controller_manager/list_controllers", timeout=remaining())
+        # Model/plugin loading can restore the initial paused state. Unpause
+        # AFTER the control plugin exists, before waiting for its switch/feedback.
+        print("Simulation startup: unpausing loaded model", flush=True)
+        startup_call("unpause_physics", rospy.ServiceProxy("/gazebo/unpause_physics", Empty),
+                     min(remaining(), self.config["startup_rpc_timeout_s"]))
+        listing = rospy.ServiceProxy("/puppy/controller_manager/list_controllers", ListControllers)
+        print("Simulation startup: waiting for actual joint feedback", flush=True)
         while not rospy.is_shutdown():
-            controllers = listing().controller
+            remaining()
+            # A switch can hold controller-manager's lock until a physics tick.
+            # Do not issue its list RPC before observing those real ticks.
+            if not self.joints:
+                time.sleep(.05)
+                continue
+            controllers = startup_call("list_controllers", listing,
+                                       min(remaining(), self.config["startup_rpc_timeout_s"])).controller
             if (len([c for c in controllers if c.state == "running"]) == 9 and self.joints and
                     all(p.get_num_connections() > 0 for p in self.publishers.values())):
                 break
-            if time.monotonic() > deadline:
-                raise RuntimeError("Required eight joint controllers / feedback unavailable")
             time.sleep(.05)
+        if rospy.is_shutdown():
+            raise RuntimeError("Simulation startup cancelled")
+        print("Simulation startup: controllers and feedback ready", flush=True)
         solvers = urdf_leg_solvers("/opt/puppypi/lib/libpuppypi_kdl.so",
                                   rospy.get_param("/robot_description"), self.config)
         try:

@@ -144,14 +144,21 @@ def main():
     registration_worker = None
     tunnel = None
     tunnel_log = None
+    container_log = None
+    container_logger = None
     try:
         store_lock = lock_session_store(data_dir)
-        subprocess.run(["docker", "run", "--detach", "--rm", "--name", name,
+        subprocess.run(["docker", "run", "--detach", "--name", name,
                         "--label", "io.puppypi.owner=embodied-scout",
                         "--publish", "127.0.0.1:{}:{}".format(args.relay_port, args.relay_port),
                         "--mount", "type=bind,source={},target=/session,readonly".format(run),
                         "--shm-size", "256m", "--cpus", str(cfg.cpu_limit), "--memory", cfg.memory_limit,
                         identity["Id"]], check=True, stdout=subprocess.DEVNULL)
+        # Keep the container until cleanup and stream logs, including startup
+        # crashes. Auto-removal can erase the failure before the manager sees it.
+        container_log = (run / "container.log").open("wb")
+        container_logger = subprocess.Popen(["docker", "logs", "--follow", name],
+                                             stdout=container_log, stderr=subprocess.STDOUT)
         app = subprocess.Popen([sys.executable, str(Path(__file__).resolve()), "run", "--serve", str(run),
                                 "--relay-port", str(args.relay_port), "--app-port", str(args.app_port),
                                 "--data-dir", str(data_dir)], cwd=ROOT)
@@ -216,10 +223,17 @@ def main():
             except subprocess.TimeoutExpired:
                 app.terminate()
                 app.wait(timeout=5)
-        logs = subprocess.run(["docker", "logs", name], capture_output=True, text=True)
-        (run / "container.log").write_text(logs.stdout + logs.stderr)
         # Exact owned name only; no docker system/image/volume prune.
         subprocess.run(["docker", "stop", "--time", "8", name], capture_output=True)
+        if container_logger:
+            try:
+                container_logger.wait(timeout=3)
+            except subprocess.TimeoutExpired:
+                container_logger.terminate()
+                container_logger.wait(timeout=3)
+        if container_log:
+            container_log.close()
+        subprocess.run(["docker", "rm", name], capture_output=True)
         if store_lock:
             store_lock.close()
 

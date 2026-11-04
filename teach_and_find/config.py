@@ -583,6 +583,7 @@ class GazeboSettings:
     camera_lens_offset_m: float = 0.012
     camera_max_age_s: float = 0.50
     startup_timeout_s: float = 90.0
+    startup_rpc_timeout_s: float = 5.0
 
 
 @dataclass(frozen=True)
