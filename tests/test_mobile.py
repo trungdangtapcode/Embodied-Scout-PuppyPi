@@ -548,3 +548,59 @@ def test_explicit_stop_sends_zero_even_without_previous_motion(configured):
     finally:
         zero_release.set()
         runtime.close()
+
+
+def test_transport_ack_is_correlated_to_the_snapshotted_command(client):
+    _, runtime, device = client
+    old_started, old_release = threading.Event(), threading.Event()
+    new_started, new_release = threading.Event(), threading.Event()
+
+    def send(command):
+        if command.vx_cm_s > 0:
+            old_started.set()
+            assert old_release.wait(2)
+        elif command.vx_cm_s < 0:
+            new_started.set()
+            assert new_release.wait(2)
+        device.commands.append(command)
+
+    device.send_command = send
+    status = runtime.status("probe")
+    epoch = runtime.arm("probe", status["control"]["challenge"], status["camera"]["frame_id"])["epoch"]
+
+    def drive(intent, seq, forward):
+        status = runtime.status("probe")
+        runtime.drive("probe", {"epoch": epoch, "sequence": seq, "intent_id": intent,
+                               "challenge": status["control"]["challenge"],
+                               "frame_id": status["camera"]["frame_id"], "forward": forward, "turn": 0})
+
+    try:
+        drive("old", 1, .5)
+        assert old_started.wait(1)
+        drive("new", 2, -.5)
+        old_release.set()
+        assert new_started.wait(1)
+        trace = runtime.status("probe")["control"]["trace"]
+        assert trace["intent_id"] == "new" and trace["last_ack_sequence"] is None
+        new_release.set()
+        wait_until(lambda: runtime.status("probe")["control"]["trace"]["last_ack_sequence"] == 2)
+    finally:
+        old_release.set()
+        new_release.set()
+        runtime.stop()
+
+
+def test_expiry_inside_drive_preserves_cause_and_revokes_search_authority(client):
+    _, runtime, _ = client
+    with runtime.lock:
+        state = runtime.status("probe")
+        epoch = runtime.arm("probe", state["control"]["challenge"], state["camera"]["frame_id"])["epoch"]
+        previous_generation = runtime.motion_generation
+        runtime.gate.expires_at = time.monotonic() - 1
+        with pytest.raises(Exception, match="Arm a new"):
+            runtime.drive("probe", {"epoch": epoch, "sequence": 1, "intent_id": "expired-intent",
+                                   "challenge": state["control"]["challenge"],
+                                   "frame_id": state["camera"]["frame_id"], "forward": .5, "turn": 0})
+        assert runtime.control_trace.rejections[-1]["control_reason"] == "command_expired"
+        assert runtime.motion_generation != previous_generation
+        assert any(e["kind"] == "control_stopped" and e["message"] == "command_expired" for e in runtime.events)

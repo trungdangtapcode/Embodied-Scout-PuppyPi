@@ -191,6 +191,11 @@ class MobileSettings:
     max_request_bytes: int = 6 * 1024 * 1024
     jpeg_quality: int = 80
     event_limit: int = 100
+    control_trace_capacity: int = 128
+    control_observation_capacity: int = 1024
+    diagnostic_motion_stale_s: float = 0.5
+    diagnostic_shift_threshold_m: float = 0.003
+    diagnostic_yaw_threshold_rad: float = math.radians(1)
     recording_period_s: float = 0.2
     recording_max_seconds: float = 180.0
     recording_max_samples: int = 1200
@@ -513,6 +518,7 @@ class PhoneSessionSettings:
 class GazeboSettings:
     """Explicit mixed-source simulation profile; no vendor gait SDK or RL claim."""
 
+    diagnostic_model_name: str = "puppy"
     backend: str = "custom_kdl_trot_v1"
     profile: str = "hiwonder_vm_gazebo_classic_v1"
     observation_experiments: bool = False

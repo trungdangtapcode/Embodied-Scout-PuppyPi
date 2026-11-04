@@ -1,7 +1,8 @@
 """ROS 1 adapter: measured joints -> native IK -> original effort controllers.
 
 Wall-clock command authority and latest RGB pairing are independent of Gazebo's
-simulation clock. No ground-truth model pose is subscribed or queried here.
+simulation clock. A separate read-only world-state observer supplies diagnostics;
+its output never enters gait, authority, readiness, navigation or perception.
 """
 
 import json
@@ -14,6 +15,7 @@ import rospy
 import yaml
 from controller_manager_msgs.srv import ListControllers
 from cv_bridge import CvBridge
+from gazebo_msgs.msg import ModelStates
 from sensor_msgs.msg import CameraInfo, Image, JointState
 from std_msgs.msg import Float64, String
 from std_srvs.srv import Empty
@@ -23,6 +25,7 @@ from puppypi_sim.authority import MotionAuthority
 from puppypi_sim.camera_mailbox import CameraMailbox
 from puppypi_sim.gait import create_backend
 from puppypi_sim.kinematics import urdf_leg_solvers
+from puppypi_sim.motion_observer import MotionObserver
 
 
 class SimulationBridge:
@@ -40,9 +43,11 @@ class SimulationBridge:
         self.targets_sent = 0
         self.max_control_gap_s = 0.0
         self.control_failure_context = None
+        self.motion_observer = MotionObserver(config["diagnostic_model_name"])
         self.authority = MotionAuthority(config["command_lease_s"],
                                          config["maximum_forward_m_s"], config["maximum_yaw_rad_s"])
         self.subscriptions = [
+            rospy.Subscriber("/gazebo/model_states", ModelStates, self.motion_observer.update, queue_size=1),
             rospy.Subscriber("/puppy/joint_states", JointState, self.on_joints, queue_size=1),
             rospy.Subscriber("/puppypi/rgb/image_raw", Image, self.on_image, queue_size=1, buff_size=2 ** 21),
             rospy.Subscriber("/puppypi/rgb/capture_clock", String, self.on_clock, queue_size=2),
@@ -150,6 +155,7 @@ class SimulationBridge:
                     "targets_sent": self.targets_sent, "unpaired_replacements": self.camera.replaced,
                     "max_control_gap_s": self.max_control_gap_s,
                     "control_failure_context": self.control_failure_context,
+                    "diagnostic_motion": self.motion_observer.snapshot(),
                 },
             }
             if latest:

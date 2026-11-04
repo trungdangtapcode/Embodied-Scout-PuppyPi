@@ -1,6 +1,7 @@
 UV_PROJECT_ENVIRONMENT ?= .venv-dev
 export UV_PROJECT_ENVIRONMENT
 UV_RUN = uv run --locked --extra dev
+GAZEBO_ARGS ?=
 
 .PHONY: setup setup-sim hooks check test build benchmark render-3d tags demo-assistant app-setup app-build app app-test
 
@@ -18,10 +19,10 @@ gazebo-setup:
 	$(UV_RUN) --extra app python scripts/gazebo_session.py setup
 
 gazebo:
-	$(UV_RUN) --extra app python scripts/gazebo_session.py run
+	$(UV_RUN) --extra app python scripts/gazebo_session.py run $(GAZEBO_ARGS)
 
 phone-gazebo:
-	$(UV_RUN) --extra app python scripts/gazebo_session.py run --tunnel
+	$(UV_RUN) --extra app python scripts/gazebo_session.py run --tunnel $(GAZEBO_ARGS)
 
 .PHONY: enrollment-setup enrollment-worker gazebo-register phone-gazebo-register
 enrollment-setup:
@@ -31,10 +32,10 @@ enrollment-worker:
 	PUPPYPI_ENROLLMENT_ENABLED=1 PYTHONPATH=. .venv-tracking/bin/python -m teach_and_find.enrollment_worker
 
 gazebo-register:
-	$(UV_RUN) --extra app python scripts/gazebo_session.py run --registration
+	$(UV_RUN) --extra app python scripts/gazebo_session.py run --registration $(GAZEBO_ARGS)
 
 phone-gazebo-register:
-	$(UV_RUN) --extra app python scripts/gazebo_session.py run --registration --tunnel
+	$(UV_RUN) --extra app python scripts/gazebo_session.py run --registration --tunnel $(GAZEBO_ARGS)
 
 check:
 	$(UV_RUN) ruff check teach_and_find scripts tests robot_runtime

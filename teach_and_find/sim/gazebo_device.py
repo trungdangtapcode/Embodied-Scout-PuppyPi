@@ -27,6 +27,7 @@ class GazeboRobot(RelayRobot):
         self.arm_pending = False
         self.sequence = 0
         self.simulation = {}
+        self.diagnostic_received_monotonic = None
 
     def read_frame(self):
         started = time.monotonic()
@@ -41,6 +42,7 @@ class GazeboRobot(RelayRobot):
             raise ValueError("Required Gazebo source/profile/capture clock is unavailable")
         with self.state_lock:
             self.simulation = details
+            self.diagnostic_received_monotonic = time.monotonic()
             if (self.wanted_epoch and not self.arm_pending and started > self.arm_acked_at and
                     details.get("authority_epoch") != self.wanted_epoch):
                 self.wanted_epoch = None
@@ -180,6 +182,21 @@ class GazeboRuntime(OperatorRuntime):
     @property
     def motion_enabled(self):
         return True
+
+    def motion_observation(self):
+        with self.device.state_lock:
+            value = self.device.simulation.get("diagnostic_motion")
+            received = self.device.diagnostic_received_monotonic
+            if value is None or received is None:
+                return None
+            age = value["age_s"] + max(0, time.monotonic() - received)
+            # Camera RPC's duration conservatively bounds additional delivery
+            # time; this is not the older image's capture age.
+            if self.latest:
+                age += self.latest.provenance.get("transport_rtt_s", 0)
+            return {**value, "age_s": age,
+                    "fresh": age <= self.settings.mobile.diagnostic_motion_stale_s,
+                    "session_id": self.latest.provenance.get("session_id") if self.latest else None}
 
     def _ready(self):
         with self.device.state_lock:

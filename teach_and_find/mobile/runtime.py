@@ -56,6 +56,9 @@ class OperatorRuntime:
         self.wake_control = threading.Event()
         self.threads: list[threading.Thread] = []
         self.audit_sink = None
+        from teach_and_find.control_trace import ControlTrace
+        self.control_trace = ControlTrace(settings.mobile)
+        self.current_control_trace = None
         self.tracking_feed = None
         if settings.tracking.enabled:
             from teach_and_find.tracking_service import TrackingFeed
@@ -112,6 +115,10 @@ class OperatorRuntime:
     def _ready(self) -> bool:
         return self.motion_enabled and self.connected and self._fresh(self.latest)
 
+    def motion_observation(self):
+        """Optional measured evidence; never used by authority or readiness."""
+        return None
+
     def frame(
         self, frame_id: str | None = None, *, require_fresh: bool = False
     ) -> tuple[CameraFrame, bytes]:
@@ -162,6 +169,7 @@ class OperatorRuntime:
                         )
                     self.connected = True
                     self.error = None
+                    self.control_trace.observe_motion(self.motion_observation())
                 if self.tracking_feed:
                     self.tracking_feed.offer(sample)
             except (OSError, ValueError, RuntimeError) as error:
@@ -193,6 +201,7 @@ class OperatorRuntime:
                 with self.lock:
                     previous = self.gate.owner
                     command = self.gate.tick(ready=self._ready())
+                    trace_token = self.current_control_trace if self.gate.owner else None
                     if previous and not self.gate.owner:
                         self.motion_generation = str(uuid4())
                         self.event("control_stopped", self.gate.reason)
@@ -208,6 +217,7 @@ class OperatorRuntime:
                         with self.lock:
                             self.last_sent = command
                             self.last_ack_at = utc_now()
+                            self.control_trace.acknowledge(trace_token)
                             if not self.gate.owner and not any(
                                 (
                                     command.vx_cm_s,
@@ -276,6 +286,7 @@ class OperatorRuntime:
                         )
             self.frame(frame_id, require_fresh=True)
             epoch = self.gate.arm(owner, challenge, ready=self._ready())
+            self.current_control_trace = None
             self.motion_stopped.clear()
             self.event("control_armed", "Manual control session acquired.")
             self.wake_control.set()
@@ -283,6 +294,7 @@ class OperatorRuntime:
 
     def drive(self, owner: str, payload: dict) -> None:
         with self.lock:
+            previous_owner = self.gate.owner
             challenge_age = self.gate.challenge_age(payload["challenge"])
             frame_age = None
             try:
@@ -305,9 +317,17 @@ class OperatorRuntime:
                 self.event("control_rejected", f"{error.code}: {error}")
                 if self.gate.owner == owner:
                     self.gate.stop("rejected_" + error.code.lower())
+                self.control_trace.reject(owner, payload, error.code, str(error), self.gate.reason)
+                if previous_owner is not None and self.gate.owner is None:
                     self.motion_generation = str(uuid4())
+                    # Expiry can happen inside gate.drive(), before the sender
+                    # loop observes the transition. Preserve that actual cause.
+                    self.event("control_stopped", self.gate.reason)
                 self.wake_control.set()
                 raise
+            self.current_control_trace = self.control_trace.accept(
+                owner, payload, self.gate.command, self.motion_observation()
+            )
             if self.audit_sink:
                 self.audit_sink("command_accepted", {
                     "frame_id": payload["frame_id"], "forward": payload["forward"],
@@ -371,7 +391,8 @@ class OperatorRuntime:
                 },
                 "control": {
                     "enabled": self.motion_enabled,
-                    "ready": self._ready(),
+                    "ready": self._ready() and not self.enrollment_active.is_set(),
+                    "diagnostic_connection_id": owner,
                     "armed": self.gate.owner is not None,
                     "owned": self.gate.owner == owner and owner is not None,
                     "reason": self.gate.reason,
@@ -379,6 +400,7 @@ class OperatorRuntime:
                     "command": asdict(self.gate.command),
                     "last_ack_at": self.last_ack_at,
                     "stop_acknowledged": self.motion_stopped.is_set(),
+                    "trace": self.control_trace.latest(owner),
                     "ack_meaning": "accepted_by_adapter_not_measured_motion",
                     "lease_s": self.settings.mobile.command_lease_s,
                     "max_forward_cm_s": self.settings.mobile.manual_speed_cm_s,
@@ -386,8 +408,8 @@ class OperatorRuntime:
                 },
                 "telemetry": {
                     "battery_percent": None,
-                    "measured_pose": None,
-                    "reason": "not_provided_by_current_adapter",
+                    "measured_pose": self.motion_observation(),
+                    "reason": "diagnostic_only_not_control_feedback",
                 },
                 "events": list(self.events)[:20],
             }

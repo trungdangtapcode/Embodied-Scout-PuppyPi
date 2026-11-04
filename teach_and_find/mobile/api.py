@@ -110,6 +110,31 @@ class DriveRequest(ArmRequest):
     sequence: int = Field(ge=0, strict=True)
     forward: float = Field(ge=-1, le=1)
     turn: float = Field(ge=-1, le=1)
+    intent_id: str | None = Field(default=None, min_length=1, max_length=80, pattern=r"^[A-Za-z0-9:_-]+$")
+
+
+class ControlObservation(StrictModel):
+    client_id: str = Field(min_length=1, max_length=80)
+    connection_id: str = Field(min_length=1, max_length=80)
+    intent_id: str | None = Field(default=None, max_length=80)
+    user_agent: str = Field(max_length=512)
+    elapsed_ms: float = Field(ge=0, le=1e9)
+    display_fps: float = Field(ge=0, le=1000)
+    painted_frame_id: str | None = Field(default=None, max_length=150)
+    input_to_send_ms: float | None = Field(default=None, ge=0, le=1e7)
+    input_to_host_reply_ms: float | None = Field(default=None, ge=0, le=1e7)
+    input_to_adapter_reply_ms: float | None = Field(default=None, ge=0, le=1e7)
+    input_to_new_paint_ms: float | None = Field(default=None, ge=0, le=1e7)
+    arm_reply_ms: float | None = Field(default=None, ge=0, le=1e7)
+    status_gap_ms: float = Field(ge=0, le=1e7)
+    camera_in_flight: int = Field(ge=0, le=2, strict=True)
+    camera_pending: int = Field(ge=0, le=1, strict=True)
+    camera_replacements: int = Field(ge=0, strict=True)
+    error_code: str | None = Field(default=None, max_length=100)
+    image_transfer_ms: float | None = Field(default=None, ge=0, le=1e7)
+    image_age_bound_ms: float | None = Field(default=None, ge=0, le=1e7)
+    input_to_motion_reply_ms: float | None = Field(default=None, ge=0, le=1e7)
+    input_to_motion_frame_ms: float | None = Field(default=None, ge=0, le=1e7)
 
 
 class MemoryViewRequest(StrictModel):
@@ -877,6 +902,29 @@ def create_app(
         robot.event("demo_loaded", "Synthetic library and inspection evidence created.")
         return {"checklist": checklist, "report": report}
 
+    @app.get("/api/control-diagnostics")
+    def control_diagnostics(session=Depends(authorized)):
+        with robot.lock:
+            sample = robot.latest
+            return {**robot.control_trace.export(), "runtime_snapshot": {
+                "mode": robot.device.mode, "armed": robot.gate.owner is not None,
+                "reason": robot.gate.reason,
+                "stop_acknowledged": robot.motion_stopped.is_set() and robot.last_ack_at is not None,
+                "last_ack_at": robot.last_ack_at, "measured_motion": robot.motion_observation(),
+                "camera": {"frame_id": sample.frame_id, "captured_at": sample.captured_at,
+                           "age_s": sample.age(), "encoding": sample.provenance.get("operator_encoding"),
+                           "session_id": sample.provenance.get("session_id")} if sample else None,
+                "events": list(robot.events)[:20],
+            }}
+
+    @app.post("/api/control-observations", status_code=202)
+    def control_observation(body: ControlObservation, session=Depends(authorized)):
+        # Client values are untrusted diagnostic reports, never authority,
+        # timestamps for freshness, commands, or measured robot movement.
+        with robot.lock:
+            robot.control_trace.report(body.model_dump())
+        return {"accepted": True, "meaning": "client_reported_diagnostics_only"}
+
     @app.websocket("/api/live")
     async def live(socket: WebSocket):
         session = socket.cookies.get("puppypi_session")
@@ -963,6 +1011,11 @@ def create_app(
                             "INVALID_MESSAGE", "Unsupported operator action."
                         )
                 except (AssistantError, ValidationError) as error:
+                    with robot.lock:
+                        control_reason = robot.gate.reason
+                    if isinstance(message, dict) and message.get("type") != "drive":
+                        with robot.lock:
+                            robot.control_trace.reject(owner, {}, getattr(error, "code", "INVALID_MESSAGE"), str(error))
                     logging.getLogger(__name__).warning(
                         "control_rejected action=%s code=%s",
                         message.get("type") if isinstance(message, dict) else "invalid",
@@ -973,6 +1026,7 @@ def create_app(
                         {
                             "type": "error",
                             "code": getattr(error, "code", "INVALID_MESSAGE"),
+                            "control_reason": control_reason,
                             "message": str(error)
                             if isinstance(error, AssistantError)
                             else "Invalid control message; controls disarmed.",
