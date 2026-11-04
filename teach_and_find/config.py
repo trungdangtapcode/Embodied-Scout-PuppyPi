@@ -208,6 +208,25 @@ class MobileSettings:
 
 
 @dataclass(frozen=True)
+class TelemetrySettings:
+    enabled: bool = field(default_factory=lambda: os.getenv("PUPPYPI_TELEMETRY_ENABLED", "1") == "1")
+    period_s: float = 0.25
+    resource_period_s: float = 1.0
+    lock_timeout_s: float = 0.003
+    queue_capacity: int = 4096
+    queue_max_bytes: int = 8 * 1024 * 1024
+    batch_size: int = 64
+    max_item_bytes: int = 256 * 1024
+    max_image_bytes: int = 1024 * 1024
+    max_bytes: int = 64 * 1024 * 1024
+    database_max_bytes: int = 96 * 1024 * 1024
+    max_sessions: int = 32
+    max_processes: int = 16
+    max_export_bytes: int = 16 * 1024 * 1024
+    max_export_records: int = 10000
+
+
+@dataclass(frozen=True)
 class RoomSettings:
     """Bounded room-memory reads and optional scene-analysis output."""
 
@@ -577,6 +596,7 @@ class Settings:
     edge_relay: EdgeRelaySettings = field(default_factory=EdgeRelaySettings)
     assistant: AssistantSettings = field(default_factory=AssistantSettings)
     mobile: MobileSettings = field(default_factory=MobileSettings)
+    telemetry: TelemetrySettings = field(default_factory=TelemetrySettings)
     room: RoomSettings = field(default_factory=RoomSettings)
     memory: MemorySettings = field(default_factory=MemorySettings)
     vision: VisionSettings = field(default_factory=VisionSettings)

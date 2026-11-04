@@ -117,6 +117,7 @@ class ControlObservation(StrictModel):
     client_id: str = Field(min_length=1, max_length=80)
     connection_id: str = Field(min_length=1, max_length=80)
     intent_id: str | None = Field(default=None, max_length=80)
+    command_session_id: str | None = Field(default=None, max_length=80)
     user_agent: str = Field(max_length=512)
     elapsed_ms: float = Field(ge=0, le=1e9)
     display_fps: float = Field(ge=0, le=1000)
@@ -243,15 +244,28 @@ def create_app(
     recordings = Recordings(cfg, robot)
     observer = PhoneObserver(cfg)
     robot.audit_sink = recordings.offer
+    from teach_and_find.telemetry import Telemetry
+    from teach_and_find.mobile.telemetry_api import telemetry_router
+    telemetry_error = None
+    try:
+        telemetry = Telemetry(cfg, robot) if cfg.telemetry.enabled else None
+    except (ImportError, OSError, sqlite3.Error, AssistantError) as error:
+        telemetry, telemetry_error = None, f"Telemetry unavailable: {type(error).__name__}: {error}"
 
     @asynccontextmanager
     async def lifespan(app):
         robot.start()
         recordings.start_worker()
+        if telemetry:
+            telemetry.start()
+            robot.telemetry_sink = telemetry.offer
         try:
             yield
         finally:
             await run_in_threadpool(robot.close)
+            robot.telemetry_sink = None
+            if telemetry:
+                await run_in_threadpool(telemetry.close)
             await run_in_threadpool(recordings.close)
 
     app = FastAPI(
@@ -265,6 +279,7 @@ def create_app(
     app.state.sessions = sessions
     app.state.recordings = recordings
     app.state.observer = observer
+    app.state.telemetry = telemetry
 
     @contextmanager
     def services():
@@ -280,6 +295,7 @@ def create_app(
         return session
 
     app.include_router(console_router(recordings, observer, authorized))
+    app.include_router(telemetry_router(telemetry, authorized, telemetry_error))
     from teach_and_find.mobile.enrollment_api import enrollment_router
     app.include_router(enrollment_router(cfg, robot, recordings, authorized))
 
@@ -295,7 +311,8 @@ def create_app(
             length = int(request.headers.get("content-length", "0"))
         except ValueError:
             return JSONResponse({"detail": "Invalid content length."}, status_code=400)
-        if length > cfg.mobile.max_request_bytes:
+        maximum = cfg.telemetry.max_export_bytes if request.url.path == "/api/telemetry/import" else cfg.mobile.max_request_bytes
+        if length > maximum:
             return JSONResponse({"detail": "Upload is too large."}, status_code=413)
         response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
@@ -923,6 +940,9 @@ def create_app(
         # timestamps for freshness, commands, or measured robot movement.
         with robot.lock:
             robot.control_trace.report(body.model_dump())
+        if telemetry:
+            value = body.model_dump(exclude={"user_agent"})
+            telemetry.offer("client", value, value.get("painted_frame_id"))
         return {"accepted": True, "meaning": "client_reported_diagnostics_only"}
 
     @app.websocket("/api/live")

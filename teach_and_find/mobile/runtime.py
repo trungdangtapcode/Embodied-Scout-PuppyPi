@@ -56,6 +56,7 @@ class OperatorRuntime:
         self.wake_control = threading.Event()
         self.threads: list[threading.Thread] = []
         self.audit_sink = None
+        self.telemetry_sink = None
         from teach_and_find.control_trace import ControlTrace
         self.control_trace = ControlTrace(settings.mobile)
         self.current_control_trace = None
@@ -75,9 +76,12 @@ class OperatorRuntime:
 
     def event(self, kind: str, message: str) -> None:
         with self.lock:
-            self.events.appendleft(
-                {"id": str(uuid4()), "at": utc_now(), "kind": kind, "message": message}
-            )
+            record = {"id": str(uuid4()), "at": utc_now(), "kind": kind, "message": message}
+            self.events.appendleft(record)
+            if self.telemetry_sink:
+                frame_id = self.latest.frame_id if self.latest else None
+                jpeg = self.frames.get(frame_id, (None, None))[1]
+                self.telemetry_sink("event", {**record, "frame_relation": "latest_known_at_event_receipt_not_causal_proof"}, frame_id, jpeg)
 
     def frame_window(self, frame_id: str) -> list[CameraFrame]:
         """Freeze a bounded same-session window ending at the displayed fresh frame."""
@@ -328,6 +332,8 @@ class OperatorRuntime:
             self.current_control_trace = self.control_trace.accept(
                 owner, payload, self.gate.command, self.motion_observation()
             )
+            if self.telemetry_sink:
+                self.telemetry_sink("command", self.control_trace.latest(owner), payload["frame_id"])
             if self.audit_sink:
                 self.audit_sink("command_accepted", {
                     "frame_id": payload["frame_id"], "forward": payload["forward"],
