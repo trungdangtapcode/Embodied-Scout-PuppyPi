@@ -1,0 +1,57 @@
+{
+  "scope": "Saved early actual Android WebView pilot snapshot, not a completed acceptance run",
+  "user_report": "Robot moved and stopped on release",
+  "device_class": "Android 12 / WebView 156; model and raw UA kept private",
+  "reports_in_snapshot": 150,
+  "nonzero_intents": 11,
+  "rejections": [
+    "NOT_CONTROLLER"
+  ],
+  "unknown_rejection_cause": "Old runtime did not preserve the prior gate reason; NOT_CONTROLLER cause remains undetermined",
+  "frame_fps_p50_p95_max": [
+    4.408199250603495,
+    5.0530721430562675,
+    5.4039448797488365
+  ],
+  "input_metrics_nonzero_only": {
+    "input_to_host_reply_ms": {
+      "unique_intents": 11,
+      "p50_p95_max_ms": [
+        318.5,
+        345.3500000089407,
+        355.1000000089407
+      ]
+    },
+    "input_to_adapter_reply_ms": {
+      "unique_intents": 10,
+      "p50_p95_max_ms": [
+        398.94999999552965,
+        426.245000000298,
+        435.20000000298023
+      ]
+    },
+    "input_to_motion_reply_ms": {
+      "unique_intents": 10,
+      "p50_p95_max_ms": [
+        597.6499999985099,
+        845.445000000298,
+        865.2000000029802
+      ]
+    },
+    "input_to_motion_frame_ms": {
+      "unique_intents": 9,
+      "p50_p95_max_ms": [
+        1016.0,
+        1367.6600000053645,
+        1381.1000000089407
+      ]
+    }
+  },
+  "source_sha256": "dd65f5296306e4fac0517994aac8d75a76b6a4132ebf4c40fc13d8a15a3e6035",
+  "redactions": "No model/UA, endpoint, cookie, authority, process commandline or client IDs in this public summary",
+  "limits": [
+    "all directions/joystick/background/network recovery not fully qualified",
+    "v1 neutral timing across rearm not qualified",
+    "v2 rearm/cause fix tested separately, not deployed during active phone trial"
+  ]
+}

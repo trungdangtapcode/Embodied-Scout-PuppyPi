@@ -1,0 +1,15 @@
+{
+  "scope": "Later read-only snapshot of still-running v1 phone pilot; earlier timing sample kept separate",
+  "observed_utc": "2026-11-04T14:16:15.560988+00:00",
+  "reports_in_snapshot": 260,
+  "nonzero_intents_in_bounded_trace_history": 18,
+  "rejection_codes": [
+    "NOT_CONTROLLER"
+  ],
+  "runtime_at_snapshot": {
+    "armed": false,
+    "reason": "operator_stop"
+  },
+  "source_sha256": "7ff66d33e72152a45a3d4235e8e5f0516140b061950f07dd70a1d38206ab56b7",
+  "limits": "Bounded history, not full session archive; no new phone qualification, no commands sent, session retained at user request"
+}

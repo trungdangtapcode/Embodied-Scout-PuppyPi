@@ -1,0 +1,39 @@
+{
+  "base_revision": "9b429d03531e65ed31eb683b3d4c9cdd0beb9473",
+  "execution_revision": "working tree; subsequent coherent local commits",
+  "code_sha256": {
+    "Makefile": "09042e6f60dc37970dee847a576b5158b1f780cb987eb794b8974963844f0c5e",
+    "robot_runtime/puppypi_sim/motion_observer.py": "45934a82214dfd67f7f2b11a5d7116aba2a38a8ca6d0b953cca1f94528c343e9",
+    "robot_runtime/puppypi_sim/ros_node.py": "4a03c245b13faff3ac6d069340a0802ef87dea2bc97c2fe6242fa52cbbc9141f",
+    "teach_and_find/config.py": "d021d13072687c83421cbfd57eda96ed3c0aa1a386ef0d02a3b09004b552cd66",
+    "teach_and_find/control_trace.py": "a229dc7c45a6d4fcbdd5c021d92721c47c8a2b16f2b73c0427916db41747d1ba",
+    "teach_and_find/mobile/api.py": "6af3dcd003321e73529a2b4eab0e947ffae3857a6224f0c07cc67712d0653917",
+    "teach_and_find/mobile/runtime.py": "78b648d40f76ae7a4c965b0efb38dc63f7dc50f4d0799e9a2eb688120c332e95",
+    "teach_and_find/sim/gazebo_device.py": "5417f98e78eae2dc7efe4f3da90d749a854948933abef658823aa6395b4567f3",
+    "tests/test_control_trace.py": "a78f6c91c820e19cdb3b68ff1f3a21b6f510ee545de55d58fd65ef8ffaed324d",
+    "tests/test_mobile.py": "8b05ddb41492aa157591d40d67268f5fc0927eeeec9d29415413158a733fd8f3",
+    "web/package.json": "87434932f7668174dc67dc49f9d9d88f0965ba9a8cd356ef36640d041979bd43",
+    "web/src/ConsoleTools.tsx": "fdaf6825f21a1cb4d8721745972fa7f09783f3268dd72504caa3fe0e381aeebc",
+    "web/src/DrivePad.tsx": "6bd49b114e516158cc9c8949802603b6a22ad86abe726742031413976a9c25df",
+    "web/src/DriveStatus.tsx": "a23af70b6327e875da3e6fcc0f19d4153e39abe616a782f2a3c332285688a405",
+    "web/src/driveDiagnostics.ts": "561ff745cf74ae55120052652f38d1d46d81138ff417918d291d9578c3f6f3c4",
+    "web/src/latestFrame.ts": "97a1932a1141845421696cd7af40c7055af812ece96537aae70f6bad81124bf9",
+    "web/src/locales/vi.json": "7de62675cae79ebd8e7fa1ba401df56a5633ddea04b0f4ed83a559b94043d2b1",
+    "web/src/main.tsx": "f235101180707982c0d05d4a007237583cb42ad0ff615ee25a0d3a68c0f45536",
+    "web/src/teleoperation.css": "67bb31d84597076902347523772256caef2f50a2b27cb3fcf8c4af9ee04fd2bd",
+    "web/src/types.ts": "a0d428548de2881e641f848c967b152fd45c25eb2f021a44bbbf16078831ecf6",
+    "web/src/useRobot.ts": "d7b373d792af96a78d6f101094bad60fa2a4382f4665e4129042e1117e21b35b",
+    "web/tests/console.spec.ts": "f02d0d680569dbc06935aea86c953643ce9cd836a2c85c6a8c1395dc5d4dc62d",
+    "web/tests/teleoperation.spec.ts": "77bf3653e3655b300a3c8e7d6c4f76ec879b5a709b83c98f47dddd49c4a47072"
+  },
+  "frontend_assets": {
+    "index-DmPDHhkK.css": "df672418291fe261a147a107dffabad018dc887cc7b663fc786737108b00eddc",
+    "index-B9O43IEx.js": "e9c387c38632c1d182b8f229653a63f5f78139eac994bcdec40ba5017eb4a033"
+  },
+  "source_inspection": "source-inspection.json",
+  "limits": [
+    "physical phone pending",
+    "JPEG80 public sustained gate FAIL",
+    "not physical motion or calibrated gait/speed qualification"
+  ]
+}

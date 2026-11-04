@@ -1,0 +1,30 @@
+{
+  "scope": "Separate JPEG50 repeat with two uninterrupted 20-second held inputs, final UI build, new native session/tunnel. Not physical phone.",
+  "passed": true,
+  "cycles": 2,
+  "duration_s": 42.051196832,
+  "held_seconds_per_input": [
+    20,
+    20
+  ],
+  "errors": [],
+  "displacements_cm": [
+    37.126,
+    51.434
+  ],
+  "yaw_degrees": [
+    8.701,
+    3.673
+  ],
+  "display_fps_p50_p95_max": [
+    5.14,
+    6.16,
+    6.25
+  ],
+  "input_to_ack_reply_ms_p50_p95_max": [
+    226.25,
+    298.48,
+    311.1
+  ],
+  "public_evidence_note": "Authority descriptions/epochs redacted; unmodified originals retained in ignored run artifacts."
+}

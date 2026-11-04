@@ -1,0 +1,61 @@
+{
+  "scope": "Final JPEG50 telemetry chain, original native Gazebo, two five-second held inputs, measured stop samples; Chromium public HTTPS only.",
+  "passed": true,
+  "cycles": 2,
+  "metrics": {
+    "input_to_motion_reply_ms": {
+      "unique_intents": 4,
+      "p50_p95_max_ms": [
+        286.45,
+        404.6,
+        405.8
+      ]
+    },
+    "input_to_motion_frame_ms": {
+      "unique_intents": 4,
+      "p50_p95_max_ms": [
+        757.0,
+        872.63,
+        879.8
+      ]
+    }
+  },
+  "stop_samples": [
+    {
+      "direction": "Forward",
+      "samples": 5,
+      "last_planar_speed_cm_s": 3.844506707479154,
+      "last_yaw_deg_s": -0.16608364544840445,
+      "maximum_planar_position_span_cm": 0.0875930813248095,
+      "first_to_last_position_shift_cm": 0.03543571195341688,
+      "callback_receipt_span_s": 1.1107436
+    },
+    {
+      "direction": "Reverse",
+      "samples": 5,
+      "last_planar_speed_cm_s": 4.8744982420493965,
+      "last_yaw_deg_s": -0.10840503974977685,
+      "maximum_planar_position_span_cm": 0.06552399308975415,
+      "first_to_last_position_shift_cm": 0.06552399308975415,
+      "callback_receipt_span_s": 1.000201
+    }
+  ],
+  "errors": [],
+  "held_input_only_metrics": {
+    "input_to_motion_reply_ms": {
+      "unique_intents": 2,
+      "values_ms": [
+        405.80000019073486,
+        397.80000019073486
+      ]
+    },
+    "input_to_motion_frame_ms": {
+      "unique_intents": 2,
+      "values_ms": [
+        832,
+        879.8000001907349
+      ]
+    }
+  },
+  "public_evidence_note": "Authority descriptions/epochs redacted; unmodified originals retained in ignored run artifacts."
+}

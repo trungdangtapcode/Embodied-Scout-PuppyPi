@@ -50,6 +50,12 @@ this does not qualify automatic identity, navigation or continuous tracking.
 
 ## Feature inventory
 
+[Issue #1 teleoperation work](42-teleoperation-observability.md) now separates
+intent, host admission, matching adapter ACK and read-only simulator motion.
+Recorded JPEG-50 public-browser subsets pass; JPEG-80 sustained failures and
+actual-phone acceptance remain open. This is an observability/freshness repair,
+not hardware verification or a native-framework migration.
+
 The separate [Gazebo app profile](34-hiwonder-simulation-integration.md) now
 passes its recorded local directional/Stop/reconnect subset using the actual
 vendor VM model, Gazebo dynamics/RGB, native KDL and a disclosed custom classical

@@ -3,13 +3,22 @@
 Status date: 2026-11-04. This is the current entry point for interpreting the
 original prototype documents and the expanded R&D roadmap.
 
+**Latest phone result:** the user confirms real Android movement and release-to-stop
+on the explicit JPEG-50 remote-only profile. Logs corroborate adapter ACKs and
+measured native Gazebo motion. The saved pilot also contains one `NOT_CONTROLLER`
+with unresolved prior cause. Issue #1 stays OPEN; a schema-v2 diagnostic/session
+patch is tested separately and is not deployed while the user continues testing.
+See [the actual phone pilot and follow-up](research/2026-11-04-teleoperation/report.md).
+
 **Android packaging: build PASS; device workflow unverified.** The
 [APK setup/build scripts](37-android-apk.md) produce a signed debug APK with a
 local server selector, separate host-origin console, file-picker/export adapters
 and explicit lifecycle handling. Java and browser checks pass; the attempted
 software Android emulator did not reach usable package/activity services, so
-installation, native file dialogs, real-phone behavior and latency remain
-unverified. See the [actual build record](research/2026-11-03-android-apk/report.md).
+that build stage did not verify installation, native file dialogs or real-phone
+latency. The later phone-control pilot above is a separate executed subset;
+file/dialog/lifecycle and full device acceptance remain incomplete. See the
+[original build record](research/2026-11-03-android-apk/report.md).
 No AI, simulation or physical-robot gate changes.
 
 **User phone counterexample remains FAIL:** after restart, Arm succeeded but a
@@ -31,6 +40,23 @@ The new host is deployed for a user-phone trial; **actual phone acceptance is
 pending, not fixed by declaration**. [UI/UX issue #1](https://github.com/trungdangtapcode/Embodied-Scout-PuppyPi/issues/1)
 tracks unclear state/feedback and native evaluation. No WebRTC/TURN/AI or APK
 replacement is required by this repair.
+
+The subsequent [issue #1 observability repair](42-teleoperation-observability.md)
+adds correlated host/adapter command stages, persistent actionable phone errors,
+read-only native Gazebo motion observations, source-linked post-motion image
+timing and bounded diagnostic export. Two sustained public JPEG-80 browser runs
+still FAIL on stale frames; the explicitly selected JPEG-50 profile passes 29
+recorded cycles, a separate two-by-20-second held-input repeat and a final short
+measurement-chain run. [Actual execution and preserved failures](research/2026-11-04-teleoperation/report.md)
+do not qualify JPEG 80, physical stopping/speed accuracy, a new transport or the
+actual phone. Issue #1 remains OPEN pending an isolated user-phone trial.
+The subsequent pilot passes initial movement/release-to-stop only; its captured
+rejection and the pending schema-v2 patch remain explicit in that report.
+
+The requested [Telemetry Console research](43-telemetry-console-research.md)
+executes original uPlot, MCAP and psutil component probes and prepares a visual
+Signals/Events/Processes proposal. It is not an integrated dashboard, durable
+history service or process-monitoring application feature yet.
 
 The user then requested [WebRTC research before choosing a transport](39-webrtc-research-and-decision.md).
 Pinned original aiortc CPU examples/codecs and recorded Gazebo replay run in

@@ -1,0 +1,172 @@
+{
+  "native-first-fail": {
+    "passed": false,
+    "cycles": 17,
+    "reported_duration_s": 81.36710000038147,
+    "errors": [
+      "STALE_FRAME"
+    ],
+    "display_fps_p50_p95_max": [
+      5.45,
+      5.98,
+      6.22
+    ],
+    "host_to_adapter_ack_ms": [
+      1.7,
+      3.7,
+      9.53
+    ],
+    "host_ack_samples": 441,
+    "image_transfer_ms": null,
+    "timings": {
+      "input_to_send_ms": {
+        "unique_intents": 32,
+        "p50_p95_max": [
+          105.4,
+          125.22,
+          195.5
+        ]
+      },
+      "input_to_host_reply_ms": {
+        "unique_intents": 31,
+        "p50_p95_max": [
+          146.1,
+          175.05,
+          236.2
+        ]
+      },
+      "input_to_adapter_reply_ms": {
+        "unique_intents": 30,
+        "p50_p95_max": [
+          226.65,
+          255.3,
+          317.0
+        ]
+      },
+      "input_to_new_paint_ms": {
+        "unique_intents": 26,
+        "p50_p95_max": [
+          384.95,
+          480.93,
+          561.4
+        ]
+      }
+    }
+  },
+  "native-repeat": {
+    "passed": false,
+    "cycles": 11,
+    "reported_duration_s": 51.82610000038147,
+    "errors": [
+      "STALE_FRAME",
+      "NOT_CONTROLLER"
+    ],
+    "display_fps_p50_p95_max": [
+      5.49,
+      6.15,
+      6.29
+    ],
+    "host_to_adapter_ack_ms": [
+      1.53,
+      3.4,
+      12.92
+    ],
+    "host_ack_samples": 298,
+    "image_transfer_ms": [
+      258.25,
+      343.35,
+      452.4
+    ],
+    "timings": {
+      "input_to_send_ms": {
+        "unique_intents": 20,
+        "p50_p95_max": [
+          103.95,
+          115.53,
+          129.4
+        ]
+      },
+      "input_to_host_reply_ms": {
+        "unique_intents": 20,
+        "p50_p95_max": [
+          144.25,
+          208.44,
+          349.9
+        ]
+      },
+      "input_to_adapter_reply_ms": {
+        "unique_intents": 20,
+        "p50_p95_max": [
+          226.0,
+          294.13,
+          353.5
+        ]
+      },
+      "input_to_new_paint_ms": {
+        "unique_intents": 17,
+        "p50_p95_max": [
+          397.7,
+          548.8,
+          583.2
+        ]
+      }
+    }
+  },
+  "native-jpeg50": {
+    "passed": true,
+    "cycles": 29,
+    "reported_duration_s": 134.84369999980927,
+    "errors": [],
+    "display_fps_p50_p95_max": [
+      5.24,
+      5.97,
+      6.29
+    ],
+    "host_to_adapter_ack_ms": [
+      1.76,
+      3.92,
+      21.72
+    ],
+    "host_ack_samples": 896,
+    "image_transfer_ms": [
+      271.65,
+      324.95,
+      393.2
+    ],
+    "timings": {
+      "input_to_send_ms": {
+        "unique_intents": 43,
+        "p50_p95_max": [
+          104.7,
+          111.14,
+          124.1
+        ]
+      },
+      "input_to_host_reply_ms": {
+        "unique_intents": 41,
+        "p50_p95_max": [
+          147.1,
+          181.0,
+          218.8
+        ]
+      },
+      "input_to_adapter_reply_ms": {
+        "unique_intents": 39,
+        "p50_p95_max": [
+          228.7,
+          260.59,
+          293.9
+        ]
+      },
+      "input_to_new_paint_ms": {
+        "unique_intents": 36,
+        "p50_p95_max": [
+          313.7,
+          496.75,
+          515.9
+        ]
+      }
+    }
+  },
+  "public_evidence_note": "Authority descriptions/epochs redacted; unmodified originals retained in ignored run artifacts."
+}

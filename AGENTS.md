@@ -615,6 +615,39 @@ relax limits, repaint older source responses or transfer AI qualifications.
   The 400 ms synthetic RTT case passes; 600 ms remains rejected. These are not
   physical-phone latency measurements. UI issue #1 stays open until device gates.
 
+## Issue 1 teleoperation evidence
+
+- Read [the observability contract](docs/42-teleoperation-observability.md) and
+  its execution report before declaring phone control fixed. Host admission,
+  command-correlated adapter ACK, measured Gazebo shift and decoded/painted source
+  frames are separate stages. ACK numbers refer to host drive sequences, not the
+  native relay's independent sequence counter. Never attach an old ACK to a newer
+  accepted command; keep past ACKs labeled historical after Stop.
+- The Gazebo ModelStates observer is read-only diagnostic evidence. It never
+  supplies authority, gait feedback, readiness, navigation or perception. Missing
+  motion stays unavailable. Its callback receipt has no original source header;
+  a 3 mm / 1 degree diagnostic threshold and host sampling are not physical onset.
+  A source frame after this event is temporal correspondence, not visual motion inference.
+- Browser age estimation must include that exact HTTP response's host capture/
+  send clocks, full client request duration and subsequent monotonic elapsed
+  time. New status metadata cannot refresh old pixels. This bound cannot guarantee
+  a later uplink deadline; retain the server's unchanged authoritative age gate.
+- Two long public JPEG-80 browser runs still failed on stale frames. Explicit
+  JPEG-50 browser runs passed recorded subsets; they do not qualify JPEG 80 or
+  the actual phone. Keep issue #1 OPEN until the user's isolated phone acceptance
+  passes. No automatic quality change, transport substitution or rearm.
+- Keep telemetry bounded and outside authority: 128 intents, 1,024 ACK/client
+  samples, one best-effort report in flight at 1 Hz with a 2-second deadline.
+  Exports must exclude authority epochs even when embedded in command descriptions.
+  Instantaneous simulator twist can oscillate while pose stays nearly fixed;
+  retain raw motion and position-window evidence rather than claiming calibrated
+  stopping speed. Stop ACK is not physical stopping.
+- Keep prepared source and the running phone revision distinct. During a user's
+  explicit keep-running trial, build frontend/tests/packages in isolated paths;
+  do not overwrite served static assets or restart the backend. The current
+  schema-v2 epoch/rearm/cause fixes are tested separately from the active v1
+  phone pilot. Do not reinterpret v1 cross-rearm neutral timing as qualified v2 data.
+
 ## Android packaging boundary
 
 - The implemented APK profile uses Capacitor 8.6.0 for a packaged Connection

@@ -1,0 +1,18 @@
+{
+  "source_url": "https://github.com/ros-simulation/gazebo_ros_pkgs",
+  "local_checkout": ".upstream/gazebo-ros-pkgs",
+  "revision": "cd9cc952402375be5f274f39b29399c4087aa839",
+  "files_sha256": {
+    "gazebo_msgs/msg/ModelStates.msg": "7bc26c88dd61fca30b51011d24a908046702825c795520cd6df78f566d11eb4b",
+    "gazebo_ros/src/gazebo_ros_api_plugin.cpp": "dcd887065acbd36050eaecd9d0231ce4f287f5bc7ceb20f4378c26287a9ec8a1"
+  },
+  "reuse": "original ROS gazebo_msgs/ModelStates and Gazebo ROS publisher; project-owned read-only observer, no gait algorithm change",
+  "executed_debian_packages": [
+    "gazebo11\t11.15.1-1~focal",
+    "ros-noetic-gazebo-msgs\t2.9.3-1focal.20250520.004928",
+    "ros-noetic-gazebo-ros\t2.9.3-1focal.20250521.003802",
+    "ros-noetic-rospy\t1.17.4-1focal.20250519.231646"
+  ],
+  "executed_image_id": "sha256:c8e809095affb8cd77d4d3c2f67bc9cdab3ef8e1d72ed72d4219c8d43f9c1f61",
+  "binary_source_limit": "Installed Debian framework packages execute; inspected source checkout is not claimed bit-identical to these binaries."
+}

@@ -1,0 +1,43 @@
+{
+  "automatic_probe_sessions": [
+    {
+      "run": "/home/nguyentnt/PDWAIA/ecus/hi/runs/gazebo/20261104-214102-cc2beb2c",
+      "container_name": "puppypi-gazebo-20261104-214102-cc2beb2c",
+      "removed": true
+    },
+    {
+      "run": "/home/nguyentnt/PDWAIA/ecus/hi/runs/gazebo/20261104-214714-d0cfa954",
+      "container_name": "puppypi-gazebo-20261104-214714-d0cfa954",
+      "removed": true
+    },
+    {
+      "run": "/home/nguyentnt/PDWAIA/ecus/hi/runs/gazebo/20261104-215613-3dff23a8",
+      "container_name": "puppypi-gazebo-20261104-215613-3dff23a8",
+      "removed": true
+    },
+    {
+      "run": "/home/nguyentnt/PDWAIA/ecus/hi/runs/gazebo/20261104-220020-86ff9624",
+      "container_name": "puppypi-gazebo-20261104-220020-86ff9624",
+      "removed": true
+    },
+    {
+      "run": "/home/nguyentnt/PDWAIA/ecus/hi/runs/gazebo/20261104-220722-1c015c4a",
+      "container_name": "puppypi-gazebo-20261104-220722-1c015c4a",
+      "removed": true
+    },
+    {
+      "run": "/home/nguyentnt/PDWAIA/ecus/hi/runs/gazebo/20261104-221459-33f6c159",
+      "container_name": "puppypi-gazebo-20261104-221459-33f6c159",
+      "removed": true
+    }
+  ],
+  "retained_phone_session": {
+    "run": "/home/nguyentnt/PDWAIA/ecus/hi/runs/gazebo/20261104-221859-1b9d447c",
+    "container_name": "puppypi-gazebo-20261104-221859-1b9d447c",
+    "state": "running_for_explicit_user_phone_trial",
+    "agent_actions_after_invitation": "read_only_observation_only"
+  },
+  "previous_user_container": "preserved",
+  "unrelated_services": "untouched",
+  "global_prune": false
+}

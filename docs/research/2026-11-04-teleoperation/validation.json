@@ -1,0 +1,41 @@
+{
+  "scope": "Prepared v2 software validation; actual phone v1 and native runs are separate evidence",
+  "checks": {
+    "make test": {
+      "status": "PASS",
+      "result": "213 passed; one dependency warning",
+      "raw_log": "runs/issue-1-teleoperation-2026-11-04/python-final-qualified.log",
+      "sha256": "e4b3dbf5c707e08318f35b845a670baa293b4b331acca9da7e2e16e021252948"
+    },
+    "isolated app build": {
+      "status": "PASS",
+      "result": "TypeScript/Vite PASS; live static untouched",
+      "raw_log": "runs/issue-1-teleoperation-2026-11-04/frontend-cause-isolated.log",
+      "sha256": "3c992b45ff79e5d742886aa9824ead8b0da6af53870c12b2295c5db71b43116f"
+    },
+    "browser tests": {
+      "status": "PASS",
+      "result": "32 passed on original disposable server with isolated static mount",
+      "raw_log": "runs/issue-1-teleoperation-2026-11-04/browser-final-isolated.log",
+      "sha256": "e5ca54e8b4052011c5abf0cbebbe2580eae52b20579bf19b98db6fdce4afb71c"
+    },
+    "scheduler and diagnostics": {
+      "status": "PASS",
+      "result": "8 passed",
+      "raw_log": "runs/issue-1-teleoperation-2026-11-04/scheduler-final.log",
+      "sha256": "abd1aaf5c080cf05c670a7975ce7f5e6ca969322ae22d8276dffd88a204759c8"
+    },
+    "staged make build": {
+      "status": "PASS",
+      "result": "wheel/sdist with matching isolated frontend; current Python source identity checked",
+      "raw_log": "runs/issue-1-teleoperation-2026-11-04/package-final-isolated.log",
+      "sha256": "f9862faa454a38ebb3577ada9ca37b3dfd567bb973ce79e37bb406f4940f81f1"
+    },
+    "make check": {
+      "status": "PASS",
+      "result": "ruff, documentation links, commit subjects, working/staged whitespace",
+      "raw_log": "runs/issue-1-teleoperation-2026-11-04/check-final.log",
+      "sha256": "4d513630500f15a5612cce45c0ab2682ae057adef96af12287c14616fea7d627"
+    }
+  }
+}
