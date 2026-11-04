@@ -1,0 +1,37 @@
+{
+  "status": "Authored design proposal only; not integrated or connected",
+  "source": {
+    "source": "Exact retained native Gazebo JPEG from deployed telemetry archive; no image editing",
+    "session_id": "58542003-787d-41c0-b611-91b2459d857a",
+    "frame_id": "7c61a19e-9124-4246-9007-d7995402d5b1:1",
+    "sha256": "328c288219414a85b5018f03f247e0f985bdbe860263ef0adb52080884fed2e7",
+    "bytes": 27232,
+    "use": "Historical image in authored design preview, not current streaming or performance evidence"
+  },
+  "icons": {
+    "implementation": "Original lucide-preact icon node data, serialized without shape changes",
+    "version": "1.65.0",
+    "license": "lucide-LICENSE.txt"
+  },
+  "font": {
+    "name": "Manrope",
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "license": "manrope-OFL.txt"
+  },
+  "html_sha256": "d9742b86f389848ad6768f063fca1945f39ca4aaf8c660b0f2a67979f53bdd83",
+  "network": "Self-contained file; no fetch, websocket or robot transport",
+  "limitations": [
+    "Only Drive and Observe are layout specimens; other destinations are navigation placeholders",
+    "No native hardware Back, IME, physical touch or lifecycle qualification",
+    "No motion, model execution or streaming performance evidence"
+  ],
+  "design_capture_sha256": {
+    "drive-900.png": "8c0817b13601e4aa7277e053349762715100eb27ecac4fdfe5e2965a713f929c",
+    "observe-900.png": "8df1f8960a882ba3f0d70c8373a066ca31a6d823ed8b8a5c6061c7e0d8886cc8",
+    "drive-667.png": "d48abe21283aecbefa9670ae0e9a277027267accae9e2ffabd3c358ca8ad498f",
+    "observe-667.png": "e548ce8af1849c22c2ae4ebdc8201a9998817b9ad809e7dcba76de90cec3fd5c",
+    "drive-390.png": "7d4b3fab8f1f39d1e2b333d412e161be434c546f9ac50ac074fad52433a3d537",
+    "observe-390.png": "bb53d357a0863f05476c8a38302994c6814eef1cf6b186e852e11c9647dbdf34"
+  }
+}

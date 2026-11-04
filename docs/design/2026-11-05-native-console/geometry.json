@@ -1,0 +1,260 @@
+[
+  {
+    "view": "Drive",
+    "viewport": [
+      900,
+      420
+    ],
+    "root": [
+      900,
+      420
+    ],
+    "imageRect": {
+      "x": 56,
+      "y": 80,
+      "width": 624,
+      "height": 312
+    },
+    "actualRgbArea": 129792,
+    "viewportFraction": 0.3433650793650794,
+    "visibleActions": [
+      {
+        "label": "Forward",
+        "width": 48,
+        "height": 44,
+        "inViewport": true
+      },
+      {
+        "label": "Turn left",
+        "width": 48,
+        "height": 44,
+        "inViewport": true
+      },
+      {
+        "label": "Zero command",
+        "width": 48,
+        "height": 44,
+        "inViewport": true
+      },
+      {
+        "label": "Turn right",
+        "width": 48,
+        "height": 44,
+        "inViewport": true
+      },
+      {
+        "label": "Backward",
+        "width": 48,
+        "height": 44,
+        "inViewport": true
+      },
+      {
+        "label": "Arm controls",
+        "width": 195,
+        "height": 44,
+        "inViewport": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "view": "Observe",
+    "viewport": [
+      900,
+      420
+    ],
+    "root": [
+      900,
+      420
+    ],
+    "imageRect": {
+      "x": 56,
+      "y": 80,
+      "width": 624,
+      "height": 312
+    },
+    "actualRgbArea": 129792,
+    "viewportFraction": 0.3433650793650794,
+    "visibleActions": [
+      {
+        "label": "Freeze frame",
+        "width": 195,
+        "height": 44,
+        "inViewport": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "view": "Drive",
+    "viewport": [
+      667,
+      375
+    ],
+    "root": [
+      667,
+      375
+    ],
+    "imageRect": {
+      "x": 56,
+      "y": 80,
+      "width": 419,
+      "height": 267
+    },
+    "actualRgbArea": 95052,
+    "viewportFraction": 0.38001799100449773,
+    "visibleActions": [
+      {
+        "label": "Forward",
+        "width": 44,
+        "height": 44,
+        "inViewport": true
+      },
+      {
+        "label": "Turn left",
+        "width": 44,
+        "height": 44,
+        "inViewport": true
+      },
+      {
+        "label": "Zero command",
+        "width": 44,
+        "height": 44,
+        "inViewport": true
+      },
+      {
+        "label": "Turn right",
+        "width": 44,
+        "height": 44,
+        "inViewport": true
+      },
+      {
+        "label": "Backward",
+        "width": 44,
+        "height": 44,
+        "inViewport": true
+      },
+      {
+        "label": "Arm controls",
+        "width": 175,
+        "height": 44,
+        "inViewport": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "view": "Observe",
+    "viewport": [
+      667,
+      375
+    ],
+    "root": [
+      667,
+      375
+    ],
+    "imageRect": {
+      "x": 56,
+      "y": 80,
+      "width": 419,
+      "height": 267
+    },
+    "actualRgbArea": 95052,
+    "viewportFraction": 0.38001799100449773,
+    "visibleActions": [
+      {
+        "label": "Freeze frame",
+        "width": 175,
+        "height": 44,
+        "inViewport": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "view": "Drive",
+    "viewport": [
+      390,
+      844
+    ],
+    "root": [
+      390,
+      844
+    ],
+    "imageRect": {
+      "x": 0,
+      "y": 80,
+      "width": 390,
+      "height": 362
+    },
+    "actualRgbArea": 114075,
+    "viewportFraction": 0.346563981042654,
+    "visibleActions": [
+      {
+        "label": "Forward",
+        "width": 48,
+        "height": 44,
+        "inViewport": true
+      },
+      {
+        "label": "Turn left",
+        "width": 48,
+        "height": 44,
+        "inViewport": true
+      },
+      {
+        "label": "Zero command",
+        "width": 48,
+        "height": 44,
+        "inViewport": true
+      },
+      {
+        "label": "Turn right",
+        "width": 48,
+        "height": 44,
+        "inViewport": true
+      },
+      {
+        "label": "Backward",
+        "width": 48,
+        "height": 44,
+        "inViewport": true
+      },
+      {
+        "label": "Arm controls",
+        "width": 358,
+        "height": 44,
+        "inViewport": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "view": "Observe",
+    "viewport": [
+      390,
+      844
+    ],
+    "root": [
+      390,
+      844
+    ],
+    "imageRect": {
+      "x": 0,
+      "y": 80,
+      "width": 390,
+      "height": 362
+    },
+    "actualRgbArea": 114075,
+    "viewportFraction": 0.346563981042654,
+    "visibleActions": [
+      {
+        "label": "Freeze frame",
+        "width": 358,
+        "height": 44,
+        "inViewport": true
+      }
+    ],
+    "errors": []
+  }
+]

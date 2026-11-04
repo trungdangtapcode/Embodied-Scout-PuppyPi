@@ -4,6 +4,13 @@ Date: 2026-11-05. The user authorized restarting the new Telemetry Console and
 requested an audit/research of controller and monitoring apps. **Deployment is
 complete; the wider UX redesign below is proposed, not implemented.**
 
+The subsequent [native-feeling implementation proposal and visual specimen](46-native-feel-console-plan.md)
+make the proposed phone layout and rollout concrete. Architectural clarification:
+Connection uses Capacitor, while the remote console uses its separate native
+`ConsoleActivity` WebView without a Capacitor bridge. The shorthand below refers
+to retaining this existing two-surface package, not a bridge already available
+inside the remote control page.
+
 ## Result: product usability remains FAIL despite passing software tests
 
 The current SCOUT visual direction is a graphite/amber field instrument. Its
