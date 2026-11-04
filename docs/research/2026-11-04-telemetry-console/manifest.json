@@ -1,0 +1,116 @@
+{
+  "scope": "Research components/proposed UI only; not production integration",
+  "sources": [
+    {
+      "name": "telemetry-uplot",
+      "url": "https://github.com/leeoniya/uPlot.git",
+      "revision": "e9066c18f29593bf60e7b635fe08d271b434b42d",
+      "path": ".upstream/telemetry-uplot",
+      "clean_tracked_source": true,
+      "license": "MIT",
+      "inspected_sha256": {
+        "LICENSE": "8f989229699b4fe2f1a0432d0e9edc338a8a911e250e2d1b01ecd770a5f5b1bd",
+        "README.md": "a865ab25f12d343f9a5a878e48205d162eaa2a7e609f8ed6c699e85c2a3a3ef4",
+        "package.json": "bc42b6e2fee3a136d7705084828e95fb001940194c29b9bc92edd28d68345e72",
+        "dist/uPlot.iife.min.js": "7f3ed1a96b59edeade43e9997770657f7056ba8c05001087f91a48ca7ade18ff",
+        "dist/uPlot.d.ts": "fb233e603893206324d342a66b290c102778b51312335fca098f96448729bef4",
+        "demos/sync-cursor.html": "bd239c085e3f1b5b32edabfc371df2d0599a77a01b887e4f1a99c449feb84cc2",
+        "demos/zoom-touch.html": "099e85e0076c683bb852cb49abf0cbf2b1dc1c2304f780eb08b8876032ce9c59"
+      }
+    },
+    {
+      "name": "telemetry-mcap",
+      "url": "https://github.com/foxglove/mcap.git",
+      "revision": "23d6c627a27ac089d418d9e7f8cdcef9ed86dac1",
+      "path": ".upstream/telemetry-mcap",
+      "clean_tracked_source": true,
+      "license": "MIT",
+      "inspected_sha256": {
+        "LICENSE": "da11235665c17d4c1634072dae92b8ba1b38d6fdde2ccf19a6bbede33253f58d",
+        "python/mcap/mcap/writer.py": "6973c2225eca31079922bd7243481793bb89cf9a1f2a5fe8572e7797f1ab1fc8",
+        "python/mcap/mcap/reader.py": "90c593ed5311643a8bc7b860b2ba55557e7f0f25ac32c5fd4f0769149553106e",
+        "python/examples/raw/writer.py": "f4aa8007598727eb695ef364d073a084972794880d67442580690e7b149b270a",
+        "python/examples/raw/reader.py": "76eefd72811b488ff859bd008a7dc811bd3a2e235d4c7540ec427e052f4a59c2",
+        "website/docs/spec/index.md": "4197b0200bb5c657d2a97e70816b078fdb050a9027f030c342c2862a3c33b3b6"
+      }
+    },
+    {
+      "name": "telemetry-psutil",
+      "url": "https://github.com/giampaolo/psutil.git",
+      "revision": "1186ee265daba1d6f57139c2e39a0daf5e0cdb66",
+      "path": ".upstream/telemetry-psutil",
+      "clean_tracked_source": true,
+      "license": "BSD-3-Clause",
+      "inspected_sha256": {
+        "LICENSE": "b89c063b3786e28e0c0a38f1931db61fed35e69dd2a2966fbecffee0f46c8d10",
+        "psutil/__init__.py": "d5fdd20a399c59be2f0bbb696cfcfcf449f38b5e4d94748e9516c4fcba3a91cf",
+        "psutil/_pslinux.py": "47cd616bd0add91262ec346270d2da94d29207f98d500b7488e25db0e949b767",
+        "scripts/meminfo.py": "0fe43e4483175d3b7a03c7f8a4c05432c0765f0960d0deec257fb2cd748ef0b8",
+        "scripts/procinfo.py": "904129065251fb86d40b3a40c403be202f810bc14a25b20c2374c314ca836825"
+      }
+    }
+  ],
+  "materials": [
+    {
+      "name": "foxglove-plot",
+      "url": "https://docs.foxglove.dev/docs/visualization/panels/plot",
+      "path": "runs/telemetry-console-research-2026-11-04/materials/foxglove-plot.html",
+      "sha256": "cf79ce41c5cf3f668ae4e16b5d8871685df19f1986e9bd4a68c98bb8dbb8c8ce",
+      "bytes": 83149
+    },
+    {
+      "name": "foxglove-states",
+      "url": "https://docs.foxglove.dev/docs/visualization/panels/state-transitions",
+      "path": "runs/telemetry-console-research-2026-11-04/materials/foxglove-states.html",
+      "sha256": "383f4266da79b1d046807c32b8b42ae1a44bb0ba6853cc53149e9b285f8cc173",
+      "bytes": 66507
+    },
+    {
+      "name": "foxglove-embed",
+      "url": "https://docs.foxglove.dev/docs/embed",
+      "path": "runs/telemetry-console-research-2026-11-04/materials/foxglove-embed.html",
+      "sha256": "ad9f644a3af965b522baf6e1a12fadb8648df00713b92a9727aa1a0beb5f3216",
+      "bytes": 33216
+    },
+    {
+      "name": "mcap-json",
+      "url": "https://mcap.dev/guides/python/json",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "name": "plotjuggler-readme",
+      "url": "https://raw.githubusercontent.com/PlotJuggler/PlotJuggler/main-4.x/README.md",
+      "path": "runs/telemetry-console-research-2026-11-04/materials/plotjuggler-readme.html",
+      "sha256": "7b8fc34a3eaf37596ed9ab72dc9bfb7a91985f59d89faea4695aad673a65c75e",
+      "bytes": 4972
+    }
+  ],
+  "upstream_source_patches": false,
+  "research_environment": "runs/telemetry-console-research-2026-11-04/venv",
+  "actual_examples": [
+    "original uPlot sync cursor demo",
+    "original MCAP raw writer/reader",
+    "original psutil meminfo script"
+  ],
+  "component_chain": "recorded native JSON -> original MCAP Writer -> original reader -> exact JSON -> original uPlot rendering",
+  "artifact_sha256": {
+    "proposed-telemetry-667.png": "b369306b8603d78a72ca2c8a9848d8b78bb65ceef94b86adf7adb691b23478ca",
+    "probe-results.json": "ea3d3744a7795d203b4424af9d984a7dafd256329a31627af52b7e22c5ced187",
+    "resource-snapshot.json": "720c3d6c9ccf4daddf2f8c3ccc88c321c7d70e6ec985232e593e0e4ef6a31de7",
+    "upstream-uplot-example.png": "f6fc6495fb8f58f0427b04eb3fb378a71faae5a3e9fcfd0f88acd37055150db6",
+    "specimen.html": "51a34a9579db7f63bc03ef4d18c52707b4f5ad0cb9c4e4de1136e7a7da689106",
+    "render-results.json": "b78189f7d72b80d36d65e6b4db892f17e60d3b78fc462304eb0627da82a7400d",
+    "proposed-telemetry-390.png": "fb5ddd4342b9a42d366de39d736e68c51219ce56d629fc9b99d5091f246928aa",
+    "proposed-telemetry-1440.png": "73125a1f209ff96c6cd33f8ab0d3e856e8e6077742d3fbff4ef593108ed4fc95",
+    "proposed-telemetry-900.png": "b42ef5018153062f19fbab1c4a1cd4a7e4f02fc33cc43459fbaf3d83d3d50135",
+    "specimen-metadata.json": "0591a976d0ae999f695e090d7ae37af8f5b8e65ed526ca8ce64e4443a1f59ab6",
+    "proposed-processes.png": "0aaebf6269f960899fc5af6d057844060254dff2846b66dedf579eb7c0917cda",
+    "recorded-native-telemetry.mcap": "60805a28d6dd60593cb1763591848ca1264991eea378b2f99a12a9ea8e0f4da4",
+    "proposed-events.png": "ccad60a44e556a89711d670f51f0acae602cf1db3711cc9648640a582072285b"
+  },
+  "cleanup": {
+    "research_static_server": "stopped; loopback port 18085 has no listener",
+    "phone_control_session": "intentionally retained unchanged at explicit user request",
+    "research_docker_containers_created": 0
+  }
+}

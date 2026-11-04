@@ -1,0 +1,32 @@
+{
+  "scope": "Original uPlot example and standalone recorded-data design specimen, not app integration or physical phone",
+  "screens": [
+    {
+      "width": 1440,
+      "height": 900,
+      "overflow": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "width": 900,
+      "height": 420,
+      "overflow": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  ],
+  "errors": [],
+  "upstream_example_charts": 5,
+  "probe": {
+    "chart_build_ms": 14.09999942779541,
+    "rows": 134,
+    "charts": 2,
+    "source": "recorded_real_native_Gazebo_acceptance",
+    "upstream": "uPlot author dist bundle"
+  },
+  "passed": false,
+  "failure": "Error: expect(locator).toBeInViewport() failed\n\nLocator:  locator('.uplot').first()\nExpected: in viewport\nReceived: viewport ratio 0.9459459185600281\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toBeInViewport\" locator('.uplot').first() with timeout 5000ms\n  - waiting for locator('.uplot').first()\n    14 × locator resolved to <div class=\"uplot u-hz\">…</div>\n       - unexpected value \"viewport ratio 0.9459459185600281\"\n"
+}

@@ -1,0 +1,13 @@
+{
+  "scope": "Original MCAP and psutil component execution only, not integrated app history",
+  "mcap_version": "1.6.0",
+  "psutil_version": "8.0.0",
+  "mcap_file": "runs/telemetry-console-research-2026-11-04/recorded-native-telemetry.mcap",
+  "mcap_bytes": 16390,
+  "input_records": 134,
+  "round_trip_records": 134,
+  "json_exact_match": true,
+  "mcap_module": "/home/nguyentnt/PDWAIA/ecus/hi/runs/telemetry-console-research-2026-11-04/venv/lib/python3.12/site-packages/mcap/writer.py",
+  "psutil_module": "/home/nguyentnt/PDWAIA/ecus/hi/runs/telemetry-console-research-2026-11-04/venv/lib/python3.12/site-packages/psutil/__init__.py",
+  "resource_rows": 2
+}

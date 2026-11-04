@@ -1,0 +1,22 @@
+[
+  {
+    "role": "research_process",
+    "pid": 1902385,
+    "cpu_percent_over_probe_interval": 0.0,
+    "rss_bytes": 29405184,
+    "threads": 1,
+    "sample_source": "original_psutil_process_api",
+    "clock": "probe_host_wall",
+    "sampled_unix_ns": 1793800854862125492
+  },
+  {
+    "role": "host_api",
+    "pid": 1568346,
+    "cpu_percent_over_probe_interval": 13.3,
+    "rss_bytes": 132837376,
+    "threads": 135,
+    "sample_source": "original_psutil_process_api",
+    "clock": "probe_host_wall",
+    "sampled_unix_ns": 1793800854862402929
+  }
+]
