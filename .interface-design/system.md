@@ -20,7 +20,8 @@ Generated ideation is historical design material, never application evidence.
 
 - Stable five-item navigation: Drive, Observe, Missions, Memory, Replay. Landscape
   uses a narrow left rail; portrait uses bottom navigation with content clearance.
-- The header retains Stop, locale and globally available Source/Health utilities.
+- The dedicated console header retains Stop and globally available Source,
+  Telemetry, Camera tools and Settings. Locale/sign-out live in Settings.
   Opening utilities requests Stop; closing them must never silently arm controls.
 - Video uses contain, preserving the complete source image. Camera/source identity
   and displayed-frame age accompany it. Masks belong to their processed frame.
@@ -59,3 +60,20 @@ A larger hit target must not push Arm/Stop outside the landscape viewport. The
 900×420 speed cap uses a single label/value/slider row; verify 667×375 too. Current
 control screenshots and limits: `docs/design/2026-11-03-control-audit/report.md`.
 The Observe camera hierarchy remains unresolved by this component repair.
+
+## Dedicated console implementation (2026-11-05)
+
+The user authorized the document-46 revision; actual integration/evidence is in
+`docs/48-console-release.md`. Use `WorkspaceShell` for a fixed camera beside its
+task pane. Landscape rail is 56px; header is 48px. The content grid item explicitly
+uses height 100%, margin 0 and min-height 0; root clipping alone does not fit it.
+Only lists/forms/panels scroll. Place Observe tool choices in its task pane so
+they do not consume a second full row above the camera. Drive keeps compact
+acknowledgement/cadence evidence with expandable technical stages. Memory uses
+separate Capture/Ask/Execution history tasks; preserve source/readiness disclosure.
+
+Reuse typed console navigation/overlay ownership and semantic dialog cancel/close
+behavior. Native Back/context restore is a separate same-origin Android boundary,
+not a Capacitor plugin already available to the remote page. Software tests and
+native Gazebo geometry do not qualify hardware Back/IME or phone touch latency.
+Future screenshots must identify actual app versus specimen and input source.

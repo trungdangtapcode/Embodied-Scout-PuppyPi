@@ -1,0 +1,25 @@
+{
+  "api_revision": "ca2ab7c",
+  "ui_revision": "8b55530",
+  "public_https_html_exact": true,
+  "public_https_js_exact": true,
+  "asset": "/assets/index-BXhM7stF.js",
+  "apk_sha256": "d6d2345bba1b0ed2cb19cb61ae83b9624d7c79cac4cf6053ac61e653ee14b05e",
+  "apk_bytes": 4064764,
+  "apk_mime": "application/vnd.android.package-archive",
+  "camera_available": true,
+  "control_ready": true,
+  "armed": false,
+  "stop_acknowledged": true,
+  "live_current_ns": 1793820141990702515,
+  "archive_recording": false,
+  "archive_error": "Telemetry storage is full.",
+  "sam_enabled": true,
+  "sam_worker": {
+    "status": "ready",
+    "error": null,
+    "alive": true
+  },
+  "phone_acceptance": "Unverified; no attached device",
+  "scope": "Read-only public HTTPS verification; no Arm, movement or Stop sent"
+}

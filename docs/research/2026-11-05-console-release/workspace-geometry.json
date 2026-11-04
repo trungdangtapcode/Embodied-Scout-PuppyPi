@@ -1,0 +1,763 @@
+[
+  {
+    "id": "900-observe",
+    "viewport": {
+      "width": 900,
+      "height": 420
+    },
+    "document": {
+      "client": 420,
+      "scroll": 420,
+      "width": 900
+    },
+    "camera": {
+      "top": 76,
+      "bottom": 392,
+      "left": 56,
+      "right": 612,
+      "width": 556,
+      "height": 316
+    },
+    "scrollRegions": [
+      {
+        "class": "workspace-task",
+        "tag": "ASIDE",
+        "client": 372,
+        "scroll": 527,
+        "top": 48,
+        "bottom": 420,
+        "left": 612,
+        "right": 900,
+        "width": 288,
+        "height": 372
+      }
+    ],
+    "errors": []
+  },
+  {
+    "id": "900-observe-track-target",
+    "viewport": {
+      "width": 900,
+      "height": 420
+    },
+    "document": {
+      "client": 420,
+      "scroll": 420,
+      "width": 900
+    },
+    "camera": null,
+    "scrollRegions": [],
+    "errors": []
+  },
+  {
+    "id": "900-observe-compare-objects",
+    "viewport": {
+      "width": 900,
+      "height": 420
+    },
+    "document": {
+      "client": 420,
+      "scroll": 420,
+      "width": 900
+    },
+    "camera": null,
+    "scrollRegions": [
+      {
+        "class": "vision-console panel",
+        "tag": "SECTION",
+        "client": 327,
+        "scroll": 512,
+        "top": 93,
+        "bottom": 420,
+        "left": 56,
+        "right": 900,
+        "width": 844,
+        "height": 327
+      }
+    ],
+    "errors": []
+  },
+  {
+    "id": "900-observe-phone-camera",
+    "viewport": {
+      "width": 900,
+      "height": 420
+    },
+    "document": {
+      "client": 420,
+      "scroll": 420,
+      "width": 900
+    },
+    "camera": null,
+    "scrollRegions": [
+      {
+        "class": "phone-observer panel",
+        "tag": "SECTION",
+        "client": 327,
+        "scroll": 346,
+        "top": 93,
+        "bottom": 420,
+        "left": 56,
+        "right": 900,
+        "width": 844,
+        "height": 327
+      }
+    ],
+    "errors": []
+  },
+  {
+    "id": "900-drive",
+    "viewport": {
+      "width": 900,
+      "height": 420
+    },
+    "document": {
+      "client": 420,
+      "scroll": 420,
+      "width": 900
+    },
+    "camera": {
+      "top": 76,
+      "bottom": 375,
+      "left": 56,
+      "right": 680,
+      "width": 624,
+      "height": 299
+    },
+    "scrollRegions": [],
+    "errors": []
+  },
+  {
+    "id": "900-missions-station-search",
+    "viewport": {
+      "width": 900,
+      "height": 420
+    },
+    "document": {
+      "client": 420,
+      "scroll": 420,
+      "width": 900
+    },
+    "camera": {
+      "top": 129,
+      "bottom": 392,
+      "left": 56,
+      "right": 612,
+      "width": 556,
+      "height": 263
+    },
+    "scrollRegions": [
+      {
+        "class": "workspace-task",
+        "tag": "ASIDE",
+        "client": 319,
+        "scroll": 344,
+        "top": 101,
+        "bottom": 420,
+        "left": 612,
+        "right": 900,
+        "width": 288,
+        "height": 319
+      },
+      {
+        "class": "search-console",
+        "tag": "DIV",
+        "client": 260,
+        "scroll": 787,
+        "top": 173,
+        "bottom": 433,
+        "left": 625,
+        "right": 888,
+        "width": 263,
+        "height": 260
+      }
+    ],
+    "errors": []
+  },
+  {
+    "id": "900-missions-checklists",
+    "viewport": {
+      "width": 900,
+      "height": 420
+    },
+    "document": {
+      "client": 420,
+      "scroll": 420,
+      "width": 900
+    },
+    "camera": {
+      "top": 178.59375,
+      "bottom": 302.59375,
+      "left": 592.28125,
+      "right": 888,
+      "width": 295.71875,
+      "height": 124
+    },
+    "scrollRegions": [],
+    "errors": []
+  },
+  {
+    "id": "900-memory-library",
+    "viewport": {
+      "width": 900,
+      "height": 420
+    },
+    "document": {
+      "client": 420,
+      "scroll": 420,
+      "width": 900
+    },
+    "camera": null,
+    "scrollRegions": [],
+    "errors": []
+  },
+  {
+    "id": "900-memory-room-memory",
+    "viewport": {
+      "width": 900,
+      "height": 420
+    },
+    "document": {
+      "client": 420,
+      "scroll": 420,
+      "width": 900
+    },
+    "camera": {
+      "top": 121,
+      "bottom": 392,
+      "left": 56,
+      "right": 612,
+      "width": 556,
+      "height": 271
+    },
+    "scrollRegions": [
+      {
+        "class": "workspace-task",
+        "tag": "ASIDE",
+        "client": 327,
+        "scroll": 857,
+        "top": 93,
+        "bottom": 420,
+        "left": 612,
+        "right": 900,
+        "width": 288,
+        "height": 327
+      }
+    ],
+    "errors": []
+  },
+  {
+    "id": "900-replay",
+    "viewport": {
+      "width": 900,
+      "height": 420
+    },
+    "document": {
+      "client": 420,
+      "scroll": 420,
+      "width": 900
+    },
+    "camera": null,
+    "scrollRegions": [],
+    "errors": []
+  },
+  {
+    "id": "667-observe",
+    "viewport": {
+      "width": 667,
+      "height": 375
+    },
+    "document": {
+      "client": 375,
+      "scroll": 375,
+      "width": 667
+    },
+    "camera": {
+      "top": 76,
+      "bottom": 347,
+      "left": 56,
+      "right": 427,
+      "width": 371,
+      "height": 271
+    },
+    "scrollRegions": [
+      {
+        "class": "workspace-task",
+        "tag": "ASIDE",
+        "client": 327,
+        "scroll": 517,
+        "top": 48,
+        "bottom": 375,
+        "left": 427,
+        "right": 667,
+        "width": 240,
+        "height": 327
+      }
+    ],
+    "errors": []
+  },
+  {
+    "id": "667-observe-track-target",
+    "viewport": {
+      "width": 667,
+      "height": 375
+    },
+    "document": {
+      "client": 375,
+      "scroll": 375,
+      "width": 667
+    },
+    "camera": null,
+    "scrollRegions": [
+      {
+        "class": "panel tracking-console",
+        "tag": "SECTION",
+        "client": 282,
+        "scroll": 369,
+        "top": 93,
+        "bottom": 375,
+        "left": 56,
+        "right": 667,
+        "width": 611,
+        "height": 282
+      }
+    ],
+    "errors": []
+  },
+  {
+    "id": "667-observe-compare-objects",
+    "viewport": {
+      "width": 667,
+      "height": 375
+    },
+    "document": {
+      "client": 375,
+      "scroll": 375,
+      "width": 667
+    },
+    "camera": null,
+    "scrollRegions": [
+      {
+        "class": "vision-console panel",
+        "tag": "SECTION",
+        "client": 282,
+        "scroll": 563,
+        "top": 93,
+        "bottom": 375,
+        "left": 56,
+        "right": 667,
+        "width": 611,
+        "height": 282
+      }
+    ],
+    "errors": []
+  },
+  {
+    "id": "667-observe-phone-camera",
+    "viewport": {
+      "width": 667,
+      "height": 375
+    },
+    "document": {
+      "client": 375,
+      "scroll": 375,
+      "width": 667
+    },
+    "camera": null,
+    "scrollRegions": [
+      {
+        "class": "phone-observer panel",
+        "tag": "SECTION",
+        "client": 282,
+        "scroll": 365,
+        "top": 93,
+        "bottom": 375,
+        "left": 56,
+        "right": 667,
+        "width": 611,
+        "height": 282
+      }
+    ],
+    "errors": []
+  },
+  {
+    "id": "667-drive",
+    "viewport": {
+      "width": 667,
+      "height": 375
+    },
+    "document": {
+      "client": 375,
+      "scroll": 375,
+      "width": 667
+    },
+    "camera": {
+      "top": 76,
+      "bottom": 330,
+      "left": 56,
+      "right": 475,
+      "width": 419,
+      "height": 254
+    },
+    "scrollRegions": [],
+    "errors": []
+  },
+  {
+    "id": "667-missions-station-search",
+    "viewport": {
+      "width": 667,
+      "height": 375
+    },
+    "document": {
+      "client": 375,
+      "scroll": 375,
+      "width": 667
+    },
+    "camera": {
+      "top": 129,
+      "bottom": 347,
+      "left": 56,
+      "right": 427,
+      "width": 371,
+      "height": 218
+    },
+    "scrollRegions": [
+      {
+        "class": "workspace-task",
+        "tag": "ASIDE",
+        "client": 274,
+        "scroll": 291,
+        "top": 101,
+        "bottom": 375,
+        "left": 427,
+        "right": 667,
+        "width": 240,
+        "height": 274
+      },
+      {
+        "class": "search-console",
+        "tag": "DIV",
+        "client": 215,
+        "scroll": 889,
+        "top": 169,
+        "bottom": 384,
+        "left": 436,
+        "right": 659,
+        "width": 223,
+        "height": 215
+      }
+    ],
+    "errors": []
+  },
+  {
+    "id": "667-missions-checklists",
+    "viewport": {
+      "width": 667,
+      "height": 375
+    },
+    "document": {
+      "client": 375,
+      "scroll": 375,
+      "width": 667
+    },
+    "camera": {
+      "top": 178.59375,
+      "bottom": 282.59375,
+      "left": 405.0625,
+      "right": 655,
+      "width": 249.9375,
+      "height": 104
+    },
+    "scrollRegions": [],
+    "errors": []
+  },
+  {
+    "id": "667-memory-library",
+    "viewport": {
+      "width": 667,
+      "height": 375
+    },
+    "document": {
+      "client": 375,
+      "scroll": 375,
+      "width": 667
+    },
+    "camera": null,
+    "scrollRegions": [],
+    "errors": []
+  },
+  {
+    "id": "667-memory-room-memory",
+    "viewport": {
+      "width": 667,
+      "height": 375
+    },
+    "document": {
+      "client": 375,
+      "scroll": 375,
+      "width": 667
+    },
+    "camera": {
+      "top": 121,
+      "bottom": 347,
+      "left": 56,
+      "right": 427,
+      "width": 371,
+      "height": 226
+    },
+    "scrollRegions": [
+      {
+        "class": "workspace-task",
+        "tag": "ASIDE",
+        "client": 282,
+        "scroll": 882,
+        "top": 93,
+        "bottom": 375,
+        "left": 427,
+        "right": 667,
+        "width": 240,
+        "height": 282
+      }
+    ],
+    "errors": []
+  },
+  {
+    "id": "667-replay",
+    "viewport": {
+      "width": 667,
+      "height": 375
+    },
+    "document": {
+      "client": 375,
+      "scroll": 375,
+      "width": 667
+    },
+    "camera": null,
+    "scrollRegions": [],
+    "errors": []
+  },
+  {
+    "id": "390-observe",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "document": {
+      "client": 844,
+      "scroll": 844,
+      "width": 390
+    },
+    "camera": {
+      "top": 76,
+      "bottom": 442,
+      "left": 0,
+      "right": 390,
+      "width": 390,
+      "height": 366
+    },
+    "scrollRegions": [
+      {
+        "class": "workspace-task",
+        "tag": "ASIDE",
+        "client": 309,
+        "scroll": 471,
+        "top": 470,
+        "bottom": 780,
+        "left": 0,
+        "right": 390,
+        "width": 390,
+        "height": 310
+      }
+    ],
+    "errors": []
+  },
+  {
+    "id": "390-observe-track-target",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "document": {
+      "client": 844,
+      "scroll": 844,
+      "width": 390
+    },
+    "camera": null,
+    "scrollRegions": [],
+    "errors": []
+  },
+  {
+    "id": "390-observe-compare-objects",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "document": {
+      "client": 844,
+      "scroll": 844,
+      "width": 390
+    },
+    "camera": null,
+    "scrollRegions": [],
+    "errors": []
+  },
+  {
+    "id": "390-observe-phone-camera",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "document": {
+      "client": 844,
+      "scroll": 844,
+      "width": 390
+    },
+    "camera": null,
+    "scrollRegions": [],
+    "errors": []
+  },
+  {
+    "id": "390-drive",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "document": {
+      "client": 844,
+      "scroll": 844,
+      "width": 390
+    },
+    "camera": {
+      "top": 76,
+      "bottom": 395,
+      "left": 0,
+      "right": 390,
+      "width": 390,
+      "height": 319
+    },
+    "scrollRegions": [],
+    "errors": []
+  },
+  {
+    "id": "390-missions-station-search",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "document": {
+      "client": 844,
+      "scroll": 844,
+      "width": 390
+    },
+    "camera": {
+      "top": 121,
+      "bottom": 442,
+      "left": 0,
+      "right": 390,
+      "width": 390,
+      "height": 321
+    },
+    "scrollRegions": [
+      {
+        "class": "workspace-task",
+        "tag": "ASIDE",
+        "client": 309,
+        "scroll": 764,
+        "top": 470,
+        "bottom": 780,
+        "left": 0,
+        "right": 390,
+        "width": 390,
+        "height": 310
+      }
+    ],
+    "errors": []
+  },
+  {
+    "id": "390-missions-checklists",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "document": {
+      "client": 844,
+      "scroll": 844,
+      "width": 390
+    },
+    "camera": {
+      "top": 523.09375,
+      "bottom": 647.09375,
+      "left": 12,
+      "right": 378,
+      "width": 366,
+      "height": 124
+    },
+    "scrollRegions": [],
+    "errors": []
+  },
+  {
+    "id": "390-memory-library",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "document": {
+      "client": 844,
+      "scroll": 844,
+      "width": 390
+    },
+    "camera": null,
+    "scrollRegions": [],
+    "errors": []
+  },
+  {
+    "id": "390-memory-room-memory",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "document": {
+      "client": 844,
+      "scroll": 844,
+      "width": 390
+    },
+    "camera": {
+      "top": 121,
+      "bottom": 442,
+      "left": 0,
+      "right": 390,
+      "width": 390,
+      "height": 321
+    },
+    "scrollRegions": [
+      {
+        "class": "workspace-task",
+        "tag": "ASIDE",
+        "client": 309,
+        "scroll": 813,
+        "top": 470,
+        "bottom": 780,
+        "left": 0,
+        "right": 390,
+        "width": 390,
+        "height": 310
+      }
+    ],
+    "errors": []
+  },
+  {
+    "id": "390-replay",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "document": {
+      "client": 844,
+      "scroll": 844,
+      "width": 390
+    },
+    "camera": null,
+    "scrollRegions": [],
+    "errors": []
+  }
+]

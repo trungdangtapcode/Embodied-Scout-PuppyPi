@@ -1,0 +1,74 @@
+[
+  {
+    "raw_run": "runs/2026-11-05-console-implementation/startup-pass-1-native-acceptance.json",
+    "environment": "Native Gazebo and desktop Chromium loopback, not a physical phone or robot",
+    "displacement_cm": 3.7138889097061765,
+    "released_command": null,
+    "release_armed": null,
+    "stop_acknowledged": true,
+    "armed_after": false,
+    "rejection_count": 0,
+    "js_errors": [],
+    "geometry": {
+      "natural": [
+        960,
+        720
+      ],
+      "actualRgbArea": 133141.33333333334,
+      "viewportFraction": 0.3522257495590829,
+      "bottom": 392
+    },
+    "display_fps_short_samples": [
+      9.823182713243423,
+      8.873114464943278,
+      8.57427033015585
+    ],
+    "live_sample_ns": 1793819201692401200,
+    "archive_recording": false,
+    "archive_error": "Telemetry storage is full.",
+    "sam_worker": {
+      "status": "ready",
+      "error": null,
+      "alive": true
+    },
+    "sam_selection_inference": "Not exercised in this release acceptance; initialized original worker only."
+  },
+  {
+    "raw_run": "runs/2026-11-05-console-implementation/native-acceptance.json",
+    "environment": "Native Gazebo and desktop Chromium loopback, not a physical phone or robot",
+    "displacement_cm": 3.819895101189434,
+    "released_command": {
+      "vx_cm_s": 0,
+      "vy_cm_s": 0,
+      "yaw_rate_rad_s": 0
+    },
+    "release_armed": true,
+    "stop_acknowledged": true,
+    "armed_after": false,
+    "rejection_count": 0,
+    "js_errors": [],
+    "geometry": {
+      "natural": [
+        960,
+        720
+      ],
+      "actualRgbArea": 133141.33333333334,
+      "viewportFraction": 0.3522257495590829,
+      "bottom": 392
+    },
+    "display_fps_short_samples": [
+      7.651945778903047,
+      7.312996240487717,
+      7.20559978134392
+    ],
+    "live_sample_ns": 1793819442411486000,
+    "archive_recording": false,
+    "archive_error": "Telemetry storage is full.",
+    "sam_worker": {
+      "status": "ready",
+      "error": null,
+      "alive": true
+    },
+    "sam_selection_inference": "Not exercised in this release acceptance; initialized original worker only."
+  }
+]

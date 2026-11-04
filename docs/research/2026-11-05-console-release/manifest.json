@@ -1,0 +1,68 @@
+{
+  "release_revision": "8b5553000f64ec28d19ff2a7699197c041dd7e8e",
+  "ui_commit": "0ee495c",
+  "apk_commit": "8bb1473",
+  "startup_commit": "ca2ab7c",
+  "final_ui_commit": "8b55530",
+  "apk": "d6d2345bba1b0ed2cb19cb61ae83b9624d7c79cac4cf6053ac61e653ee14b05e",
+  "run_scope": "Actual application integration; no redesign specimen promoted to production evidence",
+  "tests": {
+    "python": 233,
+    "browser": 42,
+    "scheduler": 8,
+    "java_unit": 5
+  },
+  "source_sha256": {
+    "teach_and_find/telemetry.py": "1835fd4062218c7c84dd152268dfc7a44161424d66c484cab351922e6a1e1765",
+    "teach_and_find/telemetry_live.py": "843b724ced1ba0baa057890b82f0eb89233cb00dfea8503b523fefce960cce1e",
+    "teach_and_find/mobile/telemetry_api.py": "274ce195322eb9006f2195b1d8e74894b32159b2b292e5891a4e1265cd1c5ef9",
+    "teach_and_find/config.py": "0a20ce9c6a45390d50adbac8df74b8b6a8703900ba550ea2ab2f9b6392ba9f66",
+    "web/src/main.tsx": "db884687e609feecdbf2bc23a008c672fa9d2c94b160ffaf4b81076ebab13d26",
+    "web/src/WorkspaceShell.tsx": "e6526c3668b2ba595e268997ef4404d66ecd70106f87499f92b15e43c4b52370",
+    "web/src/native-console.css": "f03f4aea9022487fa1385bb648e6a1bb22ad3699b492749059ce1cba28360459",
+    "web/src/useConsoleNavigation.ts": "cd141b816c80350336d44399011e72c333ff0f99126aa3e6f2f7734f1dfe308d",
+    "web/src/useNativeNavigation.ts": "04dde9c5e73de4c74cfe191b7b451d9bfd80ff70bc48cb27b9cd092f79352399",
+    "web/src/useTelemetrySession.ts": "9cafe3f65231cf241bd75438374e815fe11e7e6caeece9bd641b99e3f8c3ef33",
+    "web/src/TelemetryConsole.tsx": "9867c9ce87cc847422a562f92e20af529e253280f507f37f026f4694c13fddff",
+    "web/src/ResearchMemory.tsx": "e765100d881a0286004bf5239e899c97196fb54e88306b00cf0306a3f8e75dd2",
+    "web/src/RoomConsole.tsx": "7c72f52f636dcf41b5c50fe63ed32dcf878908608ab39f16f7f84adc6f5a5a68",
+    "web/src/DriveStatus.tsx": "f36762bdb3edb31aa352472fc28c2db23768e321fda9f38b610302d8e79dcb1e",
+    "mobile/android/app/src/main/java/io/embodiedscout/puppypi/ConsoleActivity.java": "ad9af717cf3da379673e3e9a2eacf5620cd6b19ac950cf48a49f816d49b25172",
+    "mobile/android/app/src/main/java/io/embodiedscout/puppypi/ConsoleNavigation.java": "dc368f9b76980cae551f9aba8b24eb2538efc1a78c38ae3767635cf911537d4e",
+    "mobile/android/app/src/main/java/io/embodiedscout/puppypi/NavigationGate.java": "bceea644fe97099db7ec29f2fc935f63893af52fb6893c8a97407400de5a1dd6",
+    "robot_runtime/puppypi_sim/ros_node.py": "7afdb796e96cf732d156eaae7a49c2d0feaa7eddf3fd56b8618e3a3a07e42b10",
+    "robot_runtime/puppypi_sim/startup.py": "961996d2d1df154405f3b2bd034a6b33bd9eb955aac98767dc4dca796b240b11",
+    "scripts/gazebo_session.py": "72d46b0803d4c4cedddf5cf3ed86e65970aaaa4338545eb6628d80179d3a198a"
+  },
+  "logs": {
+    "runs/2026-11-05-console-implementation/python-startup-final.log": "ee143158d603dc12a9945d5283f012d6ceda6d5313e1294b921c63d97feb417e",
+    "runs/2026-11-05-console-implementation/browser-release-final.log": "8be24693ab3f0f53338ede638813c7381d17b038cb909940b1174917e7003de4",
+    "runs/2026-11-05-console-implementation/apk-final.log": "0d86397605b62f01277d1992dcb6132a0220b19d89979c1f89f23e7253c11495",
+    "runs/2026-11-05-console-implementation/package-release-final.log": "dc2022a57df39a71a86c57f584ef0905e83e1a5a4a8d3167af6c04239a57b460",
+    "runs/2026-11-05-console-implementation/startup-commit-check.log": "ce374f64c51c5e36c3c540c8d83a02d765c47c445c2f7f5449808fa74c811ac2",
+    "runs/2026-11-05-console-implementation/failed-boot-phone-session.log": "2d6f344fbad8ef19b220164fd8165938ce02f0f3c2b680fe01972d1dd22392d5",
+    "runs/2026-11-05-console-implementation/failed-boot-native-acceptance.log": "d91cae8384908cedf2242543dba6c2d3354c7560dc0bdea3b5dbb530a0e8dadd"
+  },
+  "limits": [
+    "Actual Android Back/IME/touch/lifecycle and same-phone latency unverified; adb lists no device",
+    "Native checks used short loopback Chromium sessions, no long sustained quality qualification",
+    "Durable Telemetry recording remains failed at original 64 MiB quota; independent Live qualified only for measured/injected subsets",
+    "Original SAM worker initialized; no new selection/segmentation quality claim or paid API run",
+    "Synthetic screenshots use explicit authored fixtures; native screenshots use actual Gazebo-rendered authored room",
+    "Original identity, tracking FPS, navigation and physical quality gates unchanged/open"
+  ],
+  "artifact_sha256": {
+    "capture-assets.json": "64d18f4e1249057be59f909fd447c2a422af6f07f873e1b324a81942ee9852be",
+    "deployment.json": "295608331c7c325d2e77145a61eb14299dc5021c7abddaadb28f82596c365927",
+    "native-drive-900.png": "8acb0c257edb676d59a09b99132d5eee0fd6dc330a2dc00366bca14bd3a3c05b",
+    "native-memory-667.png": "3369a4323471562f41041817656323f4a1e6c58f5b639aed7e6f8575ac15294e",
+    "native-observe-900.png": "00aaa49c78556fcf3512d11af1e4cef1fa495dbcc8f0975b7570f0d34caba0ff",
+    "native-results.json": "8a4668d84083ed3bc40453318043d1e9c3304e4a72fb0b723516d536ff7be5cb",
+    "native-telemetry-900.png": "a2f4e849ec758f232d4195b0d77b1971d1645cdeeb203a9268bd64d9988904b6",
+    "synthetic-checklists-667.png": "f068be87f85099da69796958d118ea6ad116eac848eb1e0e9a86c67cf9e8c4e3",
+    "synthetic-library-390.png": "5852018ce1706cd516dc01f1d03a77284ccfbd90f0d1962a59bd6f0894df2e9b",
+    "workspace-geometry.json": "be9633ef6f8603ec0eb542a09cc014001605c44fc8ccc07c34d6e939ba999c41"
+  },
+  "api_loaded_revision": "ca2ab7c",
+  "user_phone_trial": "Invited; pending real-device result. No agent actuation after invitation."
+}

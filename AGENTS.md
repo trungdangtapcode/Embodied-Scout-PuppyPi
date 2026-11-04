@@ -667,6 +667,13 @@ relax limits, repaint older source responses or transfer AI qualifications.
 
 ## Telemetry Console integrity and lifecycle
 
+- The later [dedicated console release](docs/48-console-release.md) separates
+  current Live from the archive. Keep its bounded metadata admission/ring,
+  per-stream restart identity, independent HTTP admission and separate browser
+  requests. Never use recorder readiness or an archive read as the Live gate.
+  A repaired Live path does not repair failed recording or authorize retention
+  changes; keep both states explicit.
+
 - Read [the implementation contract](docs/44-telemetry-console-implementation.md)
   and [actual app evidence](docs/research/2026-11-05-telemetry-app/report.md).
   Use original vendored uPlot and pinned MCAP/psutil dependencies; preserve the
@@ -690,6 +697,12 @@ relax limits, repaint older source responses or transfer AI qualifications.
   touch/picker/background and physical robot gates remain unverified until run.
 
 ## Android packaging boundary
+
+- APK 0.2.0 adds the agreed page-scoped native navigation protocol and safe UI
+  preferences. Preserve exact-origin/main-frame checks, the single outstanding
+  Back/deadline, generation checks and independent disarm. Restore only validated
+  enum navigation context, never input/target/authority. Read document 48 for
+  current deployment; older keep-v1-running notes describe historical trials.
 
 - The implemented APK profile uses Capacitor 8.6.0 for a packaged Connection
   screen and a separate native WebView for the host-served console. Preserve

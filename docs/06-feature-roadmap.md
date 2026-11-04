@@ -22,9 +22,12 @@ does not qualify physical-phone interactions, all workers/Pi/container resources
 or same-phone latency impact. The host is redeployed following the user's explicit
 2026-11-05 restart request. The [controller/monitor audit](45-controller-monitor-ux-audit.md)
 records measured wider UX defects and proposed repairs, not a completed redesign.
+The subsequent user-approved [dedicated console release](48-console-release.md)
+integrates the shared workspaces and ships APK 0.2.0; its software/native subset
+passes, while actual Android interaction remains unverified.
 The subsequent native archive fills at 64 MiB after 28.4 minutes; ongoing recording
-and Live/archive isolation are **FAIL**. The audit preserves that counterexample
-and proposes independent Live data plus a separately reviewed retention revision.
+is **FAIL**. The later release repairs Live/archive isolation on its measured
+subset without changing retention; the audit's original failure remains preserved.
 
 ## Status and priority
 

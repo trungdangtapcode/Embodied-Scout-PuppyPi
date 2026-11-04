@@ -3,6 +3,14 @@
 Status date: 2026-11-05. This is the current entry point for interpreting the
 original prototype documents and the expanded R&D roadmap.
 
+**Latest deployed release:** the [dedicated phone console](48-console-release.md)
+is integrated and running with native Gazebo, JPEG 50 and the separate original
+SAM CPU registration worker. APK 0.2.0/code 2 adds native Back/resize handling.
+233 Python, 42 browser, 8 scheduler and 5 Java tests pass; two normal native starts
+and command/release/Stop subsets ran. Actual new-APK phone interaction remains
+unverified. Current private connection details are in
+`runs/2026-11-05-console-implementation/phone-ready.json`.
+
 **Latest phone result:** the user confirms real Android movement and release-to-stop
 on the explicit JPEG-50 remote-only profile. Logs corroborate adapter ACKs and
 measured native Gazebo motion. The saved pilot also contains one `NOT_CONTROLLER`
@@ -11,12 +19,13 @@ authorized restart; schema-v2 diagnostics and Telemetry are now deployed. New
 phone workflow/ergonomic acceptance is still unverified. See
 [the restart and controller/monitor UX audit](45-controller-monitor-ux-audit.md).
 
-**Later operational failure:** the new native Telemetry archive reached 64 MiB
-and stopped recording. Current collection continues, but the UI's Live path
-incorrectly depends on archive readiness. Camera/control remain running. The
+**Preserved operational failure:** the native Telemetry archive reached 64 MiB
+and stopped recording. That recording failure remains. The later release restores
+independent Live collection/transport and proves current updates against the full
+store. Camera/control remain running; new retention policy is not approved. The
 [preserved evidence and proposed repair](45-controller-monitor-ux-audit.md#newly-observed-deployed-failure-archive-quota-couples-back-into-live)
-keep ongoing recording and live/archive isolation **FAIL**; no automatic deletion
-or quota change was used to hide the limit.
+preserve the original failed isolation and ongoing recording **FAIL**; see document
+48 for the separately repaired Live subset. No deletion or quota change hides it.
 See [the actual phone pilot and follow-up](research/2026-11-04-teleoperation/report.md).
 
 **Android packaging: build PASS; device workflow unverified.** The

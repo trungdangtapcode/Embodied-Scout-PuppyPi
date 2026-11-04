@@ -1,5 +1,9 @@
 # Native-feeling console: implementation proposal
 
+**Later implementation:** the user subsequently authorized this design. Read
+[the actual deployed release and remaining gates](48-console-release.md).
+The specimen and proposal-only statements below preserve the earlier plan phase.
+
 Date: 2026-11-05. User requirement: retain web technology if useful, but make the
 phone product behave and read as a dedicated robot application, not long HTML
 pages. This document answers how to implement that requirement. **Design proposal

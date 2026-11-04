@@ -1,5 +1,10 @@
 # Controller and monitor UX audit
 
+**Later user-approved implementation:** [document 48](48-console-release.md)
+records the actual app release, independently repaired Live and APK 0.2.0.
+This audit preserves the preceding failures/proposals; recording capacity and
+actual Android acceptance remain incomplete.
+
 Date: 2026-11-05. The user authorized restarting the new Telemetry Console and
 requested an audit/research of controller and monitoring apps. **Deployment is
 complete; the wider UX redesign below is proposed, not implemented.**
