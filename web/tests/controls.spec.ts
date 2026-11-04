@@ -89,7 +89,7 @@ for (const viewport of [
 
     await page.getByRole("button", { name: "Memory", exact: true }).click();
     await page.getByRole("button", { name: "Library", exact: true }).click();
-    await page.getByRole("button", { name: "Teach object", exact: true }).click();
+    await page.getByRole("button", { name: "Upload references", exact: true }).click();
     await page
       .getByLabel("Object name", { exact: true })
       .fill(`UI audit fixture ${viewport.width}`);

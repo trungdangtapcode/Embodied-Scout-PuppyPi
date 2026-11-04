@@ -1,0 +1,318 @@
+/* A camera task occupies the viewport; only reference lists and details scroll. */
+.registration-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--ink);
+  background: var(--paper);
+  overflow: hidden;
+}
+.registration-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.registration-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 4px max(12px, env(safe-area-inset-right)) 4px max(12px, env(safe-area-inset-left));
+  border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.registration-header strong {
+  font-size: 16px;
+}
+.registration-header .danger {
+  margin-left: auto;
+  background: var(--instrument-red);
+  color: var(--instrument-lettering);
+  min-height: 44px;
+}
+.registration-step {
+  color: var(--instrument-amber);
+  font-size: 12px;
+}
+.registration-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 236px;
+  gap: 12px;
+  padding: 12px;
+  min-height: 0;
+  flex: 1;
+}
+.registration-image-area {
+  background: var(--optical-black);
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.registration-image-area > img,
+.registration-image-area > svg {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  flex: 1;
+}
+.registration-source {
+  touch-action: none;
+  user-select: none;
+}
+.registration-image-caption {
+  padding: 6px 8px;
+  font-size: 10px;
+  color: var(--secondary);
+  overflow-wrap: anywhere;
+  flex-shrink: 0;
+}
+.registration-mask {
+  fill: var(--instrument-amber);
+  opacity: 0.42;
+  pointer-events: none;
+}
+.registration-box {
+  fill: none;
+  stroke: var(--instrument-amber);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+.registration-include {
+  fill: var(--instrument-amber);
+  stroke: var(--optical-black);
+  stroke-width: 2;
+}
+.registration-exclude {
+  fill: var(--instrument-red);
+  stroke: var(--optical-black);
+  stroke-width: 2;
+}
+.registration-panel {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  padding: 0 2px;
+}
+.registration-panel h2 {
+  font-size: 20px;
+  margin: 0;
+}
+.registration-panel p {
+  font-size: 12px;
+  line-height: 1.4;
+  margin: 0;
+}
+.registration-panel .button {
+  min-height: 44px;
+  flex-shrink: 0;
+}
+.registration-tools,
+.registration-adjust,
+.registration-candidates {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.registration-tools button,
+.registration-adjust button,
+.registration-candidates button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex: 1;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 11px;
+}
+.registration-tools button {
+  flex-direction: column;
+}
+.registration-tools button[aria-pressed="true"],
+.registration-candidates button[aria-pressed="true"] {
+  color: var(--paper);
+  background: var(--instrument-amber);
+  border-color: var(--instrument-amber);
+}
+.registration-disclosure {
+  color: var(--secondary);
+  font-size: 11px !important;
+}
+.registration-error {
+  background: var(--paper-inset);
+  border-left: 3px solid var(--instrument-red);
+  color: var(--ink);
+  padding: 6px 12px;
+  max-height: 25dvh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  flex-shrink: 0;
+  font-size: 12px;
+}
+.registration-footer {
+  min-height: 40px;
+  padding: 0 max(12px, env(safe-area-inset-right)) max(0px, env(safe-area-inset-bottom)) 12px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.registration-footer span {
+  font-size: 10px;
+  color: var(--secondary);
+}
+.registration-footer button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+.registration-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 12px;
+  padding: 12px;
+  overflow: auto;
+  min-height: 0;
+}
+.registration-gallery figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+.registration-gallery img {
+  width: 100%;
+  height: 120px;
+  object-fit: contain;
+}
+.registration-gallery figcaption {
+  font-size: 12px;
+}
+.registration-gallery button {
+  min-height: 44px;
+  padding: 4px 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.registration-review {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  flex: 1;
+}
+.registration-review input:not([type="checkbox"]) {
+  min-height: 44px;
+  width: 100%;
+}
+.registration-review label {
+  font-size: 12px;
+}
+.registration-confirm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.registration-save-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+  flex-shrink: 0;
+}
+@media (orientation: landscape) and (max-height: 430px) {
+  .registration-header {
+    min-height: 48px;
+  }
+  .registration-main {
+    padding: 8px;
+    gap: 8px;
+    grid-template-columns: minmax(0, 1fr) 220px;
+  }
+  .registration-panel {
+    gap: 6px;
+  }
+  .registration-panel h2 {
+    font-size: 16px;
+  }
+  .registration-panel .registration-disclosure {
+    font-size: 10px !important;
+  }
+  .registration-footer {
+    min-height: 32px;
+  }
+  .registration-footer span {
+    max-width: 70%;
+  }
+}
+@media (orientation: portrait) {
+  .registration-main {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .registration-panel {
+    max-height: 48dvh;
+  }
+  .registration-step {
+    display: none;
+  }
+}
+.registration-lineage {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 11px;
+  max-height: 40dvh;
+  overflow: auto;
+}
+.registration-canvas-tools {
+  display: flex;
+  gap: 8px;
+  padding: 4px 8px;
+  flex-shrink: 0;
+}
+.registration-canvas-tools .registration-adjust {
+  margin-right: auto;
+}
+.registration-canvas-tools button {
+  min-height: 44px;
+  padding: 4px 12px;
+}
+.registration-canvas-tools .registration-adjust button {
+  min-width: 44px;
+  flex: initial;
+}
+.registration-review {
+  overflow: hidden;
+}
+.registration-review-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  overflow-y: auto;
+}
+.registration-review-fields label {
+  flex-shrink: 0;
+}
+.registration-review .registration-save-actions {
+  margin-top: auto;
+}

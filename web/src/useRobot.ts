@@ -36,6 +36,7 @@ export function useRobot(
   const latest = useRef<State | null>(null);
   const statusReceivedAt = useRef(0);
   const displayed = useRef("");
+  const previewPaused = useRef(false);
   const epoch = useRef("");
   const pendingArm = useRef(false);
   const armSent = useRef(false);
@@ -309,7 +310,7 @@ export function useRobot(
     };
   }, [paired, online]);
   useEffect(() => {
-    if (frameId) reader.current?.offer(frameId);
+    if (frameId && !previewPaused.current) reader.current?.offer(frameId);
   }, [frameId, paired, online]);
 
   return {
@@ -329,6 +330,11 @@ export function useRobot(
     arm,
     stop,
     hold,
+    pausePreview: (paused: boolean) => {
+      previewPaused.current = paused;
+      if (!paused && latest.current?.camera.frame_id)
+        reader.current?.offer(latest.current.camera.frame_id);
+    },
     imageLoaded: (id: string) => {
       const loaded = images.current.get(id);
       if (!loaded) return;

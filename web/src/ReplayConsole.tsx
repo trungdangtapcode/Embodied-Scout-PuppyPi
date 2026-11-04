@@ -17,7 +17,13 @@ type Sample = {
   provenance?: unknown;
 };
 type Detail = Recording & { samples: Sample[]; method: string };
-export function ReplayConsole({ onMemory }: { onMemory: (s: Snapshot) => void }) {
+export function ReplayConsole({
+  onMemory,
+  onRegister,
+}: {
+  onMemory: (s: Snapshot) => void;
+  onRegister?: (s: Snapshot) => void;
+}) {
   const { data, error } = useRecordings();
   const [selected, setSelected] = useState("");
   const [detail, setDetail] = useState<Detail | null>(null);
@@ -155,6 +161,20 @@ export function ReplayConsole({ onMemory }: { onMemory: (s: Snapshot) => void })
                   }
                 >
                   {t("Use capture in memory")}
+                </button>
+              )}
+              {detail.kind === "capture" && sample?.frame_id && onRegister && (
+                <button
+                  class="button secondary"
+                  onClick={() =>
+                    onRegister({
+                      id: detail.id,
+                      frame_id: sample.frame_id!,
+                      captured_at: sample.captured_at!,
+                    })
+                  }
+                >
+                  {t("Register object from capture")}
                 </button>
               )}
               <button

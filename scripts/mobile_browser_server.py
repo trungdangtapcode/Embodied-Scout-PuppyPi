@@ -18,6 +18,7 @@ if __name__ == "__main__":
             memory=replace(cfg.memory, enabled=True),
             vision=replace(cfg.vision, enabled=True),
             tracking=replace(cfg.tracking, enabled=True),
+            enrollment=replace(cfg.enrollment, enabled=True),
             mobile=replace(
                 cfg.mobile,
                 robot_mode="mock",

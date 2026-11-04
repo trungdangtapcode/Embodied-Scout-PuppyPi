@@ -61,6 +61,7 @@ import { CameraTools, HealthPanel, type Snapshot } from "./ConsoleTools";
 import { ReplayConsole } from "./ReplayConsole";
 import { PhoneObserver } from "./PhoneObserver";
 import { VisionConsole } from "./VisionConsole";
+import { EnrollmentConsole, type AppendTarget } from "./EnrollmentConsole";
 import "./mission-console.css";
 import "./controls.css";
 
@@ -281,6 +282,10 @@ function App() {
   const [modal, setModal] = useState<"teach" | "checklist" | "source" | "health" | null>(null);
   const [selected, setSelected] = useState<ObjectRecord | null>(null);
   const [history, setHistory] = useState<History | null>(null);
+  const [registration, setRegistration] = useState<{
+    capture: Snapshot | null;
+    target: AppendTarget | null;
+  } | null>(null);
   const robot = useRobot(auth === "paired", setNotice, () => {
     setAuth("unpaired");
     setNotice(t("Your session expired. Enter the host pairing code again."));
@@ -331,6 +336,15 @@ function App() {
     setSnapshot(capture);
     setMemoryView("room");
     setTab("library");
+  };
+  const openRegistration = (
+    capture: Snapshot | null = null,
+    target: AppendTarget | null = null,
+  ) => {
+    robot.stop();
+    setSelected(null);
+    setModal(null);
+    setRegistration({ capture, target });
   };
   const openInspect = () => {
     setMissionView("checklists");
@@ -599,7 +613,12 @@ function App() {
             </div>
           )}
           {tab === "monitor" && monitorView !== "phone" && (
-            <CameraTools robot={robot} onSaved={setSnapshot} onError={setNotice} />
+            <CameraTools
+              robot={robot}
+              onSaved={setSnapshot}
+              onError={setNotice}
+              onRegister={() => openRegistration()}
+            />
           )}
           {snapshot && (tab === "monitor" || tab === "control") && (
             <div class="capture-saved">
@@ -609,6 +628,9 @@ function App() {
               <button onClick={() => openMemoryCapture(snapshot)}>
                 {t("Use capture in memory")}
               </button>
+              <button onClick={() => openRegistration(snapshot)}>
+                {t("Register object from capture")}
+              </button>
               <button aria-label={t("Dismiss capture")} onClick={() => setSnapshot(null)}>
                 <X size={16} />
               </button>
@@ -617,7 +639,12 @@ function App() {
           {tab === "monitor" && monitorView === "track" && <TrackingConsole robot={robot} />}
           {tab === "monitor" && monitorView === "detect" && <VisionConsole robot={robot} />}
           {tab === "monitor" && monitorView === "phone" && <PhoneObserver />}
-          {tab === "replay" && <ReplayConsole onMemory={openMemoryCapture} />}
+          {tab === "replay" && (
+            <ReplayConsole
+              onMemory={openMemoryCapture}
+              onRegister={(capture) => openRegistration(capture)}
+            />
+          )}
           {tab === "inspect" && missionView === "search" && (
             <>
               <details class="mission-prerequisites">
@@ -740,11 +767,13 @@ function App() {
                 {!objects.length && (
                   <>
                     <p class="muted">
-                      {t("Teach your first object from images or load the demo dataset.")}
+                      {t(
+                        "Register an object from the camera, upload references, or load the labeled demo dataset.",
+                      )}
                     </p>
                     <button class="button secondary" onClick={() => setModal("teach")}>
                       <Plus size={16} />
-                      {t("Teach object")}
+                      {t("Upload references")}
                     </button>
                     {robot.state?.mode === "synthetic" && (
                       <button
@@ -800,9 +829,13 @@ function App() {
             <>
               <div class="section-toolbar">
                 <span>{t("{count} objects · shared with the CLI", { count: objects.length })}</span>
+                <button class="button primary" onClick={() => openRegistration()}>
+                  <Camera size={18} />
+                  {t("Register object")}
+                </button>
                 <button class="button primary" onClick={() => setModal("teach")}>
                   <Plus size={18} />
-                  {t("Teach object")}
+                  {t("Upload references")}
                 </button>
               </div>
               {objects.length ? (
@@ -825,9 +858,7 @@ function App() {
                 </div>
               ) : (
                 <Empty title={t("Start with an object")}>
-                  {t(
-                    "Choose Teach object and upload tightly cropped images. Multiple viewpoints make the library more useful.",
-                  )}
+                  {t("Register from the camera or upload cropped reference images.")}
                 </Empty>
               )}
             </>
@@ -879,7 +910,7 @@ function App() {
         </Modal>
       )}
       {modal === "teach" && (
-        <Modal title={t("Teach an object")} onClose={() => setModal(null)}>
+        <Modal title={t("Upload reference images")} onClose={() => setModal(null)}>
           <p class="muted">
             {t(
               "Use 1\u20138 tightly cropped views. PNG/JPEG, up to 4 MB each and 6 MB per request.",
@@ -916,6 +947,19 @@ function App() {
             </button>
           </form>
         </Modal>
+      )}
+      {registration && (
+        <EnrollmentConsole
+          robot={robot}
+          capture={registration.capture}
+          target={registration.target}
+          onClose={() => setRegistration(null)}
+          onSaved={async () => {
+            await refresh();
+            setMemoryView("objects");
+            setTab("library");
+          }}
+        />
       )}
       {modal === "checklist" && (
         <Modal title={t("Create checklist")} onClose={() => setModal(null)}>
@@ -973,6 +1017,32 @@ function App() {
               <img key={ref.image_sha} src={evidence(ref.image_sha)} alt={t("Reference image")} />
             ))}
           </div>
+          <button
+            class="button secondary"
+            onClick={() =>
+              openRegistration(null, {
+                id: selected.id,
+                name: selected.name,
+                gallery_revision: selected.gallery_revision,
+              })
+            }
+          >
+            <Camera size={18} />
+            {t("Add camera views")}
+          </button>
+          <details>
+            <DisclosureSummary>{t("Reference methods and provenance")}</DisclosureSummary>
+            <p>
+              {t(
+                "Names and view grouping are supplied by the operator. Registration does not qualify recognition accuracy.",
+              )}
+            </p>
+            {selected.references.map((ref) => (
+              <pre class="registration-lineage">
+                {JSON.stringify(ref.lineage ?? { source: "legacy_source_unknown" }, null, 2)}
+              </pre>
+            ))}
+          </details>
           <form
             class="rename-row"
             onSubmit={(e) => {

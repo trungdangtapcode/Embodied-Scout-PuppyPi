@@ -29,7 +29,8 @@ export interface ObjectRecord {
   id: string;
   name: string;
   created_at: string;
-  references: { image_sha: string }[];
+  gallery_revision: number;
+  references: { image_sha: string; lineage?: Record<string, unknown> }[];
 }
 export interface Observation {
   id: string;

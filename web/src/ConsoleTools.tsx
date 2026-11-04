@@ -58,10 +58,12 @@ export function CameraTools({
   robot,
   onSaved,
   onError,
+  onRegister,
 }: {
   robot: Robot;
   onSaved: (s: Snapshot) => void;
   onError: (s: string) => void;
+  onRegister?: () => void;
 }) {
   const { data, error } = useRecordings();
   const [busy, setBusy] = useState(false);
@@ -77,6 +79,12 @@ export function CameraTools({
   };
   return (
     <div class="camera-tools" aria-label={t("Camera tools")}>
+      {onRegister && (
+        <button onClick={onRegister}>
+          <Camera size={16} />
+          {t("Register object")}
+        </button>
+      )}
       <button
         disabled={busy || !robot.displayedFresh}
         onClick={() =>

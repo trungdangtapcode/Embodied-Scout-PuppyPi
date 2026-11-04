@@ -1,0 +1,340 @@
+import { useEffect, useRef, useState } from "preact/hooks";
+import { t } from "./i18n";
+import {
+  registrationApi as api,
+  registrationPost as post,
+  emptyPrompt,
+  type Draft,
+  type Prompt,
+  type Overview,
+  type AppendTarget,
+} from "./registrationApi";
+import type { Robot } from "./useRobot";
+import type { Snapshot } from "./ConsoleTools";
+export type RegistrationProps = {
+  robot: Robot;
+  capture?: Snapshot | null;
+  target?: AppendTarget | null;
+  onClose: () => void;
+  onSaved: () => Promise<void>;
+};
+export function useRegistration({ robot, capture, target, onClose, onSaved }: RegistrationProps) {
+  const [overview, setOverview] = useState<Overview | null>(null);
+  const [draft, setDraft] = useState<Draft | null>(null);
+  const current = useRef<Draft | null>(null);
+  const [phase, setPhase] = useState<"acquire" | "select" | "crop" | "review" | "saved">("acquire");
+  const [prompt, setPrompt] = useState<Prompt>(emptyPrompt);
+  const [tool, setTool] = useState<"box" | "include" | "exclude">("box");
+  const [candidate, setCandidate] = useState(0);
+  const [name, setName] = useState(target?.name ?? "");
+  const [sameObject, setSameObject] = useState(false);
+  const [busy, setBusy] = useState(true);
+  const [error, setError] = useState("");
+  const [sourceReady, setSourceReady] = useState("");
+  const [maskReady, setMaskReady] = useState("");
+  const [cropReady, setCropReady] = useState("");
+  const [selectionGeneration, setSelectionGeneration] = useState(0);
+  const [cropGeneration, setCropGeneration] = useState(0);
+  const expectedSource = useRef("");
+  const expectedMask = useRef("");
+  const expectedCrop = useRef("");
+  const mutation = useRef(0);
+  const pending = useRef(false);
+  const closed = useRef(false);
+  const commitKey = useRef(crypto.randomUUID());
+  const requestKey = useRef(crypto.randomUUID());
+  const acceptDraft = (value: Draft) => {
+    current.current = value;
+    setDraft(value);
+  };
+  const run = async (work: () => Promise<void>) => {
+    if (pending.current || closed.current) return;
+    pending.current = true;
+    mutation.current++;
+    setBusy(true);
+    setError("");
+    try {
+      await work();
+    } catch (e) {
+      if (!closed.current) setError((e as Error).message);
+    } finally {
+      pending.current = false;
+      if (!closed.current) setBusy(false);
+    }
+  };
+  const waitStopped = async () => {
+    robot.stop();
+    await post("/stop");
+    const until = performance.now() + 2500;
+    while (performance.now() < until) {
+      const state = await api<{ control: { armed: boolean; stop_acknowledged: boolean } }>(
+        "/state",
+      );
+      if (!state.control.armed && state.control.stop_acknowledged) return;
+      await new Promise((resolve) => setTimeout(resolve, 80));
+    }
+    throw new Error(t("Stop acknowledgement unavailable. Registration remains locked."));
+  };
+  const freeze = async (savedCapture?: Snapshot) => {
+    const active = current.current;
+    if (!active) return;
+    const frameId = robot.displayed.current;
+    const value = await post<Draft>(`/enrollments/${active.id}/captures`, {
+      revision: active.revision,
+      ...(savedCapture ? { capture_id: savedCapture.id } : { frame_id: frameId }),
+    });
+    acceptDraft(value);
+    setPrompt(emptyPrompt());
+    setCandidate(0);
+    setPhase("select");
+  };
+  useEffect(() => {
+    void run(async () => {
+      await waitStopped();
+      const state = await api<Overview>("/enrollments");
+      if (closed.current) return;
+      setOverview(state);
+      if (!state.enabled) return;
+      const existing = state.drafts.find((d) => ["editing", "paused"].includes(d.status));
+      const value = existing
+        ? await post<Draft>(`/enrollments/${existing.id}/resume`)
+        : await post<Draft>("/enrollments", { request_key: requestKey.current });
+      acceptDraft(value);
+      if (capture) await freeze(capture);
+      else if (value.image && !value.views.some((view) => view.image_id === value.image!.id)) {
+        setPhase("select");
+        if (value.job?.image_id === value.image.id) setPrompt(value.job.prompt);
+      } else if (value.views.length) setPhase("review");
+    });
+    return () => {
+      closed.current = true;
+    };
+  }, []);
+  useEffect(() => {
+    robot.pausePreview(phase !== "acquire");
+    return () => robot.pausePreview(false);
+  }, [phase]);
+  useEffect(() => {
+    let cancelled = false,
+      loading = false;
+    const timer = setInterval(async () => {
+      if (loading || pending.current || document.hidden || closed.current) return;
+      loading = true;
+      const version = mutation.current;
+      try {
+        const state = await api<Overview>("/enrollments");
+        if (!cancelled) setOverview(state);
+        const active = current.current;
+        if (active && active.status === "editing") {
+          const result = await api<Draft>(`/enrollments/${active.id}`);
+          if (
+            !cancelled &&
+            !pending.current &&
+            mutation.current === version &&
+            result.revision >= active.revision
+          )
+            acceptDraft(result);
+        }
+      } catch (e) {
+        if (!cancelled) setError((e as Error).message);
+      } finally {
+        loading = false;
+      }
+    }, 300);
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+    };
+  }, []);
+  const close = (discard = false) =>
+    void run(async () => {
+      const active = current.current;
+      if (active && active.status === "editing") {
+        await api(`/enrollments/${active.id}${discard ? "" : "/pause"}`, {
+          method: discard ? "DELETE" : "POST",
+        });
+      }
+      onClose();
+    });
+  const sendPrompt = (next: Prompt) => {
+    if (pending.current || closed.current) return;
+    setPrompt(next);
+    setMaskReady("");
+    if (!next.box && !next.points.length) {
+      void run(async () => {
+        const active = current.current!;
+        acceptDraft(
+          await post<Draft>(`/enrollments/${active.id}/reset`, { revision: active.revision }),
+        );
+      });
+      return;
+    }
+    void run(async () => {
+      const active = current.current!;
+      const value = await api<Draft>(`/enrollments/${active.id}/selection`, {
+        method: "PUT",
+        body: JSON.stringify({ revision: active.revision, image_id: active.image!.id, ...next }),
+      });
+      acceptDraft(value);
+      setCandidate(0);
+    });
+  };
+  const image = draft?.image;
+  const job = draft?.job;
+  const currentJob = !!(
+    job &&
+    image &&
+    job.image_id === image.id &&
+    job.revision === draft?.revision
+  );
+  const promptMatches = !!job && JSON.stringify(job.prompt) === JSON.stringify(prompt);
+  const result = currentJob && promptMatches && job?.status === "ready" ? job.result : null;
+  const selectionError = currentJob ? job?.error : null;
+  const selected = result?.candidates[candidate];
+  const sourceKey = image ? `${image.id}:${image.canonical_sha}:${selectionGeneration}` : "";
+  const maskKey =
+    selected && job ? `${job.id}:${candidate}:${selected.mask_sha}:${selectionGeneration}` : "";
+  const cropKey = maskKey ? `${maskKey}:${cropGeneration}` : "";
+  expectedSource.current = sourceKey;
+  expectedMask.current = maskKey;
+  expectedCrop.current = cropKey;
+  const bbox = selected?.bbox;
+  const working = currentJob && !!job && ["pending", "running"].includes(job.status);
+  const canApprove = !!(
+    selected?.foreground_pixels &&
+    bbox &&
+    sourceReady === sourceKey &&
+    maskReady === maskKey &&
+    !busy
+  );
+  const canConfirmCrop = canApprove && cropReady === cropKey;
+  const chooseCandidate = (index: number) => {
+    if (index === candidate) return;
+    expectedMask.current = "";
+    setMaskReady("");
+    setCandidate(index);
+  };
+  const reviewMask = () => {
+    expectedCrop.current = "";
+    setCropReady("");
+    setCropGeneration((value) => value + 1);
+    setPhase("crop");
+  };
+  const refineSelection = () => {
+    expectedSource.current = "";
+    expectedMask.current = "";
+    setSourceReady("");
+    setMaskReady("");
+    setSelectionGeneration((value) => value + 1);
+    setPhase("select");
+  };
+
+  const reset = () => {
+    setPrompt(emptyPrompt());
+    setMaskReady("");
+    void run(async () => {
+      const active = current.current!;
+      acceptDraft(
+        await post<Draft>(`/enrollments/${active.id}/reset`, { revision: active.revision }),
+      );
+    });
+  };
+  const approve = () =>
+    void run(async () => {
+      const active = current.current!;
+      acceptDraft(
+        await post<Draft>(`/enrollments/${active.id}/views`, {
+          revision: active.revision,
+          job_id: active.job!.id,
+          candidate,
+        }),
+      );
+      setPhase("review");
+    });
+  const remove = (ordinal: number) =>
+    void run(async () => {
+      const active = current.current!;
+      acceptDraft(
+        await api<Draft>(`/enrollments/${active.id}/views/${ordinal}?revision=${active.revision}`, {
+          method: "DELETE",
+        }),
+      );
+    });
+  const save = () =>
+    void run(async () => {
+      const active = current.current!;
+      await post(`/enrollments/${active.id}/commit`, {
+        revision: active.revision,
+        name,
+        request_key: commitKey.current,
+        same_object: sameObject,
+        ...(target ? { object_id: target.id, gallery_revision: target.gallery_revision } : {}),
+      });
+      acceptDraft(await api<Draft>(`/enrollments/${active.id}`));
+      setPhase("saved");
+      await onSaved();
+    });
+  const clearDiscarded = () =>
+    void run(async () => {
+      await api("/enrollments/discarded", { method: "DELETE" });
+      setOverview(await api<Overview>("/enrollments"));
+      if (!current.current)
+        acceptDraft(await post<Draft>("/enrollments", { request_key: requestKey.current }));
+    });
+  return {
+    overview,
+    draft,
+    phase,
+    setPhase,
+    prompt,
+    setPrompt,
+    tool,
+    setTool,
+    candidate,
+    setCandidate,
+    name,
+    setName,
+    sameObject,
+    setSameObject,
+    busy,
+    error,
+    setError,
+    sourceReady,
+    setSourceReady,
+    maskReady,
+    setMaskReady,
+    close,
+    sendPrompt,
+    image,
+    job,
+    result,
+    selectionError,
+    selected,
+    bbox,
+    working,
+    canApprove,
+    canConfirmCrop,
+    sourceKey,
+    maskKey,
+    cropKey,
+    chooseCandidate,
+    reviewMask,
+    refineSelection,
+    markSourceLoaded: (key: string) => {
+      if (expectedSource.current === key) setSourceReady(key);
+    },
+    markMaskLoaded: (key: string) => {
+      if (expectedMask.current === key) setMaskReady(key);
+    },
+    markCropLoaded: (key: string) => {
+      if (expectedCrop.current === key) setCropReady(key);
+    },
+    reset,
+    approve,
+    remove,
+    save,
+    clearDiscarded,
+    captureFrame: () => void run(() => freeze()),
+  };
+}
+export type RegistrationFlow = ReturnType<typeof useRegistration>;

@@ -177,7 +177,7 @@ test("desktop library, evidence assessment, portable export and screenshots", as
   await expect(page.getByText("Observation history", { exact: true })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  await page.getByRole("button", { name: "Teach object", exact: true }).click();
+  await page.getByRole("button", { name: "Upload references", exact: true }).click();
   await page.getByLabel("Object name", { exact: true }).fill("Browser taught crop");
   const objects = await (await page.request.get("/api/objects")).json();
   const crop = await (
