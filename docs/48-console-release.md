@@ -1,5 +1,11 @@
 # Dedicated phone console: implemented release and actual execution
 
+**Later operational counterexample:** the phone's live camera masked a latched
+locomotion deadline fault and disabled Arm. The [case and subsequent repair](review/2026-11-05-latched-gazebo-control-fault.md)
+preserve that FAIL and distinguish the replacement's short public-browser pass
+from pending sustained/device acceptance. The original results below remain
+historical evidence, not a long-running availability qualification.
+
 Date: 2026-11-05. The user authorized implementing/deploying
 [the visual/workflow proposal](46-native-feel-console-plan.md).
 [The execution contract](47-console-implementation-contract.md) preceded the code.

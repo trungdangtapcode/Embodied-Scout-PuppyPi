@@ -3,6 +3,17 @@
 Status date: 2026-11-05. This is the current entry point for interpreting the
 original prototype documents and the expanded R&D roadmap.
 
+**Latest phone failure and replacement:** the supplied phone screenshot has a live
+camera but disabled Arm because the native gait latched a 210 ms step violation
+against its 80 ms limit. The generic UI hid that fault. The
+[case and repair](review/2026-11-05-latched-gazebo-control-fault.md) preserve the FAIL.
+The user authorized restart: fault disclosure and an explicit two-thread Mesa
+rendering budget are deployed with the original durable store and unchanged APK.
+Public Chromium Arm/move/release/Stop and the isolated 30-minute monitor/later
+Arm subsets pass. The replacement actual-phone trial and unlimited recurrence
+remain unverified. Current private connection
+details are in `runs/2026-11-05-phone-unavailable/phone-ready.json`.
+
 **Latest deployed release:** the [dedicated phone console](48-console-release.md)
 is integrated and running with native Gazebo, JPEG 50 and the separate original
 SAM CPU registration worker. APK 0.2.0/code 2 adds native Back/resize handling.

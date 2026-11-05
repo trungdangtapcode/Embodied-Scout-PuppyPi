@@ -31,6 +31,13 @@ subset without changing retention; the audit's original failure remains preserve
 
 ## Status and priority
 
+Current operational correction: the later phone test found a live camera with a
+latched locomotion deadline fault, so control availability was **FAIL** despite
+earlier short tests. The [2026-11-05 fault repair](review/2026-11-05-latched-gazebo-control-fault.md)
+is deployed following explicit restart approval. Its public-browser control subset
+and isolated 30-minute/later-Arm subsets pass; unlimited recurrence and the
+replacement phone trial remain unverified.
+
 - **Prototype**: implemented in the current library, synthetic harness, or mock
   relay; operator integration and hardware acceptance may still be missing.
 - **Planned**: specified here, not implemented.
