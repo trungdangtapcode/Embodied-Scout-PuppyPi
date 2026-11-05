@@ -207,6 +207,11 @@ MIGRATIONS = (
         "UPDATE enrollment_jobs SET profile_json=(SELECT profile_json FROM enrollment_drafts WHERE id=enrollment_jobs.draft_id)",
         """UPDATE enrollment_jobs SET request_json='{"version":1,"kind":"sam","mode":"fresh"}'""",
     ),
+    (
+        "ALTER TABLE tracking_streams ADD COLUMN last_source_frame_id TEXT",
+        "ALTER TABLE tracking_streams ADD COLUMN last_source_fingerprint TEXT",
+        "ALTER TABLE tracking_streams ADD COLUMN duplicate_source_frames INTEGER NOT NULL DEFAULT 0",
+    ),
 )
 
 

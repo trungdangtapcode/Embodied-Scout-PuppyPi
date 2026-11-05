@@ -12,10 +12,35 @@ class FrameInbox:
     def __init__(self, store, cfg):
         self.store, self.db, self.cfg = store, store.db, cfg
 
+    @staticmethod
+    def source_fingerprint(record):
+        # Receipt-derived capture estimates can jitter when polling the same
+        # immutable source. Preserve pixels and original source clock tokens.
+        p = record.get("provenance", {})
+        return json.dumps(
+            {
+                "image_sha": record.get("image_sha"),
+                "source_sequence": p.get("sequence"),
+                "capture_unix_ns": p.get("capture_unix_ns"),
+                "sim_stamp_ns": p.get("sim_stamp_ns"),
+            },
+            sort_keys=True,
+        )
+
     def create(self, sid):
+        anchor = json.loads(
+            self.db.execute(
+                "SELECT anchor_json FROM tracking_sessions WHERE id=?", (sid,)
+            ).fetchone()[0]
+        )
         self.db.execute(
-            "INSERT INTO tracking_streams(session_id,phase) VALUES(?,?)",
-            (sid, "seed" if self.cfg.profile_version == 3 else "bootstrap"),
+            "INSERT INTO tracking_streams(session_id,phase,last_source_frame_id,last_source_fingerprint) VALUES(?,?,?,?)",
+            (
+                sid,
+                "seed" if self.cfg.profile_version == 3 else "bootstrap",
+                anchor["frame_id"],
+                self.source_fingerprint(anchor),
+            ),
         )
 
     def snapshot(self, sid):
@@ -56,6 +81,38 @@ class FrameInbox:
             ).fetchone()
             if not row or row["generation"] != generation or row["phase"] == "closed":
                 return False
+            fingerprint = self.source_fingerprint(record)
+            if row["last_source_frame_id"] == record["frame_id"]:
+                if row["last_source_fingerprint"] != fingerprint:
+                    raise AssistantError(
+                        "TRACKING_FRAME_ID_COLLISION",
+                        "One source frame ID has conflicting pixels or source clock metadata.",
+                    )
+                self.db.execute(
+                    "UPDATE tracking_streams SET duplicate_source_frames=duplicate_source_frames+1,producer_replacements=producer_replacements+? WHERE session_id=?",
+                    (producer_replacements, sid),
+                )
+                self.db.execute(
+                    "UPDATE tracking_sessions SET dropped_frames=dropped_frames+? WHERE id=?",
+                    (producer_replacements, sid),
+                )
+                return False
+            previous = (
+                json.loads(row["last_source_fingerprint"])
+                if row["last_source_fingerprint"]
+                else {}
+            )
+            old_sequence = previous.get("source_sequence")
+            new_sequence = record.get("provenance", {}).get("sequence")
+            if (
+                type(old_sequence) is int
+                and type(new_sequence) is int
+                and new_sequence <= old_sequence
+            ):
+                raise AssistantError(
+                    "TRACKING_SOURCE_ORDER",
+                    "A distinct source frame did not advance the camera sequence; pending evidence is unchanged.",
+                )
             if row["evidence_bytes"] + size > self.cfg.evidence_limit_bytes:
                 raise AssistantError(
                     "TRACKING_STORAGE_LIMIT",
@@ -74,8 +131,15 @@ class FrameInbox:
                 (sid, sequence, record["frame_id"], json.dumps(record)),
             )
             self.db.execute(
-                "UPDATE tracking_streams SET next_sequence=next_sequence+1,offered_frames=offered_frames+1,producer_replacements=producer_replacements+?,pending_replacements=pending_replacements+?,peak_live_pending=MAX(peak_live_pending,?) WHERE session_id=?",
-                (producer_replacements, replaced, int(row["phase"] == "live"), sid),
+                "UPDATE tracking_streams SET next_sequence=next_sequence+1,offered_frames=offered_frames+1,producer_replacements=producer_replacements+?,pending_replacements=pending_replacements+?,peak_live_pending=MAX(peak_live_pending,?),last_source_frame_id=?,last_source_fingerprint=? WHERE session_id=?",
+                (
+                    producer_replacements,
+                    replaced,
+                    int(row["phase"] == "live"),
+                    record["frame_id"],
+                    fingerprint,
+                    sid,
+                ),
             )
             self.db.execute(
                 "UPDATE tracking_sessions SET evidence_bytes=evidence_bytes+?,dropped_frames=dropped_frames+? WHERE id=?",

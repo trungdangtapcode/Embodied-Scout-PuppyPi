@@ -206,3 +206,132 @@ def test_clock_regression_is_not_an_acceptable_latest_frame():
             max_age=1,
         )
     assert exc.value.code == "TRACKING_FRAME_GAP"
+
+
+def test_duplicate_source_after_claim_cannot_reenter_or_rewrite_capture_time(cfg):
+    """Regression for actual CUDA :33 accepted twice after inbox consumption."""
+    with EvidenceStore(cfg.assistant.data_dir) as store:
+        ready(store)
+        svc = TrackingService(store, cfg)
+        sid = svc.pin(frame(), "synthetic", "owner", "dup-pin")["id"]
+        inbox = FrameInbox(store, cfg.tracking)
+        with store.db:
+            store.db.execute(
+                "UPDATE tracking_streams SET phase='live' WHERE session_id=?", (sid,)
+            )
+        original = {
+            **record(33, 1.0),
+            "image_sha": "same-source-pixels",
+            "provenance": {"capture_unix_ns": 1000000000, "sim_stamp_ns": 6206000000},
+        }
+        assert inbox.publish(sid, 1, original, 120, 0)
+        claimed = inbox.claim(sid, 1, 0, 0.8, now=1.1)
+        # The live queue has already removed the claimed row. Another relay poll
+        # has the same source ID/pixels/token but a 133 us older host estimate.
+        repeated = {**original, "capture_unix_ms": 999.867}
+        assert inbox.publish(sid, 1, repeated, 120, 2) is False
+        assert inbox.snapshot(sid)["pending"] == 0
+        assert inbox.snapshot(sid)["duplicate_source_frames"] == 1
+        assert inbox.snapshot(sid)["next_sequence"] == 2
+        with store.db:
+            inbox.completed(sid, claimed.sequence, True, True)
+        assert inbox.publish(sid, 1, repeated, 120, 0) is False
+        assert (
+            svc.get(sid, "synthetic")["evidence_bytes"]
+            == len(
+                store.image_bytes(
+                    json.loads(
+                        store.db.execute(
+                            "SELECT anchor_json FROM tracking_sessions WHERE id=?",
+                            (sid,),
+                        ).fetchone()[0]
+                    )["image_sha"]
+                )
+            )
+            + 120
+        )
+    # Protection is durable, not a worker-local cache lost when the DB is reopened.
+    with EvidenceStore(cfg.assistant.data_dir) as reopened:
+        inbox = FrameInbox(reopened, cfg.tracking)
+        assert inbox.publish(sid, 1, repeated, 120, 0) is False
+        assert inbox.snapshot(sid)["duplicate_source_frames"] == 3
+        # Conflicting same-ID pixels/source capture tokens are explicit failure.
+        for conflict in [
+            {**original, "image_sha": "different-pixels"},
+            {
+                **original,
+                "provenance": {
+                    "capture_unix_ns": 2000000000,
+                    "sim_stamp_ns": 6206000000,
+                },
+            },
+        ]:
+            with pytest.raises(AssistantError, match="conflicting pixels"):
+                inbox.publish(sid, 1, conflict, 120, 0)
+        # A genuinely distinct source with a backward clock is still rejected.
+        assert inbox.publish(
+            sid, 1, {**repeated, "frame_id": "distinct-source"}, 120, 0
+        )
+        with pytest.raises(AssistantError, match="Newest source gap"):
+            inbox.claim(sid, 1, claimed.sequence, 1.0, now=1.1)
+
+
+def test_repeated_old_source_cannot_replace_newer_pending_camera_sequence(cfg):
+    with EvidenceStore(cfg.assistant.data_dir) as store:
+        ready(store)
+        svc = TrackingService(store, cfg)
+        sid = svc.pin(frame(), "synthetic", "owner", "source-order")["id"]
+        inbox = FrameInbox(store, cfg.tracking)
+        with store.db:
+            store.db.execute(
+                "UPDATE tracking_streams SET phase='live' WHERE session_id=?", (sid,)
+            )
+        a = {**record(33, 1.0), "provenance": {"sequence": 33}, "image_sha": "pixels-A"}
+        b = {**record(34, 1.2), "provenance": {"sequence": 34}, "image_sha": "pixels-B"}
+        assert inbox.publish(sid, 1, a, 20, 0)
+        assert inbox.publish(sid, 1, b, 20, 0)
+        state = inbox.snapshot(sid)
+        with pytest.raises(AssistantError, match="camera sequence"):
+            inbox.publish(sid, 1, a, 20, 0)
+        assert inbox.snapshot(sid) == state
+        selected = inbox.claim(sid, 1, 0, 0.8, now=1.3)
+        assert selected.record["frame_id"] == b["frame_id"]
+
+
+def test_real_feed_does_not_hide_conflicting_pending_source_behind_queue_lookup(cfg):
+    import time
+    import numpy as np
+    from teach_and_find.tracking_service import TrackingFeed
+
+    configured = replace(
+        cfg,
+        tracking=replace(cfg.tracking, profile_version=3, experimental_initial_gap_s=4),
+    )
+    with EvidenceStore(configured.assistant.data_dir) as store:
+        ready(store)
+        svc = TrackingService(store, configured)
+        sid = svc.pin(frame(), "synthetic", "owner", "feed-collision")["id"]
+        feed = TrackingFeed(configured)
+        feed.start()
+        try:
+            source = frame("one-source-id")
+            feed.offer(source)
+            until = time.monotonic() + 2
+            while (
+                FrameInbox(store, configured.tracking).snapshot(sid)["offered_frames"]
+                < 1
+            ):
+                assert time.monotonic() < until
+                time.sleep(0.01)
+            conflicting = replace(
+                frame("one-source-id"), image=np.full_like(source.image, 81)
+            )
+            feed.offer(conflicting)
+            while svc.row(sid, "synthetic")["status"] != "failed":
+                assert time.monotonic() < until
+                time.sleep(0.01)
+            assert (
+                svc.row(sid, "synthetic")["error_code"] == "TRACKING_FRAME_ID_COLLISION"
+            )
+        finally:
+            feed.close()

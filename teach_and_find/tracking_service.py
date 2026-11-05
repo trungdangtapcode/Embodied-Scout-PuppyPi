@@ -461,11 +461,9 @@ class TrackingFeed:
                         continue
                     if frame.captured_at <= anchor["captured_at"]:
                         continue
-                    if store.db.execute(
-                        "SELECT 1 FROM tracking_frames WHERE session_id=? AND frame_id=?",
-                        (row["id"], frame.frame_id),
-                    ).fetchone():
-                        continue
+                    # Stream admission owns source identity across queued,
+                    # claimed and completed work; a disposable-row lookup
+                    # cannot establish that a source has never been accepted.
                     record = frame_record(store, frame)
                     size = len(store.image_bytes(record["image_sha"]))
                     replacements = self.pending.snapshot()["replacements"]
