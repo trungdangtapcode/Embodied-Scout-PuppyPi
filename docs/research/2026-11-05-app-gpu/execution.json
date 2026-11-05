@@ -1,0 +1,1131 @@
+{
+  "schema_version": 1,
+  "scope": "Actual native PuppyPi app, original SAM/Cutie on CUDA, persisted image/mask and actual Chromium screen recording. Stationary authored Gazebo scene; no physical phone, motion/occlusion or independent quality pass.",
+  "attempts": [
+    {
+      "workspace": "runs/2026-11-05-app-tracking/gpu-approved",
+      "contract": {
+        "user_authorization": "User explicitly confirmed GPU application test after allocation question.",
+        "source_path": [
+          "native_Gazebo_RGB",
+          "actual_app_anchor",
+          "original_SAM21_tiny_preview",
+          "operator_box_and_approval",
+          "original_Cutie_base_mega",
+          "persisted_paired_image_mask",
+          "actual_UI_paint_and_screen_recording"
+        ],
+        "device_uuid": "GPU-26142454-0184-dba5-37a3-35f2ba4368f3",
+        "device": "cuda:0",
+        "cuda_allocator_budget_mib": 4096,
+        "owned_process_limit_mib": 5120,
+        "device_free_guard_mib": 8192,
+        "worker_wall_limit_s": 90,
+        "overall_limit_s": 120,
+        "browser_duration_s": 15,
+        "precision": "float32",
+        "cutie_internal_size": 480,
+        "profile_version": 3,
+        "initial_gap_s": 4,
+        "steady_gap_s": 0.6,
+        "max_result_age_s": 1,
+        "offer_hz": 5,
+        "no_motion": true,
+        "no_paid_api": true,
+        "no_device_or_model_fallback": true,
+        "phone_session": "Untouched host18081/relay18768/storedata/gazebo-registration",
+        "operator_box": [
+          460,
+          288,
+          572,
+          410
+        ],
+        "box_origin": "Human-inspected 960x720 native furnished-room image in the CPU app preflight; verify current scene before claims."
+      },
+      "source_head": "1ad39106bd1672428964aa6e00e2b7a6a7a27288",
+      "browser_returncode": 1,
+      "duration_completed": false,
+      "requested_duration_s": 15,
+      "last_sample_elapsed_s": 1.2547555890000004,
+      "actual_device": "cuda:0",
+      "status_before_stop": "failed",
+      "failure": "Error: Actual tracking failed: TRACKING_FRAME_GAP",
+      "observation_count": 6,
+      "live_observation_count": 4,
+      "non_seed_paint_count": 3,
+      "live_model_step_ms": {
+        "n": 4,
+        "p50": 25.81886388361454,
+        "p95": 30.623194295912977,
+        "min": 25.607029907405376,
+        "max": 31.45509958267212
+      },
+      "live_capture_gap_ms": {
+        "n": 4,
+        "p50": 180.4194450378418,
+        "p95": 319.32343244552607,
+        "min": 172.66416549682617,
+        "max": 342.64588356018066
+      },
+      "browser_estimated_source_age_ms": {
+        "n": 3,
+        "p50": 300.171875,
+        "p95": 389.83173828125,
+        "min": 207.248046875,
+        "max": 399.7939453125
+      },
+      "published_live_fps": 6.143708173861741,
+      "browser_paint_fps": 4.799616593127619,
+      "sam_preview_s": 0.530711317434907,
+      "final_stream": {
+        "session_id": "9deaeb70-8668-4e82-8d97-2942c346d4a8",
+        "phase": "closed",
+        "next_sequence": 12,
+        "claimed_sequence": 10,
+        "in_flight_sequence": null,
+        "offered_frames": 11,
+        "processed_frames": 6,
+        "producer_replacements": 11,
+        "pending_replacements": 5,
+        "skipped_frames": 5,
+        "peak_live_pending": 1,
+        "pending": 0,
+        "policy": "approved_anchor_then_latest_v3_experimental",
+        "pending_capacity": 1
+      },
+      "stop_status": "failed",
+      "after_stop_status": "failed",
+      "page_errors": [],
+      "sampled_peak_owned_gpu_mib": 1484,
+      "resource_violations": [],
+      "worker_mib_after_cleanup": 0,
+      "model_provenance": {
+        "sources": {
+          "sam2": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+          "cutie": "ec5cdd4cf16f75c73ad785a2f96fb97dbad4125a"
+        },
+        "weights": {
+          "sam2.1_hiera_tiny.pt": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+          "cutie-base-mega.pth": "9c05402ee36d3a356fb72715d263ba7e1ea06ad3bada48c1306491792da43023",
+          "backbones/resnet18-5c106cde.pth": "5c106cde386e87d4033832f2996f5493238eda96ccf559d1d62760c4de0613f8",
+          "backbones/resnet50-19c8e357.pth": "19c8e3572231adff6824a2da93fd67b5986919a2e65f8b6007eab4edee220097"
+        },
+        "method": "original_sam21_tiny_and_original_cutie_base_mega",
+        "postprocessing": "explicitly_disabled_cuda_extension_and_dynamic_postprocessing",
+        "device": "cuda:0",
+        "precision": "float32",
+        "torch_threads": 8,
+        "cutie_configuration": {
+          "exp_id": "default",
+          "dataset": "generic",
+          "amp": false,
+          "weights": "output/cutie-base-mega.pth",
+          "output_dir": null,
+          "flip_aug": false,
+          "max_internal_size": 480,
+          "image_directory": null,
+          "mask_directory": null,
+          "json_directory": null,
+          "size": -1,
+          "save_all": true,
+          "use_all_masks": false,
+          "use_long_term": true,
+          "mem_every": 5,
+          "max_mem_frames": 5,
+          "long_term": {
+            "count_usage": true,
+            "max_mem_frames": 10,
+            "min_mem_frames": 5,
+            "num_prototypes": 128,
+            "max_num_tokens": 10000,
+            "buffer_tokens": 2000
+          },
+          "top_k": 30,
+          "stagger_updates": 5,
+          "chunk_size": -1,
+          "save_scores": false,
+          "save_aux": false,
+          "visualize": false,
+          "datasets": {
+            "d16-val": {
+              "image_directory": "../DAVIS/2016/JPEGImages/480p",
+              "mask_directory": "../DAVIS/2016/Annotations/480p",
+              "subset": "../DAVIS/2017/trainval/ImageSets/2016/val.txt",
+              "size": 480,
+              "save_all": true,
+              "use_all_masks": false,
+              "use_long_term": false,
+              "mem_every": 5
+            },
+            "d17-val": {
+              "image_directory": "../DAVIS/2017/trainval/JPEGImages/480p",
+              "mask_directory": "../DAVIS/2017/trainval/Annotations/480p",
+              "subset": "../DAVIS/2017/trainval/ImageSets/2017/val.txt",
+              "size": 480,
+              "save_all": true,
+              "use_all_masks": false,
+              "use_long_term": false,
+              "mem_every": 5
+            },
+            "d17-test-dev": {
+              "image_directory": "../DAVIS/2017/test-dev/JPEGImages/480p",
+              "mask_directory": "../DAVIS/2017/test-dev/Annotations/480p",
+              "subset": "../DAVIS/2017/test-dev/ImageSets/2017/test-dev.txt",
+              "size": 480,
+              "save_all": true,
+              "use_all_masks": false,
+              "use_long_term": false,
+              "mem_every": 5
+            },
+            "y18-val": {
+              "image_directory": "../YouTube2018/all_frames/valid_all_frames/JPEGImages",
+              "mask_directory": "../YouTube2018/valid/Annotations",
+              "json_directory": "../YouTube2018/valid/meta.json",
+              "size": 480,
+              "save_all": false,
+              "use_all_masks": true,
+              "use_long_term": false,
+              "mem_every": 5
+            },
+            "y19-val": {
+              "image_directory": "../YouTube/all_frames/valid_all_frames/JPEGImages",
+              "mask_directory": "../YouTube/valid/Annotations",
+              "json_directory": "../YouTube/valid/meta.json",
+              "size": 480,
+              "save_all": false,
+              "use_all_masks": true,
+              "use_long_term": false,
+              "mem_every": 5
+            },
+            "mose-val": {
+              "image_directory": "../MOSE/valid/JPEGImages",
+              "mask_directory": "../MOSE/valid/Annotations",
+              "size": 480,
+              "save_all": true,
+              "use_all_masks": false,
+              "use_long_term": false,
+              "mem_every": 5
+            },
+            "generic": {
+              "image_directory": null,
+              "mask_directory": null,
+              "size": -1,
+              "save_all": true,
+              "use_all_masks": false,
+              "use_long_term": true,
+              "mem_every": 5
+            },
+            "burst-val": {
+              "skip_frames": -1,
+              "image_directory": "../BURST/frames/val",
+              "json_directory": "../BURST/val/first_frame_annotations.json",
+              "size": 600,
+              "save_all": false,
+              "use_long_term": true,
+              "mem_every": 10
+            },
+            "burst-test": {
+              "skip_frames": -1,
+              "image_directory": "../BURST/frames/test",
+              "json_directory": "../BURST/test/first_frame_annotations.json",
+              "size": 600,
+              "save_all": false,
+              "use_long_term": true,
+              "mem_every": 10
+            },
+            "lvos-val": {
+              "image_directory": "../LVOS/valid/JPEGImages",
+              "mask_directory": "../LVOS/valid/Annotations_first_only",
+              "size": 480,
+              "save_all": false,
+              "use_all_masks": true,
+              "use_long_term": true,
+              "mem_every": 5
+            },
+            "lvos-test": {
+              "image_directory": "../LVOS/test/JPEGImages",
+              "mask_directory": "../LVOS/test/Annotations",
+              "size": 480,
+              "save_all": false,
+              "use_all_masks": true,
+              "use_long_term": true,
+              "mem_every": 5
+            }
+          },
+          "model": {
+            "pixel_mean": [
+              0.485,
+              0.456,
+              0.406
+            ],
+            "pixel_std": [
+              0.229,
+              0.224,
+              0.225
+            ],
+            "pixel_dim": 256,
+            "key_dim": 64,
+            "value_dim": 256,
+            "sensory_dim": 256,
+            "embed_dim": 256,
+            "pixel_encoder": {
+              "type": "resnet50",
+              "ms_dims": [
+                1024,
+                512,
+                256
+              ]
+            },
+            "mask_encoder": {
+              "type": "resnet18",
+              "final_dim": 256
+            },
+            "pixel_pe_scale": 32,
+            "pixel_pe_temperature": 128,
+            "object_transformer": {
+              "embed_dim": 256,
+              "ff_dim": 2048,
+              "num_heads": 8,
+              "num_blocks": 3,
+              "num_queries": 16,
+              "read_from_pixel": {
+                "input_norm": false,
+                "input_add_pe": false,
+                "add_pe_to_qkv": [
+                  true,
+                  true,
+                  false
+                ]
+              },
+              "read_from_past": {
+                "add_pe_to_qkv": [
+                  true,
+                  true,
+                  false
+                ]
+              },
+              "read_from_memory": {
+                "add_pe_to_qkv": [
+                  true,
+                  true,
+                  false
+                ]
+              },
+              "read_from_query": {
+                "add_pe_to_qkv": [
+                  true,
+                  true,
+                  false
+                ],
+                "output_norm": false
+              },
+              "query_self_attention": {
+                "add_pe_to_qkv": [
+                  true,
+                  true,
+                  false
+                ]
+              },
+              "pixel_self_attention": {
+                "add_pe_to_qkv": [
+                  true,
+                  true,
+                  false
+                ]
+              }
+            },
+            "object_summarizer": {
+              "embed_dim": 256,
+              "num_summaries": 16,
+              "add_pe": true
+            },
+            "aux_loss": {
+              "sensory": {
+                "enabled": true,
+                "weight": 0.01
+              },
+              "query": {
+                "enabled": true,
+                "weight": 0.01
+              }
+            },
+            "mask_decoder": {
+              "up_dims": [
+                256,
+                128,
+                128
+              ]
+            },
+            "resnet_model_path": "/home/nguyentnt/PDWAIA/ecus/hi/data/models/tracking/backbones"
+          }
+        },
+        "torch_version": "2.6.0+cu124"
+      }
+    },
+    {
+      "workspace": "runs/2026-11-05-app-tracking/gpu-approved-fixed",
+      "contract": {
+        "user_authorization": "User explicitly confirmed GPU application test after allocation question.",
+        "source_path": [
+          "native_Gazebo_RGB",
+          "actual_app_anchor",
+          "original_SAM21_tiny_preview",
+          "operator_box_and_approval",
+          "original_Cutie_base_mega",
+          "persisted_paired_image_mask",
+          "actual_UI_paint_and_screen_recording"
+        ],
+        "device_uuid": "GPU-26142454-0184-dba5-37a3-35f2ba4368f3",
+        "device": "cuda:0",
+        "cuda_allocator_budget_mib": 4096,
+        "owned_process_limit_mib": 5120,
+        "device_free_guard_mib": 8192,
+        "worker_wall_limit_s": 90,
+        "overall_limit_s": 120,
+        "browser_duration_s": 15,
+        "precision": "float32",
+        "cutie_internal_size": 480,
+        "profile_version": 3,
+        "initial_gap_s": 4,
+        "steady_gap_s": 0.6,
+        "max_result_age_s": 1,
+        "offer_hz": 5,
+        "no_motion": true,
+        "no_paid_api": true,
+        "no_device_or_model_fallback": true,
+        "phone_session": "Untouched host18081/relay18768/storedata/gazebo-registration",
+        "operator_box": [
+          460,
+          288,
+          572,
+          410
+        ],
+        "revision_reason": "Source identity admission fix; unchanged model and timing gates",
+        "box_origin": "Human-inspected 960x720 native furnished-room image in the CPU app preflight; verify current scene before claims."
+      },
+      "source_head": "1ad39106bd1672428964aa6e00e2b7a6a7a27288",
+      "browser_returncode": 0,
+      "duration_completed": true,
+      "requested_duration_s": 15,
+      "last_sample_elapsed_s": 14.777753888,
+      "actual_device": "cuda:0",
+      "status_before_stop": "running",
+      "failure": null,
+      "observation_count": 74,
+      "live_observation_count": 72,
+      "non_seed_paint_count": 60,
+      "live_model_step_ms": {
+        "n": 72,
+        "p50": 30.141048599034548,
+        "p95": 43.68232903070749,
+        "min": 20.812030881643295,
+        "max": 58.07092785835266
+      },
+      "live_capture_gap_ms": {
+        "n": 72,
+        "p50": 161.0724925994873,
+        "p95": 316.133451461792,
+        "min": 147.33386039733887,
+        "max": 329.61201667785645
+      },
+      "browser_estimated_source_age_ms": {
+        "n": 60,
+        "p50": 439.4129638671875,
+        "p95": 557.8009277343749,
+        "min": 292.076904296875,
+        "max": 636.593017578125
+      },
+      "published_live_fps": 5.017663862140127,
+      "browser_paint_fps": 4.000162744968669,
+      "sam_preview_s": 0.46666732616722584,
+      "final_stream": {
+        "session_id": "c46d6647-3c7f-4341-b0d4-dfd684a25681",
+        "phase": "live",
+        "next_sequence": 80,
+        "claimed_sequence": 79,
+        "in_flight_sequence": null,
+        "offered_frames": 79,
+        "processed_frames": 74,
+        "producer_replacements": 79,
+        "pending_replacements": 6,
+        "skipped_frames": 6,
+        "peak_live_pending": 1,
+        "last_source_frame_id": "a7f14706-3a2e-4b17-9568-32a4d8aebb5c:121",
+        "last_source_fingerprint": "{\"capture_unix_ns\": 1793884515124739507, \"image_sha\": \"bf244e55eaecd3310c84dd0c3817cca73cc5436fbdf46e90c4194fa4a9bc71bb\", \"sim_stamp_ns\": 19646000000, \"source_sequence\": 121}",
+        "duplicate_source_frames": 0,
+        "pending": 0,
+        "policy": "approved_anchor_then_latest_v3_experimental",
+        "pending_capacity": 1
+      },
+      "stop_status": "stopped",
+      "after_stop_status": "stopped",
+      "page_errors": [],
+      "sampled_peak_owned_gpu_mib": 1486,
+      "resource_violations": [],
+      "worker_mib_after_cleanup": 0,
+      "model_provenance": {
+        "sources": {
+          "sam2": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+          "cutie": "ec5cdd4cf16f75c73ad785a2f96fb97dbad4125a"
+        },
+        "weights": {
+          "sam2.1_hiera_tiny.pt": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+          "cutie-base-mega.pth": "9c05402ee36d3a356fb72715d263ba7e1ea06ad3bada48c1306491792da43023",
+          "backbones/resnet18-5c106cde.pth": "5c106cde386e87d4033832f2996f5493238eda96ccf559d1d62760c4de0613f8",
+          "backbones/resnet50-19c8e357.pth": "19c8e3572231adff6824a2da93fd67b5986919a2e65f8b6007eab4edee220097"
+        },
+        "method": "original_sam21_tiny_and_original_cutie_base_mega",
+        "postprocessing": "explicitly_disabled_cuda_extension_and_dynamic_postprocessing",
+        "device": "cuda:0",
+        "precision": "float32",
+        "torch_threads": 8,
+        "cutie_configuration": {
+          "exp_id": "default",
+          "dataset": "generic",
+          "amp": false,
+          "weights": "output/cutie-base-mega.pth",
+          "output_dir": null,
+          "flip_aug": false,
+          "max_internal_size": 480,
+          "image_directory": null,
+          "mask_directory": null,
+          "json_directory": null,
+          "size": -1,
+          "save_all": true,
+          "use_all_masks": false,
+          "use_long_term": true,
+          "mem_every": 5,
+          "max_mem_frames": 5,
+          "long_term": {
+            "count_usage": true,
+            "max_mem_frames": 10,
+            "min_mem_frames": 5,
+            "num_prototypes": 128,
+            "max_num_tokens": 10000,
+            "buffer_tokens": 2000
+          },
+          "top_k": 30,
+          "stagger_updates": 5,
+          "chunk_size": -1,
+          "save_scores": false,
+          "save_aux": false,
+          "visualize": false,
+          "datasets": {
+            "d16-val": {
+              "image_directory": "../DAVIS/2016/JPEGImages/480p",
+              "mask_directory": "../DAVIS/2016/Annotations/480p",
+              "subset": "../DAVIS/2017/trainval/ImageSets/2016/val.txt",
+              "size": 480,
+              "save_all": true,
+              "use_all_masks": false,
+              "use_long_term": false,
+              "mem_every": 5
+            },
+            "d17-val": {
+              "image_directory": "../DAVIS/2017/trainval/JPEGImages/480p",
+              "mask_directory": "../DAVIS/2017/trainval/Annotations/480p",
+              "subset": "../DAVIS/2017/trainval/ImageSets/2017/val.txt",
+              "size": 480,
+              "save_all": true,
+              "use_all_masks": false,
+              "use_long_term": false,
+              "mem_every": 5
+            },
+            "d17-test-dev": {
+              "image_directory": "../DAVIS/2017/test-dev/JPEGImages/480p",
+              "mask_directory": "../DAVIS/2017/test-dev/Annotations/480p",
+              "subset": "../DAVIS/2017/test-dev/ImageSets/2017/test-dev.txt",
+              "size": 480,
+              "save_all": true,
+              "use_all_masks": false,
+              "use_long_term": false,
+              "mem_every": 5
+            },
+            "y18-val": {
+              "image_directory": "../YouTube2018/all_frames/valid_all_frames/JPEGImages",
+              "mask_directory": "../YouTube2018/valid/Annotations",
+              "json_directory": "../YouTube2018/valid/meta.json",
+              "size": 480,
+              "save_all": false,
+              "use_all_masks": true,
+              "use_long_term": false,
+              "mem_every": 5
+            },
+            "y19-val": {
+              "image_directory": "../YouTube/all_frames/valid_all_frames/JPEGImages",
+              "mask_directory": "../YouTube/valid/Annotations",
+              "json_directory": "../YouTube/valid/meta.json",
+              "size": 480,
+              "save_all": false,
+              "use_all_masks": true,
+              "use_long_term": false,
+              "mem_every": 5
+            },
+            "mose-val": {
+              "image_directory": "../MOSE/valid/JPEGImages",
+              "mask_directory": "../MOSE/valid/Annotations",
+              "size": 480,
+              "save_all": true,
+              "use_all_masks": false,
+              "use_long_term": false,
+              "mem_every": 5
+            },
+            "generic": {
+              "image_directory": null,
+              "mask_directory": null,
+              "size": -1,
+              "save_all": true,
+              "use_all_masks": false,
+              "use_long_term": true,
+              "mem_every": 5
+            },
+            "burst-val": {
+              "skip_frames": -1,
+              "image_directory": "../BURST/frames/val",
+              "json_directory": "../BURST/val/first_frame_annotations.json",
+              "size": 600,
+              "save_all": false,
+              "use_long_term": true,
+              "mem_every": 10
+            },
+            "burst-test": {
+              "skip_frames": -1,
+              "image_directory": "../BURST/frames/test",
+              "json_directory": "../BURST/test/first_frame_annotations.json",
+              "size": 600,
+              "save_all": false,
+              "use_long_term": true,
+              "mem_every": 10
+            },
+            "lvos-val": {
+              "image_directory": "../LVOS/valid/JPEGImages",
+              "mask_directory": "../LVOS/valid/Annotations_first_only",
+              "size": 480,
+              "save_all": false,
+              "use_all_masks": true,
+              "use_long_term": true,
+              "mem_every": 5
+            },
+            "lvos-test": {
+              "image_directory": "../LVOS/test/JPEGImages",
+              "mask_directory": "../LVOS/test/Annotations",
+              "size": 480,
+              "save_all": false,
+              "use_all_masks": true,
+              "use_long_term": true,
+              "mem_every": 5
+            }
+          },
+          "model": {
+            "pixel_mean": [
+              0.485,
+              0.456,
+              0.406
+            ],
+            "pixel_std": [
+              0.229,
+              0.224,
+              0.225
+            ],
+            "pixel_dim": 256,
+            "key_dim": 64,
+            "value_dim": 256,
+            "sensory_dim": 256,
+            "embed_dim": 256,
+            "pixel_encoder": {
+              "type": "resnet50",
+              "ms_dims": [
+                1024,
+                512,
+                256
+              ]
+            },
+            "mask_encoder": {
+              "type": "resnet18",
+              "final_dim": 256
+            },
+            "pixel_pe_scale": 32,
+            "pixel_pe_temperature": 128,
+            "object_transformer": {
+              "embed_dim": 256,
+              "ff_dim": 2048,
+              "num_heads": 8,
+              "num_blocks": 3,
+              "num_queries": 16,
+              "read_from_pixel": {
+                "input_norm": false,
+                "input_add_pe": false,
+                "add_pe_to_qkv": [
+                  true,
+                  true,
+                  false
+                ]
+              },
+              "read_from_past": {
+                "add_pe_to_qkv": [
+                  true,
+                  true,
+                  false
+                ]
+              },
+              "read_from_memory": {
+                "add_pe_to_qkv": [
+                  true,
+                  true,
+                  false
+                ]
+              },
+              "read_from_query": {
+                "add_pe_to_qkv": [
+                  true,
+                  true,
+                  false
+                ],
+                "output_norm": false
+              },
+              "query_self_attention": {
+                "add_pe_to_qkv": [
+                  true,
+                  true,
+                  false
+                ]
+              },
+              "pixel_self_attention": {
+                "add_pe_to_qkv": [
+                  true,
+                  true,
+                  false
+                ]
+              }
+            },
+            "object_summarizer": {
+              "embed_dim": 256,
+              "num_summaries": 16,
+              "add_pe": true
+            },
+            "aux_loss": {
+              "sensory": {
+                "enabled": true,
+                "weight": 0.01
+              },
+              "query": {
+                "enabled": true,
+                "weight": 0.01
+              }
+            },
+            "mask_decoder": {
+              "up_dims": [
+                256,
+                128,
+                128
+              ]
+            },
+            "resnet_model_path": "/home/nguyentnt/PDWAIA/ecus/hi/data/models/tracking/backbones"
+          }
+        },
+        "torch_version": "2.6.0+cu124"
+      }
+    },
+    {
+      "workspace": "runs/2026-11-05-app-tracking/gpu-final",
+      "contract": {
+        "user_authorization": "User explicitly confirmed GPU application test after allocation question.",
+        "source_path": [
+          "native_Gazebo_RGB",
+          "actual_app_anchor",
+          "original_SAM21_tiny_preview",
+          "operator_box_and_approval",
+          "original_Cutie_base_mega",
+          "persisted_paired_image_mask",
+          "actual_UI_paint_and_screen_recording"
+        ],
+        "device_uuid": "GPU-26142454-0184-dba5-37a3-35f2ba4368f3",
+        "device": "cuda:0",
+        "cuda_allocator_budget_mib": 4096,
+        "owned_process_limit_mib": 5120,
+        "device_free_guard_mib": 8192,
+        "worker_wall_limit_s": 90,
+        "overall_limit_s": 120,
+        "browser_duration_s": 5,
+        "precision": "float32",
+        "cutie_internal_size": 480,
+        "profile_version": 3,
+        "initial_gap_s": 4,
+        "steady_gap_s": 0.6,
+        "max_result_age_s": 1,
+        "offer_hz": 5,
+        "no_motion": true,
+        "no_paid_api": true,
+        "no_device_or_model_fallback": true,
+        "phone_session": "Untouched host18081/relay18768/storedata/gazebo-registration",
+        "operator_box": [
+          460,
+          288,
+          572,
+          410
+        ],
+        "revision_reason": "Source identity admission fix; unchanged model and timing gates",
+        "box_origin": "Human-inspected 960x720 native furnished-room image in the CPU app preflight; verify current scene before claims."
+      },
+      "source_head": "09b79664d617a462d80540207473fccd443429d1",
+      "browser_returncode": 0,
+      "duration_completed": true,
+      "requested_duration_s": 5,
+      "last_sample_elapsed_s": 4.989797648,
+      "actual_device": "cuda:0",
+      "status_before_stop": "running",
+      "failure": null,
+      "observation_count": 23,
+      "live_observation_count": 21,
+      "non_seed_paint_count": 18,
+      "live_model_step_ms": {
+        "n": 21,
+        "p50": 27.38472819328308,
+        "p95": 36.35469824075699,
+        "min": 23.44605978578329,
+        "max": 39.49064388871193
+      },
+      "live_capture_gap_ms": {
+        "n": 21,
+        "p50": 184.51380729675293,
+        "p95": 368.088960647583,
+        "min": 148.98991584777832,
+        "max": 368.33977699279785
+      },
+      "browser_estimated_source_age_ms": {
+        "n": 18,
+        "p50": 407.0694580078125,
+        "p95": 519.6510131835937,
+        "min": 259.161865234375,
+        "max": 570.1357421875
+      },
+      "published_live_fps": 4.720696630066862,
+      "browser_paint_fps": 3.6692496465622892,
+      "sam_preview_s": 0.4524355251342058,
+      "final_stream": {
+        "session_id": "d8d28ea7-cf3f-429d-a562-730de513425a",
+        "phase": "live",
+        "next_sequence": 29,
+        "claimed_sequence": 28,
+        "in_flight_sequence": null,
+        "offered_frames": 28,
+        "processed_frames": 23,
+        "producer_replacements": 30,
+        "pending_replacements": 6,
+        "skipped_frames": 6,
+        "peak_live_pending": 1,
+        "last_source_frame_id": "ece0ed00-7091-4224-a307-2feb9198a9a7:51",
+        "last_source_fingerprint": "{\"capture_unix_ns\": 1793884752128286218, \"image_sha\": \"a0f8f16ff0c3913a89f87da9f23a01ab9a22db794954c192d2442e66974d1912\", \"sim_stamp_ns\": 9822000000, \"source_sequence\": 51}",
+        "duplicate_source_frames": 2,
+        "pending": 0,
+        "policy": "approved_anchor_then_latest_v3_experimental",
+        "pending_capacity": 1
+      },
+      "stop_status": "stopped",
+      "after_stop_status": "stopped",
+      "page_errors": [],
+      "sampled_peak_owned_gpu_mib": 1486,
+      "resource_violations": [],
+      "worker_mib_after_cleanup": 0,
+      "model_provenance": {
+        "sources": {
+          "sam2": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+          "cutie": "ec5cdd4cf16f75c73ad785a2f96fb97dbad4125a"
+        },
+        "weights": {
+          "sam2.1_hiera_tiny.pt": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+          "cutie-base-mega.pth": "9c05402ee36d3a356fb72715d263ba7e1ea06ad3bada48c1306491792da43023",
+          "backbones/resnet18-5c106cde.pth": "5c106cde386e87d4033832f2996f5493238eda96ccf559d1d62760c4de0613f8",
+          "backbones/resnet50-19c8e357.pth": "19c8e3572231adff6824a2da93fd67b5986919a2e65f8b6007eab4edee220097"
+        },
+        "method": "original_sam21_tiny_and_original_cutie_base_mega",
+        "postprocessing": "explicitly_disabled_cuda_extension_and_dynamic_postprocessing",
+        "device": "cuda:0",
+        "precision": "float32",
+        "torch_threads": 8,
+        "cutie_configuration": {
+          "exp_id": "default",
+          "dataset": "generic",
+          "amp": false,
+          "weights": "output/cutie-base-mega.pth",
+          "output_dir": null,
+          "flip_aug": false,
+          "max_internal_size": 480,
+          "image_directory": null,
+          "mask_directory": null,
+          "json_directory": null,
+          "size": -1,
+          "save_all": true,
+          "use_all_masks": false,
+          "use_long_term": true,
+          "mem_every": 5,
+          "max_mem_frames": 5,
+          "long_term": {
+            "count_usage": true,
+            "max_mem_frames": 10,
+            "min_mem_frames": 5,
+            "num_prototypes": 128,
+            "max_num_tokens": 10000,
+            "buffer_tokens": 2000
+          },
+          "top_k": 30,
+          "stagger_updates": 5,
+          "chunk_size": -1,
+          "save_scores": false,
+          "save_aux": false,
+          "visualize": false,
+          "datasets": {
+            "d16-val": {
+              "image_directory": "../DAVIS/2016/JPEGImages/480p",
+              "mask_directory": "../DAVIS/2016/Annotations/480p",
+              "subset": "../DAVIS/2017/trainval/ImageSets/2016/val.txt",
+              "size": 480,
+              "save_all": true,
+              "use_all_masks": false,
+              "use_long_term": false,
+              "mem_every": 5
+            },
+            "d17-val": {
+              "image_directory": "../DAVIS/2017/trainval/JPEGImages/480p",
+              "mask_directory": "../DAVIS/2017/trainval/Annotations/480p",
+              "subset": "../DAVIS/2017/trainval/ImageSets/2017/val.txt",
+              "size": 480,
+              "save_all": true,
+              "use_all_masks": false,
+              "use_long_term": false,
+              "mem_every": 5
+            },
+            "d17-test-dev": {
+              "image_directory": "../DAVIS/2017/test-dev/JPEGImages/480p",
+              "mask_directory": "../DAVIS/2017/test-dev/Annotations/480p",
+              "subset": "../DAVIS/2017/test-dev/ImageSets/2017/test-dev.txt",
+              "size": 480,
+              "save_all": true,
+              "use_all_masks": false,
+              "use_long_term": false,
+              "mem_every": 5
+            },
+            "y18-val": {
+              "image_directory": "../YouTube2018/all_frames/valid_all_frames/JPEGImages",
+              "mask_directory": "../YouTube2018/valid/Annotations",
+              "json_directory": "../YouTube2018/valid/meta.json",
+              "size": 480,
+              "save_all": false,
+              "use_all_masks": true,
+              "use_long_term": false,
+              "mem_every": 5
+            },
+            "y19-val": {
+              "image_directory": "../YouTube/all_frames/valid_all_frames/JPEGImages",
+              "mask_directory": "../YouTube/valid/Annotations",
+              "json_directory": "../YouTube/valid/meta.json",
+              "size": 480,
+              "save_all": false,
+              "use_all_masks": true,
+              "use_long_term": false,
+              "mem_every": 5
+            },
+            "mose-val": {
+              "image_directory": "../MOSE/valid/JPEGImages",
+              "mask_directory": "../MOSE/valid/Annotations",
+              "size": 480,
+              "save_all": true,
+              "use_all_masks": false,
+              "use_long_term": false,
+              "mem_every": 5
+            },
+            "generic": {
+              "image_directory": null,
+              "mask_directory": null,
+              "size": -1,
+              "save_all": true,
+              "use_all_masks": false,
+              "use_long_term": true,
+              "mem_every": 5
+            },
+            "burst-val": {
+              "skip_frames": -1,
+              "image_directory": "../BURST/frames/val",
+              "json_directory": "../BURST/val/first_frame_annotations.json",
+              "size": 600,
+              "save_all": false,
+              "use_long_term": true,
+              "mem_every": 10
+            },
+            "burst-test": {
+              "skip_frames": -1,
+              "image_directory": "../BURST/frames/test",
+              "json_directory": "../BURST/test/first_frame_annotations.json",
+              "size": 600,
+              "save_all": false,
+              "use_long_term": true,
+              "mem_every": 10
+            },
+            "lvos-val": {
+              "image_directory": "../LVOS/valid/JPEGImages",
+              "mask_directory": "../LVOS/valid/Annotations_first_only",
+              "size": 480,
+              "save_all": false,
+              "use_all_masks": true,
+              "use_long_term": true,
+              "mem_every": 5
+            },
+            "lvos-test": {
+              "image_directory": "../LVOS/test/JPEGImages",
+              "mask_directory": "../LVOS/test/Annotations",
+              "size": 480,
+              "save_all": false,
+              "use_all_masks": true,
+              "use_long_term": true,
+              "mem_every": 5
+            }
+          },
+          "model": {
+            "pixel_mean": [
+              0.485,
+              0.456,
+              0.406
+            ],
+            "pixel_std": [
+              0.229,
+              0.224,
+              0.225
+            ],
+            "pixel_dim": 256,
+            "key_dim": 64,
+            "value_dim": 256,
+            "sensory_dim": 256,
+            "embed_dim": 256,
+            "pixel_encoder": {
+              "type": "resnet50",
+              "ms_dims": [
+                1024,
+                512,
+                256
+              ]
+            },
+            "mask_encoder": {
+              "type": "resnet18",
+              "final_dim": 256
+            },
+            "pixel_pe_scale": 32,
+            "pixel_pe_temperature": 128,
+            "object_transformer": {
+              "embed_dim": 256,
+              "ff_dim": 2048,
+              "num_heads": 8,
+              "num_blocks": 3,
+              "num_queries": 16,
+              "read_from_pixel": {
+                "input_norm": false,
+                "input_add_pe": false,
+                "add_pe_to_qkv": [
+                  true,
+                  true,
+                  false
+                ]
+              },
+              "read_from_past": {
+                "add_pe_to_qkv": [
+                  true,
+                  true,
+                  false
+                ]
+              },
+              "read_from_memory": {
+                "add_pe_to_qkv": [
+                  true,
+                  true,
+                  false
+                ]
+              },
+              "read_from_query": {
+                "add_pe_to_qkv": [
+                  true,
+                  true,
+                  false
+                ],
+                "output_norm": false
+              },
+              "query_self_attention": {
+                "add_pe_to_qkv": [
+                  true,
+                  true,
+                  false
+                ]
+              },
+              "pixel_self_attention": {
+                "add_pe_to_qkv": [
+                  true,
+                  true,
+                  false
+                ]
+              }
+            },
+            "object_summarizer": {
+              "embed_dim": 256,
+              "num_summaries": 16,
+              "add_pe": true
+            },
+            "aux_loss": {
+              "sensory": {
+                "enabled": true,
+                "weight": 0.01
+              },
+              "query": {
+                "enabled": true,
+                "weight": 0.01
+              }
+            },
+            "mask_decoder": {
+              "up_dims": [
+                256,
+                128,
+                128
+              ]
+            },
+            "resnet_model_path": "/home/nguyentnt/PDWAIA/ecus/hi/data/models/tracking/backbones"
+          }
+        },
+        "torch_version": "2.6.0+cu124"
+      }
+    }
+  ],
+  "counterexample": {
+    "frame_id": "c598cd54-5e6a-4f60-8bd7-84c9462a4dd6:33",
+    "observed_stream_sequences": [
+      10,
+      11
+    ],
+    "same_image_sha": "fd5eb2a83733dac73c04dab1047f741a0c7e4a4f2824da479a21b13b544a5e68",
+    "same_native_capture_unix_ns": 1793884075150760795,
+    "first_estimated_capture_unix_ms": 1793884075154.228,
+    "repeated_estimated_capture_unix_ms": 1793884075154.095,
+    "delta_s": -0.000133056640625,
+    "reason": "Disposable-row duplicate query forgot an already-claimed source; estimated capture time varied on another poll of that same original image."
+  },
+  "repair_commit": "09b7966",
+  "gates": {
+    "original_method_execution": "PASS on recorded GPU app inputs",
+    "short_live_application": "PASS on requested 15-second run and final-code 5-second smoke",
+    "full_5fps_five_minutes": "UNVERIFIED; not established by short runs",
+    "held_out_mask_identity_motion_quality": "UNVERIFIED",
+    "physical_phone_tunnel_latency": "UNVERIFIED",
+    "current_phone_deployment": "Unchanged CPU registration session; isolated GPU processes were stopped"
+  },
+  "checks": {
+    "python_tests": 252,
+    "check": "PASS",
+    "python_build": "PASS"
+  },
+  "video": {
+    "file": "puppypi-app-gpu.mp4",
+    "source_run": "gpu-approved-fixed",
+    "kind": "Actual browser screen recording, original timing; CPU-added disclosure footer, no interpolated model inputs or masks",
+    "wall_duration_s": 19.68
+  },
+  "files": {
+    "puppypi-app-gpu.mp4": "242d68540fc8ab41a1f7c4d8d30a511602c4a72a51efb26d2efd879700202afc",
+    "preview.png": "fa3c3a88e17dfe78d0d59de40e6af8bea21f0ca29b0c998d571f70c640a62445"
+  }
+}

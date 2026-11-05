@@ -131,6 +131,14 @@ are examples of this same general failure, not the boundaries of this rule.
   Use a latest-value mailbox/coalescing policy when older unprocessed frames are
   disposable; count replacements. Lossless ordered replay/archive is a separate
   workload. Never let a live worker accumulate a replay backlog by default.
+- Preserve source identity across admission, queue eviction, claim, publication
+  and cleanup. A disposable queue row's absence does not prove an input was never
+  accepted. Repeated reads of one source must not mint model work when receipt-
+  derived timestamps jitter. Keep identity/fingerprint state outside disposable
+  rows, count exact repeats, and fail on conflicting same-ID evidence. Exercise
+  repeats while pending, in flight, completed and after reopening storage.
+  [The actual GPU app incident](docs/53-tracking-source-identity-fix.md) is a
+  regression case; faster hardware exposed the defect and did not repair it.
 - Temporal models require an explicit initialization and frame-sampling contract.
   Preserve the approved anchor/mask, monotonic inputs and measured timestamp gaps.
   Do not skip across unvalidated gaps, reuse an old mask on a new image, or claim
@@ -471,6 +479,16 @@ are examples of this same general failure, not the boundaries of this rule.
   An explicitly requested CUDA run must fail on device/memory failure, never
   retry on CPU implicitly. The recorded CUDA OOM is a free-VRAM failure, not proof
   that this machine lacks GPU hardware or that CPU execution is impossible.
+
+- On 2026-11-05 the user explicitly confirmed the GPU application test after
+  allocation clarification. [Actual GPU app execution](docs/research/2026-11-05-app-gpu/report.md)
+  is distinct from the earlier four-frame author example: original SAM/Cutie,
+  native Gazebo and actual UI, first repeated-source FAIL, then requested
+  15-second/final-code 5-second completion after repair. Short-run published
+  cadence 5.02 FPS and browser paint cadence 4.00 FPS do not qualify the unchanged
+  five-minute, held-out quality or physical-phone gates. The GPU test processes
+  were cleaned; the existing phone host remains CPU. Do not reuse superseded
+  allocation-pending notes to request the same confirmation again.
 
 ## Calibrated search completion work
 

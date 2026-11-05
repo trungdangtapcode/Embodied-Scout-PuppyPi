@@ -3,7 +3,17 @@
 Status date: 2026-11-05. This is the current entry point for interpreting the
 original prototype documents and the expanded R&D roadmap.
 
-**GPU component feasibility only:** a short original Cutie CUDA example completed
+**Actual GPU app tracking short-run subset:** after explicit user confirmation,
+native Gazebo → original SAM → original Cutie → actual UI ran on CUDA. A first
+GPU run exposed a repeated-source admission bug; [the repair](53-tracking-source-identity-fix.md)
+preserves that FAIL. Subsequent requested 15-second and final-code 5-second trials
+completed: about 5.02 published outputs/s, 4.00 browser paints/s and 558 ms P95
+estimated same-host source-to-paint age in the longer trial. [Actual app video and
+scope](research/2026-11-05-app-gpu/report.md). GPU test workers/containers were
+cleaned; the existing phone session remains CPU. Full five-minute stability,
+motion/occlusion quality and physical-phone gates remain OPEN.
+
+**Historical GPU component example:** a short original Cutie CUDA example completed
 on four author frames with a supplied initial mask. The
 [actual saved-output video and timings](research/2026-11-05-gpu-tracking/report.md)
 are not a SAM/app GPU run, sustained FPS or quality pass. Further GPU work stopped

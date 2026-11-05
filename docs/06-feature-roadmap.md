@@ -77,6 +77,12 @@ includes public HTTPS save/reload and 600-second sustained offered load. Indepen
 segmentation quality, complete phone latency and physical-phone gates remain open;
 this does not qualify automatic identity, navigation or continuous tracking.
 
+The later explicit GPU app experiment establishes a short native end-to-end
+subset: [actual GPU app video and measurements](research/2026-11-05-app-gpu/report.md)
+record the first admission bug, its repair and completed 15-second/5-second trials.
+This does not close F40's five-minute, held-out quality, recovery or phone gates.
+The current phone host remains CPU; GPU trial processes were released afterward.
+
 ## Feature inventory
 
 [Issue #1 teleoperation work](42-teleoperation-observability.md) now separates

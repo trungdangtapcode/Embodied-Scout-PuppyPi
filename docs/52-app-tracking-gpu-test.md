@@ -1,5 +1,11 @@
 # Real application tracking experiment: prepared GPU path
 
+Execution follow-up: the user subsequently explicitly confirmed GPU use. The
+[actual application trials](research/2026-11-05-app-gpu/report.md) include the first
+GPU FAIL, source-identity repair, requested 15-second completion and final-code
+5-second completion. The preparation/allocation-pending state below is historical;
+none of these short runs qualifies the full quality/five-minute/phone gates.
+
 Date: 2026-11-05. The user clarified that they require tracking in the PuppyPi
 application, not the unrelated four-frame Cutie author example. **GPU application
 execution is UNRUN pending clarification of an allocated device.** The shared-GPU
