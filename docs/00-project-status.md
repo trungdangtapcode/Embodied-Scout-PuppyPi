@@ -3,6 +3,15 @@
 Status date: 2026-11-06. This is the current entry point for interpreting the
 original prototype documents and the expanded R&D roadmap.
 
+**Following SOTA snapshot, research only:** [the updated comparison](56-following-sota-snapshot.md)
+prioritizes LightNav-0 for a released monocular STT/DT benchmark, with ReferTrack
+as a specialist comparison. Original source paths and official checkpoint/config
+metadata were inspected; weights/inference/benchmark/PuppyPi execution were not.
+The operator box/mask → exact-instance Follow requirement remains OPEN because
+the inspected inference interfaces are language-conditioned; USS matches that
+prompt interface but its inspected project page says Code soon. No application,
+stationary-motion contract or phone deployment changed.
+
 **Selected-object following research only:** [the paper/source audit](55-click-to-follow-research.md)
 identifies FAn as the closest released click/box → track → robot-follow reference,
 with a materially different downward-facing drone controller. FAn, ViSP, Nav2 and

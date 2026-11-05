@@ -4,6 +4,11 @@ Date: 2026-11-06. **Research only. The app cannot yet make PuppyPi follow a
 selected object.** Original SAM/Cutie tracking is a stationary feature; no motion
 authority, tracking algorithm or active phone session was changed in this work.
 
+**Subsequent SOTA review:** [the November 6 snapshot](56-following-sota-snapshot.md)
+adds LightNav-0, ReferTrack and newer visibility/world-model/spatial-prompt work.
+FAn below is an interaction/source reference, not the current SOTA recommendation.
+The new review does not authorize a change to any existing tracking/control method.
+
 The user asks for this complete behavior: select an object in the camera image,
 then have the robot move to follow that selected instance. This is embodied visual
 tracking / visual target following, beyond drawing a moving mask in a video.

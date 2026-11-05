@@ -1,0 +1,427 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-11-06",
+  "scope": "Static source/material and published model metadata audit; no inference, benchmark reproduction, GPU, Docker or robot motion.",
+  "sources": [
+    {
+      "url": "https://github.com/lightorigins/LightNav-0",
+      "path": ".upstream/follow-lightnav0",
+      "revision": "3015508b70fb6e30bbd66701e94c9b916dcb8df8",
+      "commit_date": "2026-09-17T16:55:59+08:00",
+      "source_state": "",
+      "inspection": "Static source inspection only; no import, inference, benchmark reproduction or robot execution.",
+      "files": {
+        "README.md": "8fec7f7816fcb8c96125a355cbd62e775da2d532ac3b9100603cfdb0351329c9",
+        "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "docs/GETTING_STARTED.md": "85247a49a5231afc6852ff2e2c4f715802ac7e04a8b89957a9cc4f2c0194b103",
+        "docs/CONFIGURATION.md": "a0bc7f1d331ad7a23ef36034975033d8b4f1259eeeef9f254e15afc472f7647e",
+        "docs/DEPLOYMENT.md": "3f807570f9241773c33b296bcea279a610f8374755660148272c77bbad66d404",
+        "src/lightnav/inference/model.py": "e745d3f7755eba62834168ec5e1676b611d5cf47e866a256d44f13accdbe44c1",
+        "src/lightnav/inference/engine.py": "0c955a7bee0df7363165c64f5e4b20bd065c1f132c36c50967fe9b2530c67ec0",
+        "src/lightnav/traj_vocab.py": "84c83780ba893d468e7529f5de44223f5f2aa44c099eb46fac3edb1786c14f0d",
+        "src/lightnav/serving/ws_server.py": "303cdb777e911087b62f6545b8da8e391c132ee9dbc9c622cb5627dc80e60701",
+        "robot_deploy/README.md": "eb052008e98b5a011655aa7776c819913faa4bf0868939f9f83902ab085b4341"
+      }
+    },
+    {
+      "url": "https://github.com/MedlarTea/referTrack",
+      "path": ".upstream/follow-refertrack",
+      "revision": "80f8529e182c6a5cb6984d8a6b7d3e8cb1f3a588",
+      "commit_date": "2026-10-08T16:11:04+08:00",
+      "source_state": "",
+      "inspection": "Static source inspection only; no import, inference, benchmark reproduction or robot execution.",
+      "files": {
+        "README.md": "2e6befa1fa779f02293854c4ec0c50205e93caac548911bb479a520cf419662f",
+        "LICENSE": "fe5302eefe1169cbf05e2261661cbe26d7f98d152d92d8bdbca4c0f432a850fd",
+        "referTrack/constants.py": "651fda0c7a28d8f91448553233b87f32846ed961d85cd7a91d0573f861b9bbb5",
+        "referTrack/model/referTrack.py": "b49555e1ed537ea0dad8501cbd2809ebdc25cee31ef4d3bbe36376c69902ceec",
+        "referTrack/eval/load_refer_ckpt.py": "1fc05ae2e22a5cf0a7e869c0c61ab63c2121855f4f885abb1c21e2ce1bdfbf68",
+        "referTrack/eval/run_eval_refer_video.py": "d30a6da3cbe07f816ab568e6b3317f7beb9d5c14d2a5ed3762620adeac2410e3",
+        "referTrack/baseline/trained_agent_refer.py": "521e0747e17a4e831b2e25a57e99ed365806b1f760e4378272ffb52b2e44fd2c"
+      }
+    }
+  ],
+  "papers": [
+    {
+      "name": "lightnav",
+      "url": "https://arxiv.org/html/2608.30935v2",
+      "path": "runs/2026-11-06-follow-sota/lightnav.html",
+      "sha256": "de9f07801772cdc842f4b886ef87c22200a127616487370e17b60ed12ec268ee",
+      "bytes": 652345,
+      "status": "fetched"
+    },
+    {
+      "name": "refertrack",
+      "url": "https://arxiv.org/html/2607.20061v1",
+      "path": "runs/2026-11-06-follow-sota/refertrack.html",
+      "sha256": "e8c70f07cf7a43e8ece606c8ddde1c5ccbe9068360b660b1297cdd6ac8894195",
+      "bytes": 221466,
+      "status": "fetched"
+    },
+    {
+      "name": "comatrack",
+      "url": "https://arxiv.org/html/2603.22846",
+      "path": "runs/2026-11-06-follow-sota/comatrack.html",
+      "sha256": "82e108a53fb4062e89021d5ae4e4915231ccf5af488dc7c22e10dcd77ac073e8",
+      "bytes": 225350,
+      "status": "fetched"
+    },
+    {
+      "name": "cstwm",
+      "url": "https://arxiv.org/html/2609.06302v2",
+      "path": "runs/2026-11-06-follow-sota/cstwm.html",
+      "sha256": "73c28c7bc83ca222c0a707ea96d7b4f84bc64e538818c8f4b93ef57d7cf5772a",
+      "bytes": 410876,
+      "status": "fetched"
+    },
+    {
+      "name": "trace",
+      "url": "https://arxiv.org/html/2610.41275v2",
+      "path": "runs/2026-11-06-follow-sota/trace.html",
+      "sha256": "ff8ca10d928b61f3f111bbb573377709bcaaea54259e4f7cde4a48e02529391d",
+      "bytes": 762873,
+      "status": "fetched"
+    },
+    {
+      "name": "vpevt",
+      "url": "https://arxiv.org/html/2610.21999",
+      "path": "runs/2026-11-06-follow-sota/vpevt.html",
+      "sha256": "cfa4e22f44c0426f8a85e46afdb90f80ec7658fec44f2d6edc04817c379150e7",
+      "bytes": 213129,
+      "status": "fetched"
+    },
+    {
+      "name": "trackvlapp",
+      "url": "https://arxiv.org/html/2510.07134",
+      "path": "runs/2026-11-06-follow-sota/trackvlapp.html",
+      "sha256": "7223df6d52105dae8459182e7375df4716b241acfa4cf3cd6deb261e1b73476f",
+      "bytes": 175432,
+      "status": "fetched"
+    }
+  ],
+  "uss_materials": [
+    {
+      "name": "uss",
+      "url": "https://arxiv.org/html/2606.25880v2",
+      "final_url": "https://arxiv.org/html/2606.25880v2",
+      "path": "runs/2026-11-06-follow-sota/uss.html",
+      "sha256": "9adb4858a8e93ea0cffccb2d84cb7360970e6d1925db9977ae5c0fa02b233614",
+      "bytes": 286270,
+      "status": "fetched"
+    },
+    {
+      "name": "uss-project",
+      "url": "https://arescheah.github.io/uss-project-page/",
+      "final_url": "https://aresxie.top/uss-project-page/",
+      "path": "runs/2026-11-06-follow-sota/uss-project.html",
+      "sha256": "9edfd02e0602ffab5737d3fcb5dc28aa4f225ca1fee8ad86833f5b04b3f69c2a",
+      "bytes": 1816,
+      "status": "fetched"
+    }
+  ],
+  "uss_project_bundle": [
+    {
+      "url": "https://aresxie.top/uss-project-page/assets/index-DjpbiTu_.js",
+      "path": "runs/2026-11-06-follow-sota/uss-project-script.js",
+      "sha256": "6eae61b7955cb22ae11587d131779923a9b53bbd4b5e4f478508dbab284ee5fb",
+      "bytes": 409245,
+      "repository_links": []
+    }
+  ],
+  "model_manifests": [
+    {
+      "url": "https://huggingface.co/api/models/LightOriginsHQ/LightNav-0?blobs=true",
+      "path": "runs/2026-11-06-follow-sota/LightNav-0-hf.json",
+      "sha256": "dacacdc95383a73d52218c833f3ceb941ef03db75577c8602f0ed6b4d6706b0d",
+      "model_revision": "826dc5fbfa37afa8293d2e336d329b6ffc0bfb64",
+      "lastModified": "2026-09-03T03:12:30.000Z",
+      "gated": false,
+      "files": [
+        {
+          "name": ".gitattributes",
+          "size": 1623,
+          "lfs": null
+        },
+        {
+          "name": "README.md",
+          "size": 3867,
+          "lfs": null
+        },
+        {
+          "name": "action_tokenizer/alpha_per_source.json",
+          "size": 97,
+          "lfs": null
+        },
+        {
+          "name": "action_tokenizer/codebook_l0.npy",
+          "size": 30848,
+          "lfs": {
+            "sha256": "daaea83b3ae4637a042d1f61b34a687870d735ef709689e02c1e43d39aab6e16",
+            "size": 30848,
+            "pointerSize": 130
+          }
+        },
+        {
+          "name": "action_tokenizer/codebook_l1.npy",
+          "size": 30848,
+          "lfs": {
+            "sha256": "dfde603f96b333cda4c676613ac2f772cec3906a8dbbb7a7415bfeb4aa04e4bf",
+            "size": 30848,
+            "pointerSize": 130
+          }
+        },
+        {
+          "name": "action_tokenizer/codebook_l2.npy",
+          "size": 30848,
+          "lfs": {
+            "sha256": "2a7b186159bc9375997535008028930efe09c9b239a522639aff6febfac6c51c",
+            "size": 30848,
+            "pointerSize": 130
+          }
+        },
+        {
+          "name": "action_tokenizer/distance_l0.npy",
+          "size": 262272,
+          "lfs": {
+            "sha256": "c52ba050dee23d720a805630eb9ff2530437cf6f0acc9de2ffd5b5658f6fb232",
+            "size": 262272,
+            "pointerSize": 131
+          }
+        },
+        {
+          "name": "action_tokenizer/distance_l1.npy",
+          "size": 262272,
+          "lfs": {
+            "sha256": "4468921632e795389edf00bdb879bbf1670f4ed1e0a001649d7350a4e7669f5d",
+            "size": 262272,
+            "pointerSize": 131
+          }
+        },
+        {
+          "name": "action_tokenizer/distance_l2.npy",
+          "size": 262272,
+          "lfs": {
+            "sha256": "27c0ed18606d53cfb5c47f8f822345c2c509c30979ad106607bd610125d0b509",
+            "size": 262272,
+            "pointerSize": 131
+          }
+        },
+        {
+          "name": "action_tokenizer/jacobian_weights.npy",
+          "size": 248,
+          "lfs": {
+            "sha256": "43872af8deba9986c40da98b8511f5b94b3353a053132b22f7a190b2d7cf9feb",
+            "size": 248,
+            "pointerSize": 128
+          }
+        },
+        {
+          "name": "action_tokenizer/manifest.json",
+          "size": 1003,
+          "lfs": null
+        },
+        {
+          "name": "chat_template.jinja",
+          "size": 5292,
+          "lfs": null
+        },
+        {
+          "name": "config.json",
+          "size": 1844,
+          "lfs": null
+        },
+        {
+          "name": "eval_config.json",
+          "size": 2597,
+          "lfs": null
+        },
+        {
+          "name": "model-00001-of-00001.safetensors",
+          "size": 9695744034,
+          "lfs": {
+            "sha256": "ffc4a925378a881afa761865048eb8d07c55cacf5eaf66548b6641c39f67af18",
+            "size": 9695744034,
+            "pointerSize": 135
+          }
+        },
+        {
+          "name": "model.safetensors.index.json",
+          "size": 64799,
+          "lfs": null
+        },
+        {
+          "name": "processor_config.json",
+          "size": 1195,
+          "lfs": null
+        },
+        {
+          "name": "tokenizer.json",
+          "size": 12240884,
+          "lfs": {
+            "sha256": "5ef513b0453e878d3ef6c1c3a51a11403a404358b763f4d83e23b2c3815f2ab6",
+            "size": 12240884,
+            "pointerSize": 133
+          }
+        },
+        {
+          "name": "tokenizer_config.json",
+          "size": 62758,
+          "lfs": null
+        },
+        {
+          "name": "wechat_group.png",
+          "size": 340659,
+          "lfs": {
+            "sha256": "29c07f5b1b640473ae72f5d067b78360e70abb727e54520c1e177ce6f8a89252",
+            "size": 340659,
+            "pointerSize": 131
+          }
+        }
+      ]
+    },
+    {
+      "url": "https://huggingface.co/api/models/hjyeee/ReferTrack-Qwen3-4B?blobs=true",
+      "path": "runs/2026-11-06-follow-sota/ReferTrack-Qwen3-4B-hf.json",
+      "sha256": "c3ba241b113ac26670ea2554b3403f298f8bd63e0d67b4c2f3d8538a88b7b007",
+      "model_revision": "998f50e032aab64083fadf51e1cefa2663012b75",
+      "lastModified": "2026-09-29T09:12:43.000Z",
+      "gated": false,
+      "files": [
+        {
+          "name": ".gitattributes",
+          "size": 1519,
+          "lfs": null
+        },
+        {
+          "name": "README.md",
+          "size": 4123,
+          "lfs": null
+        },
+        {
+          "name": "config.json",
+          "size": 1026,
+          "lfs": null
+        },
+        {
+          "name": "model_config.json",
+          "size": 1026,
+          "lfs": null
+        },
+        {
+          "name": "refertrack_qwen3_4b.pt",
+          "size": 8183138030,
+          "lfs": {
+            "sha256": "4e8436cca67c685d6d08e58451b517f927657107fab8ba66e4ffea483d642b94",
+            "size": 8183138030,
+            "pointerSize": 135
+          }
+        },
+        {
+          "name": "refertrack_qwen3_4b_stage1.pt",
+          "size": 139348213,
+          "lfs": {
+            "sha256": "f68911fdaf53e01640e26610fb9b9a56efe7caa144ea4307fa85add56d1bc866",
+            "size": 139348213,
+            "pointerSize": 134
+          }
+        }
+      ]
+    }
+  ],
+  "model_config_materials": [
+    {
+      "url": "https://huggingface.co/LightOriginsHQ/LightNav-0/resolve/826dc5fbfa37afa8293d2e336d329b6ffc0bfb64/config.json",
+      "path": "runs/2026-11-06-follow-sota/lightnav-config.json",
+      "sha256": "0e047b5e9ae7981cf0066e74d8b655a2f49d7d7965c25fca386f9eea80b63e58",
+      "bytes": 1844,
+      "status": "fetched"
+    },
+    {
+      "url": "https://huggingface.co/LightOriginsHQ/LightNav-0/resolve/826dc5fbfa37afa8293d2e336d329b6ffc0bfb64/eval_config.json",
+      "path": "runs/2026-11-06-follow-sota/lightnav-eval-config.json",
+      "sha256": "7f475edbef4a13d2db99fa12eff5e9dedf48916969ec777f75e6e85e2a492b57",
+      "bytes": 2597,
+      "status": "fetched"
+    },
+    {
+      "url": "https://huggingface.co/LightOriginsHQ/LightNav-0/resolve/826dc5fbfa37afa8293d2e336d329b6ffc0bfb64/action_tokenizer/manifest.json",
+      "path": "runs/2026-11-06-follow-sota/lightnav-action-manifest.json",
+      "sha256": "00d77ae028edf59e0ce68b49122dd0a60da527f48508f5ee335a580993a12864",
+      "bytes": 1003,
+      "status": "fetched"
+    },
+    {
+      "url": "https://huggingface.co/hjyeee/ReferTrack-Qwen3-4B/resolve/998f50e032aab64083fadf51e1cefa2663012b75/model_config.json",
+      "path": "runs/2026-11-06-follow-sota/refertrack-config.json",
+      "sha256": "11a3317de486481c3122c8d7e08a6c709d6a49341d465bac29caa47e3808fb49",
+      "bytes": 1026,
+      "status": "fetched"
+    }
+  ],
+  "benchmark_table": {
+    "source": "https://arxiv.org/html/2608.30935v2#S6.T8",
+    "kind": "Author-reported cross-paper comparison, not independently rerun",
+    "units": "percent",
+    "columns": [
+      "STT_SR",
+      "STT_TR",
+      "STT_CR",
+      "DT_SR",
+      "DT_TR",
+      "DT_CR"
+    ],
+    "single_camera_rows": {
+      "TrackVLA": [
+        85.1,
+        78.6,
+        1.65,
+        57.6,
+        63.2,
+        5.8
+      ],
+      "VLingNav": [
+        88.4,
+        81.2,
+        2.07,
+        67.6,
+        73.5,
+        5.51
+      ],
+      "ReferTrack": [
+        89.4,
+        92.5,
+        1.6,
+        73.3,
+        81.8,
+        7.6
+      ],
+      "LightNav-0": [
+        91.7,
+        87.7,
+        1.87,
+        82.6,
+        80.1,
+        4.62
+      ]
+    },
+    "LightNav_AT": "not reported in compared table",
+    "scope_notes": [
+      "Not mask/detection accuracy",
+      "Not actual PuppyPi results",
+      "CoMaTrack broader-view sensing separated",
+      "TRACE corrected evaluator not merged"
+    ]
+  },
+  "execution": {
+    "model_weights_downloaded": false,
+    "model_weights_loaded": false,
+    "model_examples_ran": false,
+    "benchmark_ran": false,
+    "GPU_used": false,
+    "paid_API_used": false,
+    "Docker_started": false,
+    "app_or_control_changed": false
+  },
+  "recommendation": "LightNav-0 first for a released monocular language-conditioned following benchmark; operator-selected mask/box following remains unfulfilled by inspected interfaces.",
+  "workspace": "runs/2026-11-06-follow-sota"
+}

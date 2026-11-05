@@ -94,6 +94,11 @@ FAn and audits its actual source against PuppyPi geometry, alongside control/VLA
 candidates. Follow remains proposed: no motion authority or stationary tracking
 contract was changed, and a CPU ViSP example is not an app-follow acceptance.
 
+[The subsequent SOTA snapshot](56-following-sota-snapshot.md) evaluates released
+LightNav-0/ReferTrack source and model manifests, separating reported benchmark
+success from exact operator box/mask designation and actual PuppyPi execution.
+This is a research recommendation, not a newly integrated Follow feature.
+
 ## Feature inventory
 
 [Issue #1 teleoperation work](42-teleoperation-observability.md) now separates
