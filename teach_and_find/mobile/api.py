@@ -1058,7 +1058,7 @@ def create_app(
         finally:
             robot.disconnect(owner)
 
-    static = Path(__file__).parent / "static"
+    static = Path(settings.mobile.static_dir).resolve() if settings.mobile.static_dir else Path(__file__).parent / "static"
     if static.is_dir():
         app.mount("/", StaticFiles(directory=static, html=True), name="mobile")
     else:

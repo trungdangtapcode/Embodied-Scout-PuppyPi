@@ -4,6 +4,7 @@ from functools import wraps
 import re
 import secrets
 import threading
+from typing import Literal
 
 from fastapi import APIRouter, Depends, Response, Request
 from pydantic import BaseModel, ConfigDict, Field
@@ -29,12 +30,40 @@ class CaptureRequest(Strict):
     capture_id: str | None = Field(default=None, min_length=1, max_length=100)
 
 
+class ParentRequest(Strict):
+    job_id: str = Field(min_length=1, max_length=100)
+    candidate: int = Field(ge=0, le=2, strict=True)
+
+
 class SelectionRequest(Strict):
     revision: int = Field(ge=0, strict=True)
     image_id: str
     points: list[tuple[float, float]] = Field(default_factory=list, max_length=32)
     labels: list[int] = Field(default_factory=list, max_length=32)
     box: tuple[float, float, float, float] | None = None
+    method: Literal["alternatives", "refine"] | None = None
+    parent: ParentRequest | None = None
+
+
+class EditOperation(Strict):
+    tool: Literal["lasso", "brush", "wand"]
+    mode: Literal["add", "subtract", "replace"]
+    points: list[tuple[float, float]] = Field(min_length=1, max_length=2048)
+    radius: int = Field(default=12, ge=1, le=128, strict=True)
+    tolerance: int = Field(default=24, ge=0, le=255, strict=True)
+
+
+class EditRequest(Strict):
+    revision: int = Field(ge=0, strict=True)
+    image_id: str
+    parent: ParentRequest
+    operation: EditOperation
+
+
+class RestoreRequest(Strict):
+    revision: int = Field(ge=0, strict=True)
+    image_id: str
+    parent: ParentRequest
 
 
 class ApprovalRequest(Strict):
@@ -59,6 +88,7 @@ class CommitRequest(Strict):
 def enrollment_router(settings, robot, recordings, authorized):
     router = APIRouter(prefix="/api/enrollments")
     admission = threading.RLock()
+    edit_admission = threading.Lock()
 
     def device_owner(request: Request, response: Response):
         authorized(request)
@@ -87,6 +117,21 @@ def enrollment_router(settings, robot, recordings, authorized):
             "UPDATE enrollment_jobs SET status='interrupted' WHERE status IN ('pending','running')"
         )
 
+    def refresh_exclusion():
+        # Read durable lifecycle before briefly updating the independent motion flag.
+        with EvidenceStore(settings.assistant.data_dir) as store:
+            active = (
+                store.db.execute(
+                    "SELECT 1 FROM enrollment_drafts WHERE status='editing'"
+                ).fetchone()
+                is not None
+            )
+        with robot.lock:
+            if active:
+                robot.enrollment_active.set()
+            else:
+                robot.enrollment_active.clear()
+
     def serialized(function):
         @wraps(function)
         def wrapped(*args, **kwargs):
@@ -94,20 +139,7 @@ def enrollment_router(settings, robot, recordings, authorized):
                 try:
                     return function(*args, **kwargs)
                 finally:
-                    # Only this small in-memory flag is consulted by Arm. No
-                    # enrollment inference/storage work holds the control lock.
-                    with EvidenceStore(settings.assistant.data_dir) as store:
-                        active = (
-                            store.db.execute(
-                                "SELECT 1 FROM enrollment_drafts WHERE status='editing'"
-                            ).fetchone()
-                            is not None
-                        )
-                    with robot.lock:
-                        if active:
-                            robot.enrollment_active.set()
-                        else:
-                            robot.enrollment_active.clear()
+                    refresh_exclusion()
 
         return wrapped
 
@@ -254,7 +286,45 @@ def enrollment_router(settings, robot, recordings, authorized):
                 body.points,
                 body.labels,
                 body.box,
+                body.method,
+                body.parent.model_dump() if body.parent else None,
             )
+
+    def edit_result(ident, body, session, operation):
+        from teach_and_find.enrollment_editing import MaskEditingService
+
+        if not edit_admission.acquire(blocking=False):
+            raise AssistantError(
+                "ENROLLMENT_EDIT_BUSY",
+                "Another mask edit is in progress; no edit was queued.",
+            )
+        try:
+            stationary(reserve=True)
+            with EvidenceStore(settings.assistant.data_dir) as store:
+                no_tracking(store)
+                return MaskEditingService(EnrollmentService(store, settings)).apply(
+                    ident,
+                    session,
+                    body.revision,
+                    body.image_id,
+                    body.parent.job_id,
+                    body.parent.candidate,
+                    operation,
+                )
+        finally:
+            try:
+                with admission:
+                    refresh_exclusion()
+            finally:
+                edit_admission.release()
+
+    @router.post("/{ident}/edits", status_code=201)
+    def edit(ident: str, body: EditRequest, session=Depends(device_owner)):
+        return edit_result(ident, body, session, body.operation.model_dump())
+
+    @router.post("/{ident}/restore", status_code=201)
+    def restore(ident: str, body: RestoreRequest, session=Depends(device_owner)):
+        return edit_result(ident, body, session, None)
 
     @router.post("/{ident}/views", status_code=201)
     @serialized

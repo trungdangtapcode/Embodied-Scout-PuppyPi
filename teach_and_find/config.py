@@ -170,6 +170,7 @@ class MobileSettings:
     """Local operator console; hardware access must be explicitly selected."""
 
     host: str = "127.0.0.1"
+    static_dir: str = field(default_factory=lambda: os.getenv("PUPPYPI_APP_STATIC_DIR", ""))
     port: int = 8080
     robot_mode: str = "mock"
     allow_physical_motion: bool = False
@@ -398,6 +399,9 @@ class EnrollmentSettings:
     cuda_budget_mib: int = 768
     max_views: int = 8
     max_points: int = 32
+    max_edit_vertices: int = 2048
+    max_brush_radius: int = 128
+    edit_timeout_s: float = 2.0
     idle_s: float = 1800.0
     evidence_bytes: int = 64 * 1024 * 1024
     storage_bytes: int = 256 * 1024 * 1024

@@ -41,10 +41,13 @@ def model_process(connection, cfg):
             if task == "clear":
                 model.clear()
                 continue
-            payload, prompt, cache_key = task
+            payload, prompt, cache_key, prior = task
+            from teach_and_find.enrollment_editing import load_prior
+
+            mask_input = load_prior(prior["payload"], prior["candidate"]) if prior else None
             rgb = decode(payload)
             masks, logits, metrics = model.select(
-                rgb[:, :, ::-1].copy(), prompt, cache_key
+                rgb[:, :, ::-1].copy(), prompt, cache_key, mask_input=mask_input
             )
             candidates = []
             for mask, score in masks:
@@ -115,7 +118,7 @@ class EnrollmentRunner:
         with store.db:
             store.db.execute("BEGIN IMMEDIATE")
             job = store.db.execute(
-                "SELECT j.*,d.owner,d.profile_json FROM enrollment_jobs j JOIN enrollment_drafts d ON d.id=j.draft_id WHERE j.status='pending' AND d.status='editing' AND j.revision=d.revision ORDER BY j.created_at LIMIT 1"
+                "SELECT j.*,d.owner FROM enrollment_jobs j JOIN enrollment_drafts d ON d.id=j.draft_id WHERE j.status='pending' AND d.status='editing' AND j.revision=d.revision ORDER BY j.created_at LIMIT 1"
             ).fetchone()
             if not job:
                 return False
@@ -136,7 +139,18 @@ class EnrollmentRunner:
             )
             canonical, _ = svc.blob(image["canonical_sha"])
         try:
-            result = self.infer(
+            recipe = json.loads(job["request_json"])
+            if (
+                recipe.get("kind") != "sam"
+                or recipe.get("version") not in (1, 2)
+                or recipe.get("mode") not in ({"fresh"} if recipe["version"] == 1 else {"alternatives", "refine"})
+            ):
+                raise AssistantError("ENROLLMENT_REQUEST_UNSUPPORTED", "Unknown SAM request schema or mode; no substitute.")
+            prior = None
+            if recipe.get("mode") == "refine":
+                parent = recipe["parent"]
+                prior = {"payload": svc.blob(parent["logits_sha"])[0], "candidate": parent["candidate"]}
+            args = (
                 canonical,
                 json.loads(job["prompt_json"]),
                 (
@@ -146,6 +160,8 @@ class EnrollmentRunner:
                     image["decoder"],
                 ),
             )
+            result = self.infer(*args, prior) if recipe["version"] == 2 else self.infer(*args)
+            result["request"] = recipe
             payload_size = len(result["logits"]) + sum(
                 len(c["mask"]) for c in result["candidates"]
             )
@@ -288,8 +304,8 @@ def main():
                 flush=True,
             )
 
-            def infer(payload, prompt, cache_key):
-                connection.send((payload, prompt, cache_key))
+            def infer(payload, prompt, cache_key, prior=None):
+                connection.send((payload, prompt, cache_key, prior))
                 return receive()
 
             runner = EnrollmentRunner(settings, infer)

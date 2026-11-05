@@ -19,6 +19,7 @@ from teach_and_find.tracking_service import ACTIVE, owner_key
 def profile(cfg):
     return {
         "method": cfg.profile,
+        "worker_protocol": 2,
         "source": str(Path(cfg.source).resolve()),
         "checkpoint": str(Path(cfg.checkpoint).resolve()),
         "device": cfg.device,
@@ -147,6 +148,7 @@ class EnrollmentService:
                 "revision": current["revision"],
                 "status": current["status"],
                 "prompt": json.loads(current["prompt_json"]),
+                "request": json.loads(current["request_json"]),
                 "result": json.loads(current["result_json"])
                 if current["result_json"]
                 else None,
@@ -297,7 +299,8 @@ class EnrollmentService:
             )
         return self.detail(ident, owner)
 
-    def select(self, ident, owner, revision, image_id, points, labels, box):
+    def select(self, ident, owner, revision, image_id, points, labels, box, method=None, parent=None):
+        from teach_and_find.enrollment_editing import selection_recipe
         self.require_worker()
         image = self.db.execute(
             "SELECT * FROM enrollment_images WHERE id=? AND draft_id=?",
@@ -335,6 +338,7 @@ class EnrollmentService:
         with self.db:
             self.db.execute("BEGIN IMMEDIATE")
             self.row(ident, owner, revision, editing=True)
+            recipe = selection_recipe(self, ident, image_id, method, parent)
             latest_image = self.db.execute(
                 "SELECT id FROM enrollment_images WHERE draft_id=? ORDER BY rowid DESC LIMIT 1",
                 (ident,),
@@ -363,7 +367,7 @@ class EnrollmentService:
                 (changed, time.time() + self.cfg.idle_s, ident),
             )
             self.db.execute(
-                "INSERT INTO enrollment_jobs(id,draft_id,image_id,revision,status,prompt_json,created_at) VALUES(?,?,?,?,'pending',?,?)",
+                "INSERT INTO enrollment_jobs(id,draft_id,image_id,revision,status,prompt_json,created_at,profile_json,request_json) VALUES(?,?,?,?,'pending',?,?,?,?)",
                 (
                     str(uuid4()),
                     ident,
@@ -371,11 +375,14 @@ class EnrollmentService:
                     revision + 1,
                     json.dumps(prompt),
                     time.time(),
+                    json.dumps(profile(self.cfg)),
+                    json.dumps(recipe),
                 ),
             )
         return self.detail(ident, owner)
 
     def approve(self, ident, owner, revision, job_id, candidate):
+        from teach_and_find.enrollment_editing import lineage
         with self.db:
             self.db.execute("BEGIN IMMEDIATE")
             self.row(ident, owner, revision, editing=True)
@@ -435,6 +442,8 @@ class EnrollmentService:
                 "candidate": candidate,
                 "inference": result["provenance"],
                 "logits_sha": result["logits_sha"],
+                "mask_lineage": lineage(self, job_id, candidate),
+                "mask_method": result["provenance"]["method"],
                 "approved_by": owner_key(owner),
                 "approved_at": utc_now(),
                 "identity_source": "operator",

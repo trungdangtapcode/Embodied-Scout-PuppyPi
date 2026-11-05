@@ -137,7 +137,7 @@ class SamImageModel:
         self.predictor.reset_predictor()
         self.key = None
 
-    def select(self, image_bgr, prompt, cache_key=None):
+    def select(self, image_bgr, prompt, cache_key=None, *, mask_input=None):
         # The caller key binds owner/image/decoder/config; the pixel digest also
         # prevents a caller mistake from reusing features for another image.
         rgb = image_bgr[:, :, ::-1].copy()
@@ -166,7 +166,8 @@ class SamImageModel:
                 else None
             )
             masks, scores, logits = self.predictor.predict(
-                point_coords=points, point_labels=labels, box=box, multimask_output=True
+                point_coords=points, point_labels=labels, box=box,
+                mask_input=mask_input, multimask_output=mask_input is None
             )
             self.sync()
         return (

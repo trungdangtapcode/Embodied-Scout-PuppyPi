@@ -201,6 +201,12 @@ MIGRATIONS = (
         """CREATE TABLE enrollment_worker (id INTEGER PRIMARY KEY CHECK(id=1), pid INTEGER NOT NULL,
             seen_at REAL NOT NULL, status TEXT NOT NULL, profile_json TEXT NOT NULL, error_json TEXT)""",
     ),
+    (
+        "ALTER TABLE enrollment_jobs ADD COLUMN profile_json TEXT",
+        "ALTER TABLE enrollment_jobs ADD COLUMN request_json TEXT",
+        "UPDATE enrollment_jobs SET profile_json=(SELECT profile_json FROM enrollment_drafts WHERE id=enrollment_jobs.draft_id)",
+        """UPDATE enrollment_jobs SET request_json='{"version":1,"kind":"sam","mode":"fresh"}'""",
+    ),
 )
 
 
