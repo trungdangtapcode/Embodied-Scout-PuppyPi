@@ -14,6 +14,8 @@ POLICIES = {
 
 
 def validate_profile(cfg):
+    if type(cfg.cuda_budget_mib) is not int or cfg.cuda_budget_mib <= 0:
+        raise AssistantError("TRACKING_PROFILE_INVALID", "CUDA allocator budget must be a positive integer in MiB.")
     if cfg.profile_version not in POLICIES:
         raise AssistantError(
             "TRACKING_PROFILE_UNSUPPORTED", "Unknown tracking profile."

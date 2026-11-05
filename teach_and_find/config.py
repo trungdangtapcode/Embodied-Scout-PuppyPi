@@ -384,7 +384,9 @@ class TrackingSettings:
     evidence_limit_bytes: int = 512 * 1024 * 1024
     heartbeat_s: float = 1.0
     worker_stale_s: float = 6.0
-    cuda_budget_mib: int = 768
+    cuda_budget_mib: int = field(
+        default_factory=lambda: int(os.getenv("PUPPYPI_TRACKING_CUDA_BUDGET_MIB", "768"))
+    )
 
 
 @dataclass(frozen=True)

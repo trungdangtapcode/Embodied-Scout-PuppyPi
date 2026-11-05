@@ -364,3 +364,14 @@ def test_future_clock_cannot_be_published_as_fresh_live_input():
             max_age=1,
         )
     assert exc.value.code == "TRACKING_INPUT_STALE"
+
+
+def test_explicit_worker_memory_budget_is_shared_and_invalid_values_fail(monkeypatch):
+    from teach_and_find.config import Settings
+
+    monkeypatch.setenv("PUPPYPI_TRACKING_CUDA_BUDGET_MIB", "4096")
+    configured = Settings().tracking
+    assert profile_record(configured)["cuda_budget_mib"] == 4096
+    for invalid in (0, -1, True):
+        with pytest.raises(AssistantError, match="allocator budget"):
+            profile_record(replace(configured, cuda_budget_mib=invalid))

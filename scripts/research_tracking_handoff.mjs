@@ -3,10 +3,13 @@ import { chromium } from "../web/node_modules/@playwright/test/index.mjs";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 const output = process.env.PUPPYPI_HANDOFF_RUN;
 const pairingFile = process.env.PUPPYPI_HANDOFF_PAIRING_FILE;
-const base = process.env.PUPPYPI_HANDOFF_URL || "http://127.0.0.1:18081";
+const base = process.env.PUPPYPI_HANDOFF_URL;
+const expectedDevice = process.env.PUPPYPI_HANDOFF_EXPECT_DEVICE;
+const recordVideo = process.env.PUPPYPI_HANDOFF_RECORD_VIDEO === "1";
 const duration = Number(process.env.PUPPYPI_HANDOFF_DURATION_S || 300);
 const box = JSON.parse(process.env.PUPPYPI_HANDOFF_BOX || "null");
 if (
+  !base ||
   !output ||
   !pairingFile ||
   !Array.isArray(box) ||
@@ -23,11 +26,17 @@ if (
   throw Error("Only bounded loopback diagnostics are supported");
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1100, height: 800 } });
+const context = await browser.newContext({
+  viewport: { width: 1280, height: 800 },
+  ...(recordVideo
+    ? { recordVideo: { dir: output + "/screen-recording", size: { width: 1280, height: 800 } } }
+    : {}),
+});
+const page = await context.newPage();
 page.setDefaultTimeout(20000);
 const result = {
   scope:
-    "Actual Gazebo RGB, original CPU SAM/Cutie; operator box; no ground-truth quality or physical phone claim",
+    "Actual Gazebo RGB, original SAM/Cutie; operator box; no ground-truth quality or physical phone claim",
   box,
   duration_requested_s: duration,
   samples: [],
@@ -52,9 +61,12 @@ async function api(path, data) {
   return response.json();
 }
 try {
+  // Authenticate without displaying the private pairing code in the recording.
+  const paired = await context.request.post(base + "/api/session", {
+    data: { token: (await readFile(pairingFile, "utf8")).trim() },
+  });
+  if (!paired.ok()) throw Error("Diagnostic authentication failed");
   await page.goto(base);
-  await page.getByLabel("Pairing code").fill((await readFile(pairingFile, "utf8")).trim());
-  await page.getByRole("button", { name: "Open Field Console", exact: true }).click();
   await page.getByAltText("Robot camera view").waitFor();
   const state = await api("/state");
   if (state.mode !== "simulation")
@@ -62,6 +74,10 @@ try {
   const overview = await api("/tracking");
   if (overview.profile_version !== 3 || !overview.worker?.alive)
     throw Error("Explicit profile 3 and ready original worker required");
+  result.actual_device = overview.device;
+  if (expectedDevice && overview.device !== expectedDevice)
+    throw Error(`Requested device ${expectedDevice}; actual app profile is ${overview.device}`);
+  await page.getByRole("button", { name: "Observe", exact: true }).click();
   await page.getByRole("button", { name: "Track target", exact: true }).click();
   const pinned = page.waitForResponse(
     (r) => r.url().endsWith("/api/tracking/anchors") && r.request().method() === "POST",
@@ -102,6 +118,9 @@ try {
     });
     if (s.stream?.phase === "live" && !shown) {
       result.first_live_client_ms = Date.now();
+      await page
+        .getByRole("img", { name: "Actual tracking mask on its processed frame", exact: true })
+        .scrollIntoViewIfNeeded();
       await page.screenshot({ path: output + "/first-live.png", fullPage: true });
       shown = true;
     }
@@ -145,6 +164,8 @@ try {
   await page.setViewportSize({ width: 900, height: 420 });
   await page.screenshot({ path: output + "/phone-final.png", fullPage: true }).catch(() => {});
   result.paints = await page.evaluate(() => window.trackingPaints).catch(() => []);
+  if (recordVideo) result.screen_recording = await page.video().path();
+  await context.close();
   await writeFile(output + "/result.json", JSON.stringify(result, null, 2));
   await browser.close();
 }

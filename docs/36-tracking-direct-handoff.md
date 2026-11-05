@@ -7,6 +7,15 @@ All three actual CPU app runs reached live; all subsequently failed the unchange
 steady-state gap requirement. None completed the requested five-minute run.
 See the [execution report and preserved failures](research/2026-11-03-tracking-handoff/report.md).
 
+
+Later diagnostic preparation: [document 52](52-app-tracking-gpu-test.md) adds an
+explicit worker VRAM-budget setting and actual app screen recording. The harness
+now requires `PUPPYPI_HANDOFF_URL` explicitly and can validate the actual device;
+it authenticates through the API so the recording does not expose a pairing code.
+Its new CPU/native preflight reached live and then failed the unchanged gap gate.
+A GPU application run remains UNRUN pending allocation clarification; the separate
+four-frame CUDA author example is not application acceptance.
+
 ## Requirement and implementation
 
 Selection must initialize original Cutie with the exact original SAM mask on the
