@@ -78,6 +78,12 @@ and action tokens decoded into ten SE(2) waypoints. Original code includes remot
 GPU serving and a ROS2 robot deployment stack with MPC/platform adapters. None
 is a drop-in replacement for PuppyPi's existing ROS1/gait/authority stack.
 
+In particular, `robot_deploy/src/vln_mpc/README.md` requires timestamped odometry
+history to align predicted waypoints at image-capture time. The original model
+server's RGB-only observation interface is not proof that its full deployed
+robot stack needs only a camera. No qualified odometry producer was added here;
+simulator ModelStates diagnostics cannot silently fill that control dependency.
+
 The inspected upstream configuration guide estimates roughly **15 GB runtime
 VRAM** for its released 4B vLLM configuration and recommends a 24 GB GPU. That is
 an upstream operational estimate, not this machine's measured requirement.

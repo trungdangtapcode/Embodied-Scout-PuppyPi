@@ -121,6 +121,40 @@ advertises Code soon. Neither language substitution nor forced target-slot
 injection is part of this proposal. Full details are in the
 [dated SOTA audit](56-following-sota-snapshot.md).
 
+### 3.3 Input compatibility: RGB inference is not the whole robot stack
+
+The current user constraint is one streaming 2D RGB camera, without an external
+world model. A prebuilt world model/map is not a universal requirement for visual
+following. Learned policies can infer robot-relative waypoints from RGB history;
+this does not turn their output into measured metric depth or prove transfer to
+PuppyPi. Runtime sensor input, learned checkpoint priors and downstream execution
+inputs must be distinguished.
+
+| Path | Actual input boundary | Fit to the present camera-only constraint |
+| --- | --- | --- |
+| Existing SAM/Cutie perception | Exact RGB anchor + approved point/box/mask; later ordered RGB frames and internal tracker memory | Matches current selection data; outputs masks, not robot velocity or measured range |
+| Proposed original ViSP control task | Visual features, selected interaction/range model, intrinsics and camera/base geometry | The missing feature/range assumptions remain Section 4's gate; raw video alone is not sufficient for the proposed full task |
+| LightNav original inference server | Per-connection RGB history; request `seq`, JPEG image, language instruction | One RGB camera fits the model interface; operator-mask designation is still missing |
+| LightNav original ROS2 MPC deployment | Model waypoints plus timestamped `odom` pose history at image capture | The original stack requires odometry; present Gazebo diagnostic ModelStates must not supply a hidden control substitute |
+| ReferTrack inspected video runner | RGB video + language; its original online YOLO/ByteTrack person catalog and history | Source accepts ordinary video; not an arbitrary-object operator-mask interface or a demonstrated PuppyPi executor |
+| USS single-view policy in the paper | RGB observation history + initial text/point/box/mask prompt, with a separately trained policy instance per interface | Fits the sensor/prompt concept; source/checkpoint release is unverified. Main simulation comparisons use multiple views |
+| Nav2 Following Server | Timestamped target pose topic or tracked TF frame, plus the relevant robot transforms | A 2D mask/box is not this input; a valid pose producer is missing |
+
+The additional inspected original LightNav files are
+`robot_deploy/README.md` and `robot_deploy/src/vln_mpc/README.md` at the source
+pin in document 56. They specify odom history, capture-time alignment and a
+10 Hz CasADi MPC. The [original MPC interface](https://github.com/lightorigins/LightNav-0/blob/main/robot_deploy/src/vln_mpc/README.md)
+cannot be described as camera-only execution merely because the model server
+accepts JPEGs. Selecting another execution path would require separate design
+and evaluation; it is not an implicit fallback.
+
+[USS Section 4.1 and deployment appendix](https://arxiv.org/html/2606.25880v2)
+describe a single-camera real-robot policy, while its benchmark configuration
+uses three views. The latent world-model predictor/EMA branch is training-only
+and removed at inference. We do not need to supply a separate room world model
+to that described inference interface; this availability finding does not make
+an unreleased policy executable or establish arbitrary-object quality.
+
 ## 4. Range and control contract: decide before translation
 
 ### 4.1 The unresolved issue
