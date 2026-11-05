@@ -384,6 +384,12 @@ are examples of this same general failure, not the boundaries of this rule.
   matrix for source-pixel prompts. Navigation/multi-touch/cancel must never submit
   an annotation; retain exact source and approval generations. See the
   [image viewport implementation and paired original masks](docs/49-registration-image-viewport.md).
+- A multi-mask candidate index is not a quality rank. Preserve raw indices/scores
+  and distinguish preview recommendation from explicit approval and actual quality.
+  Iterative correction requires an explicit, source-bound parent mask/logits when
+  the selected method calls for it; saving logits or adding more controls does not
+  establish that refinement executes. See the
+  [mask-selection counterexample and research](docs/50-segmentation-refinement-research.md).
 - Use the separate SAM-only supervised worker via `make enrollment-setup` and
   `make phone-gazebo-register` (or local `make gazebo-register`). It shares the
   pinned SAM adapter with tracking preview, not Cutie/video scheduling. One native

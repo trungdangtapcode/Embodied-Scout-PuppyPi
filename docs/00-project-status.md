@@ -3,6 +3,14 @@
 Status date: 2026-11-05. This is the current entry point for interpreting the
 original prototype documents and the expanded R&D roadmap.
 
+**New registration correction failure:** the phone's preserved mask case runs
+genuine SAM 2.1 but repeatedly previews raw candidate 0, the weakest estimated
+branch in this case. Exact CPU replay reproduces all production masks. The
+[research and proposed refinement/editor revision](50-segmentation-refinement-research.md)
+separate this selection defect, model prompt semantics and missing prior-mask
+refinement. Diagnostic alternatives ran offline; none was deployed. This does
+not qualify segmentation accuracy or change the current SAM selection profile.
+
 **Latest phone failure and replacement:** the supplied phone screenshot has a live
 camera but disabled Arm because the native gait latched a 210 ms step violation
 against its 80 ms limit. The generic UI hid that fault. The
