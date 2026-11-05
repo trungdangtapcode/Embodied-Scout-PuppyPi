@@ -574,5 +574,15 @@
   "Simulation step": "Bước thời gian giả lập",
   "Limit": "Giới hạn",
   "Joint feedback age": "Tuổi dữ liệu khớp",
-  "Recorded at": "Ghi nhận lúc"
+  "Recorded at": "Ghi nhận lúc",
+  "Move": "Di chuyển ảnh",
+  "Image view controls": "Điều chỉnh khung nhìn ảnh",
+  "Zoom out": "Thu nhỏ",
+  "Zoom in": "Phóng to",
+  "Image zoom": "Độ phóng đại ảnh",
+  "Magnification relative to fitted image": "Độ phóng đại so với toàn ảnh vừa khung",
+  "Fit image": "Xem toàn ảnh",
+  "Frozen image viewport": "Khung xem ảnh đã chụp",
+  "Drag to move. Pinch or double-tap to zoom.": "Kéo để di chuyển ảnh. Chụm hai ngón hoặc chạm hai lần để phóng to.",
+  "Select with one finger. Use two fingers to move or zoom.": "Dùng một ngón để chọn. Dùng hai ngón để di chuyển hoặc phóng to ảnh."
 }

@@ -1,0 +1,162 @@
+{
+  "scope": "Actual isolated Gazebo frozen source, original SAM CPU, prepared production UI through loopback preview; no phone or identity-quality claim",
+  "failure": null,
+  "page_errors": [],
+  "panzoom": {
+    "url": "https://github.com/timmywil/panzoom",
+    "revision": "1c8de6bc5d644419f22319243cb013aa2dda9ef7",
+    "package": "@panzoom/panzoom@4.6.2",
+    "files": {
+      "src/panzoom.ts": {
+        "cloned_sha256": "2cc26ec6925e85acc47a564d2793c6b2cee1d9b315e0d12c080515392a60867a",
+        "package_sha256": "2cc26ec6925e85acc47a564d2793c6b2cee1d9b315e0d12c080515392a60867a",
+        "identical": true
+      },
+      "src/types.ts": {
+        "cloned_sha256": "42f104b384014bd773620e6cd722ae815095fa3ac94e9adf308900a02b49767e",
+        "package_sha256": "42f104b384014bd773620e6cd722ae815095fa3ac94e9adf308900a02b49767e",
+        "identical": true
+      },
+      "src/pointers.ts": {
+        "cloned_sha256": "245e913f1109ca852eab205a1fd67813283fe12b33b078a94b9f8467886b06df",
+        "package_sha256": "245e913f1109ca852eab205a1fd67813283fe12b33b078a94b9f8467886b06df",
+        "identical": true
+      },
+      "MIT-License.txt": {
+        "cloned_sha256": "db74524b3ab3853bcfc7300dade1f5e0176e59ed3c0cff43848a2c300091a22c",
+        "package_sha256": "db74524b3ab3853bcfc7300dade1f5e0176e59ed3c0cff43848a2c300091a22c",
+        "identical": true
+      }
+    }
+  },
+  "native_pair": {
+    "source": {
+      "id": "e3a423cc-cd7f-4e3a-830a-b3752a5ad453",
+      "canonical_sha": "054f5cba2605bdbd3ec7a6cf8cebdf833bbd25e68d0a1f53c19a17a2438c38c2",
+      "rgb_pixel_sha": "929ac73820f1b4a045d585749baa01e2539f021ea474ff4471581606c68b69db",
+      "source_jpeg_sha": "4a5c3a094592095b96c8c9f81baec917da74dc162236f0ca653abc5d1602116b",
+      "width": 960,
+      "height": 720,
+      "mode": "simulation",
+      "captured_at": "2026-11-05T07:38:36.756205+00:00"
+    },
+    "original_model": {
+      "source_revision": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+      "checkpoint_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+      "config": "configs/sam2.1/sam2.1_hiera_t.yaml",
+      "config_sha256": "f932eac1c6241e910031b2f000a81cd9f8a8d4896e2277ab5ffb721f378b188d",
+      "method": "original_sam21_tiny_image_predictor",
+      "precision": "float32",
+      "postprocessing": "dynamic_multimask_disabled;holes=0;sprinkles=0",
+      "entrypoint_file": "/home/nguyentnt/PDWAIA/ecus/hi/.upstream/enrollment-sam2/sam2/sam2_image_predictor.py",
+      "entrypoint_sha256": "f13e5f9d94e5c8d9d2c3622dab20c8f334c089ef2ee5ea8e199da7d332b029ba",
+      "device": "cpu",
+      "torch_version": "2.6.0+cu124",
+      "torch_threads": 4
+    },
+    "prompt_requests": [
+      {
+        "revision": 1,
+        "image_id": "e3a423cc-cd7f-4e3a-830a-b3752a5ad453",
+        "points": [],
+        "labels": [],
+        "box": [
+          400,
+          299.99999999999994,
+          559.9999999999999,
+          459.99999999999994
+        ]
+      },
+      {
+        "revision": 2,
+        "image_id": "e3a423cc-cd7f-4e3a-830a-b3752a5ad453",
+        "points": [],
+        "labels": [],
+        "box": [
+          400.0000013980066,
+          299.99999817170243,
+          559.9999990797041,
+          459.99999585340004
+        ]
+      }
+    ],
+    "job_ids": [
+      "df90babf-f879-425a-9b8c-5bd1bc1c7e8b",
+      "72eb042a-2c3a-4e00-b111-8c3c3d323b6a"
+    ],
+    "candidate_mask_shas": [
+      [
+        "d6677e03f1b874bf1647239d3e7a5ceb1246197919a7fab08c9916a468a9cfe3",
+        "9d152d21b3045cbac84cd0ce04db8f53f13446d7c8c033cbd9d9800b9390f794",
+        "b4030a089add7a83662a16789b9f0ba2a68bfc8390f86ad6474d03624a4b2331"
+      ],
+      [
+        "d6677e03f1b874bf1647239d3e7a5ceb1246197919a7fab08c9916a468a9cfe3",
+        "9d152d21b3045cbac84cd0ce04db8f53f13446d7c8c033cbd9d9800b9390f794",
+        "b4030a089add7a83662a16789b9f0ba2a68bfc8390f86ad6474d03624a4b2331"
+      ]
+    ],
+    "original_execution_metrics": [
+      {
+        "cache_hit": false,
+        "encode_s": 1.2718964843079448,
+        "predict_s": 0.04406525939702988,
+        "total_s": 1.315961940214038
+      },
+      {
+        "cache_hit": true,
+        "encode_s": 7.284153252840042e-05,
+        "predict_s": 0.04965246841311455,
+        "total_s": 0.04972558282315731
+      }
+    ],
+    "same_masks": true
+  },
+  "prepared_source_sha256": {
+    "web/src/ImageViewport.tsx": "b2cbc7f5b884cbfb68de1b12d07d5b42f9eabe2807d8b05dcdae42dcdf582262",
+    "web/src/RegistrationSelection.tsx": "07a4467a76b4078c341a22265337a6930661cf3e03d73026ff16f902d4b142b4",
+    "web/src/EnrollmentConsole.tsx": "38a4a1cc8b356593e914cd9212b13d9b8a60324a99ab1c5f3e8f0c607cc9d973",
+    "web/src/enrollment.css": "3a593de6f5732efeaf277781fb079cb1dd0e154ec7ff8407b097afb2b0c17b1c",
+    "web/src/useRegistration.ts": "51c9a31f37317ae607c8f0a458d5936d9b5e8c337f5a9f3afac73f41fd14c06c",
+    "web/package-lock.json": "8f47544ffb803810235c856303b0fcd97d0919959bca3eda516339ad97112e39"
+  },
+  "tested_bundle_sha256": {
+    "icon-180.png": "9c3c0487e993d6915cb7e446730c5d2b8293835bf2e9d4d9a73cd9ad728cde85",
+    "sw.js": "9e89c564d6251603848b6849f273dd95800f3191d13ca6ff5dbb454f74af195b",
+    "manifest.webmanifest": "4a7e64d34f1311417d7955bfe96c9a781d1d8a63632a6212d7251b7e01c6c964",
+    "uplot-LICENSE.txt": "8f989229699b4fe2f1a0432d0e9edc338a8a911e250e2d1b01ecd770a5f5b1bd",
+    "icon-512.png": "1048dad430b0a0db7647ce5afb19f6896b7ba657ce6f9f29d8dbc4a799e87712",
+    "index.html": "40ee03a69e1db6ffbb417a6de823652fe89936a69f0102361b8684c4e4f0afb8",
+    "THIRD_PARTY_NOTICES.txt": "05baac540eb5dcbc30da5c4f97fd58cb4cd1d2a74ac41d0d21584e4da702eee4",
+    "icon-192.png": "bec00cd0d70add017849a12fec731acf388209cee0a01dd6a844f25b596e9524",
+    "icon.svg": "0a8392d37943eaeb19826120979663f865d86978797149fbbb9c6176233304a3",
+    "licenses/panzoom-MIT.txt": "db74524b3ab3853bcfc7300dade1f5e0176e59ed3c0cff43848a2c300091a22c",
+    "licenses/barlow-condensed-OFL.txt": "046ee27d8bddc6b6ee08eee53c96dbf3ec1f6df561644e018507dd8ffcb11d31",
+    "assets/index-CsabhWCi.css": "f04c5322fec3ed4eb8cee64277d69d5efb65e52d2f576405de4d2de2ef0bd5b9",
+    "assets/barlow-condensed-vietnamese-700-normal-DYeBwlKR.woff2": "6c554f2decc277ef760244c5ee6b5a85840862966e2ad4d02a1bdcdfefb9afa2",
+    "assets/barlow-condensed-latin-600-normal-BFJEwTuo.woff": "02e9d2ca2e9af5d8dbdfd30c4a5aa59632205901e9045140b559a44d361d8a46",
+    "assets/manrope-vietnamese-500-normal-DCXiE_xi.woff2": "33f057ea61fa597818617de3b9f66a5a3955fc1b0047e17b0f4887a975c6c732",
+    "assets/index-COXmQVu4.js": "96b86be50b680c9430a7dc68d75d0b4a82d9294f6c5b47379b97e08de534a310",
+    "assets/manrope-vietnamese-500-normal-DaZ8i3XM.woff": "969fa71a32335bd8c326fa00391d909d01498bfa2c67d0b182e859e5c079e737",
+    "assets/manrope-latin-400-normal-PaqtzbVb.woff2": "849290ef12a2eeb9af5c11924120d11aa4ae8b435ed3347d7fc8bc240c293ca3",
+    "assets/barlow-condensed-latin-700-normal-Dmwat-ge.woff": "bd414ee6698edb13ec58b3084b68c1804eeb55acb6b65f628822320dcd1e5431",
+    "assets/barlow-condensed-vietnamese-600-normal-CNlPk46_.woff": "9724e83c0ac05907566751589fc0cd48cf1552303a18618ac09e4d5ad4e8c1bf",
+    "assets/manrope-vietnamese-600-normal-C1J5PCl_.woff2": "bce46331a74572cd723ddb8200a11c00e71370fad490f045564989527469aa3d",
+    "assets/manrope-latin-600-normal-4f0koTD-.woff2": "f7ac6258da20ab7541939b59851155753d1d24f1b30cbcb949077a3faa3d1593",
+    "assets/barlow-condensed-vietnamese-700-normal-DhIzd8Tb.woff": "48655769b329d1902e1bb76a6af596323ae438ec293bb149289ec7d6da12453f",
+    "assets/manrope-vietnamese-400-normal-D7E_mLGF.woff": "1d4631ba5036c35a61c5e342f06d4ffffab85ac0e800fda9e0ceff8ef19aebea",
+    "assets/manrope-vietnamese-600-normal-lA7a_7Ok.woff": "628a1c849748530c6f7c02c18bdd3191bc19264e20ad2308a8a954605cdb620b",
+    "assets/manrope-vietnamese-700-normal-CUqMx5-1.woff2": "36c3f8e0a1c59e1bc2fd2a9cabab5b478b488882beebb534e4bd1a8360bf845b",
+    "assets/manrope-latin-500-normal-BYYD-dBL.woff2": "19874318747181a650eda439c37955220b849d9c4797c9e0718ee67d4bf929bc",
+    "assets/manrope-vietnamese-700-normal-pt65Fn2Z.woff": "19bc9ab84376bb2f88eb858d4293c75dad965c70df7755d0a7f03d10080174b2",
+    "assets/manrope-latin-500-normal-DMZssgOp.woff": "c805ac8fd73fb95ddba74e624500c7d7d9a8ec6434d723bb6a9b76173c9e41b4",
+    "assets/manrope-vietnamese-400-normal-DHb3EETF.woff2": "dcb0ae6367203b04f930051188cbe02e8096c42db99d5ab6b77f16287fb4fa1b",
+    "assets/barlow-condensed-latin-600-normal-DepVgxBB.woff2": "215a93c696f442034a46fbb382958f753fda60e30490683aeea6b235fcbb2b66",
+    "assets/manrope-latin-700-normal-BZp_XxE4.woff2": "d2a12c85a831e4b5db341767d0347fa3d1361d22a1fcb3e361a16b6c90080f71",
+    "assets/manrope-latin-600-normal-BqgrALkZ.woff": "8d1f509774bca963fa02faf674678ce9244474306361ca2798583fa600346df6",
+    "assets/manrope-latin-400-normal-8tf8FM3T.woff": "1bf66c29a29f1b71d507cb97fc138cd130b856ed05b55decd3a2944b413cb636",
+    "assets/barlow-condensed-latin-700-normal-v1xN8_Wq.woff2": "3787a5a419171630e6890cfa47c4da067474d005cd0ff8dc11ec090fdc3ee2b8",
+    "assets/barlow-condensed-vietnamese-600-normal-A5AYRdjN.woff2": "5598861e729ef9e8e40996cc1a4dddafa72df5981205cc929b900524e8c58890",
+    "assets/manrope-latin-700-normal-DGRFkw-m.woff": "e5d35fda4759b0d63ebcc6cca0627d98d9208254ce851c85df29e4d12aeafb61"
+  }
+}

@@ -43,6 +43,9 @@ at that store. Run-specific logs and pairing/tunnel details stay under `runs/`.
 3. Drag **Box**, or add **Include / Exclude** points. Original SAM 2.1 tiny
    produces mask alternatives; no rectangle or image-matching baseline substitutes.
    **Undo** and **Reset selection** invalidate old prompt results explicitly.
+   The subsequent [image viewport](49-registration-image-viewport.md) adds prepared
+   pinch/Move/zoom/Fit interaction while retaining the same source-pixel prompts;
+   consult its deployment state before expecting it on the active phone host.
 4. Choose a mask, then **Use this mask**. Review its native-resolution enclosing
    crop and **Confirm this view**. The original RGB/background inside the crop is
    retained; the mask is stored separately. No new background-removal preprocessing.

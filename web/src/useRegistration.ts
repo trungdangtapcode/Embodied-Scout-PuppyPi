@@ -24,7 +24,7 @@ export function useRegistration({ robot, capture, target, onClose, onSaved }: Re
   const current = useRef<Draft | null>(null);
   const [phase, setPhase] = useState<"acquire" | "select" | "crop" | "review" | "saved">("acquire");
   const [prompt, setPrompt] = useState<Prompt>(emptyPrompt);
-  const [tool, setTool] = useState<"box" | "include" | "exclude">("box");
+  const [tool, setTool] = useState<"box" | "include" | "exclude" | "move">("box");
   const [candidate, setCandidate] = useState(0);
   const [name, setName] = useState(target?.name ?? "");
   const [sameObject, setSameObject] = useState(false);

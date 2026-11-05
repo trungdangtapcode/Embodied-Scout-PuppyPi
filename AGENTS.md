@@ -184,6 +184,16 @@ are examples of this same general failure, not the boundaries of this rule.
   before a consumer deadline. For disposable live inputs, retain the latest value
   and rate-limit the consuming work; include I/O in the period and skip missed
   opportunities without catch-up bursts. Test boundary jitter and slow writes.
+- Treat camera connectivity, recording health and motion readiness as independent
+  states. Show a latched backend fault and its original timestamp/remedy before
+  any Arm attempt; a disabled button must not hide the only available explanation.
+  Never prescribe waiting for new images or rearming as recovery for a permanent
+  controller fault. See the [live-camera/control-fault case](docs/review/2026-11-05-latched-gazebo-control-fault.md).
+- Budget library worker pools explicitly under container CPU quotas and measure
+  throttled periods as well as average CPU usage. Thread counts or later resource
+  snapshots alone do not prove the cause of an earlier deadline miss. Validate
+  sustained idle monitoring and later Arm, not only a short startup motion probe;
+  preserve fail-closed deadlines and distinguish mitigation from proven causality.
 - Preserve exact temporal-model initialization evidence. A direct handoff, sparse
   sampling, changed memory cadence or a new gap envelope must be explicit, versioned
   and evaluated separately. Experimental implementation is not a quality certificate.
@@ -369,6 +379,11 @@ are examples of this same general failure, not the boundaries of this rule.
   and approving actor together. Never select a newer image behind the editor.
   Mask/crop approval requires load readiness for the current image, job, candidate
   and rendering generation; delayed callbacks cannot authorize another candidate.
+- Keep viewport transforms separate from frozen evidence and SAM input. Zoom/pan
+  must transform image, mask and annotations together and invert the actual screen
+  matrix for source-pixel prompts. Navigation/multi-touch/cancel must never submit
+  an annotation; retain exact source and approval generations. See the
+  [image viewport implementation and paired original masks](docs/49-registration-image-viewport.md).
 - Use the separate SAM-only supervised worker via `make enrollment-setup` and
   `make phone-gazebo-register` (or local `make gazebo-register`). It shares the
   pinned SAM adapter with tracking preview, not Cutie/video scheduling. One native

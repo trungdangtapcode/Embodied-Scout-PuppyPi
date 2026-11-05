@@ -9,7 +9,7 @@ import {
   RectangleHorizontal,
   Square,
   Trash2,
-  Undo2,
+  Hand,
 } from "lucide-preact";
 import { when } from "./api";
 import { t } from "./i18n";
@@ -27,7 +27,6 @@ export function EnrollmentConsole(props: RegistrationProps) {
     draft,
     phase,
     setPhase,
-    prompt,
     tool,
     setTool,
     candidate,
@@ -38,7 +37,6 @@ export function EnrollmentConsole(props: RegistrationProps) {
     busy,
     error,
     close,
-    sendPrompt,
     image,
     job,
     selectionError,
@@ -53,7 +51,6 @@ export function EnrollmentConsole(props: RegistrationProps) {
     reviewMask,
     refineSelection,
     markCropLoaded,
-    reset,
     approve,
     remove,
     save,
@@ -119,33 +116,6 @@ export function EnrollmentConsole(props: RegistrationProps) {
         <section class="registration-image-area">
           {phase === "acquire" && (
             <img src={robot.paintedImage?.url} alt={t("Live registration camera")} />
-          )}
-          {phase === "select" && (
-            <div class="registration-canvas-tools">
-              {" "}
-              <div class="registration-adjust">
-                <button
-                  aria-label={t("Undo point")}
-                  disabled={busy || !prompt.points.length}
-                  onClick={() =>
-                    sendPrompt({
-                      ...prompt,
-                      points: prompt.points.slice(0, -1),
-                      labels: prompt.labels.slice(0, -1),
-                    })
-                  }
-                >
-                  <Undo2 size={18} />
-                  {t("Undo")}
-                </button>
-                <button disabled={busy || (!prompt.points.length && !prompt.box)} onClick={reset}>
-                  {t("Reset selection")}
-                </button>
-              </div>
-              <button class="button secondary" disabled={busy} onClick={() => setPhase("acquire")}>
-                {t("Retake frame")}
-              </button>
-            </div>
           )}
           {phase === "select" && <RegistrationSelection flow={flow} />}
           {phase === "crop" && image && bbox && (
@@ -234,6 +204,7 @@ export function EnrollmentConsole(props: RegistrationProps) {
                         ["box", "Box", RectangleHorizontal],
                         ["include", "Include", CirclePlus],
                         ["exclude", "Exclude", CircleMinus],
+                        ["move", "Move", Hand],
                       ] as const
                     ).map(([value, label, Icon]) => (
                       <button
@@ -246,6 +217,13 @@ export function EnrollmentConsole(props: RegistrationProps) {
                       </button>
                     ))}
                   </div>
+                  <p class="registration-gesture-hint">
+                    {t(
+                      tool === "move"
+                        ? "Drag to move. Pinch or double-tap to zoom."
+                        : "Select with one finger. Use two fingers to move or zoom.",
+                    )}
+                  </p>
                   {working && (
                     <p role="status">
                       <LoaderCircle class="spin" size={16} />
