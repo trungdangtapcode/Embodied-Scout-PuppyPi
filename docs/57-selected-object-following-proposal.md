@@ -155,6 +155,53 @@ and removed at inference. We do not need to supply a separate room world model
 to that described inference interface; this availability finding does not make
 an unreleased policy executable or establish arbitrary-object quality.
 
+### 3.4 What "position" means when the only sensor is RGB
+
+Receiving an RGB frame does not mean the application already has a physical
+target position. Three different quantities must not share an ambiguous
+`position` label:
+
+| Quantity | Example, illustrative only | Current project interpretation |
+| --- | --- | --- |
+| Image position | A mask centroid at pixel `(u, v)`, or a box covering part of the frame | Original SAM/Cutie can produce 2D regions; these are pixel coordinates, not meters |
+| Target position relative to camera/robot | Target is 1 m ahead and 0.3 m to the left | No qualified generic selected-object metric position producer exists in this Follow path |
+| Robot motion / odometry | Since capture, the robot moved 0.05 m and turned 4 degrees | No qualified producer has been integrated for the original LightNav MPC path; commanded motion or diagnostic simulator truth cannot stand in for measured/estimated motion |
+
+A target's relative position does not require a global room coordinate or GPS.
+It can be expressed in a local camera/robot frame. The coordinate frame, axis
+convention, units, source time and uncertainty must accompany it. Camera optical
+depth and robot-forward displacement are related by calibration; they are not
+interchangeable field names. Odometry describes robot motion, not the target's
+image position, and does not by itself locate the target.
+
+For example, a smaller object nearby and a larger object farther away can occupy
+the same image box. Even for one selected object, rotation or occlusion can
+reduce its mask area without increasing its physical distance. Calibration can
+relate pixels to viewing direction; it does not independently reveal the unknown
+object's physical scale. See Section 4.3 for the preserved proposed counterexample.
+
+This is **not a claim that RGB-only following is impossible or that additional
+hardware is mandatory**. A released learned policy may predict actions/waypoints
+directly from RGB history, using its trained priors, without exporting target
+depth. A geometric estimator may recover useful position under explicit motion,
+scale or scene assumptions. Either path needs its actual implementation and
+evaluation; the existence of input images does not establish those missing stages.
+
+The gaps in Section 3.3 are therefore different:
+
+- SAM/Cutie already provides the image-region stage, not action generation.
+- The proposed ViSP composition lacks a valid arbitrary-target feature/range
+  model for translation. Nav2 instead lacks the target-pose/TF producer it expects.
+- LightNav's model can consume our image modality, but exact operator-mask
+  designation and its original MPC's odometry dependency remain unresolved.
+- USS matches RGB plus initial spatial prompting in the described single-view
+  policy; the presently unverified code/checkpoint release is the blocking gap.
+
+Do not describe all of these as "missing a world model" or "needing target XYZ".
+Internal tracker memory, a policy's trained visual priors, odometry, a geometric
+map and a predictive world model are different components. None is currently
+delivered merely by receiving a stream or storing its frames.
+
 ## 4. Range and control contract: decide before translation
 
 ### 4.1 The unresolved issue
