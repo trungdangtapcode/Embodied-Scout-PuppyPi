@@ -71,9 +71,17 @@ try {
   const state = await api("/state");
   if (state.mode !== "simulation")
     throw Error("Native simulation required; no physical control permitted");
-  const overview = await api("/tracking");
+  let overview = await api("/tracking");
+  const readinessStarted = performance.now();
+  while (!overview.worker?.alive && performance.now() - readinessStarted < 10000) {
+    if (overview.profile_version !== 3) throw Error("Explicit profile 3 required");
+    if (overview.worker?.status === "failed") throw Error("Original tracking worker failed");
+    await page.waitForTimeout(250);
+    overview = await api("/tracking");
+  }
+  result.worker_ready_wait_ms = performance.now() - readinessStarted;
   if (overview.profile_version !== 3 || !overview.worker?.alive)
-    throw Error("Explicit profile 3 and ready original worker required");
+    throw Error("Original worker API readiness deadline");
   result.actual_device = overview.device;
   if (expectedDevice && overview.device !== expectedDevice)
     throw Error(`Requested device ${expectedDevice}; actual app profile is ${overview.device}`);

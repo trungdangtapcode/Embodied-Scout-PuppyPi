@@ -605,7 +605,7 @@ function App() {
               {t("Host disconnected. Controls are locked; reconnecting.")}
             </div>
           )}
-          {tab === "monitor" && monitorView !== "live" && (
+          {tab === "monitor" && monitorView !== "live" && monitorView !== "track" && (
             <div class="workspace-tabs" aria-label={t("Observe tools")}>
               {(
                 [
@@ -666,7 +666,9 @@ function App() {
               </button>
             </div>
           )}
-          {tab === "monitor" && monitorView === "track" && <TrackingConsole robot={robot} />}
+          {tab === "monitor" && monitorView === "track" && (
+            <TrackingConsole robot={robot} onCamera={() => openObserve("live")} />
+          )}
           {tab === "monitor" && monitorView === "detect" && <VisionConsole robot={robot} />}
           {tab === "monitor" && monitorView === "phone" && <PhoneObserver />}
           {tab === "replay" && (
