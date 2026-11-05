@@ -239,6 +239,7 @@ class SimulationBridge:
                             with self.lock:
                                 self.fault = "LOCOMOTION_FAILED: " + str(error)
                                 self.control_failure_context = {"sim_dt_s": stamp - previous, "joint_age_s": age,
+                                                                "maximum_step_s": self.config["maximum_step_s"],
                                                                 "wall_unix_ns": time.time_ns()}
                                 self.authority.revoke(self.fault)
                             rospy.logerr(self.fault)

@@ -48,6 +48,15 @@ export interface State {
     diagnostic_connection_id?: string | null;
   };
   telemetry?: { measured_pose: MotionObservation | null; reason: string };
+  simulation?: {
+    fault: string | null;
+    control_failure_context?: {
+      sim_dt_s: number;
+      joint_age_s: number;
+      wall_unix_ns: number;
+      maximum_step_s?: number;
+    } | null;
+  };
   events: { id: string; at: string; kind: string; message: string }[];
 }
 export interface ObjectRecord {

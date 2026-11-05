@@ -567,5 +567,12 @@
   "Next page": "Trang tiếp theo",
   "Telemetry import exceeds 16 MiB.": "Tệp MCAP vượt quá 16 MiB.",
   "Records per page": "Số bản ghi mỗi trang",
-  "older records omitted from Live; retained in History": "bản ghi cũ được bỏ qua ở Trực tiếp; vẫn lưu trong Lịch sử"
+  "older records omitted from Live; retained in History": "bản ghi cũ được bỏ qua ở Trực tiếp; vẫn lưu trong Lịch sử",
+  "Simulation control fault": "Lỗi điều khiển giả lập",
+  "Controls locked. Restart the simulator session, then arm explicitly. Live camera does not mean control is ready.": "Điều khiển bị khóa. Khởi động lại phiên giả lập, sau đó chủ động bật điều khiển. Camera trực tiếp không có nghĩa điều khiển đã sẵn sàng.",
+  "Fault timing": "Thời điểm và độ trễ gây lỗi",
+  "Simulation step": "Bước thời gian giả lập",
+  "Limit": "Giới hạn",
+  "Joint feedback age": "Tuổi dữ liệu khớp",
+  "Recorded at": "Ghi nhận lúc"
 }

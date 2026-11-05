@@ -4,6 +4,7 @@ import type { Robot } from "./useRobot";
 
 export function driveFeedback(robot: Robot): string {
   if (!robot.online) return "Disconnected";
+  if (robot.state?.simulation?.fault) return "Simulation control fault";
   if (robot.arming) return "Arming…";
   if (robot.armed) {
     if (robot.heldInput[0] > 0) return "Forward held";
@@ -21,6 +22,34 @@ export function driveFeedback(robot: Robot): string {
 }
 
 export function DriveFailure({ robot }: { robot: Robot }) {
+  const simulation = robot.state?.simulation;
+  if (simulation?.fault) {
+    const context = simulation.control_failure_context;
+    return (
+      <div class="drive-failure" role="alert" aria-label={t("Simulation control fault")}>
+        <strong>{simulation.fault}</strong>
+        <span>
+          {t(
+            "Controls locked. Restart the simulator session, then arm explicitly. Live camera does not mean control is ready.",
+          )}
+        </span>
+        {context && (
+          <details>
+            <summary>{t("Fault timing")}</summary>
+            <span>
+              {t("Simulation step")}: {(context.sim_dt_s * 1000).toFixed(0)} ms
+              {context.maximum_step_s != null &&
+                ` / ${t("Limit")}: ${(context.maximum_step_s * 1000).toFixed(0)} ms`}
+              {` · ${t("Joint feedback age")}: ${(context.joint_age_s * 1000).toFixed(1)} ms`}
+            </span>
+            <span>
+              {t("Recorded at")}: {new Date(context.wall_unix_ns / 1e6).toISOString()}
+            </span>
+          </details>
+        )}
+      </div>
+    );
+  }
   if (!robot.controlFailure) return null;
   const code = robot.controlErrorCode;
   const recovery =

@@ -1,6 +1,8 @@
 """Disposable loopback-only synthetic server for Playwright; never uses user data."""
 
 from dataclasses import replace
+import os
+from pathlib import Path
 import tempfile
 
 import uvicorn
@@ -27,6 +29,15 @@ if __name__ == "__main__":
             ),
         )
         app = create_app(cfg)
+        # Explicit test-only bundle selection keeps an ongoing phone trial's
+        # host-served assets untouched. API/data remain disposable synthetic.
+        if os.getenv("PUPPYPI_BROWSER_STATIC_DIR"):
+            from fastapi.staticfiles import StaticFiles
+            selected = Path(os.environ["PUPPYPI_BROWSER_STATIC_DIR"]).resolve(strict=True)
+            if not (selected / "index.html").is_file():
+                raise ValueError("Browser test bundle has no index.html")
+            mount = next(route for route in app.routes if getattr(route, "name", None) == "mobile")
+            mount.app = StaticFiles(directory=selected, html=True)
 
         @app.middleware("http")
         async def isolate_successful_pairing_attempts(request, call_next):
