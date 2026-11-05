@@ -3,13 +3,18 @@
 Status date: 2026-11-05. This is the current entry point for interpreting the
 original prototype documents and the expanded R&D roadmap.
 
-**New registration correction failure:** the phone's preserved mask case runs
-genuine SAM 2.1 but repeatedly previews raw candidate 0, the weakest estimated
-branch in this case. Exact CPU replay reproduces all production masks. The
-[research and proposed refinement/editor revision](50-segmentation-refinement-research.md)
-separate this selection defect, model prompt semantics and missing prior-mask
-refinement. Diagnostic alternatives ran offline; none was deployed. This does
-not qualify segmentation accuracy or change the current SAM selection profile.
+**Registration refinement and editing are deployed:** the user-approved
+[mask editor](51-registration-mask-editor.md) adds source-bound original SAM
+parent-logit refinement, original candidate recommendations and explicit operator
+Lasso/Brush/Color Wand, Undo and retained Library lineage. The
+[actual execution](research/2026-11-05-mask-editor/report.md) passes paired original
+masks/scores/logits, native Gazebo/API/Chromium Save/reload, 248 Python and 58
+browser checks. The original phone counterexample is preserved and reproduced.
+The new host/worker/UI are deployed together; existing Library data and APK
+0.2.0 are preserved. Current private connection:
+`runs/2026-11-05-mask-editor/phone-ready.json`. Physical-phone gestures/p50/P95,
+held-out segmentation quality and recognition/search remain OPEN. Manual edits
+are explicitly human corrections, not improved learned-model quality.
 
 **Latest phone failure and replacement:** the supplied phone screenshot has a live
 camera but disabled Arm because the native gait latched a 210 ms step violation

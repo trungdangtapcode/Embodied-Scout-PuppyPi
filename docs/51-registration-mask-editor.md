@@ -67,3 +67,37 @@ Pair original predictor and adapter on the preserved phone case; exercise the
 real worker/API/editor/Library in a disposable app, inspect screenshots, then
 publish the verified bundle/backend. Synthetic UI fixtures cannot certify model
 quality, and desktop tests cannot certify physical-phone interaction.
+
+## Operating the deployed application
+
+Open **Observe → Register object**, acknowledge Stop, then Freeze frame. The
+existing APK loads the host UI; no APK reinstall is needed for this revision.
+
+1. Draw a Box or add Include/Exclude points. The app displays the original mask
+   alternatives and scores; highest estimated quality is recommended. Select any
+   candidate explicitly if another region is better.
+2. To iterate with SAM, tap **Refine this mask**, then add a point or adjust the
+   box. That edit uses the selected original mask logits. **Show alternatives**
+   explicitly starts fresh three-branch selection without a prior.
+3. For exact human corrections, tap **Edit mask**. Draw a closed freehand Lasso
+   (Add/Subtract/Replace), Brush Add/Erase, or tap a Color Wand seed and adjust RGB
+   tolerance (four-connected contiguous region; no global/non-contiguous toggle).
+   Radius is in original image pixels. The pending geometry is a preview;
+   **Apply edit** is fixed at the bottom. Cancel and Undo are on the image toolbar.
+4. Move/pinch/zoom/Fit retain source coordinates. Two fingers cancel an active
+   drawing stroke. Apply or cancel the pending edit before approving a mask.
+5. Tap **Use this mask → Confirm this view**, enter a name, explicitly confirm
+   that the views belong together, then Save to library. The Library's provenance
+   includes the original masks, logits, edits, Undo branches and approving actor.
+
+Manual edits carry no SAM quality score and cannot become SAM logits. To return
+to SAM after manual editing, explicitly undo to an original SAM result or use
+SAM prompts / Show alternatives. No automatic model-failure substitute is used.
+
+## Execution and qualification
+
+See the [actual application report](research/2026-11-05-mask-editor/report.md).
+The source-bound software subset and upstream pairing pass; independent held-out
+segmentation, physical-phone ergonomics/latency and physical-robot acceptance
+remain OPEN. A two-second manual-compute publication deadline is checked after
+the bounded raster call; it is not a claim of preempting an in-flight OpenCV call.

@@ -29,6 +29,13 @@ The subsequent native archive fills at 64 MiB after 28.4 minutes; ongoing record
 is **FAIL**. The later release repairs Live/archive isolation on its measured
 subset without changing retention; the audit's original failure remains preserved.
 
+The user-approved [registration correction/editor](51-registration-mask-editor.md)
+is also deployed: genuine SAM parent-logit refinement and explicit OpenCV
+operator Lasso/Brush/Color Wand with Undo and immutable lineage.
+[Native app execution](research/2026-11-05-mask-editor/report.md) establishes
+software/fidelity/Save/reload, not a held-out segmentation, phone-latency or
+recognition-quality pass. These outstanding gates remain required.
+
 ## Status and priority
 
 Current operational correction: the later phone test found a live camera with a

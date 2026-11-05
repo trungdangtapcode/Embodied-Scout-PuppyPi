@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "scope": "Actual native Gazebo, original SAM CPU worker, application API, OpenCV manual edits and Chromium touch UI; not physical phone or evaluated segmentation quality",
+  "implementation_commits": {
+    "backend": "f1b7073",
+    "ui": "08094c1"
+  },
+  "gates": {
+    "method_fidelity": "PASS on exact paired native inputs; all original masks, scores and logits equal",
+    "software_execution": "PASS in native Gazebo / CPU / Chromium; commit 201 and Library reload",
+    "manual_edit_lineage": "PASS includes original SAM, current edits, restore and undone branch",
+    "held_out_segmentation_quality": "UNVERIFIED; no independent ground truth or IoU pass",
+    "physical_phone_gestures_latency": "UNVERIFIED for this revision",
+    "recognition_search_identity": "NOT QUALIFIED by registration"
+  },
+  "checks": {
+    "python": 248,
+    "browser": 58,
+    "scheduler": 8,
+    "check": "PASS",
+    "python_build": "PASS",
+    "web_build": "PASS"
+  },
+  "native_browser": {
+    "durations_ms": {
+      "alternatives_ms": 3021.117666,
+      "refinement_ms": 331.21579999999994,
+      "lasso_ms": 143.77285700000084,
+      "brush_add_ms": 155.14744700000028,
+      "brush_erase_ms": 160.12652799999978,
+      "wand_ms": 162.12099799999942
+    },
+    "source_frame": "a9f16f40-7303-4a47-a031-cde77c89bd40:45",
+    "source_canonical_sha": "ecf5385184044b766fbd16107440069b4741cc108c734fe87cf20eef7b0638b7",
+    "commit_status": 201,
+    "reload": true,
+    "page_errors": [],
+    "lineage_kinds": [
+      "restore",
+      "operator_edit",
+      "operator_edit",
+      "operator_edit",
+      "sam",
+      "sam",
+      "operator_edit"
+    ]
+  },
+  "preserved_phone_counterexample": {
+    "canonical_sha": "961a35966c3d8a19c0db294e3d973d8f9192fe3bdd3b6f283da8b0bd450265c6",
+    "fresh_masks_exactly_reproduced": true,
+    "recommended_raw_candidate": 2,
+    "fresh_metrics": {
+      "cache_hit": false,
+      "encode_s": 1.9304767400026321,
+      "predict_s": 0.11631069146096706,
+      "total_s": 2.0467879343777895
+    },
+    "refinement_metrics": {
+      "cache_hit": true,
+      "encode_s": 0.00017981603741645813,
+      "predict_s": 0.06699721422046423,
+      "total_s": 0.06717774365097284
+    },
+    "refined_model_quality_estimate": 0.9081324338912964,
+    "request": {
+      "version": 2,
+      "kind": "sam",
+      "mode": "refine",
+      "parent": {
+        "job_id": "d1926c96-c7a9-45ce-82d8-15b5899f179a",
+        "candidate": 2,
+        "mask_sha": "e88aff30b9f01e0d22cd335d0dc83270464bab3d240486dca6f693fe85ef06bd",
+        "source_image_sha": "961a35966c3d8a19c0db294e3d973d8f9192fe3bdd3b6f283da8b0bd450265c6",
+        "logits_sha": "c71c5642e2629eda818d487cdf5cee1ae1ce93493358cd8bba88b1096877fef7"
+      }
+    }
+  },
+  "paired_original": {
+    "scope": "Original SAM CPU vs adapter vs actual native application worker outputs on exact paired inputs. Method fidelity only; no identity or held-out mask-quality claim.",
+    "provenance": {
+      "source_revision": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+      "checkpoint_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+      "config": "configs/sam2.1/sam2.1_hiera_t.yaml",
+      "config_sha256": "f932eac1c6241e910031b2f000a81cd9f8a8d4896e2277ab5ffb721f378b188d",
+      "method": "original_sam21_tiny_image_predictor",
+      "precision": "float32",
+      "postprocessing": "dynamic_multimask_disabled;holes=0;sprinkles=0",
+      "entrypoint_file": "/home/nguyentnt/PDWAIA/ecus/hi/.upstream/enrollment-sam2/sam2/sam2_image_predictor.py",
+      "entrypoint_sha256": "f13e5f9d94e5c8d9d2c3622dab20c8f334c089ef2ee5ea8e199da7d332b029ba",
+      "device": "cpu",
+      "torch_version": "2.6.0+cu124",
+      "torch_threads": 4
+    },
+    "records": [
+      {
+        "name": "alternatives",
+        "job_id": "0eec70f2-2ef4-4f6c-92d8-a99cc141cd5d",
+        "request": {
+          "version": 2,
+          "kind": "sam",
+          "mode": "alternatives"
+        },
+        "all_original_masks_scores_logits_equal": true,
+        "candidates": [
+          {
+            "candidate": 0,
+            "mask_equal": true,
+            "score_equal": true,
+            "pixel_sha256": "7da7d2a94ecf66d91c2e78b490c44e11de1a61a93b47db4ad3c6604b2ba4ba95",
+            "score": 0.9626564979553223
+          },
+          {
+            "candidate": 1,
+            "mask_equal": true,
+            "score_equal": true,
+            "pixel_sha256": "61da5e4eee13aa44f04d97010b3f431502eba311d45e72ff1f7ab73b42b7ae48",
+            "score": 0.9649373888969421
+          },
+          {
+            "candidate": 2,
+            "mask_equal": true,
+            "score_equal": true,
+            "pixel_sha256": "dd5553f9936c5af77de6059d1ca493e1e638a116b302a9984249180dbb85a117",
+            "score": 0.9731282591819763
+          }
+        ],
+        "adapter_metrics": {
+          "cache_hit": false,
+          "encode_s": 1.91390972584486,
+          "predict_s": 0.09585569612681866,
+          "total_s": 2.009766492061317
+        }
+      },
+      {
+        "name": "refined",
+        "job_id": "0a56ea63-da90-4d3a-9598-3045d58f140d",
+        "request": {
+          "version": 2,
+          "kind": "sam",
+          "mode": "refine",
+          "parent": {
+            "job_id": "0eec70f2-2ef4-4f6c-92d8-a99cc141cd5d",
+            "candidate": 2,
+            "mask_sha": "76295365759897bc6a75d8cdd8c39ed93b97354ba9f109de67e79e21ee521cb5",
+            "source_image_sha": "ecf5385184044b766fbd16107440069b4741cc108c734fe87cf20eef7b0638b7",
+            "logits_sha": "8760460d38a0eafb544599dd9608079e1f8cf0a18b9c5464272cb6300f34a6b8"
+          }
+        },
+        "all_original_masks_scores_logits_equal": true,
+        "candidates": [
+          {
+            "candidate": 0,
+            "mask_equal": true,
+            "score_equal": true,
+            "pixel_sha256": "cc429e5b861d98b030e960b420895281305b948a8cc1356754d514f15f282124",
+            "score": 0.9777815341949463
+          }
+        ],
+        "adapter_metrics": {
+          "cache_hit": true,
+          "encode_s": 0.00011986494064331055,
+          "predict_s": 0.06836240272969007,
+          "total_s": 0.06848269980400801
+        }
+      }
+    ]
+  },
+  "corrected_failures": [
+    {
+      "case": "Undo sent stored parent metadata to the strict API",
+      "observed": "422; first app run saved the un-restored mask. That run did not prove Undo.",
+      "repair": "Send only explicit job_id/candidate; assert actual 201 and exact restored mask; preserve original failed run in workspace."
+    },
+    {
+      "case": "Deferred geometry-clearing effect erased a newly staged Wand seed",
+      "observed": "Apply remained disabled in a native run",
+      "repair": "Bind local geometry to source/job/candidate/tool/mode; clear synchronously on explicit transitions; cover fast tool-change/tap and second-finger cancellation."
+    }
+  ],
+  "artifacts": {
+    "workspace": "runs/2026-11-05-mask-editor",
+    "research_sources": "runs/2026-11-05-segmentation-refinement/source-manifest.json",
+    "input_research": "docs/50-segmentation-refinement-research.md"
+  },
+  "file_sha256": {
+    "native-alternatives.png": "1af5529ca58cc394d766d526b2ac0b2e383988a440ad51e76fc187615d49acf3",
+    "native-library.png": "e9d20766a50cab26657e39eb7cdfd7516c2af960b00550f404e127cc60d67dce",
+    "native-edit-390.png": "fbb68f5bd1c2299f28639462bbc62dfa970afaeed11ea992ab5936e5f260b636",
+    "native-edit-667.png": "347c6bfc18ed724d65e1a95478ca6d38aa6398510b759ec241713085e0cdc506",
+    "native-refined.png": "460dfabf323d3bd5846107f1ff5e406c016b8d7d6d33482d14ef89f5718704d1",
+    "native-edit-1440.png": "9b50da626ae84b547689c7c09e8feca6f7d3e3e22679b12f9d8ed632831e682e",
+    "native-wand.png": "bdb0fab6f82a9a3857894f2fdecf4533920fc4a4e2ebcea3681917e48131dcf4",
+    "native-lasso-preview.png": "13e1c584f2d86d454b7052dcf8bb7a0125889833aa46ecff19a628140c275bbc",
+    "native-crop.png": "dc63fc7e5704bacccb24b7788a878514c05fc5e08ff726eb277e21f804cf798b",
+    "public-library.png": "a1ca2f2092a024dd93927d3eb803e28a0881247952ec49f5bce1e2be9b5a3e12",
+    "public-drive.png": "17008744b2dabc3069b5c370b825e67af77c412fc4f408692e56394f1490b9d7"
+  },
+  "deployment": {
+    "git_head": "08094c1",
+    "public_smoke": {
+      "scope": "Read-only Chromium touch over the actual public HTTPS tunnel; no motion or registration test records written to the user store, not a physical phone measurement",
+      "verified_assets": [
+        {
+          "path": "index.html",
+          "sha256": "7af6a7e5aa60d87b0c874cf42cbb789719a474e0cf64acb6f0c5b1d42025d7b2"
+        },
+        {
+          "path": "assets/index-B7R546Li.js",
+          "sha256": "25481ec740eb23093268e024766794bf4a89617718219fea395b5f2bc7b32085"
+        },
+        {
+          "path": "assets/index-D-AmwFMc.css",
+          "sha256": "16bc3cf6417ab426f61913a7e33c8b8053fb885ef8f2757cad5f65570dc121a1"
+        }
+      ],
+      "sam_worker": {
+        "status": "ready",
+        "error": null,
+        "alive": true
+      },
+      "objects_count": 1,
+      "page_errors": []
+    },
+    "store_before": {
+      "objects": 1,
+      "reference_lineage": 1,
+      "enrollment_views": 1,
+      "enrollment_blobs": 113
+    },
+    "store_after": {
+      "objects": 1,
+      "reference_lineage": 1,
+      "enrollment_views": 1,
+      "enrollment_blobs": 113
+    },
+    "worker_protocol": 2,
+    "apk_unchanged_sha256": "d6d2345bba1b0ed2cb19cb61ae83b9624d7c79cac4cf6053ac61e653ee14b05e",
+    "runtime_configuration": {
+      "source": "native_gazebo",
+      "jpeg_quality": 50,
+      "resolution": [
+        960,
+        720
+      ],
+      "render_threads": 2,
+      "sam_device": "cpu",
+      "gait_step_limit_s": 0.08
+    },
+    "private_connection_record": "runs/2026-11-05-mask-editor/phone-ready.json"
+  }
+}

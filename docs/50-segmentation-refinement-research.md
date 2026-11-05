@@ -1,5 +1,10 @@
 # Registration selection: diagnosis, configuration and editor research
 
+Implementation follow-up: the user subsequently approved implementation. See the
+[versioned contract](51-registration-mask-editor.md) and
+[actual app/deployment evidence](research/2026-11-05-mask-editor/report.md).
+The research-era state and diagnostic limitations below are preserved.
+
 Date: 2026-11-05. Trigger: the user's `image9.png` shows repeated Exclude clicks
 without a satisfactory mask. **This is research and a proposed method revision,
 not a deployed segmentation repair.** The running app, draft, source, worker,

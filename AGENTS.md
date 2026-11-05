@@ -374,6 +374,22 @@ are examples of this same general failure, not the boundaries of this rule.
   and [actual execution](docs/research/2026-11-04-camera-registration/report.md).
   Registration is operator-guided region selection and reference management;
   object names and multi-view grouping are human assertions, not inferred identity.
+- The user approved and deployed the refinement/editor revision on 2026-11-05.
+  Read [the versioned contract/guide](docs/51-registration-mask-editor.md) and
+  [actual app evidence](docs/research/2026-11-05-mask-editor/report.md). Worker
+  protocol 2 must qualify the heartbeat; never let an old worker silently process
+  a new refinement request as fresh selection. Explicit parent/source/logits are
+  mandatory; unknown request versions fail. Keep historical v1 jobs unchanged.
+  Manual Lasso/Brush/Color Wand use actual OpenCV, retain original model output
+  and edit/restore/undone-branch lineage, have no inherited SAM score, and cannot
+  become SAM logits. This software subset is deployed; independent held-out
+  segmentation and actual-phone acceptance remain OPEN.
+- Bind editor geometry/readiness to its current immutable source/job/candidate
+  and interaction mode. Do not use a delayed destructive effect to clear a prior
+  state after a newer user event: it can erase a fresh gesture. Preserve the
+  actual fast-tool-change/Wand failure and its regression. An enabled old action
+  or unchanged mask after an API rejection does not prove Undo; assert the actual
+  response, restored bytes and lifecycle state before claiming success.
 - Keep the exact source JPEG, canonical RGB/decoder/pixel hash, full prompt,
   selected original mask/scores/logits, crop, actual imported upstream file/hash
   and approving actor together. Never select a newer image behind the editor.
