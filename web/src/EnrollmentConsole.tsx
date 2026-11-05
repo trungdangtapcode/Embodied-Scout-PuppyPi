@@ -17,6 +17,7 @@ import { Checkbox } from "./UIControls";
 import { registrationBlob } from "./registrationApi";
 import { useRegistration, type RegistrationProps } from "./useRegistration";
 import { RegistrationSelection } from "./RegistrationSelection";
+import { RegistrationMaskControls } from "./RegistrationMaskControls";
 import "./enrollment.css";
 export type { AppendTarget } from "./registrationApi";
 export function EnrollmentConsole(props: RegistrationProps) {
@@ -29,7 +30,6 @@ export function EnrollmentConsole(props: RegistrationProps) {
     setPhase,
     tool,
     setTool,
-    candidate,
     name,
     setName,
     sameObject,
@@ -40,14 +40,11 @@ export function EnrollmentConsole(props: RegistrationProps) {
     image,
     job,
     selectionError,
-    result,
-    selected,
     bbox,
     working,
     canApprove,
     canConfirmCrop,
     cropKey,
-    chooseCandidate,
     reviewMask,
     refineSelection,
     markCropLoaded,
@@ -198,57 +195,55 @@ export function EnrollmentConsole(props: RegistrationProps) {
               {phase === "select" && (
                 <>
                   <h2>{t("Select the object")}</h2>
-                  <div class="registration-tools">
-                    {(
-                      [
-                        ["box", "Box", RectangleHorizontal],
-                        ["include", "Include", CirclePlus],
-                        ["exclude", "Exclude", CircleMinus],
-                        ["move", "Move", Hand],
-                      ] as const
-                    ).map(([value, label, Icon]) => (
-                      <button
-                        aria-pressed={tool === value}
-                        disabled={busy}
-                        onClick={() => setTool(value)}
-                      >
-                        <Icon size={18} />
-                        {t(label)}
-                      </button>
-                    ))}
-                  </div>
-                  <p class="registration-gesture-hint">
-                    {t(
-                      tool === "move"
-                        ? "Drag to move. Pinch or double-tap to zoom."
-                        : "Select with one finger. Use two fingers to move or zoom.",
-                    )}
-                  </p>
-                  {working && (
-                    <p role="status">
-                      <LoaderCircle class="spin" size={16} />
-                      {t("SAM is selecting…")}
-                    </p>
-                  )}
-                  {!!result && (
-                    <div class="registration-candidates" aria-label={t("Mask alternatives")}>
-                      {result.candidates.map((c, index) => (
+                  <RegistrationMaskControls flow={flow}>
+                    <div class="registration-tools">
+                      {(
+                        [
+                          ["box", "Box", RectangleHorizontal],
+                          ["include", "Include", CirclePlus],
+                          ["exclude", "Exclude", CircleMinus],
+                          ["move", "Move", Hand],
+                        ] as const
+                      ).map(([value, label, Icon]) => (
                         <button
-                          aria-pressed={candidate === index}
-                          onClick={() => chooseCandidate(index)}
+                          aria-pressed={tool === value}
+                          disabled={busy}
+                          onClick={() => setTool(value)}
                         >
-                          {t("Mask {number}", { number: index + 1 })}
+                          <Icon size={18} />
+                          {t(label)}
                         </button>
                       ))}
                     </div>
+                    <p class="registration-gesture-hint">
+                      {t(
+                        tool === "move"
+                          ? "Drag to move. Pinch or double-tap to zoom."
+                          : "Select with one finger. Use two fingers to move or zoom.",
+                      )}
+                    </p>
+                    {working && (
+                      <p role="status">
+                        <LoaderCircle class="spin" size={16} />
+                        {t("SAM is selecting…")}
+                      </p>
+                    )}
+                  </RegistrationMaskControls>
+                  {flow.editingMask && flow.editPoints.length ? (
+                    <button
+                      class="button primary"
+                      disabled={!canApprove || busy}
+                      onClick={flow.submitEdit}
+                    >
+                      <Check size={18} />
+                      {t("Apply edit")}
+                    </button>
+                  ) : (
+                    <button class="button primary" disabled={!canApprove} onClick={reviewMask}>
+                      <Check size={18} />
+                      {t("Use this mask")}
+                    </button>
                   )}
-                  <p class="registration-disclosure">
-                    {t("SAM 2.1 selects the region. You supply the object identity.")}
-                  </p>
-                  <button class="button primary" disabled={!canApprove} onClick={reviewMask}>
-                    <Check size={18} />
-                    {t("Use this mask")}
-                  </button>
                 </>
               )}
               {phase === "crop" && (

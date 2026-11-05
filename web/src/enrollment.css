@@ -372,3 +372,98 @@
 .registration-gesture-hint {
   color: var(--secondary);
 }
+/* The mask action remains reachable while method tools own their scroll region. */
+.registration-panel:has(.mask-controls) {
+  overflow: hidden;
+}
+.mask-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  flex: 1;
+}
+.mask-controls-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  min-height: 0;
+  padding-right: 2px;
+  overscroll-behavior: contain;
+}
+.mask-controls .registration-adjust > button[aria-pressed="true"] {
+  background: var(--instrument-amber);
+  color: var(--paper);
+  border-color: var(--instrument-amber);
+}
+.registration-candidates button {
+  flex-direction: column;
+  padding: 4px;
+  min-width: 0;
+}
+.registration-candidates svg {
+  width: 100%;
+  height: 45px;
+  background: var(--optical-black);
+}
+.registration-candidates small {
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.mask-method-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.mask-edit-tools {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.mask-slider {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+.mask-slider input {
+  width: 100%;
+  min-height: 44px;
+  accent-color: var(--instrument-amber);
+  touch-action: pan-x;
+}
+.mask-slider output {
+  color: var(--instrument-amber);
+  font-variant-numeric: tabular-nums;
+}
+.mask-undo {
+  width: 100%;
+}
+.mask-lasso-preview {
+  fill: var(--instrument-amber);
+  fill-opacity: 0.18;
+  stroke: var(--instrument-amber);
+  stroke-width: 2;
+  stroke-dasharray: 6 3;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+.mask-brush-preview {
+  fill: none;
+  stroke: var(--instrument-amber);
+  opacity: 0.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.mask-erase-preview {
+  stroke: var(--instrument-red);
+}
+.mask-wand-seed {
+  fill: var(--instrument-amber);
+  stroke: var(--optical-black);
+  stroke-width: 2;
+  pointer-events: none;
+}

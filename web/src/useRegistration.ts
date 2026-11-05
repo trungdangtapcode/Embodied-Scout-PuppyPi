@@ -8,6 +8,8 @@ import {
   type Prompt,
   type Overview,
   type AppendTarget,
+  type ParentMask,
+  type MaskOperation,
 } from "./registrationApi";
 import type { Robot } from "./useRobot";
 import type { Snapshot } from "./ConsoleTools";
@@ -26,6 +28,32 @@ export function useRegistration({ robot, capture, target, onClose, onSaved }: Re
   const [prompt, setPrompt] = useState<Prompt>(emptyPrompt);
   const [tool, setTool] = useState<"box" | "include" | "exclude" | "move">("box");
   const [candidate, setCandidate] = useState(0);
+  const [editingMask, setEditingMaskState] = useState(false);
+  const [editTool, setEditToolState] = useState<"lasso" | "brush" | "erase" | "wand" | "move">(
+    "lasso",
+  );
+  const [editMode, setEditModeState] = useState<"add" | "subtract" | "replace">("replace");
+  const [editGeometry, setEditGeometry] = useState<{ key: string; points: number[][] }>({
+    key: "",
+    points: [],
+  });
+  const clearGeometry = () => setEditGeometry({ key: "", points: [] });
+  const setEditingMask = (value: boolean) => {
+    clearGeometry();
+    setEditingMaskState(value);
+  };
+  const setEditTool = (value: typeof editTool) => {
+    clearGeometry();
+    setEditToolState(value);
+  };
+  const setEditMode = (value: typeof editMode) => {
+    clearGeometry();
+    setEditModeState(value);
+  };
+  const [brushRadius, setBrushRadius] = useState(12);
+  const [wandTolerance, setWandTolerance] = useState(24);
+  const [refining, setRefining] = useState(false);
+  const refinementParent = useRef<ParentMask | null>(null);
   const [name, setName] = useState(target?.name ?? "");
   const [sameObject, setSameObject] = useState(false);
   const [busy, setBusy] = useState(true);
@@ -44,6 +72,21 @@ export function useRegistration({ robot, capture, target, onClose, onSaved }: Re
   const commitKey = useRef(crypto.randomUUID());
   const requestKey = useRef(crypto.randomUUID());
   const acceptDraft = (value: Draft) => {
+    const previous = current.current?.job;
+    if (
+      value.job?.status === "ready" &&
+      value.job.result &&
+      (previous?.id !== value.job.id || previous.status !== "ready")
+    ) {
+      const scores = value.job.result.candidates.map(
+        (c) => c.model_mask_quality_score ?? -Infinity,
+      );
+      setCandidate(
+        value.job.request?.preferred_candidate ??
+          scores.reduce((best, score, index) => (score > scores[best] ? index : best), 0),
+      );
+      setMaskReady("");
+    }
     current.current = value;
     setDraft(value);
   };
@@ -85,6 +128,9 @@ export function useRegistration({ robot, capture, target, onClose, onSaved }: Re
     });
     acceptDraft(value);
     setPrompt(emptyPrompt());
+    setRefining(false);
+    refinementParent.current = null;
+    setEditingMask(false);
     setCandidate(0);
     setPhase("select");
   };
@@ -156,7 +202,7 @@ export function useRegistration({ robot, capture, target, onClose, onSaved }: Re
       }
       onClose();
     });
-  const sendPrompt = (next: Prompt) => {
+  const sendPrompt = (next: Prompt, alternatives = false) => {
     if (pending.current || closed.current) return;
     setPrompt(next);
     setMaskReady("");
@@ -171,12 +217,31 @@ export function useRegistration({ robot, capture, target, onClose, onSaved }: Re
     }
     void run(async () => {
       const active = current.current!;
+      const activeJob = active.job;
+      const parent =
+        refining && !alternatives
+          ? activeJob?.status === "ready"
+            ? { job_id: activeJob.id, candidate }
+            : refinementParent.current
+          : null;
+      if (refining && !alternatives && !parent)
+        throw new Error(t("Choose a completed SAM mask before refinement."));
       const value = await api<Draft>(`/enrollments/${active.id}/selection`, {
         method: "PUT",
-        body: JSON.stringify({ revision: active.revision, image_id: active.image!.id, ...next }),
+        body: JSON.stringify({
+          revision: active.revision,
+          image_id: active.image!.id,
+          ...next,
+          method: parent ? "refine" : "alternatives",
+          parent,
+        }),
       });
+      if (parent) refinementParent.current = parent;
+      if (alternatives) {
+        setRefining(false);
+        refinementParent.current = null;
+      }
       acceptDraft(value);
-      setCandidate(0);
     });
   };
   const image = draft?.image;
@@ -194,6 +259,9 @@ export function useRegistration({ robot, capture, target, onClose, onSaved }: Re
   const sourceKey = image ? `${image.id}:${image.canonical_sha}:${selectionGeneration}` : "";
   const maskKey =
     selected && job ? `${job.id}:${candidate}:${selected.mask_sha}:${selectionGeneration}` : "";
+  const editBinding = `${maskKey}:${editingMask}:${editTool}:${editMode}`;
+  const editPoints = editGeometry.key === editBinding ? editGeometry.points : [];
+  const setEditPoints = (points: number[][]) => setEditGeometry({ key: editBinding, points });
   const cropKey = maskKey ? `${maskKey}:${cropGeneration}` : "";
   expectedSource.current = sourceKey;
   expectedMask.current = maskKey;
@@ -212,9 +280,47 @@ export function useRegistration({ robot, capture, target, onClose, onSaved }: Re
     if (index === candidate) return;
     expectedMask.current = "";
     setMaskReady("");
+    clearGeometry();
     setCandidate(index);
   };
+  const manualMask = result?.provenance?.method === "operator_mask_edit";
+  const undoParent = job?.request?.kind === "restore" ? job.request.undo : job?.request?.parent;
+  const beginRefinement = () => {
+    if (!canApprove || manualMask || !job) return;
+    refinementParent.current = { job_id: job.id, candidate };
+    setRefining(true);
+    setEditingMask(false);
+  };
+  const applyEdit = (operation: MaskOperation) =>
+    void run(async () => {
+      const active = current.current!;
+      const value = await post<Draft>(`/enrollments/${active.id}/edits`, {
+        revision: active.revision,
+        image_id: active.image!.id,
+        parent: { job_id: active.job!.id, candidate },
+        operation,
+      });
+      setRefining(false);
+      refinementParent.current = null;
+      acceptDraft(value);
+      setEditPoints([]);
+    });
+  const undoMask = () =>
+    void run(async () => {
+      if (!undoParent) return;
+      const active = current.current!;
+      acceptDraft(
+        await post<Draft>(`/enrollments/${active.id}/restore`, {
+          revision: active.revision,
+          image_id: active.image!.id,
+          parent: { job_id: undoParent.job_id, candidate: undoParent.candidate },
+        }),
+      );
+      setRefining(false);
+      refinementParent.current = null;
+    });
   const reviewMask = () => {
+    if (!canApprove || (editingMask && editPoints.length)) return;
     expectedCrop.current = "";
     setCropReady("");
     setCropGeneration((value) => value + 1);
@@ -231,6 +337,8 @@ export function useRegistration({ robot, capture, target, onClose, onSaved }: Re
 
   const reset = () => {
     setPrompt(emptyPrompt());
+    setRefining(false);
+    refinementParent.current = null;
     setMaskReady("");
     void run(async () => {
       const active = current.current!;
@@ -318,6 +426,40 @@ export function useRegistration({ robot, capture, target, onClose, onSaved }: Re
     maskKey,
     cropKey,
     chooseCandidate,
+    editingMask,
+    setEditingMask,
+    refining,
+    beginRefinement,
+    manualMask,
+    editTool,
+    setEditTool,
+    editMode,
+    setEditMode,
+    editPoints,
+    setEditPoints,
+    brushRadius,
+    setBrushRadius,
+    wandTolerance,
+    setWandTolerance,
+    submitEdit: () =>
+      applyEdit({
+        tool: editTool === "erase" ? "brush" : editTool === "move" ? "brush" : editTool,
+        mode:
+          editTool === "erase"
+            ? "subtract"
+            : editTool === "brush"
+              ? "add"
+              : editMode === "replace" && editTool === "wand"
+                ? "add"
+                : editMode,
+        points: editPoints,
+        radius: brushRadius,
+        tolerance: wandTolerance,
+      }),
+    applyEdit,
+    undoMask,
+    undoParent,
+    showAlternatives: () => sendPrompt(prompt, true),
     reviewMask,
     refineSelection,
     markSourceLoaded: (key: string) => {

@@ -28,7 +28,23 @@ export type Candidate = {
   mask_sha: string;
   bbox: number[] | null;
   foreground_pixels: number;
-  model_mask_quality_score: number;
+  model_mask_quality_score: number | null;
+};
+export type ParentMask = { job_id: string; candidate: number };
+export type MaskOperation = {
+  tool: "lasso" | "brush" | "wand";
+  mode: "add" | "subtract" | "replace";
+  points: number[][];
+  radius: number;
+  tolerance: number;
+};
+export type MaskRecipe = {
+  version: number;
+  kind: string;
+  mode?: string;
+  parent?: ParentMask;
+  undo?: ParentMask | null;
+  preferred_candidate?: number;
 };
 export type Draft = {
   id: string;
@@ -48,8 +64,14 @@ export type Draft = {
     revision: number;
     status: string;
     prompt: Prompt;
+    request?: MaskRecipe;
     error: { code: string; message: string } | null;
-    result: null | { candidates: Candidate[]; metrics: { cache_hit: boolean; total_s: number } };
+    result: null | {
+      candidates: Candidate[];
+      metrics: { cache_hit?: boolean; total_s: number };
+      provenance?: { method: string };
+      logits_sha?: string | null;
+    };
   };
 };
 export type Overview = {

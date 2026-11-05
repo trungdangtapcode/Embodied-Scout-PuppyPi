@@ -23,9 +23,15 @@ export function RegistrationSelection({ flow }: { flow: RegistrationFlow }) {
   const [drag, setDrag] = useState<number[] | null>(null);
   const dragStart = useRef<{ point: number[]; clientX: number; clientY: number } | null>(null);
   const svg = useRef<SVGSVGElement>(null);
+  const stroke = useRef<number[][]>([]);
+  const [strokePreview, setStrokePreview] = useState<number[][]>([]);
+  const strokeIdentity = useRef("");
+  const editIdentity = `${sourceKey}:${maskKey}:${flow.editTool}:${flow.editMode}:${flow.brushRadius}`;
   const cancel = () => {
     dragStart.current = null;
     setDrag(null);
+    stroke.current = [];
+    setStrokePreview([]);
   };
   const coordinate = (event: PointerEvent, svg: SVGSVGElement) => {
     const matrix = svg.getScreenCTM(),
@@ -39,36 +45,56 @@ export function RegistrationSelection({ flow }: { flow: RegistrationFlow }) {
       identity={image ? `${image.id}:${image.canonical_sha}` : ""}
       width={image?.width ?? 1}
       height={image?.height ?? 1}
-      navigate={tool === "move"}
-      selectionEnabled={!busy && phase === "select" && sourceReady === sourceKey}
+      navigate={flow.editingMask ? flow.editTool === "move" : tool === "move"}
+      selectionEnabled={
+        !busy &&
+        phase === "select" &&
+        sourceReady === sourceKey &&
+        (!flow.editingMask || (flow.canApprove && !flow.editPoints.length))
+      }
       actions={
         <>
+          {flow.editingMask && (
+            <button
+              aria-label={t("Undo mask change")}
+              title={t("Undo mask change")}
+              disabled={busy || !flow.undoParent}
+              onClick={flow.undoMask}
+            >
+              <Undo2 size={18} />
+            </button>
+          )}
+          {!flow.editingMask && (
+            <button
+              aria-label={t("Undo point")}
+              title={t("Undo point")}
+              disabled={busy || !prompt.points.length}
+              onClick={() =>
+                sendPrompt({
+                  ...prompt,
+                  points: prompt.points.slice(0, -1),
+                  labels: prompt.labels.slice(0, -1),
+                })
+              }
+            >
+              <Undo2 size={18} />
+            </button>
+          )}
           <button
-            aria-label={t("Undo point")}
-            title={t("Undo point")}
-            disabled={busy || !prompt.points.length}
-            onClick={() =>
-              sendPrompt({
-                ...prompt,
-                points: prompt.points.slice(0, -1),
-                labels: prompt.labels.slice(0, -1),
-              })
+            aria-label={t(flow.editingMask ? "Cancel edit" : "Reset selection")}
+            title={t(flow.editingMask ? "Cancel edit" : "Reset selection")}
+            disabled={
+              busy ||
+              (flow.editingMask ? !flow.editPoints.length : !prompt.points.length && !prompt.box)
             }
-          >
-            <Undo2 size={18} />
-          </button>
-          <button
-            aria-label={t("Reset selection")}
-            title={t("Reset selection")}
-            disabled={busy || (!prompt.points.length && !prompt.box)}
-            onClick={flow.reset}
+            onClick={flow.editingMask ? () => flow.setEditPoints([]) : flow.reset}
           >
             <RotateCcw size={18} />
           </button>
           <button
             aria-label={t("Retake frame")}
             title={t("Retake frame")}
-            disabled={busy}
+            disabled={busy || !!flow.editPoints.length}
             onClick={() => flow.setPhase("acquire")}
           >
             <Camera size={18} />
@@ -80,9 +106,27 @@ export function RegistrationSelection({ flow }: { flow: RegistrationFlow }) {
           const p = svg.current && coordinate(event, svg.current);
           if (!p) return;
           dragStart.current = { point: p, clientX: event.clientX, clientY: event.clientY };
-          if (tool === "box") setDrag([...p, ...p]);
+          if (flow.editingMask) {
+            stroke.current = [p];
+            strokeIdentity.current = editIdentity;
+            setStrokePreview([p]);
+          } else if (tool === "box") setDrag([...p, ...p]);
         },
         move: (event) => {
+          if (flow.editingMask && dragStart.current && svg.current && flow.editTool !== "wand") {
+            const p = coordinate(event, svg.current);
+            const last = stroke.current.at(-1);
+            if (p && last && Math.hypot(p[0] - last[0], p[1] - last[1]) >= 1) {
+              if (stroke.current.length >= 2047) {
+                cancel();
+                setError(t("Drawing exceeds 2,048 points. Use a shorter stroke."));
+                return;
+              }
+              stroke.current.push(p);
+              setStrokePreview([...stroke.current]);
+            }
+            return;
+          }
           if (dragStart.current && tool === "box" && svg.current) {
             const p = coordinate(event, svg.current);
             if (p) setDrag([...dragStart.current.point, ...p]);
@@ -90,11 +134,24 @@ export function RegistrationSelection({ flow }: { flow: RegistrationFlow }) {
         },
         end: (event) => {
           const start = dragStart.current;
+          const vertices = stroke.current;
+          const identity = strokeIdentity.current;
           cancel();
           if (!start || !svg.current) return;
           const end = coordinate(event, svg.current);
           if (!end) {
             setError(t("Keep the selection inside the frozen image."));
+            return;
+          }
+          if (flow.editingMask) {
+            if (identity !== editIdentity) return;
+            if (flow.editTool === "wand") {
+              if (Math.hypot(event.clientX - start.clientX, event.clientY - start.clientY) <= 6)
+                flow.setEditPoints([end]);
+            } else if (vertices.length) {
+              const points = [...vertices, end];
+              if (flow.editTool !== "lasso" || points.length >= 3) flow.setEditPoints(points);
+            }
             return;
           }
           if (tool === "box") {
@@ -164,7 +221,8 @@ export function RegistrationSelection({ flow }: { flow: RegistrationFlow }) {
             />
           </>
         )}
-        {(drag || prompt.box) &&
+        {!flow.editingMask &&
+          (drag || prompt.box) &&
           (() => {
             const b = drag || prompt.box!;
             return (
@@ -177,14 +235,32 @@ export function RegistrationSelection({ flow }: { flow: RegistrationFlow }) {
               />
             );
           })()}
-        {prompt.points.map((p, i) => (
-          <circle
-            cx={p[0]}
-            cy={p[1]}
-            r={Math.max(4, (image?.width ?? 960) / 120)}
-            class={prompt.labels[i] ? "registration-include" : "registration-exclude"}
-          />
-        ))}
+        {!flow.editingMask &&
+          prompt.points.map((p, i) => (
+            <circle
+              cx={p[0]}
+              cy={p[1]}
+              r={Math.max(4, (image?.width ?? 960) / 120)}
+              class={prompt.labels[i] ? "registration-include" : "registration-exclude"}
+            />
+          ))}
+        {flow.editingMask &&
+          (() => {
+            const points = strokePreview.length ? strokePreview : flow.editPoints;
+            if (!points.length) return null;
+            const value = points.map((p) => p.join(",")).join(" ");
+            if (flow.editTool === "wand")
+              return <circle class="mask-wand-seed" cx={points[0][0]} cy={points[0][1]} r={8} />;
+            if (flow.editTool === "lasso")
+              return <polygon class="mask-lasso-preview" points={value} />;
+            return (
+              <polyline
+                class={`mask-brush-preview ${flow.editTool === "erase" ? "mask-erase-preview" : ""}`}
+                points={value}
+                stroke-width={2 * flow.brushRadius}
+              />
+            );
+          })()}
       </svg>
     </ImageViewport>
   );

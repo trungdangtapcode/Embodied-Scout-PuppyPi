@@ -1,6 +1,7 @@
 UV_PROJECT_ENVIRONMENT ?= .venv-dev
 export UV_PROJECT_ENVIRONMENT
 UV_RUN = uv run --locked --extra dev
+APP_BUILD_DIR ?=
 GAZEBO_ARGS ?=
 
 .PHONY: setup setup-sim hooks check test build benchmark render-3d tags demo-assistant app-setup app-build app app-test
@@ -67,7 +68,7 @@ app-setup:
 	npm --prefix web ci
 
 app-build:
-	npm --prefix web run build
+	npm --prefix web run build $(if $(APP_BUILD_DIR),-- --outDir $(abspath $(APP_BUILD_DIR)),)
 
 app:
 	$(UV_RUN) --extra app python -m teach_and_find.mobile $(APP_ARGS)
