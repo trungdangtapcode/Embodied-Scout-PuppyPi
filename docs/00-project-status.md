@@ -3,6 +3,12 @@
 Status date: 2026-11-05. This is the current entry point for interpreting the
 original prototype documents and the expanded R&D roadmap.
 
+**GPU component feasibility only:** a short original Cutie CUDA example completed
+on four author frames with a supplied initial mask. The
+[actual saved-output video and timings](research/2026-11-05-gpu-tracking/report.md)
+are not a SAM/app GPU run, sustained FPS or quality pass. Further GPU work stopped
+after allocation clarification; no GPU deployment or phone-session change.
+
 **Registration refinement and editing are deployed:** the user-approved
 [mask editor](51-registration-mask-editor.md) adds source-bound original SAM
 parent-logit refinement, original candidate recommendations and explicit operator

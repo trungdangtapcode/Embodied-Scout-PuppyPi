@@ -1,0 +1,69 @@
+{
+  "scope": "Four-frame original Cutie author example only; no SAM inference, project adapter, native live app or phone GPU run.",
+  "status": "completed",
+  "frames": 4,
+  "step_seconds": [
+    2.5417076703161,
+    0.28863796312361956,
+    0.018639967776834965,
+    0.021888396702706814
+  ],
+  "peak_torch_allocated_mib": 381.46142578125,
+  "peak_torch_reserved_mib": 432.0,
+  "resource_process_elapsed_s": 11.137577171437442,
+  "exit_code": 0,
+  "owned_gpu_pid_gone": true,
+  "owned_nvml_entries": 0,
+  "further_gpu_runs": "Stopped after user clarified the GPU is not allocated to the dev team; no covert use or log deletion.",
+  "current_phone_session": "Untouched CPU registration session; no deployment/configuration changes.",
+  "video": {
+    "scope": "Visualization of saved original Cutie CUDA outputs only. No new inference, SAM initialization, PuppyPi app or quality acceptance.",
+    "unique_source_frames": 4,
+    "playback": "Each source/result pair held for one second for inspection; no original capture cadence assumed, no interpolated frames. GIF repeats these four frames.",
+    "frames": [
+      {
+        "ordinal": 0,
+        "source_sha256": "64d01a321146130b47a751da835ff244b8065148e3a75763d4cc6e2287f2f47f",
+        "output_mask_sha256": "4cce7ceaed4be43d697b552d723756d28cebdb44f9b47a6e9d19e5997cb529ee",
+        "step_s": 2.5417076703161,
+        "visualization_sha256": "ee7889e5394640b2fc1598fcfd5cbdaecb4c6461ff4f4117c1fbb1de4d966a9d"
+      },
+      {
+        "ordinal": 1,
+        "source_sha256": "d69f3f678057384ecb2fb142476c63bc069886be5a928eef2b582f8fe13d7308",
+        "output_mask_sha256": "d152029ad3438060ad07fb4db7b22b6ba1c308950bc4f88f5768b985a25d6109",
+        "step_s": 0.28863796312361956,
+        "visualization_sha256": "5c36ff9e52ef68858d4da686d237dfd69b743a8ebb879c764c5cfed9fa834062"
+      },
+      {
+        "ordinal": 2,
+        "source_sha256": "b4fa8849780df467870f569e959ac221fff7886a5ce1b476349ee95d9e744497",
+        "output_mask_sha256": "25eada3163af82f159c1dfc05e34f0672ca73b9df1aedb890d15cf3ffd37d4c3",
+        "step_s": 0.018639967776834965,
+        "visualization_sha256": "1350c00fd4c93c9c1a3135958ef3911aebdec55a5d9fa8bcd07f67f16d6b20d7"
+      },
+      {
+        "ordinal": 3,
+        "source_sha256": "aa176ce5fbc91ff3385d4f31aa8344e72fbd2eb7351938ed7176a9650446cc33",
+        "output_mask_sha256": "37944a586dcc0cb0930a13188bc57dfe904b606d5167e38377b009cf2d7ce67b",
+        "step_s": 0.021888396702706814,
+        "visualization_sha256": "c8af1516bd4e44bbee35680bf4dcc38bb4f5a5efc68165225454cab6eb608c18"
+      }
+    ]
+  },
+  "source_revision": "ec5cdd4cf16f75c73ad785a2f96fb97dbad4125a",
+  "source_repository": "https://github.com/hkchengrex/Cutie",
+  "initialization": "Author-supplied first-frame two-object mask, not SAM inference",
+  "precision": "float32",
+  "device": "NVIDIA RTX 6000 Ada, CUDA",
+  "artifacts": {
+    "cutie-gpu-four-frames.mp4": {
+      "sha256": "02279feebafb9f86f25d12e20638f998588adac80511fba9a0e9c11276a62f65",
+      "bytes": 461255
+    },
+    "cutie-gpu-four-frames.gif": {
+      "sha256": "c164e65c2a55e7874a3daeda9fa4df32284148ba690a3a20d03b05a6fcb1fd9b",
+      "bytes": 621568
+    }
+  }
+}
