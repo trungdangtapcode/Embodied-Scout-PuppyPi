@@ -3,6 +3,17 @@
 Status date: 2026-11-05. This is the current entry point for interpreting the
 original prototype documents and the expanded R&D roadmap.
 
+**Tracking presentation repair is built and verified in isolation:** persistent
+paired image/mask rendering removes per-result view resets; model-mask contour,
+extent and session labels are visible in the [new actual GPU app recording](research/2026-11-05-tracking-presentation/report.md).
+A fixed 12-second scan found 0/301 blank samples versus 34/301 in the old video.
+252 Python, 69 browser and 8 scheduler tests pass. The requested 15-second primary
+run completed (74 observations; 3.92 browser paints/s; estimated same-host paint-age
+P95 691 ms). This is a presentation/short-run subset, not an FPS/identity/phone gate.
+The keep-running phone CPU host, served bundle, APK and Library remain unchanged;
+new UI static is isolated. GPU trial workers/containers were cleaned. See
+[the repair contract](54-tracking-presentation-repair.md).
+
 **Actual GPU app tracking short-run subset:** after explicit user confirmation,
 native Gazebo → original SAM → original Cutie → actual UI ran on CUDA. A first
 GPU run exposed a repeated-source admission bug; [the repair](53-tracking-source-identity-fix.md)

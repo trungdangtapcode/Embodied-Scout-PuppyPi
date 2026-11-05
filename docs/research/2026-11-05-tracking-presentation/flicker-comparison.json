@@ -1,0 +1,159 @@
+{
+  "before": {
+    "diagnostic": "Custom uniform-camera ROI scan, not model or accuracy measurement; only fixed short-run camera area",
+    "roi_xyxy": [
+      420,
+      540,
+      520,
+      660
+    ],
+    "interval_s": [
+      4,
+      16
+    ],
+    "mean_channel_std_threshold": 2,
+    "fps": 25.0,
+    "frames": 301,
+    "blank_frames": 34,
+    "blank_intervals_s": [
+      [
+        4.4,
+        4.44
+      ],
+      [
+        4.64,
+        4.68
+      ],
+      [
+        5.16,
+        5.2
+      ],
+      [
+        6.16,
+        6.2
+      ],
+      [
+        6.44,
+        6.48
+      ],
+      [
+        6.64,
+        6.68
+      ],
+      [
+        7.12,
+        7.2
+      ],
+      [
+        7.4,
+        7.48
+      ],
+      [
+        7.64,
+        7.68
+      ],
+      [
+        7.88,
+        7.92
+      ],
+      [
+        8.64,
+        8.68
+      ],
+      [
+        8.88,
+        8.92
+      ],
+      [
+        9.16,
+        9.24
+      ],
+      [
+        9.4,
+        9.44
+      ],
+      [
+        9.64,
+        9.68
+      ],
+      [
+        9.88,
+        9.92
+      ],
+      [
+        10.4,
+        10.44
+      ],
+      [
+        10.88,
+        10.92
+      ],
+      [
+        11.4,
+        11.44
+      ],
+      [
+        11.64,
+        11.68
+      ],
+      [
+        12.88,
+        12.92
+      ],
+      [
+        13.12,
+        13.16
+      ],
+      [
+        13.44,
+        13.48
+      ],
+      [
+        13.64,
+        13.68
+      ],
+      [
+        14.12,
+        14.2
+      ],
+      [
+        14.4,
+        14.44
+      ],
+      [
+        14.64,
+        14.68
+      ],
+      [
+        15.4,
+        15.44
+      ],
+      [
+        15.64,
+        15.68
+      ],
+      [
+        15.88,
+        15.92
+      ]
+    ]
+  },
+  "after": {
+    "diagnostic": "Manually inspected fixed camera ROI, mean per-channel standard deviation <2 detects a uniform blank area. This is a presentation diagnostic, not quality/accuracy measurement.",
+    "path": "docs/research/2026-11-05-tracking-presentation/puppypi-tracking-stable.mp4",
+    "roi_xyxy": [
+      250,
+      300,
+      400,
+      450
+    ],
+    "interval_s": [
+      4,
+      16
+    ],
+    "fps": 25.0,
+    "frames": 301,
+    "blank_frames": 0
+  },
+  "limitations": "Different camera layouts require different fixed ROIs, manually inspected in both recordings; thresholds and 12-second/25Hz windows are the same. Initial loading, viewport resize, unrecorded sub-frame flashes, other devices and moving-scene quality are not qualified."
+}

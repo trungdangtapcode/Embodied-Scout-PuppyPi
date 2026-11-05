@@ -1,0 +1,916 @@
+{
+  "schema_version": 1,
+  "scope": "Presentation fix and short actual native Gazebo/SAM/Cutie CUDA app runs; no motion, quality or physical phone qualification. Original model methods and gates unchanged.",
+  "attempts": [
+    {
+      "workspace": "runs/2026-11-05-tracking-presentation/gpu-app",
+      "scope": "Actual Gazebo RGB, original SAM/Cutie; operator box; no ground-truth quality or physical phone claim",
+      "contract": {
+        "user_authorization": "User explicitly confirmed GPU application test after allocation question.",
+        "source_path": [
+          "native_Gazebo_RGB",
+          "actual_app_anchor",
+          "original_SAM21_tiny_preview",
+          "operator_box_and_approval",
+          "original_Cutie_base_mega",
+          "persisted_paired_image_mask",
+          "actual_UI_paint_and_screen_recording"
+        ],
+        "device_uuid": "GPU-26142454-0184-dba5-37a3-35f2ba4368f3",
+        "device": "cuda:0",
+        "cuda_allocator_budget_mib": 4096,
+        "owned_process_limit_mib": 5120,
+        "device_free_guard_mib": 8192,
+        "worker_wall_limit_s": 90,
+        "overall_limit_s": 120,
+        "browser_duration_s": 15,
+        "precision": "float32",
+        "cutie_internal_size": 480,
+        "profile_version": 3,
+        "initial_gap_s": 4,
+        "steady_gap_s": 0.6,
+        "max_result_age_s": 1,
+        "offer_hz": 5,
+        "no_motion": true,
+        "no_paid_api": true,
+        "no_device_or_model_fallback": true,
+        "phone_session": "Untouched host18081/relay18768/storedata/gazebo-registration",
+        "operator_box": [
+          460,
+          288,
+          572,
+          410
+        ],
+        "revision_reason": "Atomic paired canvas rendering and visible model-mask annotation; unchanged model, inputs and timing gates",
+        "box_origin": "Human-inspected 960x720 native furnished-room image in the CPU app preflight; verify current scene before claims."
+      },
+      "parent_head": "9ff4194dc01325d711aaa7355c3bf68ef3711ab2",
+      "presentation_source_hashes": {
+        "web/src/TrackingConsole.tsx": "2f94d198543476b03cb79af05fa34c79d0bd10ddebcb9f644dc805bd3dff51d5",
+        "web/src/TrackingFrameView.tsx": "f3b80ffa6b05b52aec3707ca201d9446ae289dd6d0eb13439c7a1a2170d27d04",
+        "web/src/TrackingSelection.tsx": "2c12cd6073ec12fa7e10ffd3ae5fc16f38ecb29691252550cbde51a43570fc7f",
+        "web/src/trackingPair.ts": "22c8da4f61167c217349f475689e28cc8dbdb39a08f26c78af988a5cb869d305",
+        "web/src/trackingTypes.ts": "c824496c13d1ed01c7842adde244ccf69e196062629b7683738b0001d01bfd98",
+        "web/src/tracking-presentation.css": "26daab1ceb7bfc305d757d659232f57fd3339442b2f1eb1455812034167c4d4a",
+        "web/src/main.tsx": "12078c6931eb5aea76ec8d26db9ff643ad4d2b8db4bbc9418e10b59d6c929c4c"
+      },
+      "failure": "Error: Explicit profile 3 and ready original worker required",
+      "errors": [],
+      "actual_device": null,
+      "duration_completed": false,
+      "last_loop_sample_s": null,
+      "observations": 0,
+      "live_observations": 0,
+      "non_seed_paints": 0,
+      "model_step_ms": null,
+      "capture_gap_ms": null,
+      "source_to_paint_ms": null,
+      "published_fps": null,
+      "paint_fps": null,
+      "peak_pending": null,
+      "sampled_gpu_mib_max": 926,
+      "shared_free_mib_min": 14175,
+      "resource_violations": [],
+      "after_cleanup": {
+        "at_unix_s": 1793889050.7139938,
+        "free_mib": 15107,
+        "utilization_percent": 0,
+        "worker_mib": 0
+      },
+      "wall_s": 13.145503890700638
+    },
+    {
+      "workspace": "runs/2026-11-05-tracking-presentation/gpu-app-ready",
+      "scope": "Actual Gazebo RGB, original SAM/Cutie; operator box; no ground-truth quality or physical phone claim",
+      "contract": {
+        "user_authorization": "User explicitly confirmed GPU application test after allocation question.",
+        "source_path": [
+          "native_Gazebo_RGB",
+          "actual_app_anchor",
+          "original_SAM21_tiny_preview",
+          "operator_box_and_approval",
+          "original_Cutie_base_mega",
+          "persisted_paired_image_mask",
+          "actual_UI_paint_and_screen_recording"
+        ],
+        "device_uuid": "GPU-26142454-0184-dba5-37a3-35f2ba4368f3",
+        "device": "cuda:0",
+        "cuda_allocator_budget_mib": 4096,
+        "owned_process_limit_mib": 5120,
+        "device_free_guard_mib": 8192,
+        "worker_wall_limit_s": 90,
+        "overall_limit_s": 120,
+        "browser_duration_s": 15,
+        "precision": "float32",
+        "cutie_internal_size": 480,
+        "profile_version": 3,
+        "initial_gap_s": 4,
+        "steady_gap_s": 0.6,
+        "max_result_age_s": 1,
+        "offer_hz": 5,
+        "no_motion": true,
+        "no_paid_api": true,
+        "no_device_or_model_fallback": true,
+        "phone_session": "Untouched host18081/relay18768/storedata/gazebo-registration",
+        "operator_box": [
+          460,
+          288,
+          572,
+          410
+        ],
+        "revision_reason": "Atomic paired canvas rendering and visible model-mask annotation; unchanged model, inputs and timing gates",
+        "box_origin": "Human-inspected 960x720 native furnished-room image in the CPU app preflight; verify current scene before claims."
+      },
+      "parent_head": "9ff4194dc01325d711aaa7355c3bf68ef3711ab2",
+      "presentation_source_hashes": {
+        "web/src/TrackingConsole.tsx": "2f94d198543476b03cb79af05fa34c79d0bd10ddebcb9f644dc805bd3dff51d5",
+        "web/src/TrackingFrameView.tsx": "f3b80ffa6b05b52aec3707ca201d9446ae289dd6d0eb13439c7a1a2170d27d04",
+        "web/src/TrackingSelection.tsx": "2c12cd6073ec12fa7e10ffd3ae5fc16f38ecb29691252550cbde51a43570fc7f",
+        "web/src/trackingPair.ts": "22c8da4f61167c217349f475689e28cc8dbdb39a08f26c78af988a5cb869d305",
+        "web/src/trackingTypes.ts": "c824496c13d1ed01c7842adde244ccf69e196062629b7683738b0001d01bfd98",
+        "web/src/tracking-presentation.css": "26daab1ceb7bfc305d757d659232f57fd3339442b2f1eb1455812034167c4d4a",
+        "web/src/main.tsx": "12078c6931eb5aea76ec8d26db9ff643ad4d2b8db4bbc9418e10b59d6c929c4c"
+      },
+      "failure": null,
+      "errors": [],
+      "actual_device": "cuda:0",
+      "duration_completed": true,
+      "last_loop_sample_s": 14.935801487,
+      "observations": 73,
+      "live_observations": 71,
+      "non_seed_paints": 59,
+      "model_step_ms": {
+        "n": 71,
+        "p50": 31.33920580148697,
+        "p95": 36.97187965735793,
+        "max": 44.507019221782684
+      },
+      "capture_gap_ms": {
+        "n": 71,
+        "p50": 187.36791610717773,
+        "p95": 309.0728521347046,
+        "max": 403.82909774780273
+      },
+      "source_to_paint_ms": {
+        "n": 59,
+        "p50": 549.385009765625,
+        "p95": 665.193310546875,
+        "max": 717.122802734375
+      },
+      "published_fps": 4.96932242390972,
+      "paint_fps": 3.9208263350111814,
+      "peak_pending": 1,
+      "sampled_gpu_mib_max": 1486,
+      "shared_free_mib_min": 13615,
+      "resource_violations": [],
+      "after_cleanup": {
+        "at_unix_s": 1793889155.3027718,
+        "free_mib": 15107,
+        "utilization_percent": 0,
+        "worker_mib": 0
+      },
+      "wall_s": 32.92995665874332
+    },
+    {
+      "workspace": "runs/2026-11-05-tracking-presentation/gpu-final",
+      "scope": "Actual Gazebo RGB, original SAM/Cutie; operator box; no ground-truth quality or physical phone claim",
+      "contract": {
+        "user_authorization": "User explicitly confirmed GPU application test after allocation question.",
+        "source_path": [
+          "native_Gazebo_RGB",
+          "actual_app_anchor",
+          "original_SAM21_tiny_preview",
+          "operator_box_and_approval",
+          "original_Cutie_base_mega",
+          "persisted_paired_image_mask",
+          "actual_UI_paint_and_screen_recording"
+        ],
+        "device_uuid": "GPU-26142454-0184-dba5-37a3-35f2ba4368f3",
+        "device": "cuda:0",
+        "cuda_allocator_budget_mib": 4096,
+        "owned_process_limit_mib": 5120,
+        "device_free_guard_mib": 8192,
+        "worker_wall_limit_s": 90,
+        "overall_limit_s": 120,
+        "browser_duration_s": 15,
+        "precision": "float32",
+        "cutie_internal_size": 480,
+        "profile_version": 3,
+        "initial_gap_s": 4,
+        "steady_gap_s": 0.6,
+        "max_result_age_s": 1,
+        "offer_hz": 5,
+        "no_motion": true,
+        "no_paid_api": true,
+        "no_device_or_model_fallback": true,
+        "phone_session": "Untouched host18081/relay18768/storedata/gazebo-registration",
+        "operator_box": [
+          460,
+          288,
+          572,
+          410
+        ],
+        "revision_reason": "Atomic paired canvas rendering and visible model-mask annotation; unchanged model, inputs and timing gates",
+        "box_origin": "Human-inspected 960x720 native furnished-room image in the CPU app preflight; verify current scene before claims."
+      },
+      "parent_head": "9ff4194dc01325d711aaa7355c3bf68ef3711ab2",
+      "presentation_source_hashes": {
+        "web/src/TrackingSelection.tsx": "2c12cd6073ec12fa7e10ffd3ae5fc16f38ecb29691252550cbde51a43570fc7f",
+        "web/src/TrackingConsole.tsx": "384e870baf44f175b5abeb3c8ab9177a5cd2a0acb07c20b670d02d56823a3565",
+        "web/src/TrackingFrameView.tsx": "caf222114062d8c042e04f8d2124a2484e96818d882a3fe8761aba59a5a61df2",
+        "web/src/trackingPair.ts": "3c46fd22533b60a6ff475081e036a7d61b527ead7f877d8f3aa9aab1b3cb1cf9",
+        "web/src/trackingTypes.ts": "c824496c13d1ed01c7842adde244ccf69e196062629b7683738b0001d01bfd98",
+        "web/src/tracking-presentation.css": "b165584afe1c9153832a17bf97611b12ce5188f26bd32bba39833a67aa47067f",
+        "web/src/main.tsx": "12078c6931eb5aea76ec8d26db9ff643ad4d2b8db4bbc9418e10b59d6c929c4c",
+        "web/src/locales/vi.json": "45175d6cecf802e47529cec82fc0f2bb4f3e8c184b85aa16e848c2c449b62b07",
+        "scripts/research_tracking_handoff.mjs": "2f5b150feff6409cdfc9a5dffaf2a8c433bfc3a227b20f57045b4b2b0dc20b81"
+      },
+      "failure": null,
+      "errors": [],
+      "actual_device": "cuda:0",
+      "duration_completed": true,
+      "last_loop_sample_s": 14.993625631999999,
+      "observations": 68,
+      "live_observations": 66,
+      "non_seed_paints": 58,
+      "model_step_ms": {
+        "n": 66,
+        "p50": 30.584662221372128,
+        "p95": 41.10844642855227,
+        "max": 45.085241086781025
+      },
+      "capture_gap_ms": {
+        "n": 66,
+        "p50": 168.69354248046875,
+        "p95": 335.9517455101013,
+        "max": 339.1690254211426
+      },
+      "source_to_paint_ms": {
+        "n": 58,
+        "p50": 492.5780029296875,
+        "p95": 649.7809448242186,
+        "max": 880.4208984375
+      },
+      "published_fps": 4.563017623095944,
+      "paint_fps": 3.8738089864994922,
+      "peak_pending": 1,
+      "sampled_gpu_mib_max": 1486,
+      "shared_free_mib_min": 13615,
+      "resource_violations": [],
+      "after_cleanup": {
+        "at_unix_s": 1793889365.566825,
+        "free_mib": 15107,
+        "utilization_percent": 0,
+        "worker_mib": 0
+      },
+      "wall_s": 31.76523103285581
+    },
+    {
+      "workspace": "runs/2026-11-05-tracking-presentation/gpu-accepted-ui",
+      "scope": "Actual Gazebo RGB, original SAM/Cutie; operator box; no ground-truth quality or physical phone claim",
+      "contract": {
+        "user_authorization": "User explicitly confirmed GPU application test after allocation question.",
+        "source_path": [
+          "native_Gazebo_RGB",
+          "actual_app_anchor",
+          "original_SAM21_tiny_preview",
+          "operator_box_and_approval",
+          "original_Cutie_base_mega",
+          "persisted_paired_image_mask",
+          "actual_UI_paint_and_screen_recording"
+        ],
+        "device_uuid": "GPU-26142454-0184-dba5-37a3-35f2ba4368f3",
+        "device": "cuda:0",
+        "cuda_allocator_budget_mib": 4096,
+        "owned_process_limit_mib": 5120,
+        "device_free_guard_mib": 8192,
+        "worker_wall_limit_s": 90,
+        "overall_limit_s": 120,
+        "browser_duration_s": 15,
+        "precision": "float32",
+        "cutie_internal_size": 480,
+        "profile_version": 3,
+        "initial_gap_s": 4,
+        "steady_gap_s": 0.6,
+        "max_result_age_s": 1,
+        "offer_hz": 5,
+        "no_motion": true,
+        "no_paid_api": true,
+        "no_device_or_model_fallback": true,
+        "phone_session": "Untouched host18081/relay18768/storedata/gazebo-registration",
+        "operator_box": [
+          460,
+          288,
+          572,
+          410
+        ],
+        "revision_reason": "Atomic paired canvas rendering and visible model-mask annotation; unchanged model, inputs and timing gates",
+        "box_origin": "Human-inspected 960x720 native furnished-room image in the CPU app preflight; verify current scene before claims."
+      },
+      "parent_head": "9ff4194dc01325d711aaa7355c3bf68ef3711ab2",
+      "presentation_source_hashes": {
+        "web/src/TrackingSelection.tsx": "2c12cd6073ec12fa7e10ffd3ae5fc16f38ecb29691252550cbde51a43570fc7f",
+        "web/src/TrackingConsole.tsx": "989be0574639d4dc384b23153785ead86f31dd94fc28aa4bbab866a722b477d7",
+        "web/src/TrackingFrameView.tsx": "bf10b62d76ede4591a9dcfc4f6e70f3e179deea32e8d25d60cc5544257f001b1",
+        "web/src/trackingPair.ts": "3c46fd22533b60a6ff475081e036a7d61b527ead7f877d8f3aa9aab1b3cb1cf9",
+        "web/src/trackingTypes.ts": "c824496c13d1ed01c7842adde244ccf69e196062629b7683738b0001d01bfd98",
+        "web/src/tracking-presentation.css": "b165584afe1c9153832a17bf97611b12ce5188f26bd32bba39833a67aa47067f",
+        "web/src/main.tsx": "12078c6931eb5aea76ec8d26db9ff643ad4d2b8db4bbc9418e10b59d6c929c4c",
+        "web/src/locales/vi.json": "45175d6cecf802e47529cec82fc0f2bb4f3e8c184b85aa16e848c2c449b62b07",
+        "scripts/research_tracking_handoff.mjs": "2f5b150feff6409cdfc9a5dffaf2a8c433bfc3a227b20f57045b4b2b0dc20b81"
+      },
+      "failure": null,
+      "errors": [],
+      "actual_device": "cuda:0",
+      "duration_completed": true,
+      "last_loop_sample_s": 14.929581642999999,
+      "observations": 74,
+      "live_observations": 72,
+      "non_seed_paints": 59,
+      "model_step_ms": {
+        "n": 72,
+        "p50": 32.763312105089426,
+        "p95": 41.202650452032685,
+        "max": 45.21182458847761
+      },
+      "capture_gap_ms": {
+        "n": 72,
+        "p50": 186.52701377868652,
+        "p95": 304.03617620468174,
+        "max": 381.08348846435547
+      },
+      "source_to_paint_ms": {
+        "n": 59,
+        "p50": 556.285888671875,
+        "p95": 691.2337402343749,
+        "max": 716.530029296875
+      },
+      "published_fps": 5.045369480896303,
+      "paint_fps": 3.9190777616603607,
+      "peak_pending": 1,
+      "sampled_gpu_mib_max": 1486,
+      "shared_free_mib_min": 13615,
+      "resource_violations": [],
+      "after_cleanup": {
+        "at_unix_s": 1793889704.215817,
+        "free_mib": 15107,
+        "utilization_percent": 0,
+        "worker_mib": 0
+      },
+      "wall_s": 32.36997160408646
+    }
+  ],
+  "primary_video": {
+    "path": "docs/research/2026-11-05-tracking-presentation/puppypi-tracking-stable.mp4",
+    "original_recording": "/home/nguyentnt/PDWAIA/ecus/hi/runs/2026-11-05-tracking-presentation/gpu-accepted-ui/browser/screen-recording/page@66dd502f8ce6dfb9707d6ddfc9f196e4.webm",
+    "postprocessing": "CPU H264 transcode plus a 48px disclosure footer; original timing, masks and image content retained.",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 848,
+          "r_frame_rate": "25/1"
+        }
+      ],
+      "format": {
+        "duration": "20.720000"
+      }
+    }
+  },
+  "flicker_comparison": {
+    "before": {
+      "diagnostic": "Custom uniform-camera ROI scan, not model or accuracy measurement; only fixed short-run camera area",
+      "roi_xyxy": [
+        420,
+        540,
+        520,
+        660
+      ],
+      "interval_s": [
+        4,
+        16
+      ],
+      "mean_channel_std_threshold": 2,
+      "fps": 25.0,
+      "frames": 301,
+      "blank_frames": 34,
+      "blank_intervals_s": [
+        [
+          4.4,
+          4.44
+        ],
+        [
+          4.64,
+          4.68
+        ],
+        [
+          5.16,
+          5.2
+        ],
+        [
+          6.16,
+          6.2
+        ],
+        [
+          6.44,
+          6.48
+        ],
+        [
+          6.64,
+          6.68
+        ],
+        [
+          7.12,
+          7.2
+        ],
+        [
+          7.4,
+          7.48
+        ],
+        [
+          7.64,
+          7.68
+        ],
+        [
+          7.88,
+          7.92
+        ],
+        [
+          8.64,
+          8.68
+        ],
+        [
+          8.88,
+          8.92
+        ],
+        [
+          9.16,
+          9.24
+        ],
+        [
+          9.4,
+          9.44
+        ],
+        [
+          9.64,
+          9.68
+        ],
+        [
+          9.88,
+          9.92
+        ],
+        [
+          10.4,
+          10.44
+        ],
+        [
+          10.88,
+          10.92
+        ],
+        [
+          11.4,
+          11.44
+        ],
+        [
+          11.64,
+          11.68
+        ],
+        [
+          12.88,
+          12.92
+        ],
+        [
+          13.12,
+          13.16
+        ],
+        [
+          13.44,
+          13.48
+        ],
+        [
+          13.64,
+          13.68
+        ],
+        [
+          14.12,
+          14.2
+        ],
+        [
+          14.4,
+          14.44
+        ],
+        [
+          14.64,
+          14.68
+        ],
+        [
+          15.4,
+          15.44
+        ],
+        [
+          15.64,
+          15.68
+        ],
+        [
+          15.88,
+          15.92
+        ]
+      ]
+    },
+    "after": {
+      "diagnostic": "Manually inspected fixed camera ROI, mean per-channel standard deviation <2 detects a uniform blank area. This is a presentation diagnostic, not quality/accuracy measurement.",
+      "path": "docs/research/2026-11-05-tracking-presentation/puppypi-tracking-stable.mp4",
+      "roi_xyxy": [
+        250,
+        300,
+        400,
+        450
+      ],
+      "interval_s": [
+        4,
+        16
+      ],
+      "fps": 25.0,
+      "frames": 301,
+      "blank_frames": 0
+    },
+    "limitations": "Different camera layouts require different fixed ROIs, manually inspected in both recordings; thresholds and 12-second/25Hz windows are the same. Initial loading, viewport resize, unrecorded sub-frame flashes, other devices and moving-scene quality are not qualified."
+  },
+  "presentation_replay": {
+    "scope": "Presentation replay of saved original SAM/Cutie app outputs; no new inference, control, or physical evidence",
+    "original": "/home/nguyentnt/PDWAIA/ecus/hi/runs/2026-11-05-tracking-presentation/gpu-app-ready/browser/result.json",
+    "hashChecks": [
+      {
+        "sha": "cedefa0befb87edd90a47fe28c5245b374a86e1cd7e0108cdc8f1dda1eb89391",
+        "kind": "actual_saved_source"
+      },
+      {
+        "sha": "c4c132316c5a73ecf1111f1732619d1e531c16721c12682a6a772bc88e510fe8",
+        "kind": "actual_saved_mask"
+      },
+      {
+        "sha": "d72b0b11f5336cca0af14c476e0151eed2e95973be41afa93a5d3b15f136fef6",
+        "kind": "actual_saved_mask"
+      },
+      {
+        "sha": "d5d02d3f611e2514b32fefa2163a687e79464b3d1d3685872d8fb27ecef289e4",
+        "kind": "actual_saved_source"
+      },
+      {
+        "sha": "678ddc56c463d58cee14a45dc79d40dfb78c1aa8cbfa7c49dcf5b5e275eb5596",
+        "kind": "actual_saved_mask"
+      },
+      {
+        "sha": "f885d456fa5f9c3dba2bc1a4e6356fd1d045da2451f07309a46eea5cf2155aef",
+        "kind": "actual_saved_source"
+      }
+    ],
+    "sequences": [
+      15,
+      25,
+      45
+    ],
+    "pass": true
+  },
+  "after_recording_patch": "Added a Camera exit only in the disabled-host branch of TrackingConsole and formatted the main.tsx call site; no active/GPU rendering, model path or semantics changes. Final browser tests exercise the disabled-host exit.",
+  "checks": {
+    "make_check": "pass",
+    "python_tests": 252,
+    "browser_scenarios": 69,
+    "node_scheduler_tests": 8,
+    "isolated_app_build": "pass",
+    "make_build": "pass; package static intentionally remains the preserved phone bundle"
+  },
+  "deployment": "Isolated static build only. Keep-running phone CPU session and its served bundle/APK/store remain unchanged. Only viewing artifacts may be added at /evidence/.",
+  "files": {
+    "docs/research/2026-11-05-tracking-presentation/puppypi-tracking-stable.mp4": "bf7c7a80a0b6253760a2a16a4fc2470ef700aa130b0749be9723ca036019b038",
+    "docs/research/2026-11-05-tracking-presentation/phone.png": "6f8fa8cf9dd601d7b893fa1d2832ef02c5983725a4fb0b93458b291bc1b27843",
+    "docs/research/2026-11-05-tracking-presentation/desktop.png": "111813815aa2c3ed497eaf9cfb667e9ba891b15e86ca68945ba5bf02038636da",
+    "docs/research/2026-11-05-tracking-presentation/before-blank.png": "cf66a44690282f2000a8fd0b7bc2aa380f331b2df7f9ee87b5a302d1e8175f7a"
+  },
+  "primary_model_provenance": {
+    "sources": {
+      "sam2": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+      "cutie": "ec5cdd4cf16f75c73ad785a2f96fb97dbad4125a"
+    },
+    "weights": {
+      "sam2.1_hiera_tiny.pt": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+      "cutie-base-mega.pth": "9c05402ee36d3a356fb72715d263ba7e1ea06ad3bada48c1306491792da43023",
+      "backbones/resnet18-5c106cde.pth": "5c106cde386e87d4033832f2996f5493238eda96ccf559d1d62760c4de0613f8",
+      "backbones/resnet50-19c8e357.pth": "19c8e3572231adff6824a2da93fd67b5986919a2e65f8b6007eab4edee220097"
+    },
+    "method": "original_sam21_tiny_and_original_cutie_base_mega",
+    "postprocessing": "explicitly_disabled_cuda_extension_and_dynamic_postprocessing",
+    "device": "cuda:0",
+    "precision": "float32",
+    "torch_threads": 8,
+    "cutie_configuration": {
+      "exp_id": "default",
+      "dataset": "generic",
+      "amp": false,
+      "weights": "output/cutie-base-mega.pth",
+      "output_dir": null,
+      "flip_aug": false,
+      "max_internal_size": 480,
+      "image_directory": null,
+      "mask_directory": null,
+      "json_directory": null,
+      "size": -1,
+      "save_all": true,
+      "use_all_masks": false,
+      "use_long_term": true,
+      "mem_every": 5,
+      "max_mem_frames": 5,
+      "long_term": {
+        "count_usage": true,
+        "max_mem_frames": 10,
+        "min_mem_frames": 5,
+        "num_prototypes": 128,
+        "max_num_tokens": 10000,
+        "buffer_tokens": 2000
+      },
+      "top_k": 30,
+      "stagger_updates": 5,
+      "chunk_size": -1,
+      "save_scores": false,
+      "save_aux": false,
+      "visualize": false,
+      "datasets": {
+        "d16-val": {
+          "image_directory": "../DAVIS/2016/JPEGImages/480p",
+          "mask_directory": "../DAVIS/2016/Annotations/480p",
+          "subset": "../DAVIS/2017/trainval/ImageSets/2016/val.txt",
+          "size": 480,
+          "save_all": true,
+          "use_all_masks": false,
+          "use_long_term": false,
+          "mem_every": 5
+        },
+        "d17-val": {
+          "image_directory": "../DAVIS/2017/trainval/JPEGImages/480p",
+          "mask_directory": "../DAVIS/2017/trainval/Annotations/480p",
+          "subset": "../DAVIS/2017/trainval/ImageSets/2017/val.txt",
+          "size": 480,
+          "save_all": true,
+          "use_all_masks": false,
+          "use_long_term": false,
+          "mem_every": 5
+        },
+        "d17-test-dev": {
+          "image_directory": "../DAVIS/2017/test-dev/JPEGImages/480p",
+          "mask_directory": "../DAVIS/2017/test-dev/Annotations/480p",
+          "subset": "../DAVIS/2017/test-dev/ImageSets/2017/test-dev.txt",
+          "size": 480,
+          "save_all": true,
+          "use_all_masks": false,
+          "use_long_term": false,
+          "mem_every": 5
+        },
+        "y18-val": {
+          "image_directory": "../YouTube2018/all_frames/valid_all_frames/JPEGImages",
+          "mask_directory": "../YouTube2018/valid/Annotations",
+          "json_directory": "../YouTube2018/valid/meta.json",
+          "size": 480,
+          "save_all": false,
+          "use_all_masks": true,
+          "use_long_term": false,
+          "mem_every": 5
+        },
+        "y19-val": {
+          "image_directory": "../YouTube/all_frames/valid_all_frames/JPEGImages",
+          "mask_directory": "../YouTube/valid/Annotations",
+          "json_directory": "../YouTube/valid/meta.json",
+          "size": 480,
+          "save_all": false,
+          "use_all_masks": true,
+          "use_long_term": false,
+          "mem_every": 5
+        },
+        "mose-val": {
+          "image_directory": "../MOSE/valid/JPEGImages",
+          "mask_directory": "../MOSE/valid/Annotations",
+          "size": 480,
+          "save_all": true,
+          "use_all_masks": false,
+          "use_long_term": false,
+          "mem_every": 5
+        },
+        "generic": {
+          "image_directory": null,
+          "mask_directory": null,
+          "size": -1,
+          "save_all": true,
+          "use_all_masks": false,
+          "use_long_term": true,
+          "mem_every": 5
+        },
+        "burst-val": {
+          "skip_frames": -1,
+          "image_directory": "../BURST/frames/val",
+          "json_directory": "../BURST/val/first_frame_annotations.json",
+          "size": 600,
+          "save_all": false,
+          "use_long_term": true,
+          "mem_every": 10
+        },
+        "burst-test": {
+          "skip_frames": -1,
+          "image_directory": "../BURST/frames/test",
+          "json_directory": "../BURST/test/first_frame_annotations.json",
+          "size": 600,
+          "save_all": false,
+          "use_long_term": true,
+          "mem_every": 10
+        },
+        "lvos-val": {
+          "image_directory": "../LVOS/valid/JPEGImages",
+          "mask_directory": "../LVOS/valid/Annotations_first_only",
+          "size": 480,
+          "save_all": false,
+          "use_all_masks": true,
+          "use_long_term": true,
+          "mem_every": 5
+        },
+        "lvos-test": {
+          "image_directory": "../LVOS/test/JPEGImages",
+          "mask_directory": "../LVOS/test/Annotations",
+          "size": 480,
+          "save_all": false,
+          "use_all_masks": true,
+          "use_long_term": true,
+          "mem_every": 5
+        }
+      },
+      "model": {
+        "pixel_mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "pixel_std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "pixel_dim": 256,
+        "key_dim": 64,
+        "value_dim": 256,
+        "sensory_dim": 256,
+        "embed_dim": 256,
+        "pixel_encoder": {
+          "type": "resnet50",
+          "ms_dims": [
+            1024,
+            512,
+            256
+          ]
+        },
+        "mask_encoder": {
+          "type": "resnet18",
+          "final_dim": 256
+        },
+        "pixel_pe_scale": 32,
+        "pixel_pe_temperature": 128,
+        "object_transformer": {
+          "embed_dim": 256,
+          "ff_dim": 2048,
+          "num_heads": 8,
+          "num_blocks": 3,
+          "num_queries": 16,
+          "read_from_pixel": {
+            "input_norm": false,
+            "input_add_pe": false,
+            "add_pe_to_qkv": [
+              true,
+              true,
+              false
+            ]
+          },
+          "read_from_past": {
+            "add_pe_to_qkv": [
+              true,
+              true,
+              false
+            ]
+          },
+          "read_from_memory": {
+            "add_pe_to_qkv": [
+              true,
+              true,
+              false
+            ]
+          },
+          "read_from_query": {
+            "add_pe_to_qkv": [
+              true,
+              true,
+              false
+            ],
+            "output_norm": false
+          },
+          "query_self_attention": {
+            "add_pe_to_qkv": [
+              true,
+              true,
+              false
+            ]
+          },
+          "pixel_self_attention": {
+            "add_pe_to_qkv": [
+              true,
+              true,
+              false
+            ]
+          }
+        },
+        "object_summarizer": {
+          "embed_dim": 256,
+          "num_summaries": 16,
+          "add_pe": true
+        },
+        "aux_loss": {
+          "sensory": {
+            "enabled": true,
+            "weight": 0.01
+          },
+          "query": {
+            "enabled": true,
+            "weight": 0.01
+          }
+        },
+        "mask_decoder": {
+          "up_dims": [
+            256,
+            128,
+            128
+          ]
+        },
+        "resnet_model_path": "/home/nguyentnt/PDWAIA/ecus/hi/data/models/tracking/backbones"
+      }
+    },
+    "torch_version": "2.6.0+cu124"
+  },
+  "primary_sam_elapsed_s": 0.5365947671234608,
+  "after_stop_status": "stopped",
+  "final_source_hashes": {
+    "web/src/TrackingSelection.tsx": "2c12cd6073ec12fa7e10ffd3ae5fc16f38ecb29691252550cbde51a43570fc7f",
+    "web/src/TrackingConsole.tsx": "7422f4b5de2f47d0c06de1c0b34e14c3a0fa26f2f28022cd44ae4992721d2868",
+    "web/src/TrackingFrameView.tsx": "bf10b62d76ede4591a9dcfc4f6e70f3e179deea32e8d25d60cc5544257f001b1",
+    "web/src/trackingPair.ts": "3c46fd22533b60a6ff475081e036a7d61b527ead7f877d8f3aa9aab1b3cb1cf9",
+    "web/src/trackingTypes.ts": "c824496c13d1ed01c7842adde244ccf69e196062629b7683738b0001d01bfd98",
+    "web/src/tracking-presentation.css": "b165584afe1c9153832a17bf97611b12ce5188f26bd32bba39833a67aa47067f",
+    "web/src/main.tsx": "664a37cbd5ae3ee38c6a3475e2fcc192d84bf4ffabaed1bf6584b7feaeca487e",
+    "web/src/locales/vi.json": "45175d6cecf802e47529cec82fc0f2bb4f3e8c184b85aa16e848c2c449b62b07",
+    "scripts/research_tracking_handoff.mjs": "2f5b150feff6409cdfc9a5dffaf2a8c433bfc3a227b20f57045b4b2b0dc20b81"
+  },
+  "final_static_hashes": {
+    "runs/2026-11-05-tracking-presentation/static/icon-180.png": "9c3c0487e993d6915cb7e446730c5d2b8293835bf2e9d4d9a73cd9ad728cde85",
+    "runs/2026-11-05-tracking-presentation/static/sw.js": "1df2a8aee3e8c54b365363ff9637a82451ae538a32c04b8a676fbf5083e289a5",
+    "runs/2026-11-05-tracking-presentation/static/manifest.webmanifest": "4a7e64d34f1311417d7955bfe96c9a781d1d8a63632a6212d7251b7e01c6c964",
+    "runs/2026-11-05-tracking-presentation/static/uplot-LICENSE.txt": "8f989229699b4fe2f1a0432d0e9edc338a8a911e250e2d1b01ecd770a5f5b1bd",
+    "runs/2026-11-05-tracking-presentation/static/icon-512.png": "1048dad430b0a0db7647ce5afb19f6896b7ba657ce6f9f29d8dbc4a799e87712",
+    "runs/2026-11-05-tracking-presentation/static/index.html": "c413f02b8cba421fefb8c3cd548b545e32599a1daa5362f7fec747a394f96c00",
+    "runs/2026-11-05-tracking-presentation/static/THIRD_PARTY_NOTICES.txt": "05baac540eb5dcbc30da5c4f97fd58cb4cd1d2a74ac41d0d21584e4da702eee4",
+    "runs/2026-11-05-tracking-presentation/static/icon-192.png": "bec00cd0d70add017849a12fec731acf388209cee0a01dd6a844f25b596e9524",
+    "runs/2026-11-05-tracking-presentation/static/icon.svg": "0a8392d37943eaeb19826120979663f865d86978797149fbbb9c6176233304a3",
+    "runs/2026-11-05-tracking-presentation/static/licenses/panzoom-MIT.txt": "db74524b3ab3853bcfc7300dade1f5e0176e59ed3c0cff43848a2c300091a22c",
+    "runs/2026-11-05-tracking-presentation/static/licenses/barlow-condensed-OFL.txt": "046ee27d8bddc6b6ee08eee53c96dbf3ec1f6df561644e018507dd8ffcb11d31",
+    "runs/2026-11-05-tracking-presentation/static/assets/barlow-condensed-vietnamese-700-normal-DYeBwlKR.woff2": "6c554f2decc277ef760244c5ee6b5a85840862966e2ad4d02a1bdcdfefb9afa2",
+    "runs/2026-11-05-tracking-presentation/static/assets/barlow-condensed-latin-600-normal-BFJEwTuo.woff": "02e9d2ca2e9af5d8dbdfd30c4a5aa59632205901e9045140b559a44d361d8a46",
+    "runs/2026-11-05-tracking-presentation/static/assets/manrope-vietnamese-500-normal-DCXiE_xi.woff2": "33f057ea61fa597818617de3b9f66a5a3955fc1b0047e17b0f4887a975c6c732",
+    "runs/2026-11-05-tracking-presentation/static/assets/index-CR4wdDdL.css": "db0266a6930c286c10a56688eb062528d0d8a0be8cc255395ab004123334a899",
+    "runs/2026-11-05-tracking-presentation/static/assets/manrope-vietnamese-500-normal-DaZ8i3XM.woff": "969fa71a32335bd8c326fa00391d909d01498bfa2c67d0b182e859e5c079e737",
+    "runs/2026-11-05-tracking-presentation/static/assets/manrope-latin-400-normal-PaqtzbVb.woff2": "849290ef12a2eeb9af5c11924120d11aa4ae8b435ed3347d7fc8bc240c293ca3",
+    "runs/2026-11-05-tracking-presentation/static/assets/barlow-condensed-latin-700-normal-Dmwat-ge.woff": "bd414ee6698edb13ec58b3084b68c1804eeb55acb6b65f628822320dcd1e5431",
+    "runs/2026-11-05-tracking-presentation/static/assets/barlow-condensed-vietnamese-600-normal-CNlPk46_.woff": "9724e83c0ac05907566751589fc0cd48cf1552303a18618ac09e4d5ad4e8c1bf",
+    "runs/2026-11-05-tracking-presentation/static/assets/manrope-vietnamese-600-normal-C1J5PCl_.woff2": "bce46331a74572cd723ddb8200a11c00e71370fad490f045564989527469aa3d",
+    "runs/2026-11-05-tracking-presentation/static/assets/manrope-latin-600-normal-4f0koTD-.woff2": "f7ac6258da20ab7541939b59851155753d1d24f1b30cbcb949077a3faa3d1593",
+    "runs/2026-11-05-tracking-presentation/static/assets/index-BDWfbynG.js": "772c91a25d8da36f75a8c5ed5992b9159eab7ba88dc052eadc233dd16f53b7e0",
+    "runs/2026-11-05-tracking-presentation/static/assets/barlow-condensed-vietnamese-700-normal-DhIzd8Tb.woff": "48655769b329d1902e1bb76a6af596323ae438ec293bb149289ec7d6da12453f",
+    "runs/2026-11-05-tracking-presentation/static/assets/manrope-vietnamese-400-normal-D7E_mLGF.woff": "1d4631ba5036c35a61c5e342f06d4ffffab85ac0e800fda9e0ceff8ef19aebea",
+    "runs/2026-11-05-tracking-presentation/static/assets/manrope-vietnamese-600-normal-lA7a_7Ok.woff": "628a1c849748530c6f7c02c18bdd3191bc19264e20ad2308a8a954605cdb620b",
+    "runs/2026-11-05-tracking-presentation/static/assets/manrope-vietnamese-700-normal-CUqMx5-1.woff2": "36c3f8e0a1c59e1bc2fd2a9cabab5b478b488882beebb534e4bd1a8360bf845b",
+    "runs/2026-11-05-tracking-presentation/static/assets/manrope-latin-500-normal-BYYD-dBL.woff2": "19874318747181a650eda439c37955220b849d9c4797c9e0718ee67d4bf929bc",
+    "runs/2026-11-05-tracking-presentation/static/assets/manrope-vietnamese-700-normal-pt65Fn2Z.woff": "19bc9ab84376bb2f88eb858d4293c75dad965c70df7755d0a7f03d10080174b2",
+    "runs/2026-11-05-tracking-presentation/static/assets/manrope-latin-500-normal-DMZssgOp.woff": "c805ac8fd73fb95ddba74e624500c7d7d9a8ec6434d723bb6a9b76173c9e41b4",
+    "runs/2026-11-05-tracking-presentation/static/assets/manrope-vietnamese-400-normal-DHb3EETF.woff2": "dcb0ae6367203b04f930051188cbe02e8096c42db99d5ab6b77f16287fb4fa1b",
+    "runs/2026-11-05-tracking-presentation/static/assets/barlow-condensed-latin-600-normal-DepVgxBB.woff2": "215a93c696f442034a46fbb382958f753fda60e30490683aeea6b235fcbb2b66",
+    "runs/2026-11-05-tracking-presentation/static/assets/manrope-latin-700-normal-BZp_XxE4.woff2": "d2a12c85a831e4b5db341767d0347fa3d1361d22a1fcb3e361a16b6c90080f71",
+    "runs/2026-11-05-tracking-presentation/static/assets/manrope-latin-600-normal-BqgrALkZ.woff": "8d1f509774bca963fa02faf674678ce9244474306361ca2798583fa600346df6",
+    "runs/2026-11-05-tracking-presentation/static/assets/manrope-latin-400-normal-8tf8FM3T.woff": "1bf66c29a29f1b71d507cb97fc138cd130b856ed05b55decd3a2944b413cb636",
+    "runs/2026-11-05-tracking-presentation/static/assets/barlow-condensed-latin-700-normal-v1xN8_Wq.woff2": "3787a5a419171630e6890cfa47c4da067474d005cd0ff8dc11ec090fdc3ee2b8",
+    "runs/2026-11-05-tracking-presentation/static/assets/barlow-condensed-vietnamese-600-normal-A5AYRdjN.woff2": "5598861e729ef9e8e40996cc1a4dddafa72df5981205cc929b900524e8c58890",
+    "runs/2026-11-05-tracking-presentation/static/assets/manrope-latin-700-normal-DGRFkw-m.woff": "e5d35fda4759b0d63ebcc6cca0627d98d9208254ce851c85df29e4d12aeafb61"
+  },
+  "public_viewing_artifact": {
+    "url": "https://ministries-tag-looking-radar.trycloudflare.com/evidence/puppypi-tracking-stable.mp4",
+    "status_code": 200,
+    "sha256": "bf7c7a80a0b6253760a2a16a4fc2470ef700aa130b0749be9723ca036019b038",
+    "verified_response_digest": true,
+    "at_unix_s": 1793890192.2437382,
+    "scope": "Viewing artifact only. No frontend bundle, backend, APK, model profile, motion state or store changed."
+  },
+  "implementation_commit": "d27181d"
+}

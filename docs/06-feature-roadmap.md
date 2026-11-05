@@ -83,6 +83,12 @@ record the first admission bug, its repair and completed 15-second/5-second tria
 This does not close F40's five-minute, held-out quality, recovery or phone gates.
 The current phone host remains CPU; GPU trial processes were released afterward.
 
+The later [tracking presentation repair](54-tracking-presentation-repair.md)
+adds atomic paired drawing and explicit model-mask/session annotations, with
+[actual GPU app video and separate browser evidence](research/2026-11-05-tracking-presentation/report.md).
+It repairs observed frontend blanking, not model quality or F40's sustained gates.
+The verified UI build remains isolated while the phone trial is kept running.
+
 ## Feature inventory
 
 [Issue #1 teleoperation work](42-teleoperation-observability.md) now separates

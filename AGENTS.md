@@ -214,6 +214,15 @@ are examples of this same general failure, not the boundaries of this rule.
   and [actual v3 execution](docs/research/2026-11-03-tracking-handoff/report.md).
   V3 reached live in all three CPU/Gazebo attempts but still failed the unchanged
   steady gap gate; the explicit 4-second initial experiment is not quality-qualified.
+- Treat an image and its derived annotations as one atomic presentation record.
+  Keep the last complete pair until its replacement decodes and composes; never
+  remount/hide the entire viewport on every result or place old annotations on
+  new pixels. Bound active decode, replaceable pending metadata, URLs and paint
+  callbacks; Stop/reset must reject late commits before paint. Source IDs and
+  increasing evidence age belong to the painted pair, including loading/error
+  periods. Test delayed/missing assets, identical mask bytes and terminal states.
+  [The presentation repair and actual scope](docs/54-tracking-presentation-repair.md)
+  are separate from model fidelity, quality, cadence and physical-phone acceptance.
 - Browser camera transport must coalesce pending metadata without cancelling an
   active image transfer on every newer frame. Keep a displayed object URL alive
   until its replacement decodes, and gate Arm on actual decoded image readiness.
