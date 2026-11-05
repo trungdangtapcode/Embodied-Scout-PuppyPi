@@ -62,6 +62,19 @@ def lock_session_store(data_dir):
     return handle
 
 
+def container_run_command(profile, name, run, image_id):
+    """Bound software rendering inside the selected container CPU budget."""
+    threads = profile["software_render_threads"]
+    if isinstance(threads, bool) or not isinstance(threads, int) or not 1 <= threads <= 16:
+        raise ValueError("Software render threads must be an integer between 1 and 16")
+    return ["docker", "run", "--detach", "--name", name,
+            "--label", "io.puppypi.owner=embodied-scout",
+            "--publish", "127.0.0.1:{0}:{0}".format(profile["relay_port"]),
+            "--mount", "type=bind,source={},target=/session,readonly".format(run),
+            "--shm-size", "256m", "--cpus", str(profile["cpu_limit"]), "--memory", profile["memory_limit"],
+            "--env", "LP_NUM_THREADS={}".format(threads), image_id]
+
+
 def serve(profile, run, relay_port, app_port, data_dir=None):
     import uvicorn
     from teach_and_find.mobile.api import create_app
@@ -107,12 +120,17 @@ def main():
     parser.add_argument("--serve", type=Path, help=argparse.SUPPRESS)
     parser.add_argument("--jpeg-quality", type=int, default=cfg.stream_jpeg_quality,
                         metavar="1..100", help="Explicit JPEG compression profile; source resolution is unchanged")
+    parser.add_argument("--render-threads", type=int, default=cfg.software_render_threads,
+                        metavar="1..16", help="Explicit Mesa software rendering thread limit")
     parser.add_argument("--tunnel", action="store_true", help="Start an owned temporary Cloudflare HTTPS tunnel")
     args = parser.parse_args()
     if not 1 <= args.jpeg_quality <= 100:
         parser.error("--jpeg-quality must be between 1 and 100")
+    if not 1 <= args.render_threads <= 16:
+        parser.error("--render-threads must be between 1 and 16")
     cfg = replace(cfg, scene=args.scene, observation_experiments=args.observation_experiments,
                   registration_enabled=args.registration,
+                  software_render_threads=args.render_threads,
                   stream_jpeg_quality=args.jpeg_quality)
     if args.serve:
         profile = json.loads((args.serve / "profile.json").read_text())
@@ -148,12 +166,8 @@ def main():
     container_logger = None
     try:
         store_lock = lock_session_store(data_dir)
-        subprocess.run(["docker", "run", "--detach", "--name", name,
-                        "--label", "io.puppypi.owner=embodied-scout",
-                        "--publish", "127.0.0.1:{}:{}".format(args.relay_port, args.relay_port),
-                        "--mount", "type=bind,source={},target=/session,readonly".format(run),
-                        "--shm-size", "256m", "--cpus", str(cfg.cpu_limit), "--memory", cfg.memory_limit,
-                        identity["Id"]], check=True, stdout=subprocess.DEVNULL)
+        subprocess.run(container_run_command(profile, name, run, identity["Id"]),
+                       check=True, stdout=subprocess.DEVNULL)
         # Keep the container until cleanup and stream logs, including startup
         # crashes. Auto-removal can erase the failure before the manager sees it.
         container_log = (run / "container.log").open("wb")

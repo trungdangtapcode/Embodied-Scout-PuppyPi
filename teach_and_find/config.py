@@ -555,6 +555,7 @@ class GazeboSettings:
     relay_client_timeout_s: float = 2.0
     app_port: int = 18081
     cpu_limit: float = 8.0
+    software_render_threads: int = 2
     memory_limit: str = "4g"
     control_period_s: float = 0.02
     maximum_step_s: float = 0.08

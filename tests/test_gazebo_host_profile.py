@@ -9,6 +9,31 @@ from teach_and_find.config import Settings
 from scripts.gazebo_session import serve
 
 
+def test_container_applies_explicit_render_budget_without_relaxing_control(tmp_path):
+    from dataclasses import replace
+    from scripts.gazebo_session import container_run_command
+    cfg = replace(Settings().gazebo, relay_port=18769, software_render_threads=2)
+    profile = asdict(cfg)
+    command = container_run_command(profile, "owned-test", tmp_path, "sha256:fixture")
+    assert command[command.index("--env") + 1] == "LP_NUM_THREADS=2"
+    assert command[command.index("--cpus") + 1] == "8.0"
+    assert command[command.index("--publish") + 1] == "127.0.0.1:18769:18769"
+    assert command[-1] == "sha256:fixture"
+    assert profile["maximum_step_s"] == .08
+    assert profile["control_period_s"] == .02
+    assert profile["camera_hz"] == 10
+    assert profile["camera_width"] == 960
+    assert profile["camera_height"] == 720
+
+
+@pytest.mark.parametrize("threads", [0, 17, True, 2.5, "2"])
+def test_container_rejects_invalid_thread_limit_before_launch(tmp_path, threads):
+    from scripts.gazebo_session import container_run_command
+    with pytest.raises(ValueError, match="Software render threads"):
+        container_run_command({**asdict(Settings().gazebo), "software_render_threads": threads},
+                              "owned-test", tmp_path, "sha256:fixture")
+
+
 def test_host_applies_selected_jpeg_profile_before_constructing_runtime(tmp_path, monkeypatch):
     import teach_and_find.mobile.api
     import teach_and_find.sim.gazebo_device
