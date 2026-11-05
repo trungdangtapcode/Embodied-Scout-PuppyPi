@@ -1,7 +1,16 @@
 # PuppyPi capability and evidence status
 
-Status date: 2026-11-05. This is the current entry point for interpreting the
+Status date: 2026-11-06. This is the current entry point for interpreting the
 original prototype documents and the expanded R&D roadmap.
+
+**Selected-object following research only:** [the paper/source audit](55-click-to-follow-research.md)
+identifies FAn as the closest released click/box → track → robot-follow reference,
+with a materially different downward-facing drone controller. FAn, ViSP, Nav2 and
+TrackVLA sources were acquired/inspected; an unmodified original ViSP numerical
+simulation ran on CPU. No FAn inference or PuppyPi follow controller ran. Existing
+stationary tracking/motion exclusion, phone deployment and feature gates remain
+unchanged. Source acquisition and executable-component evidence are separate from
+follow integration and quality.
 
 **Tracking presentation repair is built and verified in isolation:** persistent
 paired image/mask rendering removes per-result view resets; model-mask contour,

@@ -89,6 +89,11 @@ adds atomic paired drawing and explicit model-mask/session annotations, with
 It repairs observed frontend blanking, not model quality or F40's sustained gates.
 The verified UI build remains isolated while the phone trial is kept running.
 
+The [selected-object following research](55-click-to-follow-research.md) identifies
+FAn and audits its actual source against PuppyPi geometry, alongside control/VLA
+candidates. Follow remains proposed: no motion authority or stationary tracking
+contract was changed, and a CPU ViSP example is not an app-follow acceptance.
+
 ## Feature inventory
 
 [Issue #1 teleoperation work](42-teleoperation-observability.md) now separates

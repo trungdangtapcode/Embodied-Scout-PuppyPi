@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "scope": "Research only. No PuppyPi following implementation, motion, GPU or paid API.",
+  "sources": [
+    {
+      "url": "https://github.com/alaamaalouf/FollowAnything",
+      "revision": "6022cacb5c014817292c75046c923a0ae2743558",
+      "path": ".upstream/follow-anything",
+      "license": "Main follow_anything.py header declares MIT; review nested SAM/AOT/SiamMask/DINO licensing separately. No root license file found.",
+      "inspected_files": {
+        "README.md": "7f6e2a81c5b7bcbcd4621eef876a4a7314a07ca208da2bd78046ed36839ea55f",
+        "follow_anything.py": "dbf22a3325ac3e73e7e9ef9042250e29480048db20ab936772f31d0f844d29ab",
+        "DRONE/drone_controller.py": "d4c4a6dc9bb6c82750c7bbc897836419b2910f8d8508629d97aeb15f742394b6",
+        "VIDEO/video.py": "4a0edaf85e60e2a47dd5d1a6c87a79174cc5a0cfe7bdec17ccc729d5d8894d6d",
+        "Segment-and-Track-Anything/model_args.py": "f21a63d3502d100bd73d4e4f2666ff90c609be2af1e128e723d84dc80d88a6ed",
+        "Segment-and-Track-Anything/licenses.md": "71dcca6d06c28b4035a6d340a7957a95664bf9bbfa68ffa8b11b9ac9e59ea1b3"
+      },
+      "worktree_status": ""
+    },
+    {
+      "url": "https://github.com/lagadic/visp",
+      "revision": "7ba10de1217603b0593f6aa8346fdbad738c7c4c",
+      "path": ".upstream/follow-visp",
+      "license": "GPL-2.0-or-later as declared in source/README; professional licensing offered by upstream. No distribution changes made.",
+      "inspected_files": {
+        "README.md": "6feb8b11457682814e4a271c574b313922fe190b14134903b95024de12d3eaee",
+        "LICENSE.txt": "9abb9d16f325172c4e7b107dac49bc7d5e931c9b9459322698edc087dc12c25a",
+        "tutorial/robot/pioneer/tutorial-simu-pioneer.cpp": "f73fa54d5f67b9c69f63692e6353bfd15272155f32007f1f1f7cf5eaa0291784",
+        "example/servo-pioneer/servoPioneerPoint2DDepth.cpp": "c2987a8731c411e4c38db66141a6e78fad592309cfe6cb00f18b754793fd190e",
+        "modules/core/src/tracking/moments/vpMomentAreaNormalized.cpp": "54c3fd392612d9076b8d884ae657055b3d631c19ba06c77134a81f2030870bf4",
+        "modules/visual_features/src/visual-feature/vpFeatureMomentAreaNormalized.cpp": "06f229fc1329c8875eff6181192888d35116521e4e3dc7b76d7fecb33f81125b"
+      },
+      "worktree_status": ""
+    },
+    {
+      "url": "https://github.com/ros-navigation/navigation2",
+      "revision": "94d1c2a345dda6ff637e6a72c9101d927ee99f19",
+      "path": ".upstream/follow-nav2",
+      "license": "Apache-2.0 as declared; pinned jazzy branch. Package path nested under nav2_following/opennav_following.",
+      "inspected_files": {
+        "LICENSE": "e71fcb65bd31cdbdcf50cf43ab87a0c600ea3ec407495c2e15d1e68bc9c3bfc1",
+        "nav2_msgs/action/FollowObject.action": "c0a1a70de8a1b0ac1ffe0fe0af52426d436926d9d79f401cf61a36e3b74f5192",
+        "nav2_following/opennav_following/src/following_server.cpp": "a9f1b268e57a319d664e70b438a29ad2c26128c826ce05926e6541637e958cce",
+        "nav2_following/opennav_following/package.xml": "6cf94f44172fd0f9ada33d7ee280db94547b2aeb898c915a49ffd817dd3e0adf",
+        "nav2_following/opennav_following/src/parameter_handler.cpp": "2297f0c364da4dd1decfc706b91baf4c672af959bb461287e96726c9403c0c3a"
+      },
+      "worktree_status": ""
+    },
+    {
+      "url": "https://github.com/shaoanwang/TrackVLA",
+      "revision": "c69f9d98a73c8c9d16c7cf49351354c32d8bc0cd",
+      "path": ".upstream/follow-trackvla",
+      "license": "README declares CC-BY-NC-SA-4.0; inspected sparse root includes benchmark/baseline code, not a demonstrated TrackVLA model/checkpoint path.",
+      "inspected_files": {
+        "README.md": "1c3dc25dc2cb1ec62884248ab14d8e5729ac462b6efe6bdaee9cad688c104ba8",
+        "baseline_agent.py": "7034c6c932584bd8c91649cac8a35e7bfdbf56225e9e3bc130276be7166133df",
+        "agent_uninavid.py": "22ebe58afb524c0e8132b3aa8a2000d7d293caf5ba7a09985f9a3b25cf7f050b",
+        "eval_uninavid.sh": "e6fb59c42746830b47b1bd2f6b3e50bc028ed2d82d62af6303c10344c8788783"
+      },
+      "worktree_status": ""
+    },
+    {
+      "url": "https://github.com/Hiwonder/PuppyPi/tree/ros1",
+      "revision": "210708b5f89c1efa176a707599830d6c1970d52e",
+      "path": ".upstream/hiwonder-puppypi-ros1",
+      "license": "Package license field is TODO; no permission to redistribute assumed. Existing acquired checkout reused for inspection only.",
+      "inspected_files": {
+        "object_tracking/scripts/tracking.py": "57256621f5365d023ebd51b5d26f279e0fa29590ba7e511f3e9673a8c30c9502",
+        "object_tracking/package.xml": "98b5ff2a6316b9a230ffbbd749923eb8f5e5f7b0e87d42d2baad45b1a125560a"
+      },
+      "worktree_status": ""
+    }
+  ],
+  "materials": [
+    {
+      "url": "https://web.mit.edu/amcp/OldFiles/drg/Chaumette_Part_I.pdf",
+      "final_url": "https://web.mit.edu/amcp/OldFiles/drg/Chaumette_Part_I.pdf",
+      "path": "runs/2026-11-06-target-following/visual-servo-I.pdf",
+      "sha256": "ecf10f1a73e421792e6e8bf574af41e1b3cf4d39bc4d749435ea5ccc0d2a99fd",
+      "bytes": 723131,
+      "status": "fetched"
+    },
+    {
+      "url": "https://web.eecs.umich.edu/~kuipers/papers/Park-icra-11.pdf",
+      "final_url": "https://web.eecs.umich.edu/~kuipers/papers/Park-icra-11.pdf",
+      "path": "runs/2026-11-06-target-following/graceful-motion.pdf",
+      "sha256": "e4ee698bf67a8c0a2bd165e0f3e29a43993dfc7d2209ffcca692020d7e8e9f29",
+      "bytes": 771315,
+      "status": "fetched"
+    },
+    {
+      "url": "https://visp-doc.inria.fr/doxygen/visp-daily/tutorial-simu-robot-pioneer.html",
+      "final_url": "https://visp-doc.inria.fr/doxygen/visp-daily/tutorial-simu-robot-pioneer.html",
+      "path": "runs/2026-11-06-target-following/visp-pioneer.html",
+      "sha256": "5caa937ef54a19eb6fce3eeeb3606c97e91bdc3b77228dac7a9e5c4009c44ebf",
+      "bytes": 48521,
+      "status": "fetched"
+    },
+    {
+      "url": "https://docs.nav2.org/configuration/packages/configuring-following-server.html",
+      "status": "FAIL",
+      "error": "Client error '404 Not Found' for url 'https://docs.nav2.org/configuration/packages/configuring-following-server.html'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2308.05737v2",
+      "path": "runs/2026-11-06-target-following/follow-anything.pdf",
+      "sha256": "464be770509894cbee88591cacb61a707010b0d4d366e521009fa022d38f0e9d",
+      "bytes": 37759046,
+      "status": "fetched"
+    },
+    {
+      "url": "https://arxiv.org/html/2308.05737v2",
+      "path": "runs/2026-11-06-target-following/follow-anything.html",
+      "sha256": "c63021352311a3996a3ef1bf4a1db43864e65bd256abcedf7d0dcdde3075e43b",
+      "bytes": 195556,
+      "status": "fetched"
+    },
+    {
+      "url": "https://op-follower.github.io/",
+      "path": "runs/2026-11-06-target-following/op-follower.html",
+      "sha256": "b382adbe8e4eb8ca3056faa16644e520c302b67ce0aa04a554096de71e542a0a",
+      "bytes": 36166,
+      "status": "fetched"
+    },
+    {
+      "url": "https://pku-epic.github.io/TrackVLA-web/",
+      "path": "runs/2026-11-06-target-following/trackvla.html",
+      "sha256": "d46a226e25bc6e8c853bd052ccf62bb5200a78e941ca58d49ef191c9849d52ba",
+      "bytes": 26788,
+      "status": "fetched"
+    }
+  ],
+  "component_execution": {
+    "scope": "Unmodified original ViSP Pioneer numeric simulation; synthetic fixed point and original known simulated depth, no images, learned models, PuppyPi, ROS, GPU or physical motion",
+    "command": [
+      "/home/nguyentnt/PDWAIA/ecus/hi/runs/2026-11-06-target-following/visp-build/tutorial/robot/pioneer/tutorial-simu-pioneer"
+    ],
+    "returncode": 0,
+    "wall_s": 0.07179582212120295,
+    "source_revision": "7ba10de1217603b0593f6aa8346fdbad738c7c4c",
+    "source_path": ".upstream/follow-visp/tutorial/robot/pioneer/tutorial-simu-pioneer.cpp",
+    "source_sha256": "f73fa54d5f67b9c69f63692e6353bfd15272155f32007f1f1f7cf5eaa0291784",
+    "binary_sha256": "1e6fb9a3b5c32dbd26a790ead02c13059fb881a24c0d151fa01585989052e162",
+    "reported_small_error": true,
+    "stdout": "runs/2026-11-06-target-following/visp-original-example.stdout",
+    "stderr": "runs/2026-11-06-target-following/visp-original-example.stderr",
+    "integration_state": "not integrated into PuppyPi",
+    "configuration_warning": "USE_REALSENSE was unused by upstream CMake; recorded. CPU numeric simulation uses no hardware camera."
+  },
+  "existing_app_requirement": "Tracking and motion are intentionally mutually exclusive; any follow revision requires reviewed authority, ranging and timing contracts.",
+  "not_executed": [
+    "FAn perception/drone example",
+    "TrackVLA/Uni-NaVid inference",
+    "Nav2 Following Server",
+    "PuppyPi visual following",
+    "physical-phone/robot following"
+  ],
+  "existing_stationary_gpu_analysis": {
+    "source": "runs/2026-11-05-tracking-presentation/gpu-accepted-ui/browser/result.json",
+    "source_to_publish_p50_ms": 350.6688232421875,
+    "source_to_publish_p95_ms": 426.8347412109375,
+    "meaning": "Retrospective stationary-run calculation only; not follow-controller latency or threshold."
+  },
+  "research_artifacts": "runs/2026-11-06-target-following"
+}
