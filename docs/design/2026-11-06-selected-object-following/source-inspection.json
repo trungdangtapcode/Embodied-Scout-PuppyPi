@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-06",
+  "scope": "Static source inspection and authored proposal figures only. No model, servo adapter, GPU, robot, simulator or app execution in this proposal task.",
+  "upstream": {
+    "url": "https://github.com/lagadic/visp",
+    "local_path": ".upstream/follow-visp",
+    "revision": "7ba10de1217603b0593f6aa8346fdbad738c7c4c",
+    "license": "GPL-2.0-or-later / upstream professional licensing; no distribution decision made.",
+    "files": {
+      "tutorial/robot/pioneer/tutorial-simu-pioneer.cpp": "f73fa54d5f67b9c69f63692e6353bfd15272155f32007f1f1f7cf5eaa0291784",
+      "example/servo-pioneer/servoPioneerPoint2DDepth.cpp": "c2987a8731c411e4c38db66141a6e78fad592309cfe6cb00f18b754793fd190e",
+      "modules/core/include/visp3/core/vpMomentAreaNormalized.h": "639e4d20683c4fbf7c2534641fc5c982168d1ac5def0318fcbd23debb242d21d",
+      "modules/visual_features/include/visp3/visual_features/vpFeatureMomentAreaNormalized.h": "c13d21ab80f1938ab97412cd210ee09a4e0b71e69c7ae619c53c6fbf133ebc85",
+      "modules/visual_features/src/visual-feature/vpFeatureMomentGravityCenter.cpp": "58cb4e047cad755f94578ffdcdfedb144b45d338bb73cd781d3dedb3c1650adb"
+    }
+  },
+  "project_head_at_inspection": "5024eff9cf2e81a68e2fa454531bcdb06d7ccbdf",
+  "project_files": {
+    "teach_and_find/tracking_models.py": "a8dd6a6caa4b79e0024ad17dd98c0aa7dccc92f36348335ba530364c269c1878",
+    "teach_and_find/tracking_profile.py": "f15ea683bee502a542c17075f53600fdac37d927a23921145c7eee31b040a844",
+    "teach_and_find/tracking_service.py": "077333abbd7809f8e0d1892ef9428da4032a1e5af8742cc0afdec569d498b9a5",
+    "teach_and_find/config.py": "6fef375970cce8eabecc63b695baa7b6acc9d72c21480b7d7e0eec469799bb07",
+    "teach_and_find/mobile/runtime.py": "ef400b9903ce41cee917f2f62f91849fe4231f9d4413f3f9115d49f8ee909f84",
+    "robot_runtime/puppypi_sim/authority.py": "05ef60fc9afdaaa6637089e9310312e0ae6431a4948273b32b6f3e405db35c64",
+    "robot_runtime/puppypi_sim/ros_node.py": "0860f80c005eae73c29e91d54ce0ee656049ef884f39a9e5731b58c174fd71a6"
+  },
+  "prior_evidence_records": [
+    "docs/research/2026-11-06-target-following/source-inventory.json",
+    "docs/research/2026-11-06-follow-sota/source-inventory.json",
+    "docs/research/2026-11-05-tracking-presentation/report.md"
+  ],
+  "critical_findings": [
+    "Point-depth Pioneer controller assumes a persistent point and supplied depth.",
+    "Original blob example uses a calibrated area-depth coefficient, not generic metric ranging.",
+    "Original normalized-area moment needs reference depth and surface; feature interaction includes plane coefficients.",
+    "Mask centroid is not automatically a persistent 3D point; arbitrary-mask ViSP integration is unqualified.",
+    "Runtime currently rejects active tracking plus Arm; no guard or model profile changed."
+  ],
+  "new_execution": {
+    "models": false,
+    "control_adapter": false,
+    "gpu": false,
+    "docker": false,
+    "robot_motion": false,
+    "phone_restart": false,
+    "api_calls_paid": false
+  }
+}

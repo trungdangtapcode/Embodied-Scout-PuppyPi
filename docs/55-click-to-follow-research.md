@@ -9,6 +9,11 @@ adds LightNav-0, ReferTrack and newer visibility/world-model/spatial-prompt work
 FAn below is an interaction/source reference, not the current SOTA recommendation.
 The new review does not authorize a change to any existing tracking/control method.
 
+The later [detailed app integration proposal](57-selected-object-following-proposal.md)
+records the SAM/Cutie + original ViSP composition and unresolved range/interaction
+model, with explicit lifecycle, deadline and acceptance decisions. It is a
+proposal, not an executed follow controller or approval to remove motion guards.
+
 The user asks for this complete behavior: select an object in the camera image,
 then have the robot move to follow that selected instance. This is embodied visual
 tracking / visual target following, beyond drawing a moving mask in a video.

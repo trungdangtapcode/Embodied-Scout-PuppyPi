@@ -5,6 +5,11 @@ onboard RGB observations. This is embodied visual tracking (EVT), not a ranking
 of passive box/mask trackers. Research/source inspection only: no weights loaded,
 model inference, benchmark reproduction, GPU job or PuppyPi motion in this work.
 
+For the later app-specific architecture and method decisions, read
+[the detailed Follow proposal](57-selected-object-following-proposal.md).
+Its SAM/Cutie + ViSP candidate is distinct from a claim of highest SOTA benchmark
+success and still has an unresolved generic range/feature-model gate.
+
 ## Decision
 
 **Prioritize LightNav-0 for a monocular learned-following benchmark**, with

@@ -3,6 +3,14 @@
 Status date: 2026-11-06. This is the current entry point for interpreting the
 original prototype documents and the expanded R&D roadmap.
 
+**Selected-object Follow proposal, not implementation:** [the detailed design](57-selected-object-following-proposal.md)
+specifies original SAM/Cutie plus original ViSP, host/Pi/phone placement, bounded
+freshness/receiver expiry, exclusive authority, phone workflow and staged
+acceptance, with three rendered architecture/lifecycle/timing figures. Arbitrary
+RGB-mask translation still lacks a selected valid range/interaction model.
+Heading-only and calibrated apparent-scale experiments cannot close that gap.
+No runtime/guard/profile, app deployment, GPU job or motion changed for this work.
+
 **Following SOTA snapshot, research only:** [the updated comparison](56-following-sota-snapshot.md)
 prioritizes LightNav-0 for a released monocular STT/DT benchmark, with ReferTrack
 as a specialist comparison. Original source paths and official checkpoint/config

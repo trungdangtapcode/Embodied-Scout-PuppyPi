@@ -99,6 +99,14 @@ LightNav-0/ReferTrack source and model manifests, separating reported benchmark
 success from exact operator box/mask designation and actual PuppyPi execution.
 This is a research recommendation, not a newly integrated Follow feature.
 
+The subsequent [detailed selected-object Follow proposal](57-selected-object-following-proposal.md)
+specifies original SAM/Cutie + ViSP, explicit range/geometry decisions, host-side
+bounded scheduling, independent Stop/authority, phone UX and separate fidelity,
+quality, timing, simulator, phone and physical gates. This is not implementation;
+generic forward following remains OPEN until its range/feature method is selected
+and the complete required path passes. Intermediate heading/scale tests do not
+redefine the full requirement.
+
 ## Feature inventory
 
 [Issue #1 teleoperation work](42-teleoperation-observability.md) now separates
