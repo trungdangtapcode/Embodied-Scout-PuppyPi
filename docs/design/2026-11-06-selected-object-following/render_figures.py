@@ -16,7 +16,8 @@ GREEN = "#26725d"
 RED = "#a54137"
 GREY = "#5c6b77"
 
-plt.rcParams.update({"font.family": "DejaVu Sans", "svg.fonttype": "none"})
+plt.rcParams.update({"font.family": "DejaVu Sans", "svg.fonttype": "none",
+                     "svg.hashsalt": "puppypi-follow-proposal-2026-11-06"})
 
 
 def canvas(title, subtitle, height=8.5):
@@ -49,7 +50,11 @@ def arrow(ax, start, end, color=BLUE, dashed=False, bend=0):
 
 def save(fig, name):
     for ext in ("png", "svg"):
-        fig.savefig(OUT / f"{name}.{ext}", dpi=135, bbox_inches="tight", pad_inches=.12)
+        path = OUT / f"{name}.{ext}"
+        metadata = {"Date": None} if ext == "svg" else None
+        fig.savefig(path, dpi=135, bbox_inches="tight", pad_inches=.12, metadata=metadata)
+        if ext == "svg":
+            path.write_text("\n".join(line.rstrip() for line in path.read_text().splitlines()) + "\n")
     plt.close(fig)
 
 
