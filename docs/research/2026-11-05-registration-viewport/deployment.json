@@ -1,0 +1,36 @@
+{
+  "user_instruction": "Explicitly instructed deployment after asking how to use zoom",
+  "ui_source_revision": "57a9c78",
+  "publish": {
+    "scope": "Prepared immutable assets first, index last; no backend/tunnel/authority/store change; old assets and APK retained",
+    "old_index_sha256": "d4b941f69bc8a4acae72204abe5b1abd2a64a3d900444e4df6952223ed5828f2",
+    "new_index_sha256": "40ee03a69e1db6ffbb417a6de823652fe89936a69f0102361b8684c4e4f0afb8",
+    "files": 37,
+    "unix_s": 1793866316.628331
+  },
+  "public_verification": {
+    "scope": "Actual unchanged public tunnel, exact tested bundle hashes; no browser pairing, motion, Stop or draft mutation",
+    "verified": {
+      "index.html": {
+        "status": 200,
+        "sha256": "40ee03a69e1db6ffbb417a6de823652fe89936a69f0102361b8684c4e4f0afb8"
+      },
+      "licenses/panzoom-MIT.txt": {
+        "status": 200,
+        "sha256": "db74524b3ab3853bcfc7300dade1f5e0176e59ed3c0cff43848a2c300091a22c"
+      },
+      "/assets/index-COXmQVu4.js": {
+        "status": 200,
+        "sha256": "96b86be50b680c9430a7dc68d75d0b4a82d9294f6c5b47379b97e08de534a310"
+      },
+      "/assets/index-CsabhWCi.css": {
+        "status": 200,
+        "sha256": "f04c5322fec3ed4eb8cee64277d69d5efb65e52d2f576405de4d2de2ef0bd5b9"
+      }
+    },
+    "manager_pid_unchanged": true,
+    "ui_revision": "57a9c78",
+    "unix_s": 1793866374.9926353
+  },
+  "physical_phone_gesture_acceptance": "pending"
+}

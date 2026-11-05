@@ -2,7 +2,7 @@
 
 Date: 2026-11-05. The user requested gallery-like interaction after the phone
 registration screenshot showed an image too small to select accurately.
-**Implemented and tested in isolation; not yet deployed to the active phone trial.**
+**Implemented, tested and deployed to the existing phone host after explicit user instruction.**
 This changes image presentation and input handling, not the approved SAM method.
 
 ## Interaction contract
@@ -104,8 +104,15 @@ containment/centering in the actual available area. A test racing the disabled
 maximum-zoom button now waits for the actual published scale before the next
 click. These fixes do not weaken the pixel-coordinate or model-failure gates.
 
-Deployment must wait until the current phone trial is paused/finished. Publish
-new assets before the index, retain already loaded assets and the APK download,
-and require the user to reopen the same URL. Keep the backend and cookie origin
-unchanged so the original draft can resume; never transfer ownership to a test
-browser or silently substitute a fresh image.
+The user subsequently explicitly instructed deployment. The exact tested bundle
+was published with new assets first and the index last, preserving old assets and
+the APK download. The actual public root, JavaScript, stylesheet and MIT license
+returned HTTP 200 with matching tested hashes. See the
+[deployment verification](research/2026-11-05-registration-viewport/deployment.json).
+The backend manager, tunnel, cookie origin and data store stayed unchanged. No
+agent browser paired or edited the active draft during verification.
+
+To receive this version, reopen the console using the same Connection URL, enter
+Observe → Register object, and check for **Move**, **1.0×**, zoom ± and Fit.
+The physical-phone gesture/result gate remains pending; HTTP verification is not
+a claim that the user has already loaded or successfully operated the new UI.

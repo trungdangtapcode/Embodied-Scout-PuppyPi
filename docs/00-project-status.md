@@ -14,7 +14,13 @@ Arm subsets pass. The replacement actual-phone trial and unlimited recurrence
 remain unverified. Current private connection
 details are in `runs/2026-11-05-phone-unavailable/phone-ready.json`.
 
-**Latest deployed release:** the [dedicated phone console](48-console-release.md)
+**Registration zoom is deployed:** [the frozen-image viewport](49-registration-image-viewport.md)
+adds original Panzoom pinch/Move/zoom/Fit on the existing host. All 52 browser
+scenarios and the native paired SAM mask comparison pass. Public asset hashes
+match the tested build; the user must reopen the console. Same-phone gesture
+acceptance remains pending. No APK/backend/tunnel or draft/store change.
+
+**Dedicated console baseline:** the [dedicated phone console](48-console-release.md)
 is integrated and running with native Gazebo, JPEG 50 and the separate original
 SAM CPU registration worker. APK 0.2.0/code 2 adds native Back/resize handling.
 233 Python, 42 browser, 8 scheduler and 5 Java tests pass; two normal native starts
