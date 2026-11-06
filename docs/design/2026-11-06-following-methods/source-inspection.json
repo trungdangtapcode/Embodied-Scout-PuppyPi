@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-11-06",
+  "scope": "Additional static source inspection for the separate method documentation. No model, decoder example, MPC, GPU, app or robot execution. Figure generation only.",
+  "lightnav": {
+    "url": "https://github.com/lightorigins/LightNav-0",
+    "path": ".upstream/follow-lightnav0",
+    "revision": "3015508b70fb6e30bbd66701e94c9b916dcb8df8",
+    "files": {
+      "src/lightnav/traj_vocab.py": "84c83780ba893d468e7529f5de44223f5f2aa44c099eb46fac3edb1786c14f0d",
+      "src/lightnav/serving/protocol.py": "75b42419cfbe506a5fc78aee33025fb2a2e51051db10e1e59bbf53cd409bff7a",
+      "src/lightnav/serving/ws_server.py": "303cdb777e911087b62f6545b8da8e391c132ee9dbc9c622cb5627dc80e60701",
+      "robot_deploy/README.md": "eb052008e98b5a011655aa7776c819913faa4bf0868939f9f83902ab085b4341",
+      "robot_deploy/src/vln_mpc/README.md": "e90e6226c6bd6602684bb4ba32756f6b6044e0285911bc4bd75c1de57eda7e49",
+      "robot_deploy/src/vln_mpc/vln_mpc/geometry.py": "af72a6ebca4ff18b3d1a09b69583c431d6cbdd071c478945cbe9aa45690d3a14",
+      "robot_deploy/src/vln_mpc/vln_mpc/mpc_node.py": "e659d1dcd978379571be12c6ac82386c01ddc96766764f467bdaa81870e2a8b9",
+      "docs/JETSON_THOR.md": "9e17459cc6c61f859eb415d4926c539993674c4316df460074f200e16245fc37"
+    }
+  },
+  "uss": {
+    "original_implementation_release_verified": false,
+    "paper": "https://arxiv.org/html/2606.25880v2",
+    "local_material": "runs/2026-11-06-follow-sota/uss.html",
+    "material_sha256": "9adb4858a8e93ea0cffccb2d84cb7360970e6d1925db9977ae5c0fa02b233614"
+  },
+  "prior_inventory": "docs/research/2026-11-06-follow-sota/source-inventory.json",
+  "implementation_changes": false
+}

@@ -121,6 +121,16 @@ advertises Code soon. Neither language substitution nor forced target-slot
 injection is part of this proposal. Full details are in the
 [dated SOTA audit](56-following-sota-snapshot.md).
 
+Detailed independent candidate records are available for
+[LightNav-0](58-lightnav-research-and-puppypi-fit.md) and
+[USS](59-uss-research-and-puppypi-fit.md), including original waypoint semantics
+and the distinction between model inference and robot execution requirements.
+
+The [LightNav/USS comparison](56-following-sota-snapshot.md#lightnav-0-versus-uss-chronology-deep-learning-and-comparison-limits)
+also records publication/revision dates, both deep-learning architectures and
+the absence of a verified direct comparison. This does not select a replacement
+method or change this proposal's acceptance gates.
+
 ### 3.3 Input compatibility: RGB inference is not the whole robot stack
 
 The current user constraint is one streaming 2D RGB camera, without an external

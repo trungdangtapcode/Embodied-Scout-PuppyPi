@@ -3,6 +3,26 @@
 Status date: 2026-11-06. This is the current entry point for interpreting the
 original prototype documents and the expanded R&D roadmap.
 
+**Expanded following collection, research only:** [document 60](60-following-candidate-comparison.md)
+compares nine main candidates, including LightNav/USS and newly acquired original
+MiniCPM-RobotTrack/VLX-Go/OmTrackVLA/Offline EVT/OA-VAT sources. Actual
+[source/material evidence](research/2026-11-06-uss-alternatives/report.md)
+separates release availability, interfaces, licenses, published quality and
+hardware. Only the small Offline EVT policy was acquired as a tensor; large HF
+weights remain metadata/config only. No new inference, adapter, app deployment
+or motion ran. USS acquisition remains FAIL; no method substitution occurred.
+
+**USS prioritized; original policy acquisition FAIL:** the user requested USS
+implementation first. The fresh [release check](research/2026-11-06-uss-release-check/report.md)
+cloned/inspected the author's website source and checked public repo/model
+listings. No usable original policy/checkpoint was verified. No USS inference,
+adapter, app deployment, training or implicit method substitution occurred.
+
+Standalone research records now explain [LightNav-0](58-lightnav-research-and-puppypi-fit.md)
+and [USS](59-uss-research-and-puppypi-fit.md) individually: RGB/prompt interfaces,
+waypoint semantics, robot execution dependencies, transfer/training and actual
+release/execution evidence. These are documentation, not new integrations.
+
 **Selected-object Follow proposal, not implementation:** [the detailed design](57-selected-object-following-proposal.md)
 specifies original SAM/Cutie plus original ViSP, host/Pi/phone placement, bounded
 freshness/receiver expiry, exclusive authority, phone workflow and staged

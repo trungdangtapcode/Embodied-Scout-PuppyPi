@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "scope": "Public USS release acquisition attempt. Original policy code/checkpoint NOT acquired; no model, GPU, app, Docker or motion execution.",
+  "source": {
+    "url": "https://github.com/AresCheah/uss-project-page",
+    "local_path": ".upstream/uss-project-page",
+    "revision": "4940a092419266650c7162c7919d1a64f979244b",
+    "commit_date": "2026-10-05T16:06:55+08:00",
+    "type": "Author project website, not original inference/training implementation",
+    "inspected_file_sha256": {
+      "README.md": "2b992c25b74c4402c2ce9db9f93681c72c18425dbc2b1a74ae8b53fc58788a9f",
+      "package.json": "3e87cf7c40589f873949aee7fb8bbbc3521ccb3d67b5c6c7b0cbe30c86dc4a61",
+      "src/components/sections/HeroSection.tsx": "d75c5d9e819fd456db4571faa78cfd6bcf498d55df6e2e6c5dd365f151ae05b9",
+      "src/content/siteContent.ts": "0bb628388ff97cd7fc561efb9f8f0fc9e9e5208869011393ad81eaefe0b1f003"
+    },
+    "tracked_file_count": 76,
+    "tracked_policy_or_weight_files": []
+  },
+  "queries": [
+    {
+      "name": "author-github-repos",
+      "url": "https://api.github.com/users/AresCheah/repos?per_page=100&type=owner",
+      "checked_utc": "2026-11-05T21:28:48.673655+00:00",
+      "status": 200,
+      "final_url": "https://api.github.com/users/AresCheah/repos?per_page=100&type=owner",
+      "bytes": 33238,
+      "sha256": "9529a8c73d2e880e28068457e9c16dd081cc53b2ff220871117762b80f698709",
+      "path": "runs/2026-11-06-uss-availability/author-github-repos.json"
+    },
+    {
+      "name": "author-hf-profile",
+      "url": "https://huggingface.co/api/users/Ares788/overview",
+      "checked_utc": "2026-11-05T21:28:49.292872+00:00",
+      "status": 200,
+      "final_url": "https://huggingface.co/api/users/Ares788/overview",
+      "bytes": 615,
+      "sha256": "2cbd740377850bb81169cdb33b01375bd30147c722447c5005c660ee5ef40d8f",
+      "path": "runs/2026-11-06-uss-availability/author-hf-profile.json"
+    },
+    {
+      "name": "author-hf-models",
+      "url": "https://huggingface.co/api/models?author=Ares788&limit=100",
+      "checked_utc": "2026-11-05T21:29:25.920275+00:00",
+      "status": 200,
+      "final_url": "https://huggingface.co/api/models?author=Ares788&limit=100",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "path": "runs/2026-11-06-uss-availability/author-hf-models.json"
+    },
+    {
+      "name": "github-uss-search",
+      "url": "https://api.github.com/search/repositories?q=USS+embodied+tracking&per_page=30",
+      "checked_utc": "2026-11-05T21:29:40.557960+00:00",
+      "status": 200,
+      "final_url": "https://api.github.com/search/repositories?q=USS+embodied+tracking&per_page=30",
+      "bytes": 55,
+      "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+      "path": "runs/2026-11-06-uss-availability/github-uss-search.json"
+    },
+    {
+      "name": "hf-uss-search",
+      "url": "https://huggingface.co/api/models?search=USS&limit=100",
+      "checked_utc": "2026-11-05T21:29:40.874792+00:00",
+      "status": 200,
+      "final_url": "https://huggingface.co/api/models?search=USS&limit=100",
+      "bytes": 37805,
+      "sha256": "bbc367ea0edc953c071f7ec7bea6f2faa5158b9e6891ac51fe9d1306daef9fd8",
+      "path": "runs/2026-11-06-uss-availability/hf-uss-search.json"
+    },
+    {
+      "name": "project-live",
+      "url": "https://aresxie.top/uss-project-page/",
+      "checked_utc": "2026-11-05T21:29:52.532171+00:00",
+      "status": 200,
+      "final_url": "https://aresxie.top/uss-project-page/",
+      "bytes": 1816,
+      "sha256": "9edfd02e0602ffab5737d3fcb5dc28aa4f225ca1fee8ad86833f5b04b3f69c2a",
+      "path": "runs/2026-11-06-uss-availability/project-live.html"
+    },
+    {
+      "name": "project-releases",
+      "url": "https://api.github.com/repos/AresCheah/uss-project-page/releases?per_page=100",
+      "checked_utc": "2026-11-05T21:30:27.209075+00:00",
+      "status": 200,
+      "final_url": "https://api.github.com/repos/AresCheah/uss-project-page/releases?per_page=100",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "path": "runs/2026-11-06-uss-availability/project-releases.json",
+      "summary": {
+        "count": 0,
+        "tags": []
+      }
+    },
+    {
+      "name": "author-trackvla-branches",
+      "url": "https://api.github.com/repos/AresCheah/TrackVLA/branches?per_page=100",
+      "checked_utc": "2026-11-05T21:30:27.210611+00:00",
+      "status": 200,
+      "final_url": "https://api.github.com/repos/AresCheah/TrackVLA/branches?per_page=100",
+      "bytes": 200,
+      "sha256": "fcd48ba5408bc668c1a3acfb0e14d3dac4455df4b1e310784ff4465942e77f6b",
+      "path": "runs/2026-11-06-uss-availability/author-trackvla-branches.json",
+      "summary": [
+        {
+          "name": "main",
+          "commit": "bb40c182a856525d82334617b291269ab85f190d"
+        }
+      ]
+    }
+  ],
+  "findings": {
+    "project_code_resource": "disabled Code soon span in original HeroSection.tsx",
+    "project_release_count": 0,
+    "inspected_hf_account": "Ares788",
+    "inspected_hf_public_model_count": 0,
+    "github_repository_search_total": 0,
+    "broad_hf_search_limit": 100,
+    "global_absence_claim": false,
+    "original_policy_source_acquired": false,
+    "original_policy_checkpoint_acquired": false
+  },
+  "verdict": "FAIL for implementation acquisition; source and checkpoint required before original USS can run. Preserve USS preference; no algorithm substitution or implicit LightNav switch."
+}

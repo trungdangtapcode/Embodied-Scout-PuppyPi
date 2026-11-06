@@ -1,0 +1,368 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-11-06",
+  "scope": "Following alternatives collection and source inspection. No inference/GPU/paid API/environment install/Docker/app deployment/robot motion. USS-first method selection unchanged.",
+  "sources": [
+    {
+      "name": "MiniCPM-RobotTrack",
+      "url": "https://github.com/OpenBMB/MiniCPM-Robot",
+      "local_path": ".upstream/follow-minicpm-robot",
+      "revision": "f666593066641d2c0cef06bc17bfb1e954547674",
+      "commit_date": "2026-08-25T18:04:07+08:00",
+      "acquisition": "Sparse checkout of selected original source; not a complete installed runtime",
+      "license_note": "Apache-2.0 source/model; dependent models separately licensed",
+      "selected_source_file_sha256": {
+        "README.md": "4ce42cbf64d8e23249863c09745eb0629e28685745cc969853caa2ceb97ce4b7",
+        "LICENSE": "ed406234bb13e82e830356d84e80ffe9d2206bdc1eddb5f0effba274204cfe5a",
+        "MiniCPM-RobotTrack/THIRD_PARTY_NOTICES.md": "e248805be734f766df142291459ef4739f9092a020f3719f55573d04a6a3603f",
+        "MiniCPM-RobotTrack/minicpm_robot_track/config.py": "45b52d63db5129a4247bcc0c2469aa59bb8d45651313b13b4cc757500b13168e",
+        "MiniCPM-RobotTrack/realworld/sample/http_minicpm_robot_track_server.py": "53694368ee232afbd75e5a444343c28f967f52c22946dc0107165d7089ef9192",
+        "MiniCPM-RobotTrack/realworld/sample/waypoint_controller.py": "560694aafb16346fd9f08a5112bede1185fa3bc903d8f8bd48b464f995d0061a"
+      },
+      "source_mutations": "",
+      "execution": "Static source inspection only; no imports, model loading, training or inference"
+    },
+    {
+      "name": "VLX-Go",
+      "url": "https://github.com/om-ai-lab/VLX-Go",
+      "local_path": ".upstream/follow-vlx-go",
+      "revision": "1818ba22e2c8e472653b60fa57eaea9bd14743c5",
+      "commit_date": "2026-10-21T16:22:33+08:00",
+      "acquisition": "Sparse checkout of selected original source; not a complete installed runtime",
+      "license_note": "Apache-2.0 source; weight license not established by fetched model metadata",
+      "selected_source_file_sha256": {
+        "README.md": "e515ade45b0aa0c5425fbe925943608e43d02945f6adc8791910350ffb6821c0",
+        "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "deployment/README.md": "8b293fc5dcfb7d6726442b913f6d70e42d2d8be0d5a76c28f393b60f0285e9c1",
+        "deployment/engine_server.py": "94df6a0f32dee1548a7b43a0cc6c1495a354ee1a7e846e6c1d576fc33e257f1f",
+        "vlxgo/agent.py": "da451d8b35cd66f19bde65b332d4c66e31581f900a09c48c61d17b15cc6d520c",
+        "vlxgo/runtime.py": "3f05b86bf4bf5f3b744a5bc9eef229d4fd41a2506d10700a61b40dceea829d09",
+        "vlxgo/vision.py": "8253f6571c011fe649dbc2fbac013ffd4ffbb19bdd7dc774c7206e5b2bd9415d"
+      },
+      "source_mutations": "",
+      "execution": "Static source inspection only; no imports, model loading, training or inference"
+    },
+    {
+      "name": "OmTrackVLA",
+      "url": "https://github.com/om-ai-lab/OmTrackVLA",
+      "local_path": ".upstream/follow-omtrackvla",
+      "revision": "e9cb1fbd57f8dbcf98c460914251cbcbe20f2f57",
+      "commit_date": "2026-07-20T22:58:16-07:00",
+      "acquisition": "Sparse checkout of selected original source; not a complete installed runtime",
+      "license_note": "HF model MIT metadata; root README mentions Apache-2.0; root LICENSE not found",
+      "selected_source_file_sha256": {
+        "README.md": "d6995048bbffdcc0bfb2063513b4ba4f4af1eadc48dcf41ae7bb92386d597273",
+        "model.py": "def7f915f7f251da62df3da3069a1509d230edfa0d43e7e1c4e1ff088b69ab7c",
+        "trained_agent.py": "eca1a03433bc42bb1b05185e458b6b0bdf9585881936d5bf1fe1e3294cc505a7",
+        "open_trackvla_hf/configuration_open_trackvla.py": "e7f7d2914fd16b41bf6013584e5769c525de88d1a6ce7328ff512a2f58a77208",
+        "open_trackvla_hf/modeling_open_trackvla.py": "cb7ca837266852ef575a100a3f0e3dc498eb34c953bba4871e415b1618d36a71"
+      },
+      "source_mutations": "",
+      "execution": "Static source inspection only; no imports, model loading, training or inference"
+    },
+    {
+      "name": "Offline EVT",
+      "url": "https://github.com/wukui-muc/Offline_RL_Active_Tracking",
+      "local_path": ".upstream/follow-offline-evt",
+      "revision": "00639410e39e4756f59882cfdeef8eda0b43be5b",
+      "commit_date": "2026-03-06T21:58:39+08:00",
+      "acquisition": "Sparse checkout of selected original source; not a complete installed runtime",
+      "license_note": "Nested DEVA CC-BY-NC-SA-4.0; root policy/weight terms not found",
+      "selected_source_file_sha256": {
+        "README.md": "5da7ada89745a6bcdbf290a7177389637901271ad0163122c85500a737cb7557",
+        "agent_CNN_LSTM.py": "f57f6be70d8fac0fc6db27dca6cff6a31fec00ab4de0253a84392b870a24ee0d",
+        "Tracking-Anything-with-DEVA/Eval_tracking_agent.py": "89e1862bc4cad5a7a36670695df3e5815fb980dbcd9826e031864ba5a50a96b5",
+        "Tracking-Anything-with-DEVA/networks.py": "75a8516ef9c46a9394c36071a37fe4d6f2fb995f5d8972bb0a14d38d9b56393d",
+        "Tracking-Anything-with-DEVA/LICENSE.md": "f063c65d8051d8c22a523d1e14e53aa12eef85626d9c189d8efe711c9671c20d",
+        "Tracking-Anything-with-DEVA/deva/ext/with_text_processor.py": "656453006845a45778da05275054f25d120c4f8039302b00763eab8ac420246b"
+      },
+      "source_mutations": "Tracking-Anything-with-DEVA/Eval_tracking_agent.py | 0\n 1 file changed, 0 insertions(+), 0 deletions(-)",
+      "execution": "Static source inspection only; no imports, model loading, training or inference"
+    },
+    {
+      "name": "OA-VAT",
+      "url": "https://github.com/SHWplus/OA-VAT",
+      "local_path": ".upstream/follow-oa-vat",
+      "revision": "93745e31b4e678475b665f97d73c24441208114d",
+      "commit_date": "2026-10-20T15:47:06+08:00",
+      "acquisition": "Sparse checkout of selected original source; not a complete installed runtime",
+      "license_note": "Root license not found; DP nested MIT; HF weight license explicitly undecided",
+      "selected_source_file_sha256": {
+        "README.md": "490335cd988bd41a8ffd7714f550771e19c478168f3848c96c2ee624ba3b1d94",
+        "dp/dp_inference.py": "3d201af12a6cbf42e223579ef392e2563a6a284220124393d4adda7003baedb0",
+        "dp/dp_rescue.py": "626cb4e638cfc6c2d415159f77113074a7e3f1fc67aba36dc889ab29125b7eed",
+        "gym-unrealcv/diffusion_policy-main/LICENSE": "304e99a48271e10820f71a1b86ef395c06c100d7f68dd1d308790d1064fc4d41"
+      },
+      "source_mutations": "",
+      "execution": "Static source inspection only; no imports, model loading, training or inference"
+    }
+  ],
+  "model_metadata": [
+    {
+      "name": "minicpm",
+      "url": "https://huggingface.co/openbmb/MiniCPM-RobotTrack",
+      "revision": "80d32d0b091c3b340a1e4a6c78d441e8af19590e",
+      "gated": false,
+      "license_metadata": "apache-2.0",
+      "raw_manifest_path": "runs/2026-11-06-uss-alternatives/minicpm-model.json",
+      "raw_manifest_sha256": "c9d787e80b7d50fce28a7a3b0a894ccb99d3cac93a6d0586fe58fe01d05ade21",
+      "weights": [
+        {
+          "filename": "model.safetensors",
+          "reported_bytes": 931428452,
+          "reported_lfs_sha256": "27cc7e58fd0797ea2dfa03b250847a7142eeedc7babbadd7bc63401d051ec7f3",
+          "local_tensor_downloaded": false,
+          "digest_independently_recomputed": false
+        }
+      ]
+    },
+    {
+      "name": "vlx",
+      "url": "https://huggingface.co/omlab/VLX-Go-1.0",
+      "revision": "c4a5b311200a0ceafb7b2061e8ae33705ab0bce7",
+      "gated": false,
+      "license_metadata": null,
+      "raw_manifest_path": "runs/2026-11-06-uss-alternatives/vlx-model.json",
+      "raw_manifest_sha256": "876209d166633d73f54a90df934919f03286e4db1e0f467a41f51e2c8c015c1c",
+      "weights": [
+        {
+          "filename": "model.safetensors",
+          "reported_bytes": 1244835640,
+          "reported_lfs_sha256": "8fc927cae90ee8d2b02fed5fccdd0df663d30319d0308d4e1c7df8f82abb214f",
+          "local_tensor_downloaded": false,
+          "digest_independently_recomputed": false
+        }
+      ]
+    },
+    {
+      "name": "omtrack",
+      "url": "https://huggingface.co/omlab/OmTrackVLA-0.6B",
+      "revision": "ed97c9f99386c64b3d6b3607b9319438e17daa27",
+      "gated": false,
+      "license_metadata": "mit",
+      "raw_manifest_path": "runs/2026-11-06-uss-alternatives/omtrack-model.json",
+      "raw_manifest_sha256": "44223ac830b6608296b19310e34593a623b3aa8f95cfca55c0cf4f02cafdcd35",
+      "weights": [
+        {
+          "filename": "model.safetensors",
+          "reported_bytes": 1244858220,
+          "reported_lfs_sha256": "47539ce04f5e9a159bd943b4e11b95843503b835728b3e5ce4cd802c4767e39b",
+          "local_tensor_downloaded": false,
+          "digest_independently_recomputed": false
+        },
+        {
+          "filename": "pytorch_model.bin",
+          "reported_bytes": 1244948503,
+          "reported_lfs_sha256": "ce4434c088763ece0c01934e689500d40a8c6eff2d7adc9d2ab1add2bdbbc775",
+          "local_tensor_downloaded": false,
+          "digest_independently_recomputed": false
+        }
+      ]
+    },
+    {
+      "name": "oa-vat",
+      "url": "https://huggingface.co/Harry2222/follow-dp-unrealcv",
+      "revision": "a80f9e3a36b1aee9ca93e68c502d940d270f96b2",
+      "gated": false,
+      "license_metadata": null,
+      "raw_manifest_path": "runs/2026-11-06-uss-alternatives/oa-vat-model.json",
+      "raw_manifest_sha256": "ce08be46f80808060519d6bbb68043fc93e7ea1c29a74805cbf533329c06366c",
+      "weights": [
+        {
+          "filename": "checkpoints/dp_unrealcv_20k_ep40.ckpt",
+          "reported_bytes": 4379590063,
+          "reported_lfs_sha256": "602bbb377030df53efd79a04992cf170b7626fa207b5ed597491b5135b129267",
+          "local_tensor_downloaded": false,
+          "digest_independently_recomputed": false
+        }
+      ]
+    }
+  ],
+  "downloaded_policy_checkpoint": {
+    "name": "Original Offline EVT policy",
+    "path": ".upstream/follow-offline-evt/trained_models/CQL-SAC-FlexibleRoom_cnn_lstm_deva_42kstepCQL-SAC-2stCQL-SAC600.pth",
+    "bytes": 2731251,
+    "sha256": "3670b6b492946e109773185613056d89d1c1f45ae0bfa00311d3ade2d8082b1e",
+    "source_revision": "00639410e39e4756f59882cfdeef8eda0b43be5b",
+    "downloaded": true,
+    "deserialized": false,
+    "inference_run": false,
+    "dependent_perception_weights_prepared": false
+  },
+  "material_receipts": [
+    {
+      "name": "minicpm-model",
+      "url": "https://huggingface.co/api/models/openbmb/MiniCPM-RobotTrack?blobs=true",
+      "checked_utc": "2026-11-05T21:47:03.385756+00:00",
+      "status": 200,
+      "final_url": "https://huggingface.co/api/models/openbmb/MiniCPM-RobotTrack?blobs=true",
+      "path": "runs/2026-11-06-uss-alternatives/minicpm-model.json",
+      "bytes": 5811,
+      "sha256": "c9d787e80b7d50fce28a7a3b0a894ccb99d3cac93a6d0586fe58fe01d05ade21",
+      "model_revision": "80d32d0b091c3b340a1e4a6c78d441e8af19590e",
+      "createdAt": "2026-07-18T18:42:07.000Z",
+      "lastModified": "2026-07-19T07:53:43.000Z",
+      "gated": false,
+      "license": "apache-2.0",
+      "weights": [
+        {
+          "name": "model.safetensors",
+          "size": 931428452,
+          "lfs": {
+            "sha256": "27cc7e58fd0797ea2dfa03b250847a7142eeedc7babbadd7bc63401d051ec7f3",
+            "size": 931428452,
+            "pointerSize": 134
+          }
+        }
+      ]
+    },
+    {
+      "name": "vlx-model",
+      "url": "https://huggingface.co/api/models/omlab/VLX-Go-1.0?blobs=true",
+      "checked_utc": "2026-11-05T21:47:03.388203+00:00",
+      "status": 200,
+      "final_url": "https://huggingface.co/api/models/omlab/VLX-Go-1.0?blobs=true",
+      "path": "runs/2026-11-06-uss-alternatives/vlx-model.json",
+      "bytes": 7831,
+      "sha256": "876209d166633d73f54a90df934919f03286e4db1e0f467a41f51e2c8c015c1c",
+      "model_revision": "c4a5b311200a0ceafb7b2061e8ae33705ab0bce7",
+      "createdAt": "2026-10-14T07:52:00.000Z",
+      "lastModified": "2026-10-15T09:08:58.000Z",
+      "gated": false,
+      "license": null,
+      "weights": [
+        {
+          "name": "model.safetensors",
+          "size": 1244835640,
+          "lfs": {
+            "sha256": "8fc927cae90ee8d2b02fed5fccdd0df663d30319d0308d4e1c7df8f82abb214f",
+            "size": 1244835640,
+            "pointerSize": 135
+          }
+        }
+      ]
+    },
+    {
+      "name": "minicpm-docs",
+      "url": "https://openbmb.cn/docs/en/guides/minicpm-robot/minicpm-robottrack",
+      "checked_utc": "2026-11-05T21:47:03.389589+00:00",
+      "status": 200,
+      "final_url": "https://openbmb.cn/docs/en/guides/minicpm-robot/minicpm-robottrack",
+      "path": "runs/2026-11-06-uss-alternatives/minicpm-docs.html",
+      "bytes": 43378,
+      "sha256": "4ce028bfb2249045619a75a076832a5686aef69e36bf4f4ae51cc3314ee91c5c"
+    },
+    {
+      "name": "minicpm-deploy",
+      "url": "https://openbmb.cn/docs/en/guides/minicpm-robot/minicpm-robottrack/deploy",
+      "checked_utc": "2026-11-05T21:47:03.390971+00:00",
+      "status": 200,
+      "final_url": "https://openbmb.cn/docs/en/guides/minicpm-robot/minicpm-robottrack/deploy",
+      "path": "runs/2026-11-06-uss-alternatives/minicpm-deploy.html",
+      "bytes": 43094,
+      "sha256": "776f3d0a60a5b177d1def49d002311fdfabe3d5452b4ab0b14ef94cfcd8152f5"
+    },
+    {
+      "name": "evt-paper",
+      "url": "https://arxiv.org/html/2404.09857v2",
+      "checked_utc": "2026-11-05T21:47:03.394774+00:00",
+      "status": 200,
+      "final_url": "https://arxiv.org/html/2404.09857v2",
+      "path": "runs/2026-11-06-uss-alternatives/evt-paper.html",
+      "bytes": 238875,
+      "sha256": "9e358cd056135d8bb21b9760af3f225435e302f6e99c4ecefaa7664d1392c6bc"
+    },
+    {
+      "name": "vlx-paper",
+      "url": "https://arxiv.org/html/2610.19361v2",
+      "checked_utc": "2026-11-05T21:49:55.473744+00:00",
+      "status": 200,
+      "final_url": "https://arxiv.org/html/2610.19361v2",
+      "path": "runs/2026-11-06-uss-alternatives/vlx-paper.html",
+      "bytes": 189682,
+      "sha256": "e3baf879357a94d2b9e1a12359b72b3bbf0e245c05323ce08b2dc157a56f354c"
+    },
+    {
+      "name": "oa-vat-model",
+      "url": "https://huggingface.co/api/models/Harry2222/follow-dp-unrealcv?blobs=true",
+      "checked_utc": "2026-11-05T21:49:55.475651+00:00",
+      "status": 200,
+      "final_url": "https://huggingface.co/api/models/Harry2222/follow-dp-unrealcv?blobs=true",
+      "path": "runs/2026-11-06-uss-alternatives/oa-vat-model.json",
+      "bytes": 1200,
+      "sha256": "ce08be46f80808060519d6bbb68043fc93e7ea1c29a74805cbf533329c06366c",
+      "model_revision": "a80f9e3a36b1aee9ca93e68c502d940d270f96b2",
+      "lastModified": "2026-10-20T07:04:19.000Z",
+      "gated": false,
+      "weights": []
+    },
+    {
+      "url": "https://huggingface.co/openbmb/MiniCPM-RobotTrack/resolve/80d32d0b091c3b340a1e4a6c78d441e8af19590e/README.md",
+      "checked_utc": "2026-11-05T21:52:52.795669+00:00",
+      "status": 200,
+      "final_url": "https://huggingface.co/api/resolve-cache/models/openbmb/MiniCPM-RobotTrack/80d32d0b091c3b340a1e4a6c78d441e8af19590e/README.md?%2Fopenbmb%2FMiniCPM-RobotTrack%2Fresolve%2F80d32d0b091c3b340a1e4a6c78d441e8af19590e%2FREADME.md=&etag=%226e89b4ce7e4976bc9e58a52858bafbfa46771a0b%22",
+      "path": "runs/2026-11-06-uss-alternatives/minicpm-README.md",
+      "bytes": 8310,
+      "sha256": "6f54c275437d00fb69cafc117c6c5040ff6006d92e0e68f66f4270a32a015566"
+    },
+    {
+      "url": "https://huggingface.co/openbmb/MiniCPM-RobotTrack/resolve/80d32d0b091c3b340a1e4a6c78d441e8af19590e/config.json",
+      "checked_utc": "2026-11-05T21:52:52.797113+00:00",
+      "status": 200,
+      "final_url": "https://huggingface.co/api/resolve-cache/models/openbmb/MiniCPM-RobotTrack/80d32d0b091c3b340a1e4a6c78d441e8af19590e/config.json?%2Fopenbmb%2FMiniCPM-RobotTrack%2Fresolve%2F80d32d0b091c3b340a1e4a6c78d441e8af19590e%2Fconfig.json=&etag=%22b736e0d9ca9579b96c92e7a573e95654f2f3c21a%22",
+      "path": "runs/2026-11-06-uss-alternatives/minicpm-config.json",
+      "bytes": 3096,
+      "sha256": "5afa7d676c379adb9c934efb198c526ee6b87be01c2f533bcc500d36586530fc"
+    },
+    {
+      "url": "https://huggingface.co/omlab/VLX-Go-1.0/resolve/c4a5b311200a0ceafb7b2061e8ae33705ab0bce7/README.md",
+      "checked_utc": "2026-11-05T21:52:52.797990+00:00",
+      "status": 200,
+      "final_url": "https://huggingface.co/api/resolve-cache/models/omlab/VLX-Go-1.0/c4a5b311200a0ceafb7b2061e8ae33705ab0bce7/README.md?%2Fomlab%2FVLX-Go-1.0%2Fresolve%2Fc4a5b311200a0ceafb7b2061e8ae33705ab0bce7%2FREADME.md=&etag=%222bf4a6762a01bf2ff9e82fee2aa7aef1ae1765dc%22",
+      "path": "runs/2026-11-06-uss-alternatives/vlx-README.md",
+      "bytes": 7039,
+      "sha256": "a8637dc3660639a6ff30b66c8f7806a8f0d43f6262cdad848753e72e45e01991"
+    },
+    {
+      "url": "https://huggingface.co/omlab/VLX-Go-1.0/resolve/c4a5b311200a0ceafb7b2061e8ae33705ab0bce7/config.json",
+      "checked_utc": "2026-11-05T21:52:52.798883+00:00",
+      "status": 200,
+      "final_url": "https://huggingface.co/api/resolve-cache/models/omlab/VLX-Go-1.0/c4a5b311200a0ceafb7b2061e8ae33705ab0bce7/config.json?%2Fomlab%2FVLX-Go-1.0%2Fresolve%2Fc4a5b311200a0ceafb7b2061e8ae33705ab0bce7%2Fconfig.json=&etag=%229df75d6b96ccb63e43779b0acff045fcca5d0012%22",
+      "path": "runs/2026-11-06-uss-alternatives/vlx-config.json",
+      "bytes": 1232,
+      "sha256": "ea695e7a9ec0e2c08d637fbcfb1720d26754763c70398ee50c694a176d68dc74"
+    },
+    {
+      "url": "https://huggingface.co/Harry2222/follow-dp-unrealcv/resolve/a80f9e3a36b1aee9ca93e68c502d940d270f96b2/README.md",
+      "checked_utc": "2026-11-05T21:52:52.800260+00:00",
+      "status": 200,
+      "final_url": "https://huggingface.co/api/resolve-cache/models/Harry2222/follow-dp-unrealcv/a80f9e3a36b1aee9ca93e68c502d940d270f96b2/README.md?%2FHarry2222%2Ffollow-dp-unrealcv%2Fresolve%2Fa80f9e3a36b1aee9ca93e68c502d940d270f96b2%2FREADME.md=&etag=%226dc0e19081a843aaaeeb7cdfbe99b3317ab1f8bf%22",
+      "path": "runs/2026-11-06-uss-alternatives/oa-vat-README.md",
+      "bytes": 7797,
+      "sha256": "339740960d6cae9893a15fb0be89fab9b7cf1d59b0b256e7f04383bee24e5c0e"
+    },
+    {
+      "url": "https://arxiv.org/html/2604.21453v1",
+      "checked_utc": "2026-11-05T21:52:52.803294+00:00",
+      "status": 200,
+      "final_url": "https://arxiv.org/html/2604.21453v1",
+      "path": "runs/2026-11-06-uss-alternatives/oa-vat-paper.html",
+      "bytes": 620614,
+      "sha256": "afcc0253f25e4ebb039b41beb5a8fe4b112335c3e0b6b46a714562c2cfa47187"
+    },
+    {
+      "url": "https://huggingface.co/api/models/omlab/OmTrackVLA-0.6B?blobs=true",
+      "status": 200,
+      "path": "runs/2026-11-06-uss-alternatives/omtrack-model.json",
+      "bytes": 2626,
+      "sha256": "44223ac830b6608296b19310e34593a623b3aa8f95cfca55c0cf4f02cafdcd35",
+      "checked_utc": "2026-11-05T21:54:03.238278+00:00"
+    }
+  ],
+  "prior_inventories": [
+    "docs/research/2026-11-06-target-following/source-inventory.json",
+    "docs/research/2026-11-06-follow-sota/source-inventory.json",
+    "docs/research/2026-11-06-uss-release-check/source-inventory.json"
+  ],
+  "collection_root": "runs/2026-11-06-uss-alternatives"
+}

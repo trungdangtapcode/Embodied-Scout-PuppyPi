@@ -5,10 +5,22 @@ onboard RGB observations. This is embodied visual tracking (EVT), not a ranking
 of passive box/mask trackers. Research/source inspection only: no weights loaded,
 model inference, benchmark reproduction, GPU job or PuppyPi motion in this work.
 
+**Later expanded collection:** [document 60](60-following-candidate-comparison.md)
+adds MiniCPM-RobotTrack, VLX-Go, OmTrackVLA, Offline EVT and OA-VAT alongside
+LightNav/USS/ReferTrack/FAn, with source/weight states, interfaces, hardware,
+published quality and loss behavior kept separate. The older LightNav-first
+benchmark recommendation below predates that collection. The user's later
+USS-first selection remains unchanged; no substitute was implemented.
+
 For the later app-specific architecture and method decisions, read
 [the detailed Follow proposal](57-selected-object-following-proposal.md).
 Its SAM/Cutie + ViSP candidate is distinct from a claim of highest SOTA benchmark
 success and still has an unresolved generic range/feature-model gate.
+
+Standalone method records: [LightNav-0](58-lightnav-research-and-puppypi-fit.md)
+and [USS](59-uss-research-and-puppypi-fit.md). Each explains its own inputs,
+learned components, output semantics, robot execution, training/transfer,
+resource evidence and missing PuppyPi integration gates.
 
 ## Decision
 
@@ -24,6 +36,58 @@ currently advertises its code as "soon" on the inspected author project page.
 The earlier [FAn/source proposal](55-click-to-follow-research.md) remains useful
 for the interaction and upstream baseline. FAn was not established as the current
 SOTA, and its downward-camera drone controller is not a PuppyPi controller.
+
+## LightNav-0 versus USS: chronology, deep learning and comparison limits
+
+Checked as of **2026-11-06**. Initial publication and latest inspected revision
+answer different questions about which method is newer:
+
+| Method | First arXiv submission | Latest inspected paper revision |
+| --- | --- | --- |
+| [LightNav-0](https://arxiv.org/abs/2608.30935) | **2026-08-31** | 2026-09-09, v2 |
+| [USS](https://arxiv.org/abs/2606.25880) | 2026-06-24 | **2026-09-28, v2** |
+
+LightNav was introduced later; USS has the later inspected paper revision.
+Neither date establishes better quality, runtime performance or deployability.
+
+**Both methods use deep learning.** Their learned policies are distinct from
+deterministic waypoint execution, watchdogs and conventional servo control:
+
+| Dimension | LightNav-0 | USS |
+| --- | --- | --- |
+| Learned architecture | Qwen3-VL-4B backbone, temporally compressed RGB history, learned pointing/action tokens and an RVQ trajectory decoder | Visual/prompt encoding, attention fusion, temporal memory and a learned waypoint head; one trained policy instance per prompt interface |
+| Target input | Language instruction with RGB history in the inspected released server | Text, point, box or mask with RGB history in the paper |
+| Output | Robot-relative SE(2) waypoints decoded from action tokens | Egocentric waypoints |
+| External room world model required as an inference input? | Not in the inspected model-server interface | Not in the described inference interface; the auxiliary latent world-model predictor/EMA branch is training-only and removed for inference |
+| Acquired implementation status | Original source cloned and inspected; public checkpoint/config manifests verified, but model not loaded or run here | Paper/materials inspected; reusable code/checkpoint release not verified |
+
+The label **non-MLLM** in the USS paper does not mean non-neural or non-deep-
+learning. It distinguishes that policy from the large multimodal language-model
+trackers in its comparison. These architectures require actual trained weights;
+neither can be replaced by a few handcrafted tracking/control rules or a generic
+GPT API prompt while preserving the claimed research method.
+
+Sources: [LightNav architecture/training](https://arxiv.org/html/2608.30935v2),
+[USS architecture/training and deployment](https://arxiv.org/html/2606.25880v2).
+
+**No direct LightNav-versus-USS evaluation was verified.** LightNav's Table VIII
+does not include USS; USS's Table 2 does not include LightNav. The targeted
+public-source search did not establish an independent paired evaluation either.
+This is a scoped finding, not a claim that no such experiment can exist.
+
+Both report EVT-Bench results, but a shared benchmark name is insufficient for
+a fair ranking: LightNav's relevant result is monocular, whereas USS's main
+simulation table uses three views. USS separately describes a single-camera
+real-robot policy. Prompt modality, policy/checkpoint, camera configuration,
+hardware, sampling and evaluator must match before a new head-to-head claim.
+Author FPS values on different hardware/configurations cannot establish which
+would have lower phone-to-PuppyPi latency.
+
+Application disposition: LightNav is the released-model candidate to benchmark;
+USS is the closer paper interface for operator box/mask designation. Neither
+has run as a complete PuppyPi Follow feature, and this comparison does not
+resolve LightNav's target-binding/robot-execution dependencies or USS's release
+availability gap. See document 57 Sections 3.3–3.4 for input and position semantics.
 
 ## Published benchmark comparison
 
@@ -117,6 +181,37 @@ revision and new evaluation. Source/checkpoint availability does not establish
 that the current PuppyPi box/brick case is supported.
 
 ## Other recent papers checked
+
+### USS output and robot execution
+
+The [USS paper, Sections 3.3/4.1 and Appendix D](https://arxiv.org/html/2606.25880v2)
+specifies **10 predicted waypoints in the robot-relative ground-plane frame**,
+plus view-wise target-presence logits. These waypoints are proposed robot motion,
+not target pixel boxes, measured target XYZ or joint/servo angles. Presence logits
+must not be relabeled as independently verified target-identity confidence.
+
+In the described real-robot deployment, the server converts the first waypoint's
+displacement over a fixed horizon into planar velocity `(vx, vy)`, and the heading
+toward the final waypoint over that horizon into yaw rate. The resulting
+`(vx, vy, yaw_rate)` goes to the robot's existing low-level locomotion controller.
+Thus the paper's hardware path is RGB + initial prompt → original USS policy →
+waypoints → velocity conversion → robot gait, not direct neural servo commands.
+The described velocity conversion is distinct from LightNav's odometry-based MPC
+stack; do not assume the two have identical execution inputs.
+
+The current native PuppyPi simulator accepts forward velocity and yaw and rejects
+nonzero lateral velocity. Dropping USS's `vy` output or copying its G1 command
+mapping would change the method and requires an explicit adaptation design and
+evaluation. A paper deployment on G1 is not PuppyPi compatibility evidence.
+No original USS code/checkpoint execution or velocity adapter has been verified.
+
+The paper's simulation runner also uses Habitat world/navmesh execution and
+describes optional reuse of a preceding waypoint when target presence is low.
+Those are separate from physical robot inputs and this project's stop-on-loss
+proposal. Do not feed simulator truth into production, silently inherit the
+waypoint reuse, or claim unchanged upstream execution after modifying it.
+
+### Additional candidates
 
 | Work | Reason to read it | Limit on a "best currently" claim |
 | --- | --- | --- |
