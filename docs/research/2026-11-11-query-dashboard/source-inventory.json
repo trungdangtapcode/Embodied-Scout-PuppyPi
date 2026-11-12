@@ -1,0 +1,550 @@
+{
+  "schema_version": 1,
+  "date_local": "2026-11-11",
+  "scope": "Manual-query software subset; actual setup/partial CUDA load and OOM; no image inference or waypoint produced",
+  "project_code": {
+    "Makefile": {
+      "bytes": 5063,
+      "sha256": "b8324e4a8aec4d07e977fe71554122f7f77011850e004e3c10f3aeef0db8e388"
+    },
+    "requirements/waypoints.txt": {
+      "bytes": 264,
+      "sha256": "6ed4b399242031ccd74a413566126f2395dc08a4620c8cd0069cbc086c37c19c"
+    },
+    "scripts/waypoint_model.py": {
+      "bytes": 14151,
+      "sha256": "53b8bfe8a25eba1db99dda2bef638a05221bc5fe537843d4d4a8028ce6f79b7c"
+    },
+    "teach_and_find/config.py": {
+      "bytes": 23076,
+      "sha256": "c4b8057327b612e13b3adf26cf6dec5d23164bffd085e82bfdf03ec157a046f6"
+    },
+    "teach_and_find/waypoints.py": {
+      "bytes": 16980,
+      "sha256": "5411f0b1b59955c88b2fcf7007303aaa30ae745fefd9cfe7f04d0dcc1a6d5b7a"
+    },
+    "teach_and_find/mobile/waypoint_api.py": {
+      "bytes": 1250,
+      "sha256": "1693d4b7b0417c646962a7987d5477b536e18bbdb021fce7eec7fc0c521c460f"
+    },
+    "teach_and_find/mobile/api.py": {
+      "bytes": 45564,
+      "sha256": "560ff4df1bd573e1d49f6d0a401dd5307dc21c6bd298bb96f83c657e57874949"
+    },
+    "tests/test_waypoints.py": {
+      "bytes": 15565,
+      "sha256": "11202c3da7b6e1dd2701f56155d24e1704713e9b4bb0fd8fafb153784a2dcea7"
+    },
+    "web/src/WaypointConsole.tsx": {
+      "bytes": 18302,
+      "sha256": "488de4cabc61315fba1a5373e6a141a374bd49c3c164065cca1c9880719ae02c"
+    },
+    "web/src/waypoints.css": {
+      "bytes": 6202,
+      "sha256": "d49e79a5e6631f6a3a44b329b37e28140634cc9c0ad56d2376665b763d6b75c7"
+    },
+    "web/src/main.tsx": {
+      "bytes": 53663,
+      "sha256": "20493ae2c73c2e68ffcf50b6e964518c0e461fe8339ae4eb8c4743a5fb38e5b8"
+    },
+    "web/src/useConsoleNavigation.ts": {
+      "bytes": 3789,
+      "sha256": "321d36b2fae6f30e4d7d5fd5a8971791d681df24879e37e42bda5d9208cfdc61"
+    },
+    "web/tests/waypoints.spec.ts": {
+      "bytes": 9621,
+      "sha256": "50de619706a0cceae449219ab6b69036565940dfbad518ac8695e30934654b70"
+    }
+  },
+  "original_source": {
+    "url": "https://github.com/OpenBMB/MiniCPM-Robot",
+    "revision": "f666593066641d2c0cef06bc17bfb1e954547674",
+    "files": {
+      "LICENSE": {
+        "bytes": 11332,
+        "sha256": "ed406234bb13e82e830356d84e80ffe9d2206bdc1eddb5f0effba274204cfe5a"
+      },
+      "MiniCPM-RobotTrack/pyproject.toml": {
+        "bytes": 915,
+        "sha256": "cd8d1106d5ca32f7e7a6bb43f51c304f82d21b5d37e6b5a43d544558ef6155b4"
+      },
+      "MiniCPM-RobotTrack/realworld/sample/http_minicpm_robot_track_server.py": {
+        "bytes": 65049,
+        "sha256": "53694368ee232afbd75e5a444343c28f967f52c22946dc0107165d7089ef9192"
+      },
+      "MiniCPM-RobotTrack/realworld/sample/waypoint_controller.py": {
+        "bytes": 6271,
+        "sha256": "560694aafb16346fd9f08a5112bede1185fa3bc903d8f8bd48b464f995d0061a"
+      },
+      "MiniCPM-RobotTrack/minicpm_robot_track/vision_cache.py": {
+        "bytes": 29311,
+        "sha256": "f609c7112035b5a0aba4088f66337b12445d16339e6d26c33d1f80876b40edde"
+      }
+    },
+    "patched": false
+  },
+  "assets": {
+    "source_revision": "f666593066641d2c0cef06bc17bfb1e954547674",
+    "assets": {
+      "task": {
+        "repo": "openbmb/MiniCPM-RobotTrack",
+        "revision": "80d32d0b091c3b340a1e4a6c78d441e8af19590e",
+        "files": {
+          "LICENSE": {
+            "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+            "bytes": 11358
+          },
+          "LICENSE_MINICPM": {
+            "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+            "bytes": 11358
+          },
+          "LICENSE_MIT": {
+            "sha256": "8491c51c019560ff648f6f8d50aec5e6b7b8ce33842152d1f1b4bcc4565ab25e",
+            "bytes": 1089
+          },
+          "README.md": {
+            "sha256": "6f54c275437d00fb69cafc117c6c5040ff6006d92e0e68f66f4270a32a015566",
+            "bytes": 8310
+          },
+          "added_tokens.json": {
+            "sha256": "4760fcbf90bc193f33827ffe02f2e7ba1af1ec43644cc02ac22fdd611f6cca15",
+            "bytes": 216
+          },
+          "config.json": {
+            "sha256": "5afa7d676c379adb9c934efb198c526ee6b87be01c2f533bcc500d36586530fc",
+            "bytes": 3096
+          },
+          "configuration_minicpm.py": {
+            "sha256": "1e289912fdc0608ccad3983f4ff8b381ec8f161f45c85be4d694f92f17596b0a",
+            "bytes": 9660
+          },
+          "configuration_robottrack.py": {
+            "sha256": "9aa634ec523f8c0606236d8eff4cffdf87287c847399e91337a31ba4ee2b7e25",
+            "bytes": 3023
+          },
+          "model.safetensors": {
+            "sha256": "27cc7e58fd0797ea2dfa03b250847a7142eeedc7babbadd7bc63401d051ec7f3",
+            "bytes": 931428452
+          },
+          "modeling_minicpm.py": {
+            "sha256": "c646022c44d0e1cc1d149fb80422a5d5f1ba6de66dd0f525f2be1e18d99994bf",
+            "bytes": 69994
+          },
+          "modeling_robottrack.py": {
+            "sha256": "d0c3818827df3035657919755b6581aa8e1d03ccfb5037464949cbf38b9376b3",
+            "bytes": 12520
+          },
+          "requirements.txt": {
+            "sha256": "e5d752743d3abd7ebfe3526ceb62e7d17fff8f7f760f3a35a65e36c86e68d42c",
+            "bytes": 73
+          },
+          "special_tokens_map.json": {
+            "sha256": "56fa22bfc8a129ceb6b44853e6c0d314394dcc435b29f7e7e7be6319a151181d",
+            "bytes": 773
+          },
+          "tokenizer.json": {
+            "sha256": "adf7208af154a5ca065d2eda4e5419e02aac58c2c00627874748b75ec6769094",
+            "bytes": 6701371
+          },
+          "tokenizer.model": {
+            "sha256": "bb74d51116831c3bf65db812c553f94ab0c88dcf97a5bbb37e3504f6d359c530",
+            "bytes": 1181204
+          },
+          "tokenizer_config.json": {
+            "sha256": "140bf50cbb152bf9e239699472806559fad45ad99a972b8722b6a58a529e9cf2",
+            "bytes": 2843
+          }
+        }
+      },
+      "dino": {
+        "repo": "facebook/dinov3-vits16-pretrain-lvd1689m",
+        "revision": "114c1379950215c8b35dfcd4e90a5c251dde0d32",
+        "files": {
+          "LICENSE.md": {
+            "sha256": "25d122eb8f5b880fd23c736fb6ea8018ee45c12237e00b8a86d14c653904999e",
+            "bytes": 7503
+          },
+          "README.md": {
+            "sha256": "e15ec258bf2fe83dd9473cb483ad0c7f49bc3ee6195e3c177f17d995fced3478",
+            "bytes": 14519
+          },
+          "config.json": {
+            "sha256": "9481247be9f95a134a5599402b4bfc838eecdf9a7fffbf4debd1c70ec213898b",
+            "bytes": 743
+          },
+          "model.safetensors": {
+            "sha256": "4610ad75edef83e75afdebf162d148dc628045ea6cbb83d67d4708c709c4f91d",
+            "bytes": 86406384
+          },
+          "preprocessor_config.json": {
+            "sha256": "960c41d1f3a7778b936365769a2d90550b318a6c0a53a0296957adacfe5e0dd7",
+            "bytes": 585
+          }
+        }
+      },
+      "siglip": {
+        "repo": "google/siglip-so400m-patch14-384",
+        "revision": "9fdffc58afc957d1a03a25b10dba0329ab15c2a3",
+        "files": {
+          "README.md": {
+            "sha256": "96a172e58539296eadb939acf544287c14e20a0a426fbbff116518c2c8024a8b",
+            "bytes": 4321
+          },
+          "config.json": {
+            "sha256": "adc04928d8fd19a61822584fe0cf2e813e5ebac17f3e49fb1ea096860ae6457b",
+            "bytes": 576
+          },
+          "model.safetensors": {
+            "sha256": "ea2abad2b7f8a9c1aa5e49a244d5d57ffa71c56f720c94bc5d240ef4d6e1d94a",
+            "bytes": 3511950624
+          },
+          "preprocessor_config.json": {
+            "sha256": "f59da2f87c3cd079bd4f8f3037e81b277c60c498e279a8020331f67a5a3157e8",
+            "bytes": 368
+          },
+          "special_tokens_map.json": {
+            "sha256": "2b6a1ff67a27e0df9ac0c7d93250fc0d87431c7b366b3d5669217104f9088a26",
+            "bytes": 409
+          },
+          "spiece.model": {
+            "sha256": "1e5036bed065526c3c212dfbe288752391797c4bb1a284aa18c9a0b23fcaf8ec",
+            "bytes": 798330
+          },
+          "tokenizer.json": {
+            "sha256": "c6e405cb7c670d56636a9402c81023a55bc6c3c53d89cf02b92f5c5005bfe920",
+            "bytes": 2399357
+          },
+          "tokenizer_config.json": {
+            "sha256": "d6423dae508cc3a129d22ea443841c111832a1a73125b8f25ea8736951698bcb",
+            "bytes": 711
+          }
+        }
+      }
+    }
+  },
+  "environment": {
+    "python": "3.10.20 (main, Jul 18 2026, 17:02:35) [Clang 22.1.3 ]",
+    "packages": {
+      "torch": "2.6.0+cu124",
+      "torchvision": "0.21.0+cu124",
+      "transformers": "4.57.3",
+      "huggingface-hub": "0.36.2",
+      "numpy": "1.23.5",
+      "flask": "3.1.3",
+      "safetensors": "0.8.0"
+    }
+  },
+  "actual_cuda_outcome": {
+    "scope": "Independent original-example CUDA probe with 128 MiB initial allocator reserve; production 512 MiB reserve unchanged",
+    "gpu_before": {
+      "index": 0,
+      "uuid": "GPU-26142454-0184-dba5-37a3-35f2ba4368f3",
+      "free_bytes": 2970615808
+    },
+    "model_loaded": false,
+    "inference_completed": false,
+    "adapter_completed": false,
+    "source_revision": "f666593066641d2c0cef06bc17bfb1e954547674",
+    "model_revision": "80d32d0b091c3b340a1e4a6c78d441e8af19590e",
+    "dam_enabled": false,
+    "input": "Original author JPEG with visible instruction/green arrow overlays; no quality evaluation",
+    "stage": "original_vision_load",
+    "free_after_cuda_init_bytes": 2519597056,
+    "allocator_budget_bytes": 2836398080,
+    "torch_version": "2.6.0+cu124",
+    "cuda_build": "12.4",
+    "planner_load_s": 1.2349419184029102,
+    "planner_dtype_bytes": {
+      "torch.float32": 63652448,
+      "torch.bfloat16": 867747840
+    },
+    "status": "FAIL",
+    "error_type": "OutOfMemoryError",
+    "max_allocated_bytes": 2282283008,
+    "max_reserved_bytes": 2493513728,
+    "failure_summary": "Actual CUDA OutOfMemoryError at original SigLIP .to(cuda), before image inference. Full traceback/process data retained privately in ignored artifacts."
+  },
+  "cleanup": {
+    "owned_gpu_pid_absent": true,
+    "gpus": [
+      "0, 2833, 45677",
+      "1, 1032, 47478",
+      "2, 1032, 47478"
+    ],
+    "docker_jobs_started": 0,
+    "unrelated_processes_stopped": 0
+  },
+  "runtime_bundle": {
+    "runs/2026-11-11-query-dashboard/static/THIRD_PARTY_NOTICES.txt": {
+      "bytes": 8764,
+      "sha256": "05baac540eb5dcbc30da5c4f97fd58cb4cd1d2a74ac41d0d21584e4da702eee4"
+    },
+    "runs/2026-11-11-query-dashboard/static/assets/barlow-condensed-latin-600-normal-BFJEwTuo.woff": {
+      "bytes": 18892,
+      "sha256": "02e9d2ca2e9af5d8dbdfd30c4a5aa59632205901e9045140b559a44d361d8a46"
+    },
+    "runs/2026-11-11-query-dashboard/static/assets/barlow-condensed-latin-600-normal-DepVgxBB.woff2": {
+      "bytes": 22308,
+      "sha256": "215a93c696f442034a46fbb382958f753fda60e30490683aeea6b235fcbb2b66"
+    },
+    "runs/2026-11-11-query-dashboard/static/assets/barlow-condensed-latin-700-normal-Dmwat-ge.woff": {
+      "bytes": 18824,
+      "sha256": "bd414ee6698edb13ec58b3084b68c1804eeb55acb6b65f628822320dcd1e5431"
+    },
+    "runs/2026-11-11-query-dashboard/static/assets/barlow-condensed-latin-700-normal-v1xN8_Wq.woff2": {
+      "bytes": 22444,
+      "sha256": "3787a5a419171630e6890cfa47c4da067474d005cd0ff8dc11ec090fdc3ee2b8"
+    },
+    "runs/2026-11-11-query-dashboard/static/assets/barlow-condensed-vietnamese-600-normal-A5AYRdjN.woff2": {
+      "bytes": 7696,
+      "sha256": "5598861e729ef9e8e40996cc1a4dddafa72df5981205cc929b900524e8c58890"
+    },
+    "runs/2026-11-11-query-dashboard/static/assets/barlow-condensed-vietnamese-600-normal-CNlPk46_.woff": {
+      "bytes": 6076,
+      "sha256": "9724e83c0ac05907566751589fc0cd48cf1552303a18618ac09e4d5ad4e8c1bf"
+    },
+    "runs/2026-11-11-query-dashboard/static/assets/barlow-condensed-vietnamese-700-normal-DYeBwlKR.woff2": {
+      "bytes": 7636,
+      "sha256": "6c554f2decc277ef760244c5ee6b5a85840862966e2ad4d02a1bdcdfefb9afa2"
+    },
+    "runs/2026-11-11-query-dashboard/static/assets/barlow-condensed-vietnamese-700-normal-DhIzd8Tb.woff": {
+      "bytes": 6096,
+      "sha256": "48655769b329d1902e1bb76a6af596323ae438ec293bb149289ec7d6da12453f"
+    },
+    "runs/2026-11-11-query-dashboard/static/assets/index-CG3kMuz8.css": {
+      "bytes": 108616,
+      "sha256": "2250121b141e767cb217a628f78a041a3d01430341394230a3d5d1c487d063b3"
+    },
+    "runs/2026-11-11-query-dashboard/static/assets/index-CHyHPRqc.js": {
+      "bytes": 340828,
+      "sha256": "dda1c4834c1d44801717907280e35083cea9c6ac3c0e31da93dc63f399f37f0d"
+    },
+    "runs/2026-11-11-query-dashboard/static/assets/manrope-latin-400-normal-8tf8FM3T.woff": {
+      "bytes": 18292,
+      "sha256": "1bf66c29a29f1b71d507cb97fc138cd130b856ed05b55decd3a2944b413cb636"
+    },
+    "runs/2026-11-11-query-dashboard/static/assets/manrope-latin-400-normal-PaqtzbVb.woff2": {
+      "bytes": 14108,
+      "sha256": "849290ef12a2eeb9af5c11924120d11aa4ae8b435ed3347d7fc8bc240c293ca3"
+    },
+    "runs/2026-11-11-query-dashboard/static/assets/manrope-latin-500-normal-BYYD-dBL.woff2": {
+      "bytes": 14044,
+      "sha256": "19874318747181a650eda439c37955220b849d9c4797c9e0718ee67d4bf929bc"
+    },
+    "runs/2026-11-11-query-dashboard/static/assets/manrope-latin-500-normal-DMZssgOp.woff": {
+      "bytes": 18240,
+      "sha256": "c805ac8fd73fb95ddba74e624500c7d7d9a8ec6434d723bb6a9b76173c9e41b4"
+    },
+    "runs/2026-11-11-query-dashboard/static/assets/manrope-latin-600-normal-4f0koTD-.woff2": {
+      "bytes": 14172,
+      "sha256": "f7ac6258da20ab7541939b59851155753d1d24f1b30cbcb949077a3faa3d1593"
+    },
+    "runs/2026-11-11-query-dashboard/static/assets/manrope-latin-600-normal-BqgrALkZ.woff": {
+      "bytes": 18384,
+      "sha256": "8d1f509774bca963fa02faf674678ce9244474306361ca2798583fa600346df6"
+    },
+    "runs/2026-11-11-query-dashboard/static/assets/manrope-latin-700-normal-BZp_XxE4.woff2": {
+      "bytes": 14212,
+      "sha256": "d2a12c85a831e4b5db341767d0347fa3d1361d22a1fcb3e361a16b6c90080f71"
+    },
+    "runs/2026-11-11-query-dashboard/static/assets/manrope-latin-700-normal-DGRFkw-m.woff": {
+      "bytes": 18412,
+      "sha256": "e5d35fda4759b0d63ebcc6cca0627d98d9208254ce851c85df29e4d12aeafb61"
+    },
+    "runs/2026-11-11-query-dashboard/static/assets/manrope-vietnamese-400-normal-D7E_mLGF.woff": {
+      "bytes": 6108,
+      "sha256": "1d4631ba5036c35a61c5e342f06d4ffffab85ac0e800fda9e0ceff8ef19aebea"
+    },
+    "runs/2026-11-11-query-dashboard/static/assets/manrope-vietnamese-400-normal-DHb3EETF.woff2": {
+      "bytes": 4464,
+      "sha256": "dcb0ae6367203b04f930051188cbe02e8096c42db99d5ab6b77f16287fb4fa1b"
+    },
+    "runs/2026-11-11-query-dashboard/static/assets/manrope-vietnamese-500-normal-DCXiE_xi.woff2": {
+      "bytes": 4320,
+      "sha256": "33f057ea61fa597818617de3b9f66a5a3955fc1b0047e17b0f4887a975c6c732"
+    },
+    "runs/2026-11-11-query-dashboard/static/assets/manrope-vietnamese-500-normal-DaZ8i3XM.woff": {
+      "bytes": 6060,
+      "sha256": "969fa71a32335bd8c326fa00391d909d01498bfa2c67d0b182e859e5c079e737"
+    },
+    "runs/2026-11-11-query-dashboard/static/assets/manrope-vietnamese-600-normal-C1J5PCl_.woff2": {
+      "bytes": 4468,
+      "sha256": "bce46331a74572cd723ddb8200a11c00e71370fad490f045564989527469aa3d"
+    },
+    "runs/2026-11-11-query-dashboard/static/assets/manrope-vietnamese-600-normal-lA7a_7Ok.woff": {
+      "bytes": 6140,
+      "sha256": "628a1c849748530c6f7c02c18bdd3191bc19264e20ad2308a8a954605cdb620b"
+    },
+    "runs/2026-11-11-query-dashboard/static/assets/manrope-vietnamese-700-normal-CUqMx5-1.woff2": {
+      "bytes": 4552,
+      "sha256": "36c3f8e0a1c59e1bc2fd2a9cabab5b478b488882beebb534e4bd1a8360bf845b"
+    },
+    "runs/2026-11-11-query-dashboard/static/assets/manrope-vietnamese-700-normal-pt65Fn2Z.woff": {
+      "bytes": 6364,
+      "sha256": "19bc9ab84376bb2f88eb858d4293c75dad965c70df7755d0a7f03d10080174b2"
+    },
+    "runs/2026-11-11-query-dashboard/static/icon-180.png": {
+      "bytes": 3874,
+      "sha256": "9c3c0487e993d6915cb7e446730c5d2b8293835bf2e9d4d9a73cd9ad728cde85"
+    },
+    "runs/2026-11-11-query-dashboard/static/icon-192.png": {
+      "bytes": 3749,
+      "sha256": "bec00cd0d70add017849a12fec731acf388209cee0a01dd6a844f25b596e9524"
+    },
+    "runs/2026-11-11-query-dashboard/static/icon-512.png": {
+      "bytes": 10713,
+      "sha256": "1048dad430b0a0db7647ce5afb19f6896b7ba657ce6f9f29d8dbc4a799e87712"
+    },
+    "runs/2026-11-11-query-dashboard/static/icon.svg": {
+      "bytes": 314,
+      "sha256": "0a8392d37943eaeb19826120979663f865d86978797149fbbb9c6176233304a3"
+    },
+    "runs/2026-11-11-query-dashboard/static/index.html": {
+      "bytes": 740,
+      "sha256": "1e54813550fcff1462598704a4231b5cfd90b0695b1c191123678e843132d630"
+    },
+    "runs/2026-11-11-query-dashboard/static/licenses/barlow-condensed-OFL.txt": {
+      "bytes": 6167,
+      "sha256": "046ee27d8bddc6b6ee08eee53c96dbf3ec1f6df561644e018507dd8ffcb11d31"
+    },
+    "runs/2026-11-11-query-dashboard/static/licenses/panzoom-MIT.txt": {
+      "bytes": 1059,
+      "sha256": "db74524b3ab3853bcfc7300dade1f5e0176e59ed3c0cff43848a2c300091a22c"
+    },
+    "runs/2026-11-11-query-dashboard/static/manifest.webmanifest": {
+      "bytes": 450,
+      "sha256": "4a7e64d34f1311417d7955bfe96c9a781d1d8a63632a6212d7251b7e01c6c964"
+    },
+    "runs/2026-11-11-query-dashboard/static/sw.js": {
+      "bytes": 3373,
+      "sha256": "d348a0fc8a79032e80b5becda12d3785b6545715191b4d8068f9731f489a75be"
+    },
+    "runs/2026-11-11-query-dashboard/static/uplot-LICENSE.txt": {
+      "bytes": 1078,
+      "sha256": "8f989229699b4fe2f1a0432d0e9edc338a8a911e250e2d1b01ecd770a5f5b1bd"
+    }
+  },
+  "screenshots": {
+    "docs/design/2026-11-11-query-dashboard/synthetic-unavailable-1440.png": {
+      "bytes": 246226,
+      "sha256": "84b4fc99fafa21053698557849c1c3b0e23dff01add334b69e90ce56c9908033"
+    },
+    "docs/design/2026-11-11-query-dashboard/synthetic-unavailable-390.png": {
+      "bytes": 68907,
+      "sha256": "34a57700500282cfdc72c21c25d19ee68fad52ec4eaa03b6b6189e3fe055813c"
+    },
+    "docs/design/2026-11-11-query-dashboard/synthetic-unavailable-667.png": {
+      "bytes": 59841,
+      "sha256": "50c2b1f8c0dd5e359dd7cad5083670facb53009edc4456583f80d582c88bc8cd"
+    },
+    "docs/design/2026-11-11-query-dashboard/synthetic-unavailable-900.png": {
+      "bytes": 72321,
+      "sha256": "816b180621e0421c6f3831e48bd1dbda7b4b6eb44331aaf9e8bb8430f938dc08"
+    },
+    "docs/design/2026-11-11-query-dashboard/ui-fixture-path-desktop.png": {
+      "bytes": 227063,
+      "sha256": "5cc7c70ee5623cdf59f93e5eba20637684ddeb7dbfe071c52c8c8a409d5f6f2c"
+    }
+  },
+  "artifacts": {
+    "runs/2026-11-11-query-dashboard/age-render-failure-summary.json": {
+      "bytes": 1101,
+      "sha256": "148e75b370185313b9c20da612b6988cfb81296aed3f4fff48ae6aac5e1fa900"
+    },
+    "runs/2026-11-11-query-dashboard/app-build.log": {
+      "bytes": 3668,
+      "sha256": "232995403c254c0be4cef91013fe413f695df1150914ed63ed919020d2564a00"
+    },
+    "runs/2026-11-11-query-dashboard/app-test-after-age-fix.log": {
+      "bytes": 20718,
+      "sha256": "12bc76d4fb4bc8a134066cb3b6a0300c54f6bfba0bb72d57cf73833331dc8ba5"
+    },
+    "runs/2026-11-11-query-dashboard/app-test-age-render-failed.log": {
+      "bytes": 33473,
+      "sha256": "a51f89fa9f6ed176d3599303b693ba7230e4384b3373edbe30ce654cb8e63511"
+    },
+    "runs/2026-11-11-query-dashboard/app-test-before-age-refinement.log": {
+      "bytes": 20716,
+      "sha256": "f2ccc32477c3488a6af05f6bc3dd9272d00f28db159590da17f0d11ea5a9789a"
+    },
+    "runs/2026-11-11-query-dashboard/app-test-initial-failed.log": {
+      "bytes": 22868,
+      "sha256": "1cbc5647a129517f7209b2b7e1f95b282555067f0e5095fb4f8acf64f96c5571"
+    },
+    "runs/2026-11-11-query-dashboard/app-test.log": {
+      "bytes": 20960,
+      "sha256": "b7cfdb3100e757da9eff25fe20d67c05542012958ccd280889fb298a43aacd55"
+    },
+    "runs/2026-11-11-query-dashboard/build.log": {
+      "bytes": 50264,
+      "sha256": "e98fa655211a0cda367ec2e5e2b504a23e4cc2fda7995200340ea7b165c619bb"
+    },
+    "runs/2026-11-11-query-dashboard/check.log": {
+      "bytes": 361,
+      "sha256": "3074c84f1338353dc997408097aa352a7f5898072a8b3286c8aae93e066c8ecc"
+    },
+    "runs/2026-11-11-query-dashboard/cleanup.json": {
+      "bytes": 181,
+      "sha256": "8ef3d5abc4466801f733f544351eccda3ad2d24a88d7df89a7e6044394a77853"
+    },
+    "runs/2026-11-11-query-dashboard/code-inventory.json": {
+      "bytes": 1798,
+      "sha256": "ef1d0c2938797a86c81f558e83add84c1b9f7c36320e66f0cd2a0a2a3145cd1c"
+    },
+    "runs/2026-11-11-query-dashboard/model-environment-freeze.txt": {
+      "bytes": 1029,
+      "sha256": "1b164b60587b8deb9c0d0c35ba851c9f55d0579e09b9f36258bb7930569acec2"
+    },
+    "runs/2026-11-11-query-dashboard/model-environment.json": {
+      "bytes": 291,
+      "sha256": "10c471d0b6e34dc57f0408f18b53246d192564f905c2da717428c7ab9d176119"
+    },
+    "runs/2026-11-11-query-dashboard/model-setup.log": {
+      "bytes": 3278,
+      "sha256": "deb791b734d366a2b47bf3a60e2bd1f34b7d1e1f1328e9d24ff7db78355b908a"
+    },
+    "runs/2026-11-11-query-dashboard/probe-cuda.log": {
+      "bytes": 1933,
+      "sha256": "9f2a926056dde27f57a99139bde26e96ba839a2b8050deb3b8df675027f46302"
+    },
+    "runs/2026-11-11-query-dashboard/probe-result.json": {
+      "bytes": 1769,
+      "sha256": "cac2adf800197a15da1b453fb4f8e4405e291bf93e0a05c6627d5d53b226c536"
+    },
+    "runs/2026-11-11-query-dashboard/probe-traceback.txt": {
+      "bytes": 2464,
+      "sha256": "71a815ae682ddf2641f35f57a08db294f85628a5c3478daedbe76a3f8fe7f20d"
+    },
+    "runs/2026-11-11-query-dashboard/probe_cuda.py": {
+      "bytes": 5606,
+      "sha256": "a8c45c5c0c7547bb41531cdde8fe7d95f60e8ff50190078a0f532ca766c2a81f"
+    },
+    "runs/2026-11-11-query-dashboard/pytest.log": {
+      "bytes": 893,
+      "sha256": "f384ce08fc48b5185d1f1f00765d9a86a4d4640a21f45b14bdd55cd09d15fa8a"
+    },
+    "runs/2026-11-11-query-dashboard/upstream-example-metadata.jsonl": {
+      "bytes": 814,
+      "sha256": "2fc98a1c28987c815ab85ba9cc72e094aa189a1101240c3ca16b226b6a3a7d85"
+    },
+    "runs/2026-11-11-query-dashboard/upstream-input-receipt.json": {
+      "bytes": 553,
+      "sha256": "124afb0bf6ddee73510cb674eeb31cb6c103b56e5da6682dbc3940cb2fcce814"
+    },
+    "runs/2026-11-11-query-dashboard/upstream-sample.jpg": {
+      "bytes": 66753,
+      "sha256": "bd74a812fed36999cea308f1c9abeeec46ce753bd84c98b63182ba13315920e8"
+    },
+    "runs/2026-11-11-query-dashboard/worker-admission.log": {
+      "bytes": 700,
+      "sha256": "9cc537ed511e47e80b427e879043e8fe86badf8002dd43633d91074d31ba4c5e"
+    },
+    "runs/2026-11-11-query-dashboard/worker-startup.json": {
+      "bytes": 623,
+      "sha256": "c8cc0b475dadff71e0c8739b427d2e6e45379e29845042be0f939e5b0b8c26d7"
+    }
+  },
+  "user_images_and_gitignore_unchanged": true,
+  "private_user_image_hashes_exported": false,
+  "remote_gpu_status": "Proposal only; no remote host/auth/forward configured"
+}

@@ -1,0 +1,409 @@
+/* The same live camera stays mounted as the task rail changes or collapses. */
+.task-workspace.task-waypoints {
+  grid-template-columns: minmax(0, 1fr) clamp(244px, 26vw, 320px);
+}
+.task-waypoints .workspace-task,
+.waypoint-camera-column {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.task-waypoints .workspace-task {
+  padding: 0;
+  overflow: hidden;
+}
+.waypoint-camera-column {
+  height: 100%;
+}
+.waypoint-camera-column > .camera {
+  position: relative;
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.waypoint-camera-column .camera-image {
+  flex: 1;
+  min-height: 0;
+}
+.native-console .waypoint-camera-column .camera-head {
+  min-height: 24px;
+  padding: 2px 52px 2px 8px;
+}
+.native-console .waypoint-camera-column .frame-strip {
+  min-height: 22px;
+  padding: 2px 8px;
+}
+.waypoint-camera-column .camera-source {
+  margin-inline-start: auto;
+}
+.waypoint-expand {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 3;
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: rgba(11, 13, 14, 0.78);
+  color: var(--ink);
+}
+.waypoint-expand:hover,
+.waypoint-expand:focus-visible {
+  background: var(--paper-inset);
+}
+.native-console .waypoint-camera-column.is-expanded .camera-head,
+.native-console .waypoint-camera-column.is-expanded .frame-strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  background: transparent;
+  border: 0;
+  pointer-events: none;
+}
+.native-console .waypoint-camera-column.is-expanded .camera-head {
+  top: 0;
+}
+.native-console .waypoint-camera-column.is-expanded .frame-strip {
+  bottom: 0;
+}
+.native-console .waypoint-camera-column.is-expanded .camera-head > span,
+.native-console .waypoint-camera-column.is-expanded .frame-strip > span {
+  background: rgba(11, 13, 14, 0.78);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+}
+.native-console .waypoint-camera-column.is-expanded .waypoint-expand {
+  pointer-events: auto;
+}
+.waypoint-capture-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 8px;
+  border-top: 1px solid var(--line);
+  background: var(--paper-inset);
+}
+.waypoint-capture-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 18px;
+}
+.waypoint-capture-state {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+  min-width: 0;
+}
+.waypoint-capture-state > svg {
+  flex: none;
+  color: var(--amber);
+}
+.waypoint-mode-tag {
+  font-size: 10px;
+  color: var(--secondary);
+  white-space: nowrap;
+}
+.waypoint-capture-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.waypoint-capture-bar .button {
+  min-height: 44px;
+  padding-inline: 8px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.waypoint-shutter {
+  flex: 1 1 auto;
+}
+.waypoint-drive-button {
+  flex: 0 0 auto;
+}
+.waypoint-capture-bar .waypoint-result-notice {
+  width: 100%;
+  justify-content: flex-start;
+  gap: 4px;
+  padding-inline: 6px;
+  font-size: 11px;
+  border-color: var(--amber);
+  color: var(--amber);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.waypoint-spinner {
+  animation: waypoint-spin 900ms linear infinite;
+}
+@keyframes waypoint-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .waypoint-spinner {
+    animation: none;
+  }
+}
+.task-workspace.task-waypoints:has(.is-expanded) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+.task-waypoints:has(.is-expanded) .workspace-task,
+.native-console:has(.waypoint-camera-column.is-expanded) .topbar .workspace-tabs,
+.content:has(.waypoint-camera-column.is-expanded) > .workspace-tabs {
+  display: none;
+}
+.waypoint-pane-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--line);
+}
+.waypoint-pane-tabs button {
+  min-height: 44px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 0 4px;
+}
+.waypoint-pane-tabs button[aria-pressed="true"] {
+  color: var(--amber);
+  box-shadow: inset 0 -2px var(--amber);
+}
+.waypoint-health-line {
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  min-height: 22px;
+  padding: 4px 12px;
+  font-size: 10px;
+  color: var(--secondary);
+}
+.waypoint-health-line code {
+  overflow-wrap: anywhere;
+}
+.waypoint-worker-state.ready {
+  color: var(--amber);
+}
+.waypoint-pane-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 0 12px;
+}
+.waypoint-query-label {
+  display: block;
+  font-weight: 600;
+  font-size: 12px;
+  margin: 4px 0;
+}
+.task-waypoints textarea {
+  width: 100%;
+  min-height: 52px;
+  resize: vertical;
+  background: var(--optical-black);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+  font: inherit;
+  font-size: 13px;
+}
+.waypoint-prerequisite,
+.waypoint-error,
+.waypoint-data {
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.waypoint-prerequisite {
+  padding: 8px;
+  background: var(--paper-inset);
+}
+.waypoint-prerequisite p,
+.waypoint-data p {
+  color: var(--secondary);
+}
+.waypoint-prerequisite summary,
+.waypoint-data summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.waypoint-prerequisite time {
+  display: block;
+}
+.waypoint-input {
+  margin: 0;
+  padding: 4px 0;
+}
+.waypoint-input img {
+  display: block;
+  width: 100%;
+  max-height: min(32dvh, 200px);
+  background: var(--optical-black);
+  object-fit: contain;
+}
+.waypoint-input-heading,
+.waypoint-input figcaption,
+.waypoint-source-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 8px;
+  padding: 4px 0;
+  font-size: 10px;
+  color: var(--secondary);
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.waypoint-input-heading {
+  color: var(--amber);
+}
+.waypoint-error {
+  color: var(--red);
+}
+.waypoint-timing {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  font-size: 10px;
+  gap: 8px;
+  padding-block: 4px;
+  color: var(--secondary);
+}
+.waypoint-timing strong {
+  display: block;
+  font-size: 13px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.waypoint-chart-title {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  padding-block: 4px;
+}
+.waypoint-chart-title span {
+  color: var(--secondary);
+}
+.waypoint-trajectory > svg {
+  display: block;
+  width: 100%;
+  height: clamp(72px, 22dvh, 148px);
+  background: var(--optical-black);
+  border-radius: var(--radius-sm);
+}
+.waypoint-trajectory > svg text {
+  fill: var(--secondary);
+  font:
+    10px Manrope,
+    sans-serif;
+}
+.path-grid {
+  stroke: var(--line);
+  stroke-width: 0.5;
+}
+.path-axis {
+  stroke: var(--secondary);
+  stroke-width: 0.75;
+}
+.path-prediction {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 2;
+}
+.path-heading {
+  stroke: var(--amber);
+  stroke-width: 1;
+}
+.path-point {
+  fill: var(--amber);
+}
+.path-origin {
+  fill: var(--ink);
+  stroke: var(--optical-black);
+}
+.waypoint-trajectory table {
+  font-size: 11px;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.waypoint-trajectory th,
+.waypoint-trajectory td {
+  text-align: right;
+  padding: 6px 4px;
+}
+@media (orientation: portrait) and (max-width: 760px) {
+  .task-workspace.task-waypoints {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(220px, 52%) minmax(0, 1fr);
+  }
+  .task-waypoints .workspace-task {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+@media (orientation: landscape) {
+  .task-workspace.task-waypoints {
+    grid-template-columns: minmax(0, 1fr) clamp(244px, 26vw, 320px);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .task-workspace.task-waypoints > .workspace-camera,
+  .task-workspace.task-waypoints .waypoint-camera-column {
+    display: contents;
+  }
+  .task-workspace.task-waypoints .waypoint-camera-column > .camera {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    height: 100%;
+    min-height: 0;
+    background: var(--optical-black);
+  }
+  .task-workspace.task-waypoints > .workspace-task {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .task-workspace.task-waypoints .waypoint-capture-bar {
+    grid-column: 2;
+    grid-row: 2;
+    border-left: 1px solid var(--line);
+  }
+  .task-workspace.task-waypoints:has(.is-expanded) {
+    grid-template-columns: minmax(0, 1fr) 156px;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .task-workspace.task-waypoints:has(.is-expanded) .waypoint-capture-bar {
+    grid-column: 2;
+    grid-row: 1;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 8px;
+    border-top: 0;
+    border-inline-start: 1px solid var(--line);
+  }
+  .task-workspace.task-waypoints:has(.is-expanded) .waypoint-capture-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .task-workspace.task-waypoints:has(.is-expanded) .waypoint-capture-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

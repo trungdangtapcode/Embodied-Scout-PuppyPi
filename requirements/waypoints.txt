@@ -1,0 +1,11 @@
+# Optional Python 3.10 model environment, independent of API and DAM.
+torch==2.6.0+cu124
+torchvision==0.21.0+cu124
+transformers==4.57.3
+numpy==1.23.5
+Pillow>=9.5
+safetensors>=0.4
+sentencepiece>=0.2,<1
+accelerate>=0.28
+flask>=3,<4
+opencv-python-headless==4.11.0.86

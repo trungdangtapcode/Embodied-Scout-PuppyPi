@@ -16,7 +16,7 @@ type Context = {
   tab: Tab;
   monitorView: ObserveView;
   memoryView: "objects" | "room";
-  missionView: "search" | "checklists";
+  missionView: "search" | "checklists" | "waypoints";
 };
 const KEY = "puppypi.console-context.v1";
 const defaults: Context = {
@@ -33,7 +33,7 @@ function restore(): Context {
       tab: ["monitor", "control", "inspect", "library", "replay"],
       monitorView: ["live", "track", "detect", "phone"],
       memoryView: ["objects", "room"],
-      missionView: ["search", "checklists"],
+      missionView: ["search", "checklists", "waypoints"],
     };
     const value = { ...defaults };
     for (const key of Object.keys(allowed) as (keyof Context)[]) {

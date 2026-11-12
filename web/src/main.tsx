@@ -69,6 +69,7 @@ import "./controls.css";
 import "./teleoperation.css";
 import "./native-console.css";
 import { WorkspaceShell } from "./WorkspaceShell";
+import { WaypointConsole } from "./WaypointConsole";
 import { useConsoleNavigation, type Tab } from "./useConsoleNavigation";
 import { useNativeNavigation } from "./useNativeNavigation";
 
@@ -184,11 +185,13 @@ function CameraView({
   compact = false,
   driving = false,
   onDiagnostics,
+  cameraAction,
 }: {
   robot: Robot;
   compact?: boolean;
   driving?: boolean;
   onDiagnostics?: () => void;
+  cameraAction?: ComponentChildren;
 }) {
   const { state, online, image, paintedImage } = robot;
   const live = online && state?.camera.available;
@@ -203,7 +206,7 @@ function CameraView({
       <div class="camera-head">
         <span class={driving ? "drive-camera-authority" : ""}>
           <span class={`dot ${(driving ? robot.armed : live) ? "live" : ""}`} />{" "}
-          {driving ? t(driveFeedback(robot)) : "ROBOT VIEW"}
+          {driving ? t(driveFeedback(robot)) : cameraAction ? t("Live camera") : "ROBOT VIEW"}
         </span>
         <span class="camera-source">
           {state?.mode === "synthetic"
@@ -214,6 +217,7 @@ function CameraView({
                 ? t("Robot relay · RGB")
                 : t("Source unavailable")}
         </span>
+        {cameraAction}
       </div>
       {driving && <DriveFailure robot={robot} />}
       <div class="camera-image">
@@ -546,6 +550,60 @@ function App() {
           <div class="console-identity">
             <h1 class="instrument-title">{selectedNav.label}</h1>
           </div>
+          {tab === "monitor" && monitorView !== "live" && monitorView !== "track" && (
+            <div class="workspace-tabs" aria-label={t("Observe tools")}>
+              {(
+                [
+                  ["live", "Camera"],
+                  ["track", "Track target"],
+                  ["detect", "Compare objects"],
+                  ["phone", "Phone camera"],
+                ] as const
+              ).map(([id, name]) => (
+                <button aria-pressed={monitorView === id} onClick={() => openObserve(id)}>
+                  {t(name)}
+                </button>
+              ))}
+            </div>
+          )}
+          {tab === "library" && (
+            <div class="workspace-tabs" aria-label={t("Memory tools")}>
+              <button
+                aria-pressed={memoryView === "objects"}
+                onClick={() => setMemoryView("objects")}
+              >
+                {t("Library")}
+              </button>
+              <button aria-pressed={memoryView === "room"} onClick={() => setMemoryView("room")}>
+                {t("Room memory")}
+              </button>
+            </div>
+          )}
+          {tab === "inspect" && (
+            <div class="workspace-tabs" aria-label={t("Mission tools")}>
+              <button
+                aria-pressed={missionView === "waypoints"}
+                onClick={() => {
+                  robot.stop();
+                  setMissionView("waypoints");
+                }}
+              >
+                {t("Waypoints")}
+              </button>
+              <button
+                aria-pressed={missionView === "search"}
+                onClick={() => setMissionView("search")}
+              >
+                {t("Station search")}
+              </button>
+              <button
+                aria-pressed={missionView === "checklists"}
+                onClick={() => setMissionView("checklists")}
+              >
+                {t("Checklists")}
+              </button>
+            </div>
+          )}
           <div class="topbar-actions">
             <button
               class="source-button"
@@ -605,51 +663,6 @@ function App() {
               {t("Host disconnected. Controls are locked; reconnecting.")}
             </div>
           )}
-          {tab === "monitor" && monitorView !== "live" && monitorView !== "track" && (
-            <div class="workspace-tabs" aria-label={t("Observe tools")}>
-              {(
-                [
-                  ["live", "Camera"],
-                  ["track", "Track target"],
-                  ["detect", "Compare objects"],
-                  ["phone", "Phone camera"],
-                ] as const
-              ).map(([id, name]) => (
-                <button aria-pressed={monitorView === id} onClick={() => openObserve(id)}>
-                  {t(name)}
-                </button>
-              ))}
-            </div>
-          )}
-          {tab === "library" && (
-            <div class="workspace-tabs" aria-label={t("Memory tools")}>
-              <button
-                aria-pressed={memoryView === "objects"}
-                onClick={() => setMemoryView("objects")}
-              >
-                {t("Library")}
-              </button>
-              <button aria-pressed={memoryView === "room"} onClick={() => setMemoryView("room")}>
-                {t("Room memory")}
-              </button>
-            </div>
-          )}
-          {tab === "inspect" && (
-            <div class="workspace-tabs" aria-label={t("Mission tools")}>
-              <button
-                aria-pressed={missionView === "search"}
-                onClick={() => setMissionView("search")}
-              >
-                {t("Station search")}
-              </button>
-              <button
-                aria-pressed={missionView === "checklists"}
-                onClick={() => setMissionView("checklists")}
-              >
-                {t("Checklists")}
-              </button>
-            </div>
-          )}
           {snapshot && (tab === "monitor" || tab === "control") && (
             <div class="capture-saved" role="status">
               <span>
@@ -675,6 +688,13 @@ function App() {
             <ReplayConsole
               onMemory={openMemoryCapture}
               onRegister={(capture) => openRegistration(capture)}
+            />
+          )}
+          {tab === "inspect" && missionView === "waypoints" && (
+            <WaypointConsole
+              robot={robot}
+              camera={(action) => <CameraView robot={robot} compact cameraAction={action} />}
+              onDrive={() => switchTab("control")}
             />
           )}
           {tab === "inspect" && missionView === "search" && (

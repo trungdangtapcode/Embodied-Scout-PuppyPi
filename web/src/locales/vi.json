@@ -637,5 +637,22 @@
   "Failed to load selected tracking mask.": "Không tải được mask tracking đã chọn.",
   "Tracking image update timed out. Last complete result retained.": "Cập nhật ảnh tracking hết hạn. Giữ lại kết quả hoàn chỉnh trước đó.",
   "Tracking result belongs to another generation.": "Kết quả tracking thuộc một thế hệ khác.",
-  "Tracking observation identity has conflicting image or mask.": "Mã quan sát tracking có ảnh hoặc mask mâu thuẫn."
+  "Tracking observation identity has conflicting image or mask.": "Mã quan sát tracking có ảnh hoặc mask mâu thuẫn.",
+  "Capturing frame…": "Đang chụp ảnh…",
+  "Running inference…": "Đang suy luận…",
+  "Capture cancelled": "Đã hủy lượt chụp",
+  "Capture failed": "Lượt chụp thất bại",
+  "8 waypoints ready": "Đã có 8 điểm đường đi",
+  "Snapshot preview": "Dự đoán từ ảnh chụp",
+  "Expand camera": "Mở rộng camera",
+  "Exit expanded camera": "Thu gọn camera",
+  "View result": "Xem kết quả",
+  "Open result": "Mở kết quả",
+  "Edit query": "Sửa câu lệnh",
+  "Capture & run": "Chụp và suy luận",
+  "Capture one frame for MiniCPM. DAM disabled.": "Chụp một ảnh cho MiniCPM. DAM đã tắt.",
+  "Waypoint coordinates": "Tọa độ điểm đường đi",
+  "Loading captured frame…": "Đang tải ảnh chụp…",
+  "Run details": "Chi tiết lượt chạy",
+  "Waiting for the predicted path…": "Đang chờ đường đi dự đoán…"
 }

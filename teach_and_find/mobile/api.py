@@ -242,6 +242,9 @@ def create_app(
     from teach_and_find.mobile.console_api import console_router
 
     recordings = Recordings(cfg, robot)
+    from teach_and_find.waypoints import WaypointProbes
+    from teach_and_find.mobile.waypoint_api import waypoint_router
+    waypoint_probes = WaypointProbes(cfg.waypoints, robot)
     observer = PhoneObserver(cfg)
     robot.audit_sink = recordings.offer
     from teach_and_find.telemetry import Telemetry
@@ -262,6 +265,7 @@ def create_app(
         try:
             yield
         finally:
+            waypoint_probes.close()
             await run_in_threadpool(robot.close)
             robot.telemetry_sink = None
             if telemetry:
@@ -276,6 +280,7 @@ def create_app(
         redoc_url=None,
     )
     app.state.runtime = robot
+    app.state.waypoints = waypoint_probes
     app.state.sessions = sessions
     app.state.recordings = recordings
     app.state.observer = observer
@@ -295,6 +300,7 @@ def create_app(
         return session
 
     app.include_router(console_router(recordings, observer, authorized))
+    app.include_router(waypoint_router(waypoint_probes, authorized))
     app.include_router(telemetry_router(telemetry, authorized, telemetry_error))
     from teach_and_find.mobile.enrollment_api import enrollment_router
     app.include_router(enrollment_router(cfg, robot, recordings, authorized))
@@ -326,7 +332,7 @@ def create_app(
     async def assistant_error(request, error):
         status = (
             503
-            if error.code in {"TRACKING_WORKER_UNAVAILABLE", "ENROLLMENT_WORKER_UNAVAILABLE"}
+            if error.code in {"TRACKING_WORKER_UNAVAILABLE", "ENROLLMENT_WORKER_UNAVAILABLE", "WAYPOINT_DISABLED"}
             else 403
             if error.code in {"TRACKING_OWNERSHIP", "ENROLLMENT_OWNERSHIP"}
             else 409
@@ -335,6 +341,10 @@ def create_app(
                 "TRACKING_CAPACITY",
                 "TRACKING_REVISION_CONFLICT",
                 "TRACKING_STATIONARY_ONLY",
+                "WAYPOINT_BUSY",
+                "WAYPOINT_REQUEST_CONFLICT",
+                "WAYPOINT_DISARM_REQUIRED",
+                "WAYPOINT_RESTART_REQUIRED",
             }
             else 404
             if error.code.endswith("NOT_FOUND")

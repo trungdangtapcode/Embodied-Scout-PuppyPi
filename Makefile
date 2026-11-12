@@ -98,6 +98,26 @@ tracking-setup:
 tracking-worker:
 	PUPPYPI_TRACKING_ENABLED=1 PYTHONPATH=. .venv-tracking/bin/python -m teach_and_find.tracking_worker
 
+.PHONY: waypoint-setup waypoint-worker waypoint-doctor
+waypoint-setup:
+	$(UV_RUN) python scripts/waypoint_model.py setup
+
+waypoint-worker:
+	$(UV_RUN) python scripts/waypoint_model.py run
+
+waypoint-doctor:
+	$(UV_RUN) python scripts/waypoint_model.py doctor
+
+.PHONY: waypoint-ui waypoint-dashboard phone-waypoint-dashboard
+waypoint-ui:
+	$(MAKE) app-build APP_BUILD_DIR=runs/waypoint-dashboard/static
+
+waypoint-dashboard: waypoint-ui
+	PUPPYPI_WAYPOINT_ENABLED=1 PUPPYPI_APP_STATIC_DIR=$(abspath runs/waypoint-dashboard/static) $(UV_RUN) --extra app python scripts/gazebo_session.py run --data-dir data/gazebo-registration $(GAZEBO_ARGS)
+
+phone-waypoint-dashboard: waypoint-ui
+	PUPPYPI_WAYPOINT_ENABLED=1 PUPPYPI_APP_STATIC_DIR=$(abspath runs/waypoint-dashboard/static) $(UV_RUN) --extra app python scripts/gazebo_session.py run --tunnel --data-dir data/gazebo-registration $(GAZEBO_ARGS)
+
 .PHONY: search-setup search-worker
 search-setup:
 	$(UV_RUN) python scripts/setup_search.py

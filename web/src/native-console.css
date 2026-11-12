@@ -66,8 +66,26 @@
   white-space: nowrap;
 }
 .native-console .topbar-actions {
+  margin-inline-start: auto;
   gap: 4px;
   min-width: 0;
+  flex-shrink: 0;
+}
+.native-console .topbar .workspace-tabs {
+  margin: 0;
+  padding: 0 2px;
+  border-bottom: 0;
+  min-width: 0;
+  min-height: 44px;
+  flex: 0 1 auto;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.native-console .topbar .workspace-tabs button {
+  min-height: 44px;
+  padding: 4px 8px;
+  font-size: 11px;
 }
 .native-console .source-button {
   padding: 0 8px;
@@ -471,7 +489,29 @@
     display: none;
   }
   .native-console .topbar {
-    padding-left: 12px;
+    padding: 0 6px 0 10px;
+    gap: 4px;
+  }
+  .native-console .topbar .workspace-tabs {
+    padding: 0;
+    gap: 2px;
+  }
+  .native-console .topbar .workspace-tabs button {
+    padding: 4px 6px;
+    font-size: 11px;
+  }
+  .native-console .topbar-actions {
+    gap: 2px;
+  }
+  .native-console .source-button {
+    padding: 0 6px;
+  }
+  .native-console .connection {
+    padding: 0 2px;
+  }
+  .native-console .stop-button {
+    min-width: 72px;
+    padding: 0 8px;
   }
   .task-workspace {
     grid-template-columns: minmax(0, 1fr) 240px;
@@ -531,11 +571,22 @@
   .native-console > .workspace {
     grid-row: 1;
     grid-column: 1;
+    grid-template-rows: auto minmax(0, 1fr);
     margin: 0;
     width: auto;
   }
   .native-console .topbar {
+    height: auto;
+    min-height: 48px;
+    flex-wrap: wrap;
+    row-gap: 0;
     padding: 0 4px 0 12px;
+  }
+  .native-console .topbar .workspace-tabs {
+    order: 3;
+    flex: 1 0 100%;
+    padding: 0;
+    border-top: 1px solid var(--line);
   }
   .native-console .topbar-actions {
     gap: 0;

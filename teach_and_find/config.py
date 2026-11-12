@@ -594,6 +594,25 @@ class GazeboSettings:
 
 
 @dataclass(frozen=True)
+class WaypointSettings:
+    """Explicit manual-query probes; no captioning or model-generated actuation."""
+
+    enabled: bool = field(default_factory=lambda: os.getenv("PUPPYPI_WAYPOINT_ENABLED", "0") == "1")
+    worker_url: str = field(default_factory=lambda: os.getenv("PUPPYPI_WAYPOINT_URL", "http://127.0.0.1:18881"))
+    source_dir: str = field(default_factory=lambda: os.getenv("PUPPYPI_WAYPOINT_SOURCE", ".upstream/follow-minicpm-robot"))
+    model_dir: str = field(default_factory=lambda: os.getenv("PUPPYPI_WAYPOINT_MODEL_DIR", "data/models/manual-waypoints"))
+    startup_file: str = field(default_factory=lambda: os.getenv("PUPPYPI_WAYPOINT_STARTUP", "runs/waypoint-worker/startup.json"))
+    # Original mixed planner plus FP32 vision: metadata arithmetic, not a peak.
+    nominal_weight_bytes: int = 2730688876
+    # Conservative experiment admission reserve, not a measured requirement.
+    runtime_reserve_bytes: int = 512 * 1024 * 1024
+    request_timeout_s: float = 30.0
+    max_image_bytes: int = 2 * 1024 * 1024
+    max_response_bytes: int = 1024 * 1024
+    retained_jobs: int = 8
+
+
+@dataclass(frozen=True)
 class Settings:
     """Top-level configuration bundle."""
 
@@ -617,3 +636,4 @@ class Settings:
     search_sim: SearchSimSettings = field(default_factory=SearchSimSettings)
     phone: PhoneSessionSettings = field(default_factory=PhoneSessionSettings)
     gazebo: GazeboSettings = field(default_factory=GazeboSettings)
+    waypoints: WaypointSettings = field(default_factory=WaypointSettings)

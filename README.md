@@ -76,6 +76,26 @@ HTTPS installation, isolated demo data, explicit relay selection and validation.
 The app does not yet run autonomous search or use the phone camera as an external
 viewpoint.
 
+## Manual-query waypoint dashboard
+
+Missions → Waypoints accepts an operator-written instruction without DAM.
+The [profile and commands](docs/64-manual-query-waypoint-dashboard.md) provide
+an optional original MiniCPM worker, source-bound single-frame probes and a
+robot-local output view. Manual control uses the existing Drive workspace;
+predictions never drive the robot. The [initial software/UI evidence](docs/research/2026-11-11-query-dashboard/report.md)
+retains its failed model-admission attempt. Subsequent
+[original-model execution and recovery research](docs/research/2026-11-12-follow-resolution/report.md)
+records genuine inference, target-selection counterexamples and unresolved
+Follow requirements. Inference execution does not establish autonomous following.
+
+```bash
+make waypoint-doctor
+make waypoint-setup
+make waypoint-worker
+# Another terminal; explicitly end an old conflicting session first:
+make phone-waypoint-dashboard
+```
+
 ## Recorded memory with Mind Palace
 
 The optional [recorded-memory app profile](docs/22-mind-palace-app.md) now uses
