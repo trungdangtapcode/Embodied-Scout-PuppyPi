@@ -1,0 +1,1286 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-11-06",
+  "recorded_utc": "2026-11-06T04:58:55.937347+00:00",
+  "scope": "Original model parameter/configuration, storage and checkpoint/dependency access research; no model execution, training, device initialization, app deployment or motion. Resource arithmetic is not measured runtime capacity.",
+  "models": [
+    {
+      "name": "lightnav",
+      "repo": "LightOriginsHQ/LightNav-0",
+      "revision": "826dc5fbfa37afa8293d2e336d329b6ffc0bfb64",
+      "gated": false,
+      "license": "apache-2.0",
+      "safetensors": {
+        "parameters": {
+          "BF16": 4847825408
+        },
+        "total": 4847825408
+      },
+      "tensor_files": [
+        {
+          "rfilename": "model-00001-of-00001.safetensors",
+          "size": 9695744034,
+          "lfs": {
+            "sha256": "ffc4a925378a881afa761865048eb8d07c55cacf5eaf66548b6641c39f67af18",
+            "size": 9695744034,
+            "pointerSize": 135
+          }
+        }
+      ],
+      "single_safetensors_bytes": 9695744034,
+      "header_probe": null,
+      "receipts": [
+        {
+          "url": "https://huggingface.co/api/models/LightOriginsHQ/LightNav-0?blobs=true",
+          "checked_utc": "2026-11-06T04:47:18.950933+00:00",
+          "status": 200,
+          "content_range": null,
+          "path": "runs/2026-11-06-follow-resources/lightnav-manifest.json",
+          "bytes": 10272,
+          "sha256": "dacacdc95383a73d52218c833f3ceb941ef03db75577c8602f0ed6b4d6706b0d"
+        },
+        {
+          "url": "https://huggingface.co/LightOriginsHQ/LightNav-0/resolve/826dc5fbfa37afa8293d2e336d329b6ffc0bfb64/config.json",
+          "checked_utc": "2026-11-06T04:47:27.548967+00:00",
+          "status": 200,
+          "content_range": null,
+          "path": "runs/2026-11-06-follow-resources/lightnav-config.json",
+          "bytes": 1844,
+          "sha256": "0e047b5e9ae7981cf0066e74d8b655a2f49d7d7965c25fca386f9eea80b63e58"
+        },
+        {
+          "url": "https://huggingface.co/LightOriginsHQ/LightNav-0/resolve/826dc5fbfa37afa8293d2e336d329b6ffc0bfb64/README.md",
+          "checked_utc": "2026-11-06T04:48:14.644053+00:00",
+          "status": 200,
+          "content_range": null,
+          "path": "runs/2026-11-06-follow-resources/lightnav-README.md",
+          "bytes": 3867,
+          "sha256": "43cc7b6f2ac5e57fd2ce68d9527feeb719eb769a1dcb6d9651a939b598be4e0f"
+        }
+      ],
+      "state": "Metadata/header/access inspection; no full weight acquisition, load, inference or project integration"
+    },
+    {
+      "name": "minicpm",
+      "repo": "openbmb/MiniCPM-RobotTrack",
+      "revision": "80d32d0b091c3b340a1e4a6c78d441e8af19590e",
+      "gated": false,
+      "license": "apache-2.0",
+      "safetensors": {
+        "parameters": {
+          "F32": 15913115,
+          "BF16": 433873920
+        },
+        "total": 449787035
+      },
+      "tensor_files": [
+        {
+          "rfilename": "model.safetensors",
+          "size": 931428452,
+          "lfs": {
+            "sha256": "27cc7e58fd0797ea2dfa03b250847a7142eeedc7babbadd7bc63401d051ec7f3",
+            "size": 931428452,
+            "pointerSize": 134
+          }
+        }
+      ],
+      "single_safetensors_bytes": 931428452,
+      "header_probe": {
+        "url": "https://huggingface.co/openbmb/MiniCPM-RobotTrack/resolve/80d32d0b091c3b340a1e4a6c78d441e8af19590e/model.safetensors",
+        "checked_utc": "2026-11-06T04:49:56.605846+00:00",
+        "scope": "Header only; no tensor payload retained, no full-file digest verification",
+        "status": 206,
+        "content_range": "bytes 0-2097151/931428452",
+        "path": "runs/2026-11-06-follow-resources/minicpm-safetensors-header.json",
+        "bytes": 28144,
+        "sha256": "68ce5924aa75f231af396805757840387076aa410baf88e5aa8cf8bfbd0b277d",
+        "tensors": 245,
+        "stored_elements": 449787035,
+        "by_dtype": {
+          "F32": {
+            "elements": 15913115,
+            "payload_bytes": 63652460
+          },
+          "BF16": {
+            "elements": 433873920,
+            "payload_bytes": 867747840
+          }
+        }
+      },
+      "receipts": [
+        {
+          "url": "https://huggingface.co/api/models/openbmb/MiniCPM-RobotTrack?blobs=true",
+          "checked_utc": "2026-11-06T04:47:18.952045+00:00",
+          "status": 200,
+          "content_range": null,
+          "path": "runs/2026-11-06-follow-resources/minicpm-manifest.json",
+          "bytes": 5811,
+          "sha256": "c9d787e80b7d50fce28a7a3b0a894ccb99d3cac93a6d0586fe58fe01d05ade21"
+        },
+        {
+          "url": "https://huggingface.co/openbmb/MiniCPM-RobotTrack/resolve/80d32d0b091c3b340a1e4a6c78d441e8af19590e/config.json",
+          "checked_utc": "2026-11-06T04:47:57.819744+00:00",
+          "status": 200,
+          "content_range": null,
+          "path": "runs/2026-11-06-follow-resources/minicpm-config.json",
+          "bytes": 3096,
+          "sha256": "5afa7d676c379adb9c934efb198c526ee6b87be01c2f533bcc500d36586530fc"
+        },
+        {
+          "url": "https://huggingface.co/openbmb/MiniCPM-RobotTrack/resolve/80d32d0b091c3b340a1e4a6c78d441e8af19590e/README.md",
+          "checked_utc": "2026-11-06T04:49:08.980433+00:00",
+          "status": 200,
+          "content_range": null,
+          "path": "runs/2026-11-06-follow-resources/minicpm-README.md",
+          "bytes": 8310,
+          "sha256": "6f54c275437d00fb69cafc117c6c5040ff6006d92e0e68f66f4270a32a015566"
+        }
+      ],
+      "state": "Metadata/header/access inspection; no full weight acquisition, load, inference or project integration"
+    },
+    {
+      "name": "vlx",
+      "repo": "omlab/VLX-Go-1.0",
+      "revision": "c4a5b311200a0ceafb7b2061e8ae33705ab0bce7",
+      "gated": false,
+      "license": null,
+      "safetensors": {
+        "parameters": {
+          "F32": 13174814,
+          "BF16": 596049920
+        },
+        "total": 609224734
+      },
+      "tensor_files": [
+        {
+          "rfilename": "model.safetensors",
+          "size": 1244835640,
+          "lfs": {
+            "sha256": "8fc927cae90ee8d2b02fed5fccdd0df663d30319d0308d4e1c7df8f82abb214f",
+            "size": 1244835640,
+            "pointerSize": 135
+          }
+        }
+      ],
+      "single_safetensors_bytes": 1244835640,
+      "header_probe": {
+        "url": "https://huggingface.co/omlab/VLX-Go-1.0/resolve/c4a5b311200a0ceafb7b2061e8ae33705ab0bce7/model.safetensors",
+        "checked_utc": "2026-11-06T04:49:25.684760+00:00",
+        "scope": "Header only; no tensor payload retained, no full-file digest verification",
+        "status": 206,
+        "content_range": "bytes 0-2097151/1244835640",
+        "path": "runs/2026-11-06-follow-resources/vlx-safetensors-header.json",
+        "bytes": 36536,
+        "sha256": "3376f5421fa95caade3e4b7477fbf2cd60da3f3b68f31390c8c65338059a9b20",
+        "tensors": 332,
+        "stored_elements": 609224734,
+        "by_dtype": {
+          "F32": {
+            "elements": 13174814,
+            "payload_bytes": 52699256
+          },
+          "BF16": {
+            "elements": 596049920,
+            "payload_bytes": 1192099840
+          }
+        }
+      },
+      "receipts": [
+        {
+          "url": "https://huggingface.co/api/models/omlab/VLX-Go-1.0?blobs=true",
+          "checked_utc": "2026-11-06T04:47:18.952967+00:00",
+          "status": 200,
+          "content_range": null,
+          "path": "runs/2026-11-06-follow-resources/vlx-manifest.json",
+          "bytes": 7831,
+          "sha256": "876209d166633d73f54a90df934919f03286e4db1e0f467a41f51e2c8c015c1c"
+        },
+        {
+          "url": "https://huggingface.co/omlab/VLX-Go-1.0/resolve/c4a5b311200a0ceafb7b2061e8ae33705ab0bce7/config.json",
+          "checked_utc": "2026-11-06T04:47:44.840412+00:00",
+          "status": 200,
+          "content_range": null,
+          "path": "runs/2026-11-06-follow-resources/vlx-config.json",
+          "bytes": 1232,
+          "sha256": "ea695e7a9ec0e2c08d637fbcfb1720d26754763c70398ee50c694a176d68dc74"
+        },
+        {
+          "url": "https://huggingface.co/omlab/VLX-Go-1.0/resolve/c4a5b311200a0ceafb7b2061e8ae33705ab0bce7/README.md",
+          "checked_utc": "2026-11-06T04:48:18.140714+00:00",
+          "status": 200,
+          "content_range": null,
+          "path": "runs/2026-11-06-follow-resources/vlx-README.md",
+          "bytes": 7039,
+          "sha256": "a8637dc3660639a6ff30b66c8f7806a8f0d43f6262cdad848753e72e45e01991"
+        }
+      ],
+      "state": "Metadata/header/access inspection; no full weight acquisition, load, inference or project integration"
+    },
+    {
+      "name": "omtrack",
+      "repo": "omlab/OmTrackVLA-0.6B",
+      "revision": "ed97c9f99386c64b3d6b3607b9319438e17daa27",
+      "gated": false,
+      "license": "mit",
+      "safetensors": {
+        "parameters": {
+          "F32": 13179931,
+          "BF16": 596049920
+        },
+        "total": 609229851
+      },
+      "tensor_files": [
+        {
+          "rfilename": "model.safetensors",
+          "size": 1244858220,
+          "lfs": {
+            "sha256": "47539ce04f5e9a159bd943b4e11b95843503b835728b3e5ce4cd802c4767e39b",
+            "size": 1244858220,
+            "pointerSize": 135
+          }
+        },
+        {
+          "rfilename": "pytorch_model.bin",
+          "size": 1244948503,
+          "lfs": {
+            "sha256": "ce4434c088763ece0c01934e689500d40a8c6eff2d7adc9d2ab1add2bdbbc775",
+            "size": 1244948503,
+            "pointerSize": 135
+          }
+        }
+      ],
+      "single_safetensors_bytes": 1244858220,
+      "header_probe": {
+        "url": "https://huggingface.co/omlab/OmTrackVLA-0.6B/resolve/ed97c9f99386c64b3d6b3607b9319438e17daa27/model.safetensors",
+        "checked_utc": "2026-11-06T04:48:40.677001+00:00",
+        "scope": "Header only; no tensor payload retained, no full-file digest verification",
+        "status": 206,
+        "content_range": "bytes 0-2097151/1244858220",
+        "path": "runs/2026-11-06-follow-resources/omtrack-safetensors-header.json",
+        "bytes": 38648,
+        "sha256": "dc1ffe5429db2ceec12537e3bbea6a0d06f1307b97725d9caa2b824ff7c3b870",
+        "tensors": 333,
+        "stored_elements": 609229851,
+        "by_dtype": {
+          "F32": {
+            "elements": 13179931,
+            "payload_bytes": 52719724
+          },
+          "BF16": {
+            "elements": 596049920,
+            "payload_bytes": 1192099840
+          }
+        }
+      },
+      "receipts": [
+        {
+          "url": "https://huggingface.co/api/models/omlab/OmTrackVLA-0.6B?blobs=true",
+          "checked_utc": "2026-11-06T04:47:18.954336+00:00",
+          "status": 200,
+          "content_range": null,
+          "path": "runs/2026-11-06-follow-resources/omtrack-manifest.json",
+          "bytes": 2626,
+          "sha256": "44223ac830b6608296b19310e34593a623b3aa8f95cfca55c0cf4f02cafdcd35"
+        },
+        {
+          "url": "https://huggingface.co/omlab/OmTrackVLA-0.6B/resolve/ed97c9f99386c64b3d6b3607b9319438e17daa27/config.json",
+          "checked_utc": "2026-11-06T04:47:32.723506+00:00",
+          "status": 200,
+          "content_range": null,
+          "path": "runs/2026-11-06-follow-resources/omtrack-config.json",
+          "bytes": 389,
+          "sha256": "78f91f7ff1c9e1461550db47d1054a5c5d7ae0dbdc187a9e4ea24ea7602da990"
+        },
+        {
+          "url": "https://huggingface.co/omlab/OmTrackVLA-0.6B/resolve/ed97c9f99386c64b3d6b3607b9319438e17daa27/README.md",
+          "checked_utc": "2026-11-06T04:48:04.145159+00:00",
+          "status": 200,
+          "content_range": null,
+          "path": "runs/2026-11-06-follow-resources/omtrack-README.md",
+          "bytes": 2658,
+          "sha256": "6d58c5593bb0b7b9a89ff5674f1c8e9509d40802e0411262b39e6e08c87f1069"
+        }
+      ],
+      "state": "Metadata/header/access inspection; no full weight acquisition, load, inference or project integration"
+    },
+    {
+      "name": "refertrack",
+      "repo": "hjyeee/ReferTrack-Qwen3-4B",
+      "revision": "998f50e032aab64083fadf51e1cefa2663012b75",
+      "gated": false,
+      "license": "apache-2.0",
+      "safetensors": null,
+      "tensor_files": [
+        {
+          "rfilename": "refertrack_qwen3_4b.pt",
+          "size": 8183138030,
+          "lfs": {
+            "sha256": "4e8436cca67c685d6d08e58451b517f927657107fab8ba66e4ffea483d642b94",
+            "size": 8183138030,
+            "pointerSize": 135
+          }
+        },
+        {
+          "rfilename": "refertrack_qwen3_4b_stage1.pt",
+          "size": 139348213,
+          "lfs": {
+            "sha256": "f68911fdaf53e01640e26610fb9b9a56efe7caa144ea4307fa85add56d1bc866",
+            "size": 139348213,
+            "pointerSize": 134
+          }
+        }
+      ],
+      "single_safetensors_bytes": 0,
+      "header_probe": null,
+      "receipts": [
+        {
+          "url": "https://huggingface.co/api/models/hjyeee/ReferTrack-Qwen3-4B?blobs=true",
+          "checked_utc": "2026-11-06T04:48:44.751339+00:00",
+          "status": 200,
+          "content_range": null,
+          "path": "runs/2026-11-06-follow-resources/refertrack-manifest.json",
+          "bytes": 1650,
+          "sha256": "c3ba241b113ac26670ea2554b3403f298f8bd63e0d67b4c2f3d8538a88b7b007"
+        },
+        {
+          "url": "https://huggingface.co/hjyeee/ReferTrack-Qwen3-4B/resolve/998f50e032aab64083fadf51e1cefa2663012b75/config.json",
+          "checked_utc": "2026-11-06T04:48:57.567894+00:00",
+          "status": 200,
+          "content_range": null,
+          "path": "runs/2026-11-06-follow-resources/refertrack-config.json",
+          "bytes": 1026,
+          "sha256": "11a3317de486481c3122c8d7e08a6c709d6a49341d465bac29caa47e3808fb49"
+        },
+        {
+          "url": "https://huggingface.co/hjyeee/ReferTrack-Qwen3-4B/resolve/998f50e032aab64083fadf51e1cefa2663012b75/README.md",
+          "checked_utc": "2026-11-06T04:49:22.766613+00:00",
+          "status": 200,
+          "content_range": null,
+          "path": "runs/2026-11-06-follow-resources/refertrack-README.md",
+          "bytes": 4123,
+          "sha256": "87520559bde5a8b3ee1b69153e2b735f5c86db1285b46aa55537ff4f2ca51521"
+        },
+        {
+          "url": "https://huggingface.co/hjyeee/ReferTrack-Qwen3-4B/resolve/998f50e032aab64083fadf51e1cefa2663012b75/model_config.json",
+          "checked_utc": "2026-11-06T04:50:13.096317+00:00",
+          "status": 200,
+          "content_range": null,
+          "path": "runs/2026-11-06-follow-resources/refertrack-model_config.json",
+          "bytes": 1026,
+          "sha256": "11a3317de486481c3122c8d7e08a6c709d6a49341d465bac29caa47e3808fb49"
+        }
+      ],
+      "state": "Metadata/header/access inspection; no full weight acquisition, load, inference or project integration"
+    },
+    {
+      "name": "oa-vat",
+      "repo": "Harry2222/follow-dp-unrealcv",
+      "revision": "a80f9e3a36b1aee9ca93e68c502d940d270f96b2",
+      "gated": false,
+      "license": null,
+      "safetensors": null,
+      "tensor_files": [
+        {
+          "rfilename": "checkpoints/dp_unrealcv_20k_ep40.ckpt",
+          "size": 4379590063,
+          "lfs": {
+            "sha256": "602bbb377030df53efd79a04992cf170b7626fa207b5ed597491b5135b129267",
+            "size": 4379590063,
+            "pointerSize": 135
+          }
+        }
+      ],
+      "single_safetensors_bytes": 0,
+      "header_probe": null,
+      "receipts": [
+        {
+          "url": "https://huggingface.co/api/models/Harry2222/follow-dp-unrealcv?blobs=true",
+          "checked_utc": "2026-11-06T04:48:48.495491+00:00",
+          "status": 200,
+          "content_range": null,
+          "path": "runs/2026-11-06-follow-resources/oa-vat-manifest.json",
+          "bytes": 1200,
+          "sha256": "ce08be46f80808060519d6bbb68043fc93e7ea1c29a74805cbf533329c06366c"
+        },
+        {
+          "url": "https://huggingface.co/Harry2222/follow-dp-unrealcv/resolve/a80f9e3a36b1aee9ca93e68c502d940d270f96b2/README.md",
+          "checked_utc": "2026-11-06T04:49:07.287724+00:00",
+          "status": 200,
+          "content_range": null,
+          "path": "runs/2026-11-06-follow-resources/oa-vat-README.md",
+          "bytes": 7797,
+          "sha256": "339740960d6cae9893a15fb0be89fab9b7cf1d59b0b256e7f04383bee24e5c0e"
+        }
+      ],
+      "state": "Metadata/header/access inspection; no full weight acquisition, load, inference or project integration"
+    },
+    {
+      "name": "dinov3",
+      "repo": "facebook/dinov3-vits16-pretrain-lvd1689m",
+      "revision": "114c1379950215c8b35dfcd4e90a5c251dde0d32",
+      "gated": "manual",
+      "license": "other",
+      "safetensors": {
+        "parameters": {
+          "F32": 21596544
+        },
+        "total": 21596544
+      },
+      "tensor_files": [
+        {
+          "rfilename": "model.safetensors",
+          "size": 86406384,
+          "lfs": {
+            "sha256": "4610ad75edef83e75afdebf162d148dc628045ea6cbb83d67d4708c709c4f91d",
+            "size": 86406384,
+            "pointerSize": 133
+          }
+        }
+      ],
+      "single_safetensors_bytes": 86406384,
+      "header_probe": {
+        "url": "https://huggingface.co/facebook/dinov3-vits16-pretrain-lvd1689m/resolve/114c1379950215c8b35dfcd4e90a5c251dde0d32/model.safetensors",
+        "checked_utc": "2026-11-06T04:50:40.393023+00:00",
+        "scope": "Header only; no tensor payload retained, no full-file digest verification",
+        "error": "HTTP Error 401: Unauthorized",
+        "status": 401
+      },
+      "receipts": [
+        {
+          "url": "https://huggingface.co/api/models/facebook/dinov3-vits16-pretrain-lvd1689m?blobs=true",
+          "checked_utc": "2026-11-06T04:49:25.198107+00:00",
+          "status": 200,
+          "content_range": null,
+          "path": "runs/2026-11-06-follow-resources/dinov3-manifest.json",
+          "bytes": 3827,
+          "sha256": "650b90cb811329e14a900ae19ec3b49ea55335fa7eb915d2ff6292988653516a"
+        },
+        {
+          "url": "https://huggingface.co/facebook/dinov3-vits16-pretrain-lvd1689m/resolve/114c1379950215c8b35dfcd4e90a5c251dde0d32/config.json",
+          "checked_utc": "2026-11-06T04:49:40.898069+00:00",
+          "error": "HTTP Error 401: Unauthorized",
+          "status": 401
+        },
+        {
+          "url": "https://huggingface.co/facebook/dinov3-vits16-pretrain-lvd1689m/resolve/114c1379950215c8b35dfcd4e90a5c251dde0d32/README.md",
+          "checked_utc": "2026-11-06T04:49:55.604602+00:00",
+          "status": 200,
+          "content_range": null,
+          "path": "runs/2026-11-06-follow-resources/dinov3-README.md",
+          "bytes": 14519,
+          "sha256": "e15ec258bf2fe83dd9473cb483ad0c7f49bc3ee6195e3c177f17d995fced3478"
+        },
+        {
+          "url": "https://huggingface.co/facebook/dinov3-vits16-pretrain-lvd1689m/resolve/114c1379950215c8b35dfcd4e90a5c251dde0d32/preprocessor_config.json",
+          "checked_utc": "2026-11-06T04:50:11.414890+00:00",
+          "error": "HTTP Error 401: Unauthorized",
+          "status": 401
+        }
+      ],
+      "state": "Metadata/header/access inspection; no full weight acquisition, load, inference or project integration"
+    },
+    {
+      "name": "siglip",
+      "repo": "google/siglip-so400m-patch14-384",
+      "revision": "9fdffc58afc957d1a03a25b10dba0329ab15c2a3",
+      "gated": false,
+      "license": "apache-2.0",
+      "safetensors": {
+        "parameters": {
+          "F32": 877960498
+        },
+        "total": 877960498
+      },
+      "tensor_files": [
+        {
+          "rfilename": "model.safetensors",
+          "size": 3511950624,
+          "lfs": {
+            "sha256": "ea2abad2b7f8a9c1aa5e49a244d5d57ffa71c56f720c94bc5d240ef4d6e1d94a",
+            "size": 3511950624,
+            "pointerSize": 135
+          }
+        }
+      ],
+      "single_safetensors_bytes": 3511950624,
+      "header_probe": {
+        "url": "https://huggingface.co/google/siglip-so400m-patch14-384/resolve/9fdffc58afc957d1a03a25b10dba0329ab15c2a3/model.safetensors",
+        "checked_utc": "2026-11-06T04:51:28.307293+00:00",
+        "scope": "Header only; no tensor payload retained, no full-file digest verification",
+        "status": 206,
+        "content_range": "bytes 0-2097151/3511950624",
+        "path": "runs/2026-11-06-follow-resources/siglip-safetensors-header.json",
+        "bytes": 108624,
+        "sha256": "2f2507ff26802b1bb6007f9e61bee399073ab426d2a90466ca672b5c2625190c",
+        "tensors": 888,
+        "stored_elements": 877960498,
+        "by_dtype": {
+          "F32": {
+            "elements": 877960498,
+            "payload_bytes": 3511841992
+          }
+        }
+      },
+      "receipts": [
+        {
+          "url": "https://huggingface.co/api/models/google/siglip-so400m-patch14-384?blobs=true",
+          "checked_utc": "2026-11-06T04:49:55.239004+00:00",
+          "status": 200,
+          "content_range": null,
+          "path": "runs/2026-11-06-follow-resources/siglip-manifest.json",
+          "bytes": 5576,
+          "sha256": "fd229fc03da382fd892d38cbcd06f34911b9faf731bb3a16e228b4e7fba8c1da"
+        },
+        {
+          "url": "https://huggingface.co/google/siglip-so400m-patch14-384/resolve/9fdffc58afc957d1a03a25b10dba0329ab15c2a3/config.json",
+          "checked_utc": "2026-11-06T04:50:09.901412+00:00",
+          "status": 200,
+          "content_range": null,
+          "path": "runs/2026-11-06-follow-resources/siglip-config.json",
+          "bytes": 576,
+          "sha256": "adc04928d8fd19a61822584fe0cf2e813e5ebac17f3e49fb1ea096860ae6457b"
+        },
+        {
+          "url": "https://huggingface.co/google/siglip-so400m-patch14-384/resolve/9fdffc58afc957d1a03a25b10dba0329ab15c2a3/README.md",
+          "checked_utc": "2026-11-06T04:50:28.878294+00:00",
+          "status": 200,
+          "content_range": null,
+          "path": "runs/2026-11-06-follow-resources/siglip-README.md",
+          "bytes": 4321,
+          "sha256": "96a172e58539296eadb939acf544287c14e20a0a426fbbff116518c2c8024a8b"
+        },
+        {
+          "url": "https://huggingface.co/google/siglip-so400m-patch14-384/resolve/9fdffc58afc957d1a03a25b10dba0329ab15c2a3/preprocessor_config.json",
+          "checked_utc": "2026-11-06T04:51:02.144467+00:00",
+          "status": 200,
+          "content_range": null,
+          "path": "runs/2026-11-06-follow-resources/siglip-preprocessor_config.json",
+          "bytes": 368,
+          "sha256": "f59da2f87c3cd079bd4f8f3037e81b277c60c498e279a8020331f67a5a3157e8"
+        }
+      ],
+      "state": "Metadata/header/access inspection; no full weight acquisition, load, inference or project integration"
+    },
+    {
+      "name": "qwen3",
+      "repo": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "gated": false,
+      "license": "apache-2.0",
+      "safetensors": {
+        "parameters": {
+          "BF16": 4022468096
+        },
+        "total": 4022468096
+      },
+      "tensor_files": [
+        {
+          "rfilename": "model-00001-of-00003.safetensors",
+          "size": 3957900840,
+          "lfs": {
+            "sha256": "328a91d3122359d5547f9d79521205bc0a46e1f79a792dfe650e99fc2d651223",
+            "size": 3957900840,
+            "pointerSize": 135
+          }
+        },
+        {
+          "rfilename": "model-00002-of-00003.safetensors",
+          "size": 3987450520,
+          "lfs": {
+            "sha256": "6cd087b316306a68c562436b5492edbcf6e16c6dba3a1308279caa5a58e21ca5",
+            "size": 3987450520,
+            "pointerSize": 135
+          }
+        },
+        {
+          "rfilename": "model-00003-of-00003.safetensors",
+          "size": 99630640,
+          "lfs": {
+            "sha256": "e4bf436957184f4eeb86a80e9db394503f1f56446b2e6b7edeac5b81470f4ca1",
+            "size": 99630640,
+            "pointerSize": 133
+          }
+        }
+      ],
+      "single_safetensors_bytes": 8044982000,
+      "header_probe": null,
+      "receipts": [
+        {
+          "url": "https://huggingface.co/api/models/Qwen/Qwen3-4B?blobs=true",
+          "checked_utc": "2026-11-06T04:50:06.268172+00:00",
+          "status": 200,
+          "content_range": null,
+          "path": "runs/2026-11-06-follow-resources/qwen3-manifest.json",
+          "bytes": 10578,
+          "sha256": "9378b1479afbb3829ddc67b58654471358fca8c610a956ae94cfb672a02201f8"
+        },
+        {
+          "url": "https://huggingface.co/Qwen/Qwen3-4B/resolve/1cfa9a7208912126459214e8b04321603b3df60c/config.json",
+          "checked_utc": "2026-11-06T04:50:25.121122+00:00",
+          "status": 200,
+          "content_range": null,
+          "path": "runs/2026-11-06-follow-resources/qwen3-config.json",
+          "bytes": 726,
+          "sha256": "8ba006f74fecfaaeb392872a60f4a480e7ec9860153d2e1b769ec81f9a147f8a"
+        },
+        {
+          "url": "https://huggingface.co/Qwen/Qwen3-4B/resolve/1cfa9a7208912126459214e8b04321603b3df60c/README.md",
+          "checked_utc": "2026-11-06T04:51:16.480779+00:00",
+          "status": 200,
+          "content_range": null,
+          "path": "runs/2026-11-06-follow-resources/qwen3-README.md",
+          "bytes": 16857,
+          "sha256": "71add1cd091c309b1cb1a6b943f2476eb2b004124b3bd1d32dcd0b24cc1abc47"
+        }
+      ],
+      "state": "Metadata/header/access inspection; no full weight acquisition, load, inference or project integration"
+    }
+  ],
+  "derived_resources": [
+    {
+      "name": "minicpm",
+      "planner_stored_elements": 449787035,
+      "siglip_vision_stored_elements": 428225600,
+      "dinov3_stored_elements_from_manifest": 21596544,
+      "pipeline_stored_elements_sum": 899609179,
+      "selected_safetensors_disk_bytes": 4529785460,
+      "nominal_mixed_planner_plus_fp32_vision_bytes": 2730688876,
+      "measurement_class": "Arithmetic on selected serialized tensor metadata, not executed runtime or peak memory"
+    },
+    {
+      "name": "vlx",
+      "planner_stored_elements": 609224734,
+      "siglip_vision_stored_elements": 428225600,
+      "dinov3_stored_elements_from_manifest": 21596544,
+      "pipeline_stored_elements_sum": 1059046878,
+      "selected_safetensors_disk_bytes": 4843192648,
+      "nominal_mixed_planner_plus_fp32_vision_bytes": 3044087672,
+      "measurement_class": "Arithmetic on selected serialized tensor metadata, not executed runtime or peak memory"
+    },
+    {
+      "name": "omtrack",
+      "planner_stored_elements": 609229851,
+      "siglip_vision_stored_elements": 428225600,
+      "dinov3_stored_elements_from_manifest": 21596544,
+      "pipeline_stored_elements_sum": 1059051995,
+      "selected_safetensors_disk_bytes": 4843215228,
+      "nominal_mixed_planner_plus_fp32_vision_bytes": 3044108140,
+      "measurement_class": "Arithmetic on selected serialized tensor metadata, not executed runtime or peak memory"
+    }
+  ],
+  "official_release_assets": [
+    {
+      "release_url": "https://github.com/hkchengrex/Tracking-Anything-with-DEVA/releases/tag/v1.0",
+      "asset": "DEVA-propagation.pth",
+      "bytes": 276911801,
+      "url": "https://github.com/hkchengrex/Tracking-Anything-with-DEVA/releases/download/v1.0/DEVA-propagation.pth",
+      "upstream_digest": null,
+      "full_binary_acquired": false
+    },
+    {
+      "release_url": "https://github.com/hkchengrex/Tracking-Anything-with-DEVA/releases/tag/v1.0",
+      "asset": "mobile_sam.pt",
+      "bytes": 40728226,
+      "url": "https://github.com/hkchengrex/Tracking-Anything-with-DEVA/releases/download/v1.0/mobile_sam.pt",
+      "upstream_digest": null,
+      "full_binary_acquired": false
+    },
+    {
+      "release_url": "https://github.com/IDEA-Research/GroundingDINO/releases/tag/v0.1.0-alpha",
+      "asset": "groundingdino_swint_ogc.pth",
+      "bytes": 693997677,
+      "url": "https://github.com/IDEA-Research/GroundingDINO/releases/download/v0.1.0-alpha/groundingdino_swint_ogc.pth",
+      "upstream_digest": null,
+      "full_binary_acquired": false
+    },
+    {
+      "release_url": "https://github.com/ultralytics/assets/releases/tag/v8.3.0",
+      "asset": "yolo11x.pt",
+      "bytes": 114636239,
+      "url": "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11x.pt",
+      "upstream_digest": null,
+      "full_binary_acquired": false
+    },
+    {
+      "release_url": "https://github.com/ultralytics/assets/releases/tag/v8.3.0",
+      "asset": "yoloe-11l-seg.pt",
+      "bytes": 70982416,
+      "url": "https://github.com/ultralytics/assets/releases/download/v8.3.0/yoloe-11l-seg.pt",
+      "upstream_digest": null,
+      "full_binary_acquired": false
+    }
+  ],
+  "asset_probes": [
+    {
+      "name": "dino-vits8",
+      "url": "https://dl.fbaipublicfiles.com/dino/dino_deitsmall8_pretrain/dino_deitsmall8_pretrain.pth",
+      "checked_utc": "2026-11-06T04:52:13.131548+00:00",
+      "scope": "Read at most 32 response bytes; no full weight download or tensor loading",
+      "status": 206,
+      "content_type": "application/zip",
+      "content_length": "32",
+      "content_range": "bytes 0-31/86728949",
+      "prefix_bytes": 32,
+      "prefix_sha256": "6cb4ead480d6f1d55abe9170ad233d02a136d3f227f39ef48f5ecbb3fe89f9ff",
+      "prefix_hex": "504b030400000808000000000000000000000000000000000000100012006172"
+    },
+    {
+      "name": "fan-deaot-view",
+      "url": "https://drive.google.com/file/d/1QoChMkTVxdYZ_eBlZhK2acq9KMQZccPJ/view?usp=sharing",
+      "checked_utc": "2026-11-06T04:52:13.133489+00:00",
+      "scope": "Read at most 32 response bytes; no full weight download or tensor loading",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "content_length": null,
+      "content_range": null,
+      "prefix_bytes": 32,
+      "prefix_sha256": "8d48b1e7cb8c491c91f4f89ea38f69d6555989af4bc5b900510ae60a468ffc92",
+      "prefix_hex": "3c21444f43545950452068746d6c3e3c68746d6c206469723d226c7472223e3c"
+    },
+    {
+      "name": "lightnav-codebook",
+      "url": "https://huggingface.co/LightOriginsHQ/LightNav-0/resolve/826dc5fbfa37afa8293d2e336d329b6ffc0bfb64/action_tokenizer/codebook_l0.npy",
+      "checked_utc": "2026-11-06T04:53:34.998996+00:00",
+      "scope": "At most 32 prefix bytes; no full-file checksum or model load",
+      "status": 206,
+      "content_type": "application/octet-stream",
+      "content_range": "bytes 0-31/30848",
+      "prefix_bytes": 32,
+      "prefix_sha256": "ee39b449d6a973f646954c3cfd9cc64c798a194a2d6cca65b748c7289c4fb838",
+      "prefix_hex": "934e554d5059010076007b276465736372273a20273c6634272c2027666f7274"
+    },
+    {
+      "name": "lightnav-model",
+      "url": "https://huggingface.co/LightOriginsHQ/LightNav-0/resolve/826dc5fbfa37afa8293d2e336d329b6ffc0bfb64/model-00001-of-00001.safetensors",
+      "checked_utc": "2026-11-06T04:53:34.997570+00:00",
+      "scope": "At most 32 prefix bytes; no full-file checksum or model load",
+      "status": 206,
+      "content_type": "application/octet-stream",
+      "content_range": "bytes 0-31/9695744034",
+      "prefix_bytes": 32,
+      "prefix_sha256": "ebec751ac013bc47b7e85aabae3354176c373aec06abbb6f6c575b5400e1dd17",
+      "prefix_hex": "1a6c0100000000007b226d6f64656c2e76697375616c2e70617463685f656d62"
+    },
+    {
+      "name": "oa-vat-policy",
+      "url": "https://huggingface.co/Harry2222/follow-dp-unrealcv/resolve/a80f9e3a36b1aee9ca93e68c502d940d270f96b2/checkpoints/dp_unrealcv_20k_ep40.ckpt",
+      "checked_utc": "2026-11-06T04:53:35.000856+00:00",
+      "scope": "At most 32 prefix bytes; no full-file checksum or model load",
+      "status": 206,
+      "content_type": "application/octet-stream",
+      "content_range": "bytes 0-31/4379590063",
+      "prefix_bytes": 32,
+      "prefix_sha256": "6cb4ead480d6f1d55abe9170ad233d02a136d3f227f39ef48f5ecbb3fe89f9ff",
+      "prefix_hex": "504b030400000808000000000000000000000000000000000000100012006172"
+    },
+    {
+      "name": "refertrack-policy",
+      "url": "https://huggingface.co/hjyeee/ReferTrack-Qwen3-4B/resolve/998f50e032aab64083fadf51e1cefa2663012b75/refertrack_qwen3_4b.pt",
+      "checked_utc": "2026-11-06T04:53:35.000045+00:00",
+      "scope": "At most 32 prefix bytes; no full-file checksum or model load",
+      "status": 206,
+      "content_type": "application/octet-stream",
+      "content_range": "bytes 0-31/8183138030",
+      "prefix_bytes": 32,
+      "prefix_sha256": "2616dbfc25f78b44a0ea07f42da7998ee8666bb202441ed5d7831c30bf6de59a",
+      "prefix_hex": "504b030400000808000000000000000000000000000000000000210041006d6f"
+    },
+    {
+      "name": "sam-vit-b",
+      "url": "https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth",
+      "checked_utc": "2026-11-06T04:52:13.128683+00:00",
+      "scope": "Read at most 32 response bytes; no full weight download or tensor loading",
+      "status": 206,
+      "content_type": "binary/octet-stream",
+      "content_length": "32",
+      "content_range": "bytes 0-31/375042383",
+      "prefix_bytes": 32,
+      "prefix_sha256": "6cb4ead480d6f1d55abe9170ad233d02a136d3f227f39ef48f5ecbb3fe89f9ff",
+      "prefix_hex": "504b030400000808000000000000000000000000000000000000100012006172"
+    },
+    {
+      "name": "sam-vit-h",
+      "url": "https://dl.fbaipublicfiles.com/segment_anything/sam_vit_h_4b8939.pth",
+      "checked_utc": "2026-11-06T04:52:13.130260+00:00",
+      "scope": "Read at most 32 response bytes; no full weight download or tensor loading",
+      "status": 206,
+      "content_type": "binary/octet-stream",
+      "content_length": "32",
+      "content_range": "bytes 0-31/2564550879",
+      "prefix_bytes": 32,
+      "prefix_sha256": "6cb4ead480d6f1d55abe9170ad233d02a136d3f227f39ef48f5ecbb3fe89f9ff",
+      "prefix_hex": "504b030400000808000000000000000000000000000000000000100012006172"
+    }
+  ],
+  "local_source_inspection": [
+    {
+      "repo_path": ".upstream/follow-lightnav0",
+      "revision": "3015508b70fb6e30bbd66701e94c9b916dcb8df8",
+      "file_sha256": {
+        "docs/CONFIGURATION.md": "a0bc7f1d331ad7a23ef36034975033d8b4f1259eeeef9f254e15afc472f7647e",
+        "src/lightnav/inference/model.py": "e745d3f7755eba62834168ec5e1676b611d5cf47e866a256d44f13accdbe44c1"
+      }
+    },
+    {
+      "repo_path": ".upstream/follow-minicpm-robot",
+      "revision": "f666593066641d2c0cef06bc17bfb1e954547674",
+      "file_sha256": {
+        "MiniCPM-RobotTrack/minicpm_robot_track/vision_cache.py": "f609c7112035b5a0aba4088f66337b12445d16339e6d26c33d1f80876b40edde",
+        "MiniCPM-RobotTrack/minicpm_robot_track/modeling.py": "7bfafc575fa6d3e2dec3a65487fe13ad0c779be24991d00da239f174aa628e2e",
+        "MiniCPM-RobotTrack/realworld/sample/http_minicpm_robot_track_server.py": "53694368ee232afbd75e5a444343c28f967f52c22946dc0107165d7089ef9192"
+      }
+    },
+    {
+      "repo_path": ".upstream/follow-vlx-go",
+      "revision": "1818ba22e2c8e472653b60fa57eaea9bd14743c5",
+      "file_sha256": {
+        "vlxgo/agent.py": "da451d8b35cd66f19bde65b332d4c66e31581f900a09c48c61d17b15cc6d520c",
+        "vlxgo/vision.py": "8253f6571c011fe649dbc2fbac013ffd4ffbb19bdd7dc774c7206e5b2bd9415d",
+        "vlxgo/attention.py": "8b8748e4f8ef7ffffa37af1128dabe0e46ddc16b79f631175256db5343dcebd3"
+      }
+    },
+    {
+      "repo_path": ".upstream/follow-refertrack",
+      "revision": "80f8529e182c6a5cb6984d8a6b7d3e8cb1f3a588",
+      "file_sha256": {
+        "README.md": "2e6befa1fa779f02293854c4ec0c50205e93caac548911bb479a520cf419662f",
+        "referTrack/constants.py": "651fda0c7a28d8f91448553233b87f32846ed961d85cd7a91d0573f861b9bbb5",
+        "referTrack/model/referTrack.py": "b49555e1ed537ea0dad8501cbd2809ebdc25cee31ef4d3bbe36376c69902ceec",
+        "referTrack/eval/load_refer_ckpt.py": "1fc05ae2e22a5cf0a7e869c0c61ab63c2121855f4f885abb1c21e2ce1bdfbf68"
+      }
+    },
+    {
+      "repo_path": ".upstream/follow-oa-vat",
+      "revision": "93745e31b4e678475b665f97d73c24441208114d",
+      "file_sha256": {
+        "config.py": "f5db2912e938d9ee76c9f9c1ee9c3a0a5083aef48aeab0f662f40b8e25e1436d",
+        "dp/dp_inference.py": "3d201af12a6cbf42e223579ef392e2563a6a284220124393d4adda7003baedb0"
+      }
+    }
+  ],
+  "additional_original_source_records": [
+    {
+      "repo_path": ".upstream/follow-anything",
+      "revision": "6022cacb5c014817292c75046c923a0ae2743558",
+      "source_file": "Segment-and-Track-Anything/script/download_ckpt.sh",
+      "artifact": "runs/2026-11-06-follow-resources/fan-download_ckpt.sh",
+      "bytes": 223,
+      "sha256": "d420b654650b75e8cb703833912dc27d0008ad4db353d3c7536077ec409223e7"
+    },
+    {
+      "repo_path": ".upstream/follow-anything",
+      "revision": "6022cacb5c014817292c75046c923a0ae2743558",
+      "source_file": "Segment-and-Track-Anything/model_args.py",
+      "artifact": "runs/2026-11-06-follow-resources/fan-model_args.py",
+      "bytes": 2028,
+      "sha256": "f21a63d3502d100bd73d4e4f2666ff90c609be2af1e128e723d84dc80d88a6ed"
+    },
+    {
+      "repo_path": ".upstream/follow-anything",
+      "revision": "6022cacb5c014817292c75046c923a0ae2743558",
+      "source_file": "DINO/collect_dino_features.py",
+      "artifact": "runs/2026-11-06-follow-resources/fan-collect_dino_features.py",
+      "bytes": 3998,
+      "sha256": "fb0da7420ddf11ff2e942c57651684a262dde6624b1626d4c936eeb5bbd29e1b"
+    },
+    {
+      "repo_path": ".upstream/follow-offline-evt",
+      "revision": "00639410e39e4756f59882cfdeef8eda0b43be5b",
+      "source_file": "Tracking-Anything-with-DEVA/scripts/download_models.sh",
+      "artifact": "runs/2026-11-06-follow-resources/evt-download_models.sh",
+      "bytes": 564,
+      "sha256": "f6b248db3ae9a6dc059e4b53c407be6a248ffd43a091a26b7a882951abed006b"
+    },
+    {
+      "repo_path": ".upstream/follow-offline-evt",
+      "revision": "00639410e39e4756f59882cfdeef8eda0b43be5b",
+      "source_file": "Tracking-Anything-with-DEVA/deva/ext/ext_eval_args.py",
+      "artifact": "runs/2026-11-06-follow-resources/evt-ext_eval_args.py",
+      "bytes": 4406,
+      "sha256": "e2ffbc8f3036328f2e6d295ce16ebd8bbe0c68edc0154318ecb61140b00322bd"
+    },
+    {
+      "repo_path": ".upstream/follow-oa-vat",
+      "revision": "93745e31b4e678475b665f97d73c24441208114d",
+      "source_file": "config.py",
+      "artifact": "runs/2026-11-06-follow-resources/oa-config.py",
+      "bytes": 4505,
+      "sha256": "f5db2912e938d9ee76c9f9c1ee9c3a0a5083aef48aeab0f662f40b8e25e1436d"
+    },
+    {
+      "repo_path": ".upstream/follow-offline-evt",
+      "revision": "00639410e39e4756f59882cfdeef8eda0b43be5b",
+      "source_file": "Tracking-Anything-with-DEVA/deva/model/big_modules.py",
+      "artifact": "runs/2026-11-06-follow-resources/evt-big_modules.py",
+      "bytes": 7873,
+      "sha256": "2afaf0ee0abed813cca654903b6730b1f46ef9a2337582f19678d54d80279603"
+    },
+    {
+      "repo_path": ".upstream/follow-offline-evt",
+      "revision": "00639410e39e4756f59882cfdeef8eda0b43be5b",
+      "source_file": "Tracking-Anything-with-DEVA/deva/model/resnet.py",
+      "artifact": "runs/2026-11-06-follow-resources/evt-resnet.py",
+      "bytes": 5538,
+      "sha256": "efab1ef92feaa3b753c2194df9004bc862a76c91c6c4e41d9198029e8322c24a"
+    }
+  ],
+  "fresh_uss_check": {
+    "resource_source_url": "https://raw.githubusercontent.com/AresCheah/uss-project-page/main/src/components/sections/HeroSection.tsx",
+    "local_path": "runs/2026-11-06-follow-resources/uss-current-resource-source.tsx",
+    "finding": "Disabled Code ... soon resource; no original policy/checkpoint verified",
+    "repository_search_query": "USS embodied tracking",
+    "search_result": {
+      "archive_filter_applied": null,
+      "repositories": []
+    },
+    "limit": "Scoped public check; no proof of global/private absence"
+  },
+  "original_dino_hubconf": {
+    "url": "https://raw.githubusercontent.com/facebookresearch/dino/main/hubconf.py",
+    "local_path": "runs/2026-11-06-follow-resources/dino-original-hubconf.py",
+    "scope": "Original FAn backbone download source; no model execution"
+  },
+  "raw_artifacts": [
+    {
+      "path": "runs/2026-11-06-follow-resources/additional-source-records.json",
+      "bytes": 2825,
+      "sha256": "8c2ad678eb0e0e5670108046bda706f6435b448e05a2cfc673db7d5dd51a2a9d"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/collect.py",
+      "bytes": 5378,
+      "sha256": "613c12740ecfe8520c4088119b23fc02c985ae89450ef63559af1e60dbe15dcc"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/collection.json",
+      "bytes": 22589,
+      "sha256": "51c493479cda42d19f9abd8195c94564d7a3e64196dbca6234c4f94dcd382070"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/derived-resources.json",
+      "bytes": 1357,
+      "sha256": "3995ab6da9bd6b497d4be09a915af0c988c75f2f4cc08e66dd2f561c68d12be2"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/deva-release.json",
+      "bytes": 6423,
+      "sha256": "3bb0af1b20dfad1afed859d8687a5d45e3517284984d21f9cf35a4c581826e28"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/dino-original-hubconf.py",
+      "bytes": 5654,
+      "sha256": "24bf718db77ad04c0c572ba315b3d295c8ba5bac3a3f8c4b54eed1ac00c8146f"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/dino-vits8-asset-probe.json",
+      "bytes": 585,
+      "sha256": "0ad98962093b7ab45f1ddf8a099579ffefb9ed89f441f02d2eb8878ad9f9d839"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/dinov3-README.md",
+      "bytes": 14519,
+      "sha256": "e15ec258bf2fe83dd9473cb483ad0c7f49bc3ee6195e3c177f17d995fced3478"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/dinov3-manifest.json",
+      "bytes": 3827,
+      "sha256": "650b90cb811329e14a900ae19ec3b49ea55335fa7eb915d2ff6292988653516a"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/dinov3-receipt.json",
+      "bytes": 2371,
+      "sha256": "ce7c18706b7daee63d5aeb44a1fbcddeb2cdf6c58f1eda19032677bb83a0081c"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/evt-big_modules.py",
+      "bytes": 7873,
+      "sha256": "2afaf0ee0abed813cca654903b6730b1f46ef9a2337582f19678d54d80279603"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/evt-download_models.sh",
+      "bytes": 564,
+      "sha256": "f6b248db3ae9a6dc059e4b53c407be6a248ffd43a091a26b7a882951abed006b"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/evt-ext_eval_args.py",
+      "bytes": 4406,
+      "sha256": "e2ffbc8f3036328f2e6d295ce16ebd8bbe0c68edc0154318ecb61140b00322bd"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/evt-resnet.py",
+      "bytes": 5538,
+      "sha256": "efab1ef92feaa3b753c2194df9004bc862a76c91c6c4e41d9198029e8322c24a"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/fan-collect_dino_features.py",
+      "bytes": 3998,
+      "sha256": "fb0da7420ddf11ff2e942c57651684a262dde6624b1626d4c936eeb5bbd29e1b"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/fan-deaot-view-asset-probe.json",
+      "bytes": 574,
+      "sha256": "eed9bf0d3945ddefbe544545c6eba5d936eb7397a40956e52a7e29424b083cd6"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/fan-download_ckpt.sh",
+      "bytes": 223,
+      "sha256": "d420b654650b75e8cb703833912dc27d0008ad4db353d3c7536077ec409223e7"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/fan-model_args.py",
+      "bytes": 2028,
+      "sha256": "f21a63d3502d100bd73d4e4f2666ff90c609be2af1e128e723d84dc80d88a6ed"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/groundingdino-release.json",
+      "bytes": 3498,
+      "sha256": "fbf7eda128dea17cc60ae225b87c8c567fc97617982b364881a30e687d9cb4a0"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/lightnav-README.md",
+      "bytes": 3867,
+      "sha256": "43cc7b6f2ac5e57fd2ce68d9527feeb719eb769a1dcb6d9651a939b598be4e0f"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/lightnav-codebook-asset-probe.json",
+      "bytes": 600,
+      "sha256": "997643e8825eaa2fa90589254e09819d79608afe32db0aa004fa4597dcdd6445"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/lightnav-config.json",
+      "bytes": 1844,
+      "sha256": "0e047b5e9ae7981cf0066e74d8b655a2f49d7d7965c25fca386f9eea80b63e58"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/lightnav-manifest.json",
+      "bytes": 10272,
+      "sha256": "dacacdc95383a73d52218c833f3ceb941ef03db75577c8602f0ed6b4d6706b0d"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/lightnav-model-asset-probe.json",
+      "bytes": 602,
+      "sha256": "9d95cd46f51af0a5d41cfbf068cfb08c2eedb8cb4428d2b32164d81917cf6173"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/lightnav-receipt.json",
+      "bytes": 1834,
+      "sha256": "d3be23159f49a3c5a14b03ec4cf7c8d641c17b2c5c3cb821347ffa4f7123f6c1"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/minicpm-README.md",
+      "bytes": 8310,
+      "sha256": "6f54c275437d00fb69cafc117c6c5040ff6006d92e0e68f66f4270a32a015566"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/minicpm-config.json",
+      "bytes": 3096,
+      "sha256": "5afa7d676c379adb9c934efb198c526ee6b87be01c2f533bcc500d36586530fc"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/minicpm-manifest.json",
+      "bytes": 5811,
+      "sha256": "c9d787e80b7d50fce28a7a3b0a894ccb99d3cac93a6d0586fe58fe01d05ade21"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/minicpm-receipt.json",
+      "bytes": 2644,
+      "sha256": "e3d4f8681050a57a9e3840b55d7412ed24de6aa4dd8430f02d1cd6c53c5ffd14"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/minicpm-safetensors-header.json",
+      "bytes": 28144,
+      "sha256": "68ce5924aa75f231af396805757840387076aa410baf88e5aa8cf8bfbd0b277d"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/oa-config.py",
+      "bytes": 4505,
+      "sha256": "f5db2912e938d9ee76c9f9c1ee9c3a0a5083aef48aeab0f662f40b8e25e1436d"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/oa-vat-README.md",
+      "bytes": 7797,
+      "sha256": "339740960d6cae9893a15fb0be89fab9b7cf1d59b0b256e7f04383bee24e5c0e"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/oa-vat-manifest.json",
+      "bytes": 1200,
+      "sha256": "ce08be46f80808060519d6bbb68043fc93e7ea1c29a74805cbf533329c06366c"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/oa-vat-policy-asset-probe.json",
+      "bytes": 609,
+      "sha256": "f5760ad5ff2cd28723f27dab45c93bc36cbce36a00adcff1dbf57381e7751169"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/oa-vat-receipt.json",
+      "bytes": 1326,
+      "sha256": "1ba43d255b9b1fe7e3f95e98660900c5da813523c6936c3159043f1224605bb2"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/omtrack-README.md",
+      "bytes": 2658,
+      "sha256": "6d58c5593bb0b7b9a89ff5674f1c8e9509d40802e0411262b39e6e08c87f1069"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/omtrack-cache_gridpool.py",
+      "bytes": 21911,
+      "sha256": "203d22fdbb8c08eac38a672624b5ab9cbefffdfb943d99c41b0c3f24e647a2ab"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/omtrack-config.json",
+      "bytes": 389,
+      "sha256": "78f91f7ff1c9e1461550db47d1054a5c5d7ae0dbdc187a9e4ea24ea7602da990"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/omtrack-manifest.json",
+      "bytes": 2626,
+      "sha256": "44223ac830b6608296b19310e34593a623b3aa8f95cfca55c0cf4f02cafdcd35"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/omtrack-receipt.json",
+      "bytes": 2859,
+      "sha256": "d4e16d29950693c4b667a218d3b6d69360b64619d6d39bed3e2f90377cd5d090"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/omtrack-safetensors-header.json",
+      "bytes": 38648,
+      "sha256": "dc1ffe5429db2ceec12537e3bbea6a0d06f1307b97725d9caa2b824ff7c3b870"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/qwen3-README.md",
+      "bytes": 16857,
+      "sha256": "71add1cd091c309b1cb1a6b943f2476eb2b004124b3bd1d32dcd0b24cc1abc47"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/qwen3-config.json",
+      "bytes": 726,
+      "sha256": "8ba006f74fecfaaeb392872a60f4a480e7ec9860153d2e1b769ec81f9a147f8a"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/qwen3-manifest.json",
+      "bytes": 10578,
+      "sha256": "9378b1479afbb3829ddc67b58654471358fca8c610a956ae94cfb672a02201f8"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/qwen3-receipt.json",
+      "bytes": 2286,
+      "sha256": "4a563214c09e639079175afbb9b85c9fac76ada87187846d2d6495df86b33a1f"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/refertrack-README.md",
+      "bytes": 4123,
+      "sha256": "87520559bde5a8b3ee1b69153e2b735f5c86db1285b46aa55537ff4f2ca51521"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/refertrack-config.json",
+      "bytes": 1026,
+      "sha256": "11a3317de486481c3122c8d7e08a6c709d6a49341d465bac29caa47e3808fb49"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/refertrack-manifest.json",
+      "bytes": 1650,
+      "sha256": "c3ba241b113ac26670ea2554b3403f298f8bd63e0d67b4c2f3d8538a88b7b007"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/refertrack-model_config.json",
+      "bytes": 1026,
+      "sha256": "11a3317de486481c3122c8d7e08a6c709d6a49341d465bac29caa47e3808fb49"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/refertrack-policy-asset-probe.json",
+      "bytes": 596,
+      "sha256": "b9f775741d45dbee441e7643fa1176e696206a7584dfddcef23f4a1adfd265fa"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/refertrack-receipt.json",
+      "bytes": 2438,
+      "sha256": "ce01cf429b6ec7670bdd4908fa332f5c2140f5fc472dbfb6dae0d7c16b798f4d"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/sam-vit-b-asset-probe.json",
+      "bytes": 568,
+      "sha256": "bc1c9b69e9a3a1fa0d2fb52b09d945ed05d4be6ee4308eceedd61d119a40f88a"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/sam-vit-h-asset-probe.json",
+      "bytes": 569,
+      "sha256": "ca2b88d6145d5616c91db9df2c872a7b864314a2973de7526c1986c51e05382d"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/siglip-README.md",
+      "bytes": 4321,
+      "sha256": "96a172e58539296eadb939acf544287c14e20a0a426fbbff116518c2c8024a8b"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/siglip-config.json",
+      "bytes": 576,
+      "sha256": "adc04928d8fd19a61822584fe0cf2e813e5ebac17f3e49fb1ea096860ae6457b"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/siglip-manifest.json",
+      "bytes": 5576,
+      "sha256": "fd229fc03da382fd892d38cbcd06f34911b9faf731bb3a16e228b4e7fba8c1da"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/siglip-preprocessor_config.json",
+      "bytes": 368,
+      "sha256": "f59da2f87c3cd079bd4f8f3037e81b277c60c498e279a8020331f67a5a3157e8"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/siglip-receipt.json",
+      "bytes": 3012,
+      "sha256": "925a23e6b66200decfdbe83733929d1e6c6beba4771f3d1b70995002f803cddd"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/siglip-safetensors-header.json",
+      "bytes": 108624,
+      "sha256": "2f2507ff26802b1bb6007f9e61bee399073ab426d2a90466ca672b5c2625190c"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/uss-current-resource-source.tsx",
+      "bytes": 6812,
+      "sha256": "8a712aface01e8c40e3ed7ab3dce7cfdbc4db0ce4ca960f0a3e1e51b98e274fa"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/uss-resource-search.json",
+      "bytes": 50,
+      "sha256": "f6b1b70dd3605ed41b63aa94e11e30bf10a88d806b44a71b6fb841e988129e4a"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/uss-resource-source.tsx",
+      "bytes": 6812,
+      "sha256": "8a712aface01e8c40e3ed7ab3dce7cfdbc4db0ce4ca960f0a3e1e51b98e274fa"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/vlx-README.md",
+      "bytes": 7039,
+      "sha256": "a8637dc3660639a6ff30b66c8f7806a8f0d43f6262cdad848753e72e45e01991"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/vlx-config.json",
+      "bytes": 1232,
+      "sha256": "ea695e7a9ec0e2c08d637fbcfb1720d26754763c70398ee50c694a176d68dc74"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/vlx-manifest.json",
+      "bytes": 7831,
+      "sha256": "876209d166633d73f54a90df934919f03286e4db1e0f467a41f51e2c8c015c1c"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/vlx-receipt.json",
+      "bytes": 2571,
+      "sha256": "022a564b31aec82c124e4708c45946446f03c3b023a779f697451e38d870f0e2"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/vlx-safetensors-header.json",
+      "bytes": 36536,
+      "sha256": "3376f5421fa95caade3e4b7477fbf2cd60da3f3b68f31390c8c65338059a9b20"
+    },
+    {
+      "path": "runs/2026-11-06-follow-resources/yolo-release.json",
+      "bytes": 227860,
+      "sha256": "1eb658fea12d1e2535d9fe8a80807e448fe8109d91fca535b540935e1b31d5a6"
+    }
+  ],
+  "previous_inventory": "docs/research/2026-11-06-uss-alternatives/source-inventory.json"
+}

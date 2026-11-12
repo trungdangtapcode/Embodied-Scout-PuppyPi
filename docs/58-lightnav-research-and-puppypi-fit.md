@@ -8,6 +8,12 @@ For the expanded comparison against USS, MiniCPM-RobotTrack, VLX-Go,
 OmTrackVLA, ReferTrack, Offline EVT, FAn and OA-VAT, read
 [the consolidated candidate survey](60-following-candidate-comparison.md).
 
+The later [resource/checkpoint audit](research/2026-11-06-follow-resources/report.md)
+records 4,847,825,408 stored BF16 elements for the integrated released model,
+9,695,744,034 main-tensor bytes, actual limited tensor/codebook access and
+the distinction between upstream ~15 GB VRAM guidance and measured runtime.
+No original inference or PuppyPi integration was added by that inspection.
+
 ## 1. Identity, dates and primary sources
 
 **LightNav-0: Eliciting VLM Spatial Intelligence for Generalist Embodied Navigation**.

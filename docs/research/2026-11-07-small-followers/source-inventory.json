@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-11-07",
+  "recorded_utc": "2026-11-06T19:46:48.694254+00:00",
+  "scope": "Original-source and released-HF-code acquisition/inspection for MiniCPM and VLX. No inference, environment changes, GPU/paid calls, app deployment or motion.",
+  "sources": [
+    {
+      "url": "https://github.com/OpenBMB/MiniCPM-Robot.git",
+      "local_path": ".upstream/follow-minicpm-robot",
+      "revision": "f666593066641d2c0cef06bc17bfb1e954547674",
+      "inspection_scope": "Selected relevant original model/encoder/history/controller/load/config/dependency paths; no imports or execution",
+      "file_sha256": {
+        "MiniCPM-RobotTrack/pyproject.toml": "cd8d1106d5ca32f7e7a6bb43f51c304f82d21b5d37e6b5a43d544558ef6155b4",
+        "MiniCPM-RobotTrack/go2_runtime.yaml": "cc506c2f664f4a2da78bf2a0853f589448d013dde7897cd98e1092878612d689",
+        "MiniCPM-RobotTrack/minicpm_robot_track/config.py": "45b52d63db5129a4247bcc0c2469aa59bb8d45651313b13b4cc757500b13168e",
+        "MiniCPM-RobotTrack/minicpm_robot_track/modeling.py": "7bfafc575fa6d3e2dec3a65487fe13ad0c779be24991d00da239f174aa628e2e",
+        "MiniCPM-RobotTrack/minicpm_robot_track/vision_cache.py": "f609c7112035b5a0aba4088f66337b12445d16339e6d26c33d1f80876b40edde",
+        "MiniCPM-RobotTrack/realworld/sample/http_minicpm_robot_track_server.py": "53694368ee232afbd75e5a444343c28f967f52c22946dc0107165d7089ef9192",
+        "MiniCPM-RobotTrack/realworld/sample/waypoint_controller.py": "560694aafb16346fd9f08a5112bede1185fa3bc903d8f8bd48b464f995d0061a"
+      }
+    },
+    {
+      "url": "https://github.com/om-ai-lab/VLX-Go.git",
+      "local_path": ".upstream/follow-vlx-go",
+      "revision": "1818ba22e2c8e472653b60fa57eaea9bd14743c5",
+      "inspection_scope": "Selected relevant original model/encoder/history/controller/load/config/dependency paths; no imports or execution",
+      "file_sha256": {
+        "deployment/README.md": "8b293fc5dcfb7d6726442b913f6d70e42d2d8be0d5a76c28f393b60f0285e9c1",
+        "deployment/requirements.txt": "0cd6b88ae7cbf9ab53895e48d9a0d1b5a8ba9a003b0b306427d73c2af85cc8a7",
+        "deployment/engine_server.py": "94df6a0f32dee1548a7b43a0cc6c1495a354ee1a7e846e6c1d576fc33e257f1f",
+        "vlxgo/agent.py": "da451d8b35cd66f19bde65b332d4c66e31581f900a09c48c61d17b15cc6d520c",
+        "vlxgo/vision.py": "8253f6571c011fe649dbc2fbac013ffd4ffbb19bdd7dc774c7206e5b2bd9415d",
+        "vlxgo/runtime.py": "3f05b86bf4bf5f3b744a5bc9eef229d4fd41a2506d10700a61b40dceea829d09",
+        "vlxgo/attention.py": "8b8748e4f8ef7ffffa37af1128dabe0e46ddc16b79f631175256db5343dcebd3"
+      }
+    }
+  ],
+  "model_releases": [
+    {
+      "name": "minicpm",
+      "url": "https://huggingface.co/openbmb/MiniCPM-RobotTrack",
+      "revision": "80d32d0b091c3b340a1e4a6c78d441e8af19590e",
+      "gated": false,
+      "declared_license": "apache-2.0",
+      "large_tensor_downloaded": false,
+      "model_loaded": false,
+      "inference_ran": false
+    },
+    {
+      "name": "vlx",
+      "url": "https://huggingface.co/omlab/VLX-Go-1.0",
+      "revision": "c4a5b311200a0ceafb7b2061e8ae33705ab0bce7",
+      "gated": false,
+      "declared_license": null,
+      "large_tensor_downloaded": false,
+      "model_loaded": false,
+      "inference_ran": false
+    }
+  ],
+  "manifest_receipts": [
+    {
+      "name": "minicpm",
+      "url": "https://huggingface.co/api/models/openbmb/MiniCPM-RobotTrack?blobs=true",
+      "checked_utc": "2026-11-06T19:41:16.025987+00:00",
+      "status": 200,
+      "path": "runs/2026-11-07-small-followers/minicpm-manifest.json",
+      "bytes": 5811,
+      "sha256": "b2e0ccd0876917db6e0725d333a894d862f938eb0c8693e9beac1337cc869f29",
+      "revision": "80d32d0b091c3b340a1e4a6c78d441e8af19590e",
+      "gated": false
+    },
+    {
+      "name": "vlx",
+      "url": "https://huggingface.co/api/models/omlab/VLX-Go-1.0?blobs=true",
+      "checked_utc": "2026-11-06T19:41:16.027050+00:00",
+      "status": 200,
+      "path": "runs/2026-11-07-small-followers/vlx-manifest.json",
+      "bytes": 7831,
+      "sha256": "fad7a9a28295a1faff0561d60056c7da6665d55931fee0cf0d53dcfa5702c915",
+      "revision": "c4a5b311200a0ceafb7b2061e8ae33705ab0bce7",
+      "gated": false
+    }
+  ],
+  "hf_custom_source_receipts": [
+    {
+      "name": "minicpm",
+      "file": "config.json",
+      "url": "https://huggingface.co/openbmb/MiniCPM-RobotTrack/resolve/80d32d0b091c3b340a1e4a6c78d441e8af19590e/config.json",
+      "checked_utc": "2026-11-06T19:42:21.700033+00:00",
+      "status": 200,
+      "path": "runs/2026-11-07-small-followers/minicpm-config.json",
+      "bytes": 3096,
+      "sha256": "5afa7d676c379adb9c934efb198c526ee6b87be01c2f533bcc500d36586530fc"
+    },
+    {
+      "name": "minicpm",
+      "file": "configuration_minicpm.py",
+      "url": "https://huggingface.co/openbmb/MiniCPM-RobotTrack/resolve/80d32d0b091c3b340a1e4a6c78d441e8af19590e/configuration_minicpm.py",
+      "checked_utc": "2026-11-06T19:42:21.701325+00:00",
+      "status": 200,
+      "path": "runs/2026-11-07-small-followers/minicpm-configuration_minicpm.py",
+      "bytes": 9660,
+      "sha256": "1e289912fdc0608ccad3983f4ff8b381ec8f161f45c85be4d694f92f17596b0a"
+    },
+    {
+      "name": "minicpm",
+      "file": "configuration_robottrack.py",
+      "url": "https://huggingface.co/openbmb/MiniCPM-RobotTrack/resolve/80d32d0b091c3b340a1e4a6c78d441e8af19590e/configuration_robottrack.py",
+      "checked_utc": "2026-11-06T19:42:21.702540+00:00",
+      "status": 200,
+      "path": "runs/2026-11-07-small-followers/minicpm-configuration_robottrack.py",
+      "bytes": 3023,
+      "sha256": "9aa634ec523f8c0606236d8eff4cffdf87287c847399e91337a31ba4ee2b7e25"
+    },
+    {
+      "name": "minicpm",
+      "file": "modeling_minicpm.py",
+      "url": "https://huggingface.co/openbmb/MiniCPM-RobotTrack/resolve/80d32d0b091c3b340a1e4a6c78d441e8af19590e/modeling_minicpm.py",
+      "checked_utc": "2026-11-06T19:42:21.704801+00:00",
+      "status": 200,
+      "path": "runs/2026-11-07-small-followers/minicpm-modeling_minicpm.py",
+      "bytes": 69994,
+      "sha256": "c646022c44d0e1cc1d149fb80422a5d5f1ba6de66dd0f525f2be1e18d99994bf"
+    },
+    {
+      "name": "minicpm",
+      "file": "modeling_robottrack.py",
+      "url": "https://huggingface.co/openbmb/MiniCPM-RobotTrack/resolve/80d32d0b091c3b340a1e4a6c78d441e8af19590e/modeling_robottrack.py",
+      "checked_utc": "2026-11-06T19:42:27.315381+00:00",
+      "status": 200,
+      "path": "runs/2026-11-07-small-followers/minicpm-modeling_robottrack.py",
+      "bytes": 12520,
+      "sha256": "d0c3818827df3035657919755b6581aa8e1d03ccfb5037464949cbf38b9376b3"
+    },
+    {
+      "name": "vlx",
+      "file": "__init__.py",
+      "url": "https://huggingface.co/omlab/VLX-Go-1.0/resolve/c4a5b311200a0ceafb7b2061e8ae33705ab0bce7/__init__.py",
+      "checked_utc": "2026-11-06T19:42:28.466309+00:00",
+      "status": 200,
+      "path": "runs/2026-11-07-small-followers/vlx-__init__.py",
+      "bytes": 32,
+      "sha256": "4109da4b8d74e7c9f42ed51d452b83aeb153a9c4c6673d246a6e8a8aa84b9d00"
+    },
+    {
+      "name": "vlx",
+      "file": "config.json",
+      "url": "https://huggingface.co/omlab/VLX-Go-1.0/resolve/c4a5b311200a0ceafb7b2061e8ae33705ab0bce7/config.json",
+      "checked_utc": "2026-11-06T19:42:32.511410+00:00",
+      "status": 200,
+      "path": "runs/2026-11-07-small-followers/vlx-config.json",
+      "bytes": 1232,
+      "sha256": "ea695e7a9ec0e2c08d637fbcfb1720d26754763c70398ee50c694a176d68dc74"
+    },
+    {
+      "name": "vlx",
+      "file": "configuration_vlxgo.py",
+      "url": "https://huggingface.co/omlab/VLX-Go-1.0/resolve/c4a5b311200a0ceafb7b2061e8ae33705ab0bce7/configuration_vlxgo.py",
+      "checked_utc": "2026-11-06T19:42:37.403786+00:00",
+      "status": 200,
+      "path": "runs/2026-11-07-small-followers/vlx-configuration_vlxgo.py",
+      "bytes": 1287,
+      "sha256": "cc47f41a94e25860ef3dca92e51ba1ba8a2e06ce6e8acc4c088b5b4d4ebdf7c8"
+    },
+    {
+      "name": "vlx",
+      "file": "history_tokens.py",
+      "url": "https://huggingface.co/omlab/VLX-Go-1.0/resolve/c4a5b311200a0ceafb7b2061e8ae33705ab0bce7/history_tokens.py",
+      "checked_utc": "2026-11-06T19:42:38.683875+00:00",
+      "status": 200,
+      "path": "runs/2026-11-07-small-followers/vlx-history_tokens.py",
+      "bytes": 3907,
+      "sha256": "63273eac5094f0709fc9213498ee88ba5c073eb5f3ed79c8d5c63207d930dba8"
+    },
+    {
+      "name": "vlx",
+      "file": "modeling_vlxgo.py",
+      "url": "https://huggingface.co/omlab/VLX-Go-1.0/resolve/c4a5b311200a0ceafb7b2061e8ae33705ab0bce7/modeling_vlxgo.py",
+      "checked_utc": "2026-11-06T19:42:43.239046+00:00",
+      "status": 200,
+      "path": "runs/2026-11-07-small-followers/vlx-modeling_vlxgo.py",
+      "bytes": 6866,
+      "sha256": "dbf1d7212dcaf4d6cf11abe0d996890d263c5dab9c2314cb2692c321b9d0a66d"
+    },
+    {
+      "name": "vlx",
+      "file": "multimodal_inputs.py",
+      "url": "https://huggingface.co/omlab/VLX-Go-1.0/resolve/c4a5b311200a0ceafb7b2061e8ae33705ab0bce7/multimodal_inputs.py",
+      "checked_utc": "2026-11-06T19:42:44.571677+00:00",
+      "status": 200,
+      "path": "runs/2026-11-07-small-followers/vlx-multimodal_inputs.py",
+      "bytes": 3031,
+      "sha256": "92598b08287c3a9cb731cbafb3dc56bbf19771f794a457a8fe24e8f729281db8"
+    }
+  ],
+  "raw_artifacts": [
+    {
+      "path": "runs/2026-11-07-small-followers/hf-source-receipts.json",
+      "bytes": 4810,
+      "sha256": "a5063ea9cae45a7d814368a185c10590c3d9b8f0bdb8e1f53500242132ebcf87"
+    },
+    {
+      "path": "runs/2026-11-07-small-followers/manifest-receipts.json",
+      "bytes": 867,
+      "sha256": "e23e60a28aeb2b6844cfe3eef314570e624ecdde43720ae57bf96abe00bf5753"
+    },
+    {
+      "path": "runs/2026-11-07-small-followers/minicpm-config.json",
+      "bytes": 3096,
+      "sha256": "5afa7d676c379adb9c934efb198c526ee6b87be01c2f533bcc500d36586530fc"
+    },
+    {
+      "path": "runs/2026-11-07-small-followers/minicpm-configuration_minicpm.py",
+      "bytes": 9660,
+      "sha256": "1e289912fdc0608ccad3983f4ff8b381ec8f161f45c85be4d694f92f17596b0a"
+    },
+    {
+      "path": "runs/2026-11-07-small-followers/minicpm-configuration_robottrack.py",
+      "bytes": 3023,
+      "sha256": "9aa634ec523f8c0606236d8eff4cffdf87287c847399e91337a31ba4ee2b7e25"
+    },
+    {
+      "path": "runs/2026-11-07-small-followers/minicpm-manifest.json",
+      "bytes": 5811,
+      "sha256": "b2e0ccd0876917db6e0725d333a894d862f938eb0c8693e9beac1337cc869f29"
+    },
+    {
+      "path": "runs/2026-11-07-small-followers/minicpm-modeling_minicpm.py",
+      "bytes": 69994,
+      "sha256": "c646022c44d0e1cc1d149fb80422a5d5f1ba6de66dd0f525f2be1e18d99994bf"
+    },
+    {
+      "path": "runs/2026-11-07-small-followers/minicpm-modeling_robottrack.py",
+      "bytes": 12520,
+      "sha256": "d0c3818827df3035657919755b6581aa8e1d03ccfb5037464949cbf38b9376b3"
+    },
+    {
+      "path": "runs/2026-11-07-small-followers/vlx-__init__.py",
+      "bytes": 32,
+      "sha256": "4109da4b8d74e7c9f42ed51d452b83aeb153a9c4c6673d246a6e8a8aa84b9d00"
+    },
+    {
+      "path": "runs/2026-11-07-small-followers/vlx-config.json",
+      "bytes": 1232,
+      "sha256": "ea695e7a9ec0e2c08d637fbcfb1720d26754763c70398ee50c694a176d68dc74"
+    },
+    {
+      "path": "runs/2026-11-07-small-followers/vlx-configuration_vlxgo.py",
+      "bytes": 1287,
+      "sha256": "cc47f41a94e25860ef3dca92e51ba1ba8a2e06ce6e8acc4c088b5b4d4ebdf7c8"
+    },
+    {
+      "path": "runs/2026-11-07-small-followers/vlx-history_tokens.py",
+      "bytes": 3907,
+      "sha256": "63273eac5094f0709fc9213498ee88ba5c073eb5f3ed79c8d5c63207d930dba8"
+    },
+    {
+      "path": "runs/2026-11-07-small-followers/vlx-manifest.json",
+      "bytes": 7831,
+      "sha256": "fad7a9a28295a1faff0561d60056c7da6665d55931fee0cf0d53dcfa5702c915"
+    },
+    {
+      "path": "runs/2026-11-07-small-followers/vlx-modeling_vlxgo.py",
+      "bytes": 6866,
+      "sha256": "dbf1d7212dcaf4d6cf11abe0d996890d263c5dab9c2314cb2692c321b9d0a66d"
+    },
+    {
+      "path": "runs/2026-11-07-small-followers/vlx-multimodal_inputs.py",
+      "bytes": 3031,
+      "sha256": "92598b08287c3a9cb731cbafb3dc56bbf19771f794a457a8fe24e8f729281db8"
+    },
+    {
+      "path": "runs/2026-11-07-small-followers/vlx-requirements.txt",
+      "bytes": 201,
+      "sha256": "0bb46da3bfb044ea768cf8f2a10dc41cc1cacd6227c24499f7411b6cc6f82469"
+    }
+  ],
+  "project_source_inspected": {
+    "teach_and_find/mobile/runtime.py": "ef400b9903ce41cee917f2f62f91849fe4231f9d4413f3f9115d49f8ee909f84"
+  },
+  "host_environment_metadata": {
+    "source": ".venv-dev/pyvenv.cfg",
+    "python_version": "3.12.13",
+    "environment_changed": false
+  },
+  "prior_resource_inventory": "docs/research/2026-11-06-follow-resources/source-inventory.json"
+}

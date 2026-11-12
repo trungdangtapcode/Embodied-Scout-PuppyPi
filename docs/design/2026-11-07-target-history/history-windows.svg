@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="915.84pt" height="466.56pt" viewBox="0 0 915.84 466.56" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 466.56
+L 915.84 466.56
+L 915.84 0
+L 0 0
+z
+" style="fill: #f6f8fa"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 77.364 202.5108
+L 382.032 202.5108
+Q 384.543 202.5108 384.543 200.016
+L 384.543 168.9696
+Q 384.543 166.4748 382.032 166.4748
+L 77.364 166.4748
+Q 74.853 166.4748 74.853 168.9696
+L 74.853 200.016
+Q 74.853 202.5108 77.364 202.5108
+z
+" clip-path="url(#p84f4bb03f4)" style="fill: #ffffff; stroke: #245c83; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 77.364 251.298
+L 382.032 251.298
+Q 384.543 251.298 384.543 248.8032
+L 384.543 217.7568
+Q 384.543 215.262 382.032 215.262
+L 77.364 215.262
+Q 74.853 215.262 74.853 217.7568
+L 74.853 248.8032
+Q 74.853 251.298 77.364 251.298
+z
+" clip-path="url(#p84f4bb03f4)" style="fill: #ffffff; stroke: #245c83; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 77.364 300.0852
+L 382.032 300.0852
+Q 384.543 300.0852 384.543 297.5904
+L 384.543 266.544
+Q 384.543 264.0492 382.032 264.0492
+L 77.364 264.0492
+Q 74.853 264.0492 74.853 266.544
+L 74.853 297.5904
+Q 74.853 300.0852 77.364 300.0852
+z
+" clip-path="url(#p84f4bb03f4)" style="fill: #ffffff; stroke: #245c83; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 77.364 348.8724
+L 382.032 348.8724
+Q 384.543 348.8724 384.543 346.3776
+L 384.543 315.3312
+Q 384.543 312.8364 382.032 312.8364
+L 77.364 312.8364
+Q 74.853 312.8364 74.853 315.3312
+L 74.853 346.3776
+Q 74.853 348.8724 77.364 348.8724
+z
+" clip-path="url(#p84f4bb03f4)" style="fill: #ffffff; stroke: #245c83; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 523.764 202.5108
+L 828.432 202.5108
+Q 830.943 202.5108 830.943 200.016
+L 830.943 168.9696
+Q 830.943 166.4748 828.432 166.4748
+L 523.764 166.4748
+Q 521.253 166.4748 521.253 168.9696
+L 521.253 200.016
+Q 521.253 202.5108 523.764 202.5108
+z
+" clip-path="url(#p84f4bb03f4)" style="fill: #ffffff; stroke: #a65c2b; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 523.764 251.298
+L 828.432 251.298
+Q 830.943 251.298 830.943 248.8032
+L 830.943 217.7568
+Q 830.943 215.262 828.432 215.262
+L 523.764 215.262
+Q 521.253 215.262 521.253 217.7568
+L 521.253 248.8032
+Q 521.253 251.298 523.764 251.298
+z
+" clip-path="url(#p84f4bb03f4)" style="fill: #ffffff; stroke: #a65c2b; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 523.764 300.0852
+L 828.432 300.0852
+Q 830.943 300.0852 830.943 297.5904
+L 830.943 266.544
+Q 830.943 264.0492 828.432 264.0492
+L 523.764 264.0492
+Q 521.253 264.0492 521.253 266.544
+L 521.253 297.5904
+Q 521.253 300.0852 523.764 300.0852
+z
+" clip-path="url(#p84f4bb03f4)" style="fill: #ffffff; stroke: #a65c2b; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 523.764 348.8724
+L 828.432 348.8724
+Q 830.943 348.8724 830.943 346.3776
+L 830.943 315.3312
+Q 830.943 312.8364 828.432 312.8364
+L 523.764 312.8364
+Q 521.253 312.8364 521.253 315.3312
+L 521.253 346.3776
+Q 521.253 348.8724 523.764 348.8724
+z
+" clip-path="url(#p84f4bb03f4)" style="fill: #ffffff; stroke: #a65c2b; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 22px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #193142" x="36.63" y="39.24" transform="rotate(-0 36.63 39.24)">31 history slots: two different original contracts</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #596b78" x="36.63" y="63.6336" transform="rotate(-0 36.63 63.6336)">Illustration of inspected source. No model output, tracking result or latency measurement.</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #245c83" x="36.63" y="99.1152" transform="rotate(-0 36.63 99.1152)">MiniCPM-RobotTrack</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #193142" x="36.63" y="122.4" transform="rotate(-0 36.63 122.4)">Append current coarse BEFORE inference</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #596b78" x="36.63" y="150.12" transform="rotate(-0 36.63 150.12)">Source</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #596b78" x="80.154" y="150.12" transform="rotate(-0 80.154 150.12)">Coarse slots supplied to this prediction</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #596b78" x="396.54" y="150.12" transform="rotate(-0 396.54 150.12)">Fine</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #193142" x="36.63" y="187.609987" transform="rotate(-0 36.63 187.609987)">I0</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans Mono'; text-anchor: start; fill: #193142" x="84.06" y="187.142808" transform="rotate(-0 84.06 187.142808)">[c0 repeated 31 times]</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #245c83" x="396.54" y="187.610456" transform="rotate(-0 396.54 187.610456)">f0</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #193142" x="36.63" y="236.397187" transform="rotate(-0 36.63 236.397187)">I1</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans Mono'; text-anchor: start; fill: #193142" x="84.06" y="235.930008" transform="rotate(-0 84.06 235.930008)">[c0 repeated 30 times, c1]</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #245c83" x="396.54" y="236.397656" transform="rotate(-0 396.54 236.397656)">f1</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #193142" x="36.63" y="285.184387" transform="rotate(-0 36.63 285.184387)">I2</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans Mono'; text-anchor: start; fill: #193142" x="84.06" y="284.717208" transform="rotate(-0 84.06 284.717208)">[c0 repeated 29 times, c1, c2]</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #245c83" x="396.54" y="285.184856" transform="rotate(-0 396.54 285.184856)">f2</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #193142" x="36.63" y="333.971587" transform="rotate(-0 36.63 333.971587)">I31</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans Mono'; text-anchor: start; fill: #193142" x="84.06" y="333.504408" transform="rotate(-0 84.06 333.504408)">[c1, c2, ..., c31]</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #245c83" x="396.54" y="333.972056" transform="rotate(-0 396.54 333.972056)">f31</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 9.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #596b78" x="36.63" y="367.4448" transform="rotate(-0 36.63 367.4448)">Startup padding repeats an observed feature; it is not 31 observations.</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #a65c2b" x="483.03" y="99.1152" transform="rotate(-0 483.03 99.1152)">VLX-Go 1.0</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #193142" x="483.03" y="122.4" transform="rotate(-0 483.03 122.4)">Past coarse only; append current AFTER success</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #596b78" x="483.03" y="150.12" transform="rotate(-0 483.03 150.12)">Source</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #596b78" x="526.554" y="150.12" transform="rotate(-0 526.554 150.12)">Coarse slots supplied to this prediction</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #596b78" x="842.94" y="150.12" transform="rotate(-0 842.94 150.12)">Fine</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #193142" x="483.03" y="187.609987" transform="rotate(-0 483.03 187.609987)">I0</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans Mono'; text-anchor: start; fill: #193142" x="530.46" y="187.169902" transform="rotate(-0 530.46 187.169902)">[31 empty slots; all masked]</text>
+   </g>
+   <g id="text_28">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #a65c2b" x="842.94" y="187.610456" transform="rotate(-0 842.94 187.610456)">f0</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #193142" x="483.03" y="236.397187" transform="rotate(-0 483.03 236.397187)">I1</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans Mono'; text-anchor: start; fill: #193142" x="530.46" y="235.957102" transform="rotate(-0 530.46 235.957102)">[30 empty slots, c0]</text>
+   </g>
+   <g id="text_31">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #a65c2b" x="842.94" y="236.397656" transform="rotate(-0 842.94 236.397656)">f1</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #193142" x="483.03" y="285.184387" transform="rotate(-0 483.03 285.184387)">I2</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans Mono'; text-anchor: start; fill: #193142" x="530.46" y="284.744302" transform="rotate(-0 530.46 284.744302)">[29 empty slots, c0, c1]</text>
+   </g>
+   <g id="text_34">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #a65c2b" x="842.94" y="285.184856" transform="rotate(-0 842.94 285.184856)">f2</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #193142" x="483.03" y="333.971587" transform="rotate(-0 483.03 333.971587)">I31</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans Mono'; text-anchor: start; fill: #193142" x="530.46" y="333.504408" transform="rotate(-0 530.46 333.504408)">[c0, c1, ..., c30]</text>
+   </g>
+   <g id="text_37">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #a65c2b" x="842.94" y="333.972056" transform="rotate(-0 842.94 333.972056)">f31</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 9.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #596b78" x="483.03" y="367.4448" transform="rotate(-0 483.03 367.4448)">Empty slots contain zeros and have false history-validity flags.</text>
+   </g>
+   <g id="text_39">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #193142" x="36.63" y="401.2632" transform="rotate(-0 36.63 401.2632)">ci = 4 pooled visual vectors from source Ii. fi = 64 finer vectors from the SAME source Ii.</text>
+   </g>
+   <g id="text_40">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #193142" x="36.63" y="422.8848" transform="rotate(-0 36.63 422.8848)">The model can predict from the first image. History slots do not mean frames waiting for their processing turn.</text>
+   </g>
+   <g id="text_41">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #596b78" x="36.63" y="446.1696" transform="rotate(-0 36.63 446.1696)">AUTHORED SOURCE SCHEMATIC  |  2026-11-07  |  PINNED RELEASES  |  NO PUPPYPI EXECUTION</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p84f4bb03f4">
+   <rect x="11.52" y="11.52" width="892.8" height="443.52"/>
+  </clipPath>
+ </defs>
+</svg>

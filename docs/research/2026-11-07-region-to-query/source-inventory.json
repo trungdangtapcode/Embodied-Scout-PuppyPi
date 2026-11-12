@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-11-07",
+  "recorded_utc": "2026-11-07T07:36:37.454701+00:00",
+  "scope": "Region-to-text-to-waypoint proposal, original DAM material/source acquisition and static inspection; no model imports/loads/inference, original example, paid model calls, GPU, app or motion execution.",
+  "new_source": {
+    "url": "https://github.com/NVlabs/describe-anything",
+    "path": ".upstream/follow-describe-anything",
+    "revision": "153ad3d33c29324e9197f565547c6bc8500da02d",
+    "commit_date": "2025-06-25T20:57:51-07:00",
+    "files": {
+      "README.md": "ecf3e77bdec6c59ac2fb2fc71ab286cecf48e15c5866668a578db93f5fa0838f",
+      "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "pyproject.toml": "501ea5dc6196f556b5d9ba3b2b44bb2dd99fd16fe91aa3db27e1b8f858c89e9d",
+      "dam/describe_anything_model.py": "66dc4d8fa3269238c0ab21e811a971b44cc6e173a3b446620dd51a882ba05405",
+      "dam/model/language_model/builder.py": "d79bd9c1d5742bb8745cfed7324045033b0522c7124e26bbb91339f15761f191",
+      "dam/model/multimodal_encoder/siglip/modeling_siglip.py": "e0e8d7f7766dfac46a120ff108d2fc4e54c41f2f9297b366da15f192de7de62f",
+      "examples/dam_with_sam.py": "8db976bf97a2fceedabcc2200ad4c8dcc164639e98c33bb151d239de5618e3b8",
+      "demo_simple.py": "9ba9420cd5b0774934628d184d33b8fb0b3b0dd355576e0e23adac02fcefbcf2"
+    },
+    "source_patches_applied": false,
+    "code_license": "Apache-2.0"
+  },
+  "task_checkpoint": {
+    "url": "https://huggingface.co/nvidia/DAM-3B",
+    "revision": "0797bedd98d645cd021379a4661ee233da279bba",
+    "gated": false,
+    "declared_license": "NVIDIA Noncommercial License, original LICENSE acquired",
+    "tensor_files": [
+      {
+        "rfilename": "context_provider/model.safetensors",
+        "size": 822994068,
+        "lfs": {
+          "sha256": "3081c8a825493dcd9b84814b1eb3764088918fa6a18db40a43c73b39e0f4f4f6",
+          "size": 822994068,
+          "pointerSize": 134
+        }
+      },
+      {
+        "rfilename": "llm/model-00001-of-00002.safetensors",
+        "size": 4974521464,
+        "lfs": {
+          "sha256": "e6372ec73fc8ce89f449e1b89f4c9825f7087deaf1a4ae51940caa9c8a1bfb56",
+          "size": 4974521464,
+          "pointerSize": 135
+        }
+      },
+      {
+        "rfilename": "llm/model-00002-of-00002.safetensors",
+        "size": 428632856,
+        "lfs": {
+          "sha256": "7d7ef692e15d7289d747a62b21788bdc89925f7189fc583c8b02b45878b09ef1",
+          "size": 428632856,
+          "pointerSize": 134
+        }
+      },
+      {
+        "rfilename": "mm_projector/model.safetensors",
+        "size": 36729360,
+        "lfs": {
+          "sha256": "203027b50efd9e67273d0255ecf64c6dcd15dc213d15a3fe8de43e03944cccd4",
+          "size": 36729360,
+          "pointerSize": 133
+        }
+      },
+      {
+        "rfilename": "vision_tower/model.safetensors",
+        "size": 856960248,
+        "lfs": {
+          "sha256": "7a27fbb6f6013b5bd93dc315c5816195b60337daba7533728960b62711288bf3",
+          "size": 856960248,
+          "pointerSize": 134
+        }
+      }
+    ],
+    "listed_tensor_bytes": 7119837996,
+    "large_tensor_downloaded": false,
+    "model_loaded": false,
+    "inference_run": false
+  },
+  "material_receipts": [
+    {
+      "url": "https://huggingface.co/api/models/nvidia/DAM-3B?blobs=true",
+      "checked_utc": "2026-11-07T07:32:22.566126+00:00",
+      "status": 200,
+      "path": "runs/2026-11-07-region-to-query/dam-manifest.json",
+      "bytes": 4424,
+      "sha256": "47ce1ac61c5b151d7a09c2857c378316c974641ae0747ae3c50d24936205e3a1"
+    },
+    {
+      "url": "https://arxiv.org/html/2504.16072v1",
+      "checked_utc": "2026-11-07T07:32:22.567254+00:00",
+      "status": 200,
+      "path": "runs/2026-11-07-region-to-query/dam-paper.html",
+      "bytes": 495266,
+      "sha256": "b5c003d4738ac7e007d1790d961ca0f363205eb4a9b5b819de8e3f71fb4cc1e9"
+    },
+    {
+      "url": "https://huggingface.co/nvidia/DAM-3B/resolve/0797bedd98d645cd021379a4661ee233da279bba/LICENSE",
+      "checked_utc": "2026-11-07T07:33:47.671562+00:00",
+      "status": 200,
+      "path": "runs/2026-11-07-region-to-query/dam-LICENSE",
+      "bytes": 4093,
+      "sha256": "19d6dc171c7930dc8a0f50882a1a0f612f955ceb614d6b933b1dd5818d870723"
+    },
+    {
+      "url": "https://huggingface.co/nvidia/DAM-3B/resolve/0797bedd98d645cd021379a4661ee233da279bba/config.json",
+      "checked_utc": "2026-11-07T07:33:47.673279+00:00",
+      "status": 200,
+      "path": "runs/2026-11-07-region-to-query/dam-config.json",
+      "bytes": 10307,
+      "sha256": "7d9d187b1075be3d099c2784976860316b7fc995688612ebe7163e23602b2ee7"
+    },
+    {
+      "url": "https://huggingface.co/nvidia/DAM-3B/resolve/0797bedd98d645cd021379a4661ee233da279bba/README.md",
+      "checked_utc": "2026-11-07T07:33:47.675744+00:00",
+      "status": 200,
+      "path": "runs/2026-11-07-region-to-query/dam-README.md",
+      "bytes": 4368,
+      "sha256": "d4488aa54518cd5f233e7fb8d436e3f5de6b350bf410501809a60bb4a1b9ad0f"
+    }
+  ],
+  "raw_artifacts": [
+    {
+      "path": "runs/2026-11-07-region-to-query/dam-LICENSE",
+      "bytes": 4093,
+      "sha256": "19d6dc171c7930dc8a0f50882a1a0f612f955ceb614d6b933b1dd5818d870723"
+    },
+    {
+      "path": "runs/2026-11-07-region-to-query/dam-README.md",
+      "bytes": 4368,
+      "sha256": "d4488aa54518cd5f233e7fb8d436e3f5de6b350bf410501809a60bb4a1b9ad0f"
+    },
+    {
+      "path": "runs/2026-11-07-region-to-query/dam-config-receipts.json",
+      "bytes": 1066,
+      "sha256": "172c32bbe87fb312cb4d818f08d6320b4b448ffd51d1da3eb7f1e62f69824702"
+    },
+    {
+      "path": "runs/2026-11-07-region-to-query/dam-config.json",
+      "bytes": 10307,
+      "sha256": "7d9d187b1075be3d099c2784976860316b7fc995688612ebe7163e23602b2ee7"
+    },
+    {
+      "path": "runs/2026-11-07-region-to-query/dam-manifest.json",
+      "bytes": 4424,
+      "sha256": "47ce1ac61c5b151d7a09c2857c378316c974641ae0747ae3c50d24936205e3a1"
+    },
+    {
+      "path": "runs/2026-11-07-region-to-query/dam-paper.html",
+      "bytes": 495266,
+      "sha256": "b5c003d4738ac7e007d1790d961ca0f363205eb4a9b5b819de8e3f71fb4cc1e9"
+    },
+    {
+      "path": "runs/2026-11-07-region-to-query/material-receipts.json",
+      "bytes": 621,
+      "sha256": "a184ed47fee4b52f89bd179b896dcb357d759f23740342545dd759f9fbe9a3d6"
+    }
+  ],
+  "existing_refertrack_source": {
+    "revision": "80f8529e182c6a5cb6984d8a6b7d3e8cb1f3a588",
+    "files": {
+      "referTrack/model/referTrack.py": "b49555e1ed537ea0dad8501cbd2809ebdc25cee31ef4d3bbe36376c69902ceec",
+      "referTrack/baseline/trained_agent_refer.py": "521e0747e17a4e831b2e25a57e99ed365806b1f760e4378272ffb52b2e44fd2c"
+    }
+  },
+  "composition_execution": "Not implemented; no joint paper-method/identity/latency acceptance established"
+}

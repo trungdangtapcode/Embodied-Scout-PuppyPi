@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-11-07",
+  "recorded_utc": "2026-11-06T20:30:56.939155+00:00",
+  "scope": "Static pinned original target-input/history audit plus isolated original QueryBody schema validation; no inference/model imports, weight loading, application changes or motion.",
+  "sources": [
+    {
+      "url": "https://github.com/OpenBMB/MiniCPM-Robot.git",
+      "local_path": ".upstream/follow-minicpm-robot",
+      "revision": "f666593066641d2c0cef06bc17bfb1e954547674",
+      "file_sha256": {
+        "MiniCPM-RobotTrack/realworld/sample/http_minicpm_robot_track_server.py": "53694368ee232afbd75e5a444343c28f967f52c22946dc0107165d7089ef9192",
+        "MiniCPM-RobotTrack/minicpm_robot_track/evaluation/policy.py": "ff58c1d7820c0f235dc7e7215bebbf6a1b9019b6cdc9ddc9364e9130c83da3ba"
+      }
+    },
+    {
+      "url": "https://github.com/om-ai-lab/VLX-Go.git",
+      "local_path": ".upstream/follow-vlx-go",
+      "revision": "1818ba22e2c8e472653b60fa57eaea9bd14743c5",
+      "file_sha256": {
+        "deployment/engine_server.py": "94df6a0f32dee1548a7b43a0cc6c1495a354ee1a7e846e6c1d576fc33e257f1f",
+        "vlxgo/agent.py": "da451d8b35cd66f19bde65b332d4c66e31581f900a09c48c61d17b15cc6d520c",
+        "vlxgo/runtime.py": "3f05b86bf4bf5f3b744a5bc9eef229d4fd41a2506d10700a61b40dceea829d09"
+      }
+    }
+  ],
+  "checkpoint_source_file_sha256": {
+    "runs/2026-11-07-small-followers/minicpm-modeling_robottrack.py": "d0c3818827df3035657919755b6581aa8e1d03ccfb5037464949cbf38b9376b3",
+    "runs/2026-11-07-small-followers/minicpm-configuration_robottrack.py": "9aa634ec523f8c0606236d8eff4cffdf87287c847399e91337a31ba4ee2b7e25",
+    "runs/2026-11-07-small-followers/vlx-modeling_vlxgo.py": "dbf1d7212dcaf4d6cf11abe0d996890d263c5dab9c2314cb2692c321b9d0a66d",
+    "runs/2026-11-07-small-followers/vlx-configuration_vlxgo.py": "cc47f41a94e25860ef3dca92e51ba1ba8a2e06ce6e8acc4c088b5b4d4ebdf7c8",
+    "runs/2026-11-07-small-followers/vlx-history_tokens.py": "63273eac5094f0709fc9213498ee88ba5c073eb5f3ed79c8d5c63207d930dba8",
+    "runs/2026-11-07-small-followers/vlx-multimodal_inputs.py": "92598b08287c3a9cb731cbafb3dc56bbf19771f794a457a8fe24e8f729281db8",
+    "runs/2026-11-07-small-followers/vlx-config.json": "ea695e7a9ec0e2c08d637fbcfb1720d26754763c70398ee50c694a176d68dc74"
+  },
+  "source_acquisition": [
+    {
+      "url": "https://github.com/OpenBMB/MiniCPM-Robot.git",
+      "revision": "f666593066641d2c0cef06bc17bfb1e954547674",
+      "source_file": "MiniCPM-RobotTrack/minicpm_robot_track/evaluation/policy.py",
+      "path": "runs/2026-11-07-target-interface-history/mini-policy.py",
+      "bytes": 5540,
+      "sha256": "ff58c1d7820c0f235dc7e7215bebbf6a1b9019b6cdc9ddc9364e9130c83da3ba"
+    },
+    {
+      "url": "https://github.com/om-ai-lab/VLX-Go.git",
+      "revision": "1818ba22e2c8e472653b60fa57eaea9bd14743c5",
+      "source_file": "evaluation/agent.py",
+      "path": "runs/2026-11-07-target-interface-history/vlx-eval-agent.py",
+      "bytes": 13640,
+      "sha256": "312845091284cd233c5bdf80b1c89164e21b830ac71f5c83c8c555758bee7d5c"
+    },
+    {
+      "url": "https://github.com/om-ai-lab/VLX-Go.git",
+      "revision": "1818ba22e2c8e472653b60fa57eaea9bd14743c5",
+      "source_file": "vlxgo/runtime.py",
+      "path": "runs/2026-11-07-target-interface-history/vlx-config.py",
+      "bytes": 4955,
+      "sha256": "3f05b86bf4bf5f3b744a5bc9eef229d4fd41a2506d10700a61b40dceea829d09"
+    }
+  ],
+  "ast_inspection": [
+    {
+      "name": "mini-policy",
+      "path": "runs/2026-11-07-small-followers/minicpm-modeling_robottrack.py",
+      "sha256": "d0c3818827df3035657919755b6581aa8e1d03ccfb5037464949cbf38b9376b3",
+      "classes": [
+        {
+          "name": "MiniCPMRobotTrackModel",
+          "line": 132,
+          "fields": [],
+          "methods": [
+            {
+              "name": "_build_sequence",
+              "line": 214,
+              "signature": "self, input_ids: torch.LongTensor, attention_mask: Optional[torch.Tensor], coarse_tokens: torch.Tensor, coarse_time_indices: torch.Tensor, fine_tokens: torch.Tensor, fine_time_indices: torch.Tensor",
+              "accepts_arbitrary_keyword_arguments": false
+            },
+            {
+              "name": "forward",
+              "line": 263,
+              "signature": "self, input_ids: torch.LongTensor, coarse_tokens: torch.Tensor, coarse_time_indices: torch.Tensor, fine_tokens: torch.Tensor, fine_time_indices: torch.Tensor, attention_mask: Optional[torch.Tensor]=None, labels: Optional[torch.Tensor]=None, valid_mask: Optional[torch.Tensor]=None, return_dict: Optional[bool]=None",
+              "accepts_arbitrary_keyword_arguments": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "vlx-policy",
+      "path": "runs/2026-11-07-small-followers/vlx-modeling_vlxgo.py",
+      "sha256": "dbf1d7212dcaf4d6cf11abe0d996890d263c5dab9c2314cb2692c321b9d0a66d",
+      "classes": [
+        {
+          "name": "VlxgoForWaypoint",
+          "line": 74,
+          "fields": [],
+          "methods": [
+            {
+              "name": "forward",
+              "line": 127,
+              "signature": "self, coarse_tokens, coarse_tidx, fine_tokens, fine_tidx, instructions, yaw_hist: Optional[torch.Tensor]=None, yaw_curr: Optional[torch.Tensor]=None, *, history_valid_mask: torch.Tensor",
+              "accepts_arbitrary_keyword_arguments": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "vlx-http",
+      "path": ".upstream/follow-vlx-go/deployment/engine_server.py",
+      "sha256": "94df6a0f32dee1548a7b43a0cc6c1495a354ee1a7e846e6c1d576fc33e257f1f",
+      "classes": [
+        {
+          "name": "QueryBody",
+          "line": 32,
+          "fields": [
+            "id",
+            "image",
+            "instruction"
+          ],
+          "methods": []
+        }
+      ]
+    },
+    {
+      "name": "vlx-runtime",
+      "path": ".upstream/follow-vlx-go/vlxgo/runtime.py",
+      "sha256": "3f05b86bf4bf5f3b744a5bc9eef229d4fd41a2506d10700a61b40dceea829d09",
+      "classes": [
+        {
+          "name": "EngineRuntime",
+          "line": 28,
+          "fields": [],
+          "methods": [
+            {
+              "name": "infer",
+              "line": 43,
+              "signature": "self, session_id: str, current_rgb: np.ndarray, instruction: Optional[str]=None",
+              "accepts_arbitrary_keyword_arguments": false
+            },
+            {
+              "name": "_predict_waypoints",
+              "line": 65,
+              "signature": "self, session: SessionState, current_rgb: np.ndarray, instruction: Optional[str]",
+              "accepts_arbitrary_keyword_arguments": false
+            },
+            {
+              "name": "_build_history_inputs",
+              "line": 88,
+              "signature": "self, session: SessionState, current_coarse: torch.Tensor",
+              "accepts_arbitrary_keyword_arguments": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mini-runtime",
+      "path": ".upstream/follow-minicpm-robot/MiniCPM-RobotTrack/realworld/sample/http_minicpm_robot_track_server.py",
+      "sha256": "53694368ee232afbd75e5a444343c28f967f52c22946dc0107165d7089ef9192",
+      "classes": [
+        {
+          "name": "MiniCPMRobotTrackRealworldAgent",
+          "line": 80,
+          "fields": [],
+          "methods": [
+            {
+              "name": "reset",
+              "line": 586,
+              "signature": "self",
+              "accepts_arbitrary_keyword_arguments": false
+            },
+            {
+              "name": "step",
+              "line": 591,
+              "signature": "self, rgb_np: np.ndarray, instruction: Optional[str]=None",
+              "accepts_arbitrary_keyword_arguments": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "schema_diagnostic": {
+    "scope": "Extracted ORIGINAL QueryBody class on host Pydantic; no server/model imports, decoded image, model loading or inference",
+    "pydantic_version": "2.14.2",
+    "submitted_keys": [
+      "id",
+      "image",
+      "instruction",
+      "box",
+      "mask"
+    ],
+    "retained_keys": [
+      "id",
+      "image",
+      "instruction"
+    ],
+    "box_retained": false,
+    "mask_retained": false,
+    "original_class_line": 32
+  },
+  "raw_artifacts": [
+    {
+      "path": "runs/2026-11-07-target-interface-history/ast-interface-inspection.json",
+      "bytes": 4116,
+      "sha256": "ba412e561657688db325bb3314cf2a3bd66be1c19cc21492693605d7cb5a2f81"
+    },
+    {
+      "path": "runs/2026-11-07-target-interface-history/mini-policy.py",
+      "bytes": 5540,
+      "sha256": "ff58c1d7820c0f235dc7e7215bebbf6a1b9019b6cdc9ddc9364e9130c83da3ba"
+    },
+    {
+      "path": "runs/2026-11-07-target-interface-history/minicpm-source-tree.txt",
+      "bytes": 38694,
+      "sha256": "a5ac6e3c56496723c5a61bc49b50df6f93a9685acdcefc685d2f93ad5eb145bd"
+    },
+    {
+      "path": "runs/2026-11-07-target-interface-history/preserved-ignore-state.json",
+      "bytes": 150,
+      "sha256": "251194da7a19d8067c4d33be3801821708eb88876b108bfb558d822369e1b9f8"
+    },
+    {
+      "path": "runs/2026-11-07-target-interface-history/preserved-user-images.json",
+      "bytes": 1128,
+      "sha256": "993230d6a4f8dac0223540974aea5d8de027e021e47d0916c25457746c348404"
+    },
+    {
+      "path": "runs/2026-11-07-target-interface-history/schema-diagnostic.json",
+      "bytes": 407,
+      "sha256": "ecfcac3352bc9e91788097999df434a5f34405eb3984946223a21ac4dd2b2138"
+    },
+    {
+      "path": "runs/2026-11-07-target-interface-history/source-acquisition.json",
+      "bytes": 1056,
+      "sha256": "e4f24c4bdfab5ee9cdbd1e272509cc52edad40d17131144c80b318c22392b10c"
+    },
+    {
+      "path": "runs/2026-11-07-target-interface-history/vlx-config.py",
+      "bytes": 4955,
+      "sha256": "3f05b86bf4bf5f3b744a5bc9eef229d4fd41a2506d10700a61b40dceea829d09"
+    },
+    {
+      "path": "runs/2026-11-07-target-interface-history/vlx-eval-agent.py",
+      "bytes": 13640,
+      "sha256": "312845091284cd233c5bdf80b1c89164e21b830ac71f5c83c8c555758bee7d5c"
+    },
+    {
+      "path": "runs/2026-11-07-target-interface-history/vlx-source-tree.txt",
+      "bytes": 23912,
+      "sha256": "c5a82ba05fb7f1a7fd96e72190ae4b0be8f6a889c8fcb54254034aaa7fde7502"
+    }
+  ],
+  "user_image_preservation": {
+    "files": 9,
+    "ignored_by_existing_user_rule": true,
+    "original_image_hashes_kept_only_in_ignored_artifact": true,
+    "images_modified_or_deleted": false,
+    "gitignore_modified_by_assistant": false
+  },
+  "previous_acquisition_inventory": "docs/research/2026-11-07-small-followers/source-inventory.json",
+  "authored_figure": "docs/design/2026-11-07-target-history/history-windows.png"
+}

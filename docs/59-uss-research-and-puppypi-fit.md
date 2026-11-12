@@ -5,6 +5,14 @@ CHECKPOINT RELEASE NOT VERIFIED; NOT EXECUTED ON PUPPYPI**. The architecture and
 experiments below are reported by the authors unless explicitly stated otherwise.
 No source API or local model execution is inferred from a paper description.
 
+**2026-11-12 refresh:** the [new detailed study](research/2026-11-12-follow-resolution/report.md)
+inspected a fresh project-source checkout at
+`cccfe98262f4542da585097811156d4e37494bc9`, retaining a disabled Code-soon
+resource. The two live project URL fetches failed; the acquired repository is
+still website source rather than a runnable policy/checkpoint. The published
+visibility-dependent continuation rule is relevant research evidence, not
+executed USS integration or a resolution of the acquisition gate.
+
 **Latest implementation request:** the user selected USS first. A fresh
 [public release/acquisition check](research/2026-11-06-uss-release-check/report.md)
 cloned the author's project-page repo at `4940a092419266650c7162c7919d1a64f979244b`.
