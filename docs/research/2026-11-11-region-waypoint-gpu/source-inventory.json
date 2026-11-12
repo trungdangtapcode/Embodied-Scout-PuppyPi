@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "scope": "Local GPU admission/CUDA smoke and authenticated asset access; no learned model inference",
+  "date_local": "2026-11-11",
+  "sources": {
+    ".upstream/follow-describe-anything": {
+      "revision": "153ad3d33c29324e9197f565547c6bc8500da02d",
+      "files": {
+        "LICENSE": {
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        "pyproject.toml": {
+          "bytes": 1547,
+          "sha256": "501ea5dc6196f556b5d9ba3b2b44bb2dd99fd16fe91aa3db27e1b8f858c89e9d"
+        },
+        "dam/describe_anything_model.py": {
+          "bytes": 11467,
+          "sha256": "66dc4d8fa3269238c0ab21e811a971b44cc6e173a3b446620dd51a882ba05405"
+        },
+        "dam/model/model_utils.py": {
+          "bytes": 4480,
+          "sha256": "9ccfcecaff249b9cc6bc5ea5d04e1a2fef368a850981a01e016b05d4a398faa1"
+        },
+        "dam/model/llava_arch.py": {
+          "bytes": 31954,
+          "sha256": "50795072f957a98c2c64a0df18a2cd820db0bb47efae90a633043bbc243c7b94"
+        },
+        "dam/model/language_model/builder.py": {
+          "bytes": 4476,
+          "sha256": "d79bd9c1d5742bb8745cfed7324045033b0522c7124e26bbb91339f15761f191"
+        }
+      },
+      "tracked_source_diff": ""
+    },
+    ".upstream/follow-minicpm-robot": {
+      "revision": "f666593066641d2c0cef06bc17bfb1e954547674",
+      "files": {
+        "LICENSE": {
+          "bytes": 11332,
+          "sha256": "ed406234bb13e82e830356d84e80ffe9d2206bdc1eddb5f0effba274204cfe5a"
+        },
+        "MiniCPM-RobotTrack/pyproject.toml": {
+          "bytes": 915,
+          "sha256": "cd8d1106d5ca32f7e7a6bb43f51c304f82d21b5d37e6b5a43d544558ef6155b4"
+        },
+        "MiniCPM-RobotTrack/minicpm_robot_track/vision.py": {
+          "bytes": 6259,
+          "sha256": "d049f81c4648c1299d7dff4148e729e8a247f0748088e366208b0ef589860f59"
+        },
+        "MiniCPM-RobotTrack/realworld/sample/http_minicpm_robot_track_server.py": {
+          "bytes": 65049,
+          "sha256": "53694368ee232afbd75e5a444343c28f967f52c22946dc0107165d7089ef9192"
+        }
+      },
+      "tracked_source_diff": ""
+    }
+  },
+  "artifacts": {
+    "runs/2026-11-11-region-waypoint-gpu/cuda-smoke.json": {
+      "bytes": 492,
+      "sha256": "a2fb2bced568e6d9be892c7214817a79952a145de25d44e68f23815f87c748d6"
+    },
+    "runs/2026-11-11-region-waypoint-gpu/cuda-smoke.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runs/2026-11-11-region-waypoint-gpu/cuda-smoke.stdout": {
+      "bytes": 330,
+      "sha256": "9273f32f7de4d3649af7caa9eb51e0cc667accff4a14f7f9517954f3092202e2"
+    },
+    "runs/2026-11-11-region-waypoint-gpu/dam-llm-header-receipts.json": {
+      "bytes": 1394,
+      "sha256": "bf50071ca9b90d2714e61c1c9741e51a752003bd009d05ab4194d6f92497beeb"
+    },
+    "runs/2026-11-11-region-waypoint-gpu/dino-access.json": {
+      "bytes": 331,
+      "sha256": "0752659da064908e6264ae2a3bdd1d79f737edd4195928c4b091547b2027f1b6"
+    },
+    "runs/2026-11-11-region-waypoint-gpu/gpu-after.json": {
+      "bytes": 793,
+      "sha256": "189476e945f967904802644e2af8d56b5bcbc648bfe8e7d06585a1dd144f3180"
+    },
+    "runs/2026-11-11-region-waypoint-gpu/gpu-before.json": {
+      "bytes": 793,
+      "sha256": "7403681b20a0aa51b2c344927358bbd2f66133de4f3910e021c4c89c5ec2933e"
+    },
+    "runs/2026-11-11-region-waypoint-gpu/llm-model-00001-of-00002.safetensors-header.json": {
+      "bytes": 48774,
+      "sha256": "e225f419693a4f77db76a061dc6f74d75aab385b678de5f6c759f9092c8e0734"
+    },
+    "runs/2026-11-11-region-waypoint-gpu/llm-model-00002-of-00002.safetensors-header.json": {
+      "bytes": 2789,
+      "sha256": "7f9766354c81ef85dde9fd80d85cd80d33fe01436375fe1659b470ded3902987"
+    },
+    "runs/2026-11-11-region-waypoint-gpu/preflight.py": {
+      "bytes": 8929,
+      "sha256": "5be697eaaa9b77015c13913d4062ab4b95e9c6998879c42b5cca75a43cc0efe2"
+    },
+    "runs/2026-11-11-region-waypoint-gpu/result.json": {
+      "bytes": 1233,
+      "sha256": "2ab58e7705e6a8f9227672b49d07c3efd4ec86f623526dfc356fd77bb94cd9a7"
+    }
+  },
+  "dam_header_receipts": [
+    {
+      "url": "https://huggingface.co/nvidia/DAM-3B/resolve/0797bedd98d645cd021379a4661ee233da279bba/llm/model-00001-of-00002.safetensors",
+      "utc": "2026-11-10T20:36:31.112847+00:00",
+      "range": "bytes=0-1048575",
+      "status": 206,
+      "content_range": "bytes 0-1048575/4974521464",
+      "header_path": "llm-model-00001-of-00002.safetensors-header.json",
+      "header_sha256": "e225f419693a4f77db76a061dc6f74d75aab385b678de5f6c759f9092c8e0734",
+      "prefix_bytes_read": 1048576,
+      "tensor_count": 275,
+      "stored_elements": 2487244800,
+      "dtypes": [
+        "BF16"
+      ],
+      "tensor_payload_bytes": 4974489600,
+      "fp16_element_bytes": 4974489600,
+      "elapsed_s": 4.714248836971819
+    },
+    {
+      "url": "https://huggingface.co/nvidia/DAM-3B/resolve/0797bedd98d645cd021379a4661ee233da279bba/llm/model-00002-of-00002.safetensors",
+      "utc": "2026-11-10T20:36:31.114028+00:00",
+      "range": "bytes=0-1048575",
+      "status": 206,
+      "content_range": "bytes 0-1048575/428632856",
+      "header_path": "llm-model-00002-of-00002.safetensors-header.json",
+      "header_sha256": "7f9766354c81ef85dde9fd80d85cd80d33fe01436375fe1659b470ded3902987",
+      "prefix_bytes_read": 1048576,
+      "tensor_count": 16,
+      "stored_elements": 214315520,
+      "dtypes": [
+        "BF16"
+      ],
+      "tensor_payload_bytes": 428631040,
+      "fp16_element_bytes": 428631040,
+      "elapsed_s": 6.889978237450123
+    }
+  ],
+  "result": {
+    "utc": "2026-11-10T20:36:45.624651+00:00",
+    "scope": "Original FP16 DAM -> MiniCPM non-actuating readiness trial",
+    "dam_status": "FAIL_ADMISSION_INSUFFICIENT_FREE_VRAM",
+    "dam_llm_only_fp16_bytes": 5403120640,
+    "max_free_gpu_bytes_at_final_snapshot": 2970615808,
+    "memory_limit_scope": "Language tensor elements only: excludes vision/context/projector, activations, KV cache, CUDA context and allocator overhead; no measured model peak",
+    "dino_access": {
+      "url": "https://huggingface.co/facebook/dinov3-vits16-pretrain-lvd1689m/resolve/114c1379950215c8b35dfcd4e90a5c251dde0d32/model.safetensors",
+      "utc": "2026-11-10T20:36:31.115320+00:00",
+      "method": "HEAD",
+      "credential_source": "local_token_file",
+      "credential_value_recorded": false,
+      "status": 200,
+      "accessible": true
+    },
+    "cuda_smoke_status": "PASS",
+    "full_checkpoint_downloaded": false,
+    "model_loaded": false,
+    "caption_generated": false,
+    "waypoint_generated": false,
+    "model_latency_fps": null,
+    "user_files_unchanged": true,
+    "robot_commands": 0,
+    "paid_api_calls": 0,
+    "upstream_patches": 0,
+    "fallbacks": [],
+    "cleanup": "Smoke subprocess exited; no background process/container/environment created; preserve evidence"
+  },
+  "smoke": {
+    "returncode": 0,
+    "subprocess_wall_s": 5.119757344014943,
+    "physical_gpu_uuid": "GPU-26142454-0184-dba5-37a3-35f2ba4368f3",
+    "status": "PASS",
+    "scope": "CUDA FP16 matmul only; NO learned model",
+    "torch_version": "2.6.0+cu124",
+    "cuda_build": "12.4",
+    "device": "NVIDIA RTX 6000 Ada Generation",
+    "input_shape": [
+      512,
+      512
+    ],
+    "elapsed_s": 0.4240278694778681,
+    "allocator_limit_bytes": 134217728,
+    "max_allocated_bytes": 10878976,
+    "max_reserved_bytes": 25165824
+  },
+  "source_patches": false,
+  "user_private_fingerprints_exported": false
+}

@@ -1,7 +1,152 @@
 # PuppyPi capability and evidence status
 
-Status date: 2026-11-06. This is the current entry point for interpreting the
+Status date: 2026-11-12. This is the current entry point for interpreting the
 original prototype documents and the expanded R&D roadmap.
+
+**Recovery-contract correction and detailed PDF.** The [new source/execution study](research/2026-11-12-follow-resolution/report.md)
+and [PDF](research/2026-11-12-follow-resolution/report.pdf) establish that nonzero
+motion on unseen-target input is not by itself evidence of a defective model.
+Original ReferTrack explicitly supervises lost-target trajectories on NO_EXIST
+samples and defaults to continuation, with a separate original stop option.
+Actual CPU execution reproduces both the target decision and nonzero proposal.
+A clean two-person input changes the selected person with the instruction and
+competitively rejects an absent description; an earlier overlaid-image failure
+remains. One released-state key is missing and is explicitly investigated,
+not hidden. Source-slice stop checks are not an app/robot control qualification.
+No production model, motion or deployment changed; startup/loss policy choices
+and the general selected-object Follow acceptance remain open.
+
+**VLX-Go trial and unseen-target behavior research.** The [original CPU/GPU trial](research/2026-11-12-vlx-go-trial/report.md)
+ran the released checkpoint and original vision/runtime. It reproduced nonzero
+proposals on the paired absent-target/conditional-stop cases, so replacing
+MiniCPM with VLX-Go does not qualify the requested Follow behavior. Both initial
+full harnesses failed after their 40 direct calls at an HTTP dynamic-import
+defect; separate repaired original-ASGI checks pass with exact trajectory parity.
+The [primary-source research](research/2026-11-12-target-absence-research/report.md)
+distinguishes intentional occlusion recovery/exploration from unsupported
+attribution of those intentions to the observed outputs. App/model defaults,
+motion and deployment remain unchanged; Follow stays OPEN / FAIL.
+
+**Reproduction and randomness double-check.** The [87-forward audit](research/2026-11-12-reproduction-double-check/report.md)
+compared all 904 loaded state tensors per process to the actual checkpoints,
+with exact matches and no active training modules. Repeated images/queries,
+independent seeds and Transformers 4.56.2 versus 4.57.3 yielded identical
+waypoints on the selected cases. Original training-class and attention probes
+do not identify a reproduction defect explaining the absent-target behavior.
+This does not establish general model failure: arbitrary-object/conditional-stop
+queries are outside the qualified person-following contract; official closed-loop
+quality reproduction remains open. Application Follow remains OPEN / FAIL.
+
+**Apple/dog absent-target probe.** The [30-case original CUDA experiment](research/2026-11-12-absent-object-probe/report.md)
+includes a room, gray fixture and public present-target photos. All twelve
+plain follow queries to absent categories produced nonzero motion proposals.
+All eight explicit stop-if-absent cases also produced nonzero proposals.
+This establishes ungrounded action generation on the tested inputs, with
+general object-follow quality and semantic hallucination mechanisms unqualified.
+
+**GPU absent-target diagnosis.** The user reauthorized GPU testing. The
+[new paired source/HTTP audit](research/2026-11-12-waypoint-audit/report.md)
+ran original CUDA, SigLIP INT8 and original evaluation profiles. All returned
+forward proposals on a no-person frame. Original route/model-card parity was
+exact on the paired inputs. The supported original worker now completes an HTTP
+request with 8,244 MiB available VRAM. Target-presence/loss and Follow acceptance
+remain OPEN / FAIL. See the [new handoff](handoffs/2026-11-12-handoff.md).
+
+The [2026-11-11 takeover handoff](handoffs/2026-11-11-handoff.md) records the
+current UI implementation, evidence, runtime state and next improvement tasks.
+
+**Controller UX/UI research.** The [DJI Fly and QGroundControl study](design/2026-11-11-controller-ux/report.md)
+collects 22 attributed figures and a PDF edition, compares documented interaction
+patterns and proposes observable PuppyPi design acceptance. Vendor screens are
+published documentation images. Physical DJI/QGC usability remains untested.
+
+**Waypoints camera-first interface.** [App recording and execution evidence](design/2026-11-11-waypoint-camera/report.md)
+show the live camera continuing through real snapshot inference and optional
+still inspection. A subsequent CPU/UI pass docks `Mission tools` into `.topbar`
+and moves the capture/Drive bar into the right-hand rail in landscape, raising
+the contained 4:3 camera image at `900×420` from `269×202` to `435×326`
+regular and `400×300` to `496×372` expanded (`367×275` to `436×327` at
+`667×375`) and adding a job-bound `Open result` notice (273 Python, 77 browser
+and 8 scheduler tests passing). The separate experimental worker and Gazebo
+session were stopped at the user's request. The phone deployment is unchanged.
+
+**MiniCPM SigLIP INT8 in Waypoints: experimental local app PASS.**
+[Chromium and live Gazebo evidence](research/2026-11-11-siglip-int8-app/report.md)
+records six completed snapshots, exact JPEG identity through the real worker,
+167 ms median warm model time and 1.02 s to the paired browser result. The
+default worker still has its original capacity gate. The absent-target case
+still proposed forward velocity. Follow and physical-phone acceptance stay open.
+
+**MiniCPM SigLIP INT8 diagnostic: local inference PASS.** The
+[paired execution record](research/2026-11-11-siglip-int8/report.md) shows eight
+genuine waypoints per image on RTX 6000 Ada, with 177–180 ms median warm model
+steps across two images and 321 MiB free VRAM before exit. The original CPU
+reference and INT8 both proposed movement on the image without a target.
+The experiment used a run-local loader patch. Supported dashboard inference,
+target-loss safety and continuous Follow remain open.
+
+**Manual-query waypoint dashboard: software subset, model gate still FAIL.**
+The user explicitly excluded DAM for this profile. [Document 64](64-manual-query-waypoint-dashboard.md)
+adds Missions → Waypoints, original MiniCPM HTTP transport, bounded source-bound
+snapshot jobs and an optional isolated setup/worker launcher. The
+[actual record](research/2026-11-11-query-dashboard/report.md) distinguishes
+synthetic software/UI verification from genuine inference in the supported
+profile: 2.77 GiB free is below the conservative 2.54 GiB nominal-weight + 512 MiB
+reserve admission budget. That is not an observed OOM or measured peak. No
+automatic motion, live temporal Follow, app deployment or APK change.
+The subsequent original-model diagnostic now adds an **actual SigLIP CUDA OOM**:
+complete pinned assets/environment were prepared and the mixed planner loaded,
+but vision did not finish loading under the available allocation. No image
+inference, waypoint, model FPS or model latency was produced; GPU memory returned
+to its original levels after the probe exited.
+
+**Requested DAM → MiniCPM GPU trial: admission FAIL.** The
+[actual local probe](research/2026-11-11-region-waypoint-gpu/report.md) passes a
+bounded CUDA FP16 math smoke and authenticates access to the pinned DINOv3 weight
+URL. It does **not** run model inference: largest actual free VRAM is 2.77 GiB,
+while parsed original DAM language tensors alone need 5.03 GiB at FP16, excluding
+vision and runtime overhead. No caption, waypoint, app deployment or motion;
+no full checkpoint download, CPU/quantization substitute or user-process cleanup.
+
+**Region-to-description-to-waypoint proposal:** the user proposed a text bridge
+from an approved mask/box. [Document 63](63-region-description-to-waypoints-proposal.md)
+identifies genuine DAM regional captioning plus original text-conditioned
+followers, with ReferTrack as an observable target-selection candidate. Actual
+[source/material acquisition](research/2026-11-07-region-to-query/report.md)
+includes a pinned original DAM checkout/paper/model manifest and static API
+inspection. The composition has not run, can lose exact identity through
+ambiguous descriptions and does not change the native MiniCPM/VLX prompt verdict.
+No app, inference, GPU, paid call or motion change.
+
+**Target-input/history audit:** [document 62](62-target-prompts-and-history-audit.md)
+now resolves MiniCPM/VLX's earlier box/mask uncertainty: native spatial target
+conditioning is unsupported in the inspected released paths. Original signatures,
+full consumed-input traces and an isolated original-schema diagnostic distinguish
+loss/history masks from segmentation prompts. Exact 31-slot startup/sliding
+examples and an authored PNG/SVG explain the different history contracts. No
+model inference or application change; selected-mask Follow remains FAIL.
+
+**MiniCPM/VLX-Go shortlisted for investigation, no integration:** the
+[standalone assessment](61-minicpm-vlx-go-puppypi-assessment.md) traces actual
+released HF code, different temporal-history contracts, environments, control
+semantics and proposed app boundaries. The fresh
+[source-path record](research/2026-11-07-small-followers/report.md) preserves two
+unchanged model revisions and 11 pinned original code/config fetches. MiniCPM is
+recommended first for a future non-actuating benchmark; VLX is a comparison.
+Exact mask designation, target-loss safety, full asset access/terms and model
+execution remain unpassed. The comparison now includes a single consolidated
+DT-ordered view. No worker, inference, phone deployment or motion changed.
+
+**Following resources/checkpoints, research only:** the expanded
+[comparison](60-following-candidate-comparison.md) now includes parameters/config,
+whole-pipeline selected weight storage and qualified RAM/VRAM evidence. The
+[fresh resource audit](research/2026-11-06-follow-resources/report.md) parses
+original safetensors headers, verifies released dependency metadata and preserves
+access failures. MiniCPM is ~0.900B including vision (~4.53 GB selected files);
+VLX-Go is ~1.059B including vision (~4.84 GB). These are metadata/arithmetic,
+not measured runtime. Gated DINOv3 access, incomplete weights/terms and missing
+USS policy keep their affected implementation gates OPEN/FAIL. No new model
+execution, app change or robot motion occurred.
 
 **Expanded following collection, research only:** [document 60](60-following-candidate-comparison.md)
 compares nine main candidates, including LightNav/USS and newly acquired original

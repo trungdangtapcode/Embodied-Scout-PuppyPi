@@ -38,6 +38,24 @@ recognition-quality pass. These outstanding gates remain required.
 
 ## Status and priority
 
+The [source-grounded recovery study and PDF](research/2026-11-12-follow-resolution/report.md)
+correct the interpretation of absent-visible-target waypoint probes. Original
+ReferTrack intentionally supports lost-target motion, and the actual clean-scene
+test distinguishes target choices and no-match decisions. Neither the original
+continuation option nor a stop-on-NO_EXIST gate delivers the general selected-
+object Follow requirement. Product startup/loss policy, semantic quality,
+controller, sustained runtime and physical gates remain open; no new production
+algorithm is selected by this report.
+
+The [manual-query waypoint dashboard](64-manual-query-waypoint-dashboard.md)
+implements a bounded single-frame software/UI subset without DAM, alongside an
+original-source model worker/transport path awaiting actual model qualification.
+[Recorded current GPU admission](research/2026-11-11-query-dashboard/report.md)
+for the original worker is FAIL under the explicit conservative budget. A
+[local INT8 app experiment](research/2026-11-11-siglip-int8-app/report.md)
+produced learned waypoint snapshots from live Gazebo RGB. Continuous history
+and autonomous Follow acceptance remain open.
+
 Current operational correction: the later phone test found a live camera with a
 latched locomotion deadline fault, so control availability was **FAIL** despite
 earlier short tests. The [2026-11-05 fault repair](review/2026-11-05-latched-gazebo-control-fault.md)
