@@ -98,6 +98,16 @@ class ControlGate:
             raise AssistantError(
                 "INVALID_MOTION", "Motion values must be finite numbers from -1 to 1."
             )
+        mobile = self.settings.mobile
+        if mobile.drive_mode == "vendor_joystick" and (
+            turn not in (-1, 0, 1)
+            or 0 < abs(forward) * mobile.manual_speed_cm_s < mobile.manual_forward_min_cm_s - 1e-9
+        ):
+            # The original joystick only sends fixed turns and 5..25 cm/s.
+            self.stop("invalid_command")
+            raise AssistantError(
+                "INVALID_MOTION", "Motion is outside the original joystick envelope."
+            )
         self.sequence = sequence
         self.expires_at = self.clock() + self.settings.mobile.command_lease_s
         self.command = PuppyActionCommand.clamped(

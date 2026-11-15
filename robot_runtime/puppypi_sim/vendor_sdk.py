@@ -48,7 +48,7 @@ class VendorSdkBackend:
                 or self.metadata["driver_sha256"] != config["vendor_sdk_driver_sha256"]
                 or self.metadata["method"] != self.method
                 or self.metadata.get("profile_key") != config["vendor_sdk_profile"]
-                or self.metadata.get("callback") != "VelocityFun"):
+                or self.metadata.get("callback") != config["vendor_sdk_callback"]):
             self.sock.close()
             raise LocomotionFault("ORIGINAL_SDK_IDENTITY_MISMATCH")
         self.session = self.metadata["initial"]["session"]

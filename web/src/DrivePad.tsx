@@ -6,6 +6,15 @@ import { driveFeedback } from "./DriveStatus";
 
 export function DrivePad({ robot }: { robot: Robot }) {
   const [cap, setCap] = useState(0.6);
+  // The original Hiwonder joystick sends fixed turns and 5..25 cm/s forward speeds.
+  const control = robot.state?.control;
+  const vendor = control?.drive_mode === "vendor_joystick";
+  const maxForward = control?.max_forward_cm_s ?? 0;
+  const minForward = control?.min_forward_cm_s ?? 0;
+  const [speed, setSpeed] = useState<number | null>(null);
+  const vendorSpeed = speed ?? control?.default_forward_cm_s ?? maxForward;
+  const forwardScale = vendor ? (maxForward > 0 ? vendorSpeed / maxForward : 0) : cap;
+  const turnScale = vendor ? 1 : cap;
   const [mode, setMode] = useState<"buttons" | "stick">("buttons");
   const [offset, setOffset] = useState([0, 0]);
   const pointer = useRef<number | null>(null);
@@ -31,7 +40,12 @@ export function DrivePad({ robot }: { robot: Robot }) {
     x /= scale;
     y /= scale;
     setOffset([x, y]);
-    robot.hold(-y * cap, -x * cap, immediate);
+    if (vendor) {
+      const axis = (value: number) => (Math.abs(value) > 0.35 ? Math.sign(value) : 0);
+      robot.hold(-axis(y) * forwardScale, -axis(x) * turnScale, immediate);
+    } else {
+      robot.hold(-y * cap, -x * cap, immediate);
+    }
   };
   const acceptedMotion = !!(
     robot.state?.control.command.vx_cm_s || robot.state?.control.command.yaw_rate_rad_s
@@ -113,7 +127,7 @@ export function DrivePad({ robot }: { robot: Robot }) {
                 e.preventDefault();
                 pointer.current = e.pointerId;
                 e.currentTarget.setPointerCapture(e.pointerId);
-                robot.hold(d.f * cap, d.turn * cap);
+                robot.hold(d.f * forwardScale, d.turn * turnScale);
               }}
               onPointerUp={(e) => {
                 if (pointer.current === e.pointerId) neutral();
@@ -127,7 +141,7 @@ export function DrivePad({ robot }: { robot: Robot }) {
               onKeyDown={(e) => {
                 if ((e.key === " " || e.key === "Enter") && !e.repeat) {
                   e.preventDefault();
-                  robot.hold(d.f * cap, d.turn * cap);
+                  robot.hold(d.f * forwardScale, d.turn * turnScale);
                 }
               }}
               onKeyUp={(e) => {
@@ -140,22 +154,41 @@ export function DrivePad({ robot }: { robot: Robot }) {
           ))}
         </div>
       )}
-      <label class="speed-cap">
-        {t("Speed cap")} <output>{Math.round(cap * 100)}%</output>
-        <input
-          aria-label={t("Speed cap")}
-          type="range"
-          min="0.2"
-          max="0.6"
-          step="0.1"
-          value={cap}
-          disabled={robot.moving}
-          onInput={(e) => {
-            neutral();
-            setCap(Number(e.currentTarget.value));
-          }}
-        />
-      </label>
+      {vendor ? (
+        <label class="speed-cap">
+          {t("Joystick speed")} <output>{t("{speed} cm/s", { speed: vendorSpeed })}</output>
+          <input
+            aria-label={t("Joystick speed")}
+            type="range"
+            min={minForward}
+            max={maxForward}
+            step="1"
+            value={vendorSpeed}
+            disabled={robot.moving}
+            onInput={(e) => {
+              neutral();
+              setSpeed(Number(e.currentTarget.value));
+            }}
+          />
+        </label>
+      ) : (
+        <label class="speed-cap">
+          {t("Speed cap")} <output>{Math.round(cap * 100)}%</output>
+          <input
+            aria-label={t("Speed cap")}
+            type="range"
+            min="0.2"
+            max="0.6"
+            step="0.1"
+            value={cap}
+            disabled={robot.moving}
+            onInput={(e) => {
+              neutral();
+              setCap(Number(e.currentTarget.value));
+            }}
+          />
+        </label>
+      )}
       <div class="command-readout" aria-label={t("Host command, not measured speed")}>
         <span>{t(acceptedMotion ? "HOST ACCEPTED" : "HOST COMMAND")}</span>
         <strong>

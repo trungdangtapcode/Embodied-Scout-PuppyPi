@@ -16,7 +16,7 @@ import sys
 import time
 from uuid import uuid4
 
-from teach_and_find.config import Settings
+from teach_and_find.config import VENDOR_SDK_CALLBACKS, Settings, VendorSdkSettings
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -96,6 +96,11 @@ def serve(profile, run, relay_port, app_port, data_dir=None, control_window_s=No
 
     cfg = Settings()
     gazebo_profile = replace(cfg.gazebo, **profile)
+    # The callback identity always follows the recorded SDK profile.
+    gazebo_profile = replace(gazebo_profile, vendor_sdk_callback=VENDOR_SDK_CALLBACKS[gazebo_profile.vendor_sdk_profile])
+    joystick = (gazebo_profile.backend == "hiwonder_sdk_qemu_v1"
+                and gazebo_profile.vendor_sdk_profile == "joystick-autogait")
+    sdk = VendorSdkSettings()
     if (isinstance(gazebo_profile.stream_jpeg_quality, bool) or
             not isinstance(gazebo_profile.stream_jpeg_quality, int) or
             not 1 <= gazebo_profile.stream_jpeg_quality <= 100):
@@ -109,7 +114,13 @@ def serve(profile, run, relay_port, app_port, data_dir=None, control_window_s=No
                                  max_frame_age_s=frame_max_age_s if frame_max_age_s is not None else cfg.mobile.max_frame_age_s,
                                  manual_pitch_rad=gazebo_profile.neutral_pitch_rad,
                                  frame_poll_s=1.0 / gazebo_profile.camera_hz, manual_speed_cm_s=profile["manual_speed_cm_s"],
-                                 manual_yaw_rate_rad_s=profile["manual_yaw_rad_s"]))
+                                 manual_yaw_rate_rad_s=profile["manual_yaw_rad_s"],
+                                 drive_mode="vendor_joystick" if joystick else cfg.mobile.drive_mode,
+                                 manual_forward_min_cm_s=sdk.joystick_forward_min_cm_s if joystick else cfg.mobile.manual_forward_min_cm_s,
+                                 manual_forward_default_cm_s=sdk.joystick_forward_default_cm_s if joystick else cfg.mobile.manual_forward_default_cm_s))
+    if joystick:
+        cfg = replace(cfg, motion=replace(cfg.motion, max_vx_cm_s=max(cfg.motion.max_vx_cm_s, sdk.joystick_forward_max_cm_s),
+                                          max_yaw_rate_rad_s=max(cfg.motion.max_yaw_rate_rad_s, sdk.joystick_yaw_rad_s)))
     app = create_app(cfg, runtime=GazeboRuntime(cfg))
     (run / "pairing-code.txt").write_text(app.state.sessions.token)
     print("Gazebo console: http://127.0.0.1:{}".format(app_port), flush=True)
@@ -134,7 +145,7 @@ def main():
     parser.add_argument("--control-window-s", type=float, default=Settings().mobile.control_challenge_s)
     parser.add_argument("--frame-max-age-s", type=float, default=Settings().mobile.max_frame_age_s)
     parser.add_argument("--backend", choices=["custom_kdl_trot_v1", "hiwonder_sdk_qemu_v1"], default=cfg.backend)
-    parser.add_argument("--sdk-profile", choices=["stand-slow", "stand-fast"], default=cfg.vendor_sdk_profile,
+    parser.add_argument("--sdk-profile", choices=sorted(VENDOR_SDK_CALLBACKS), default=cfg.vendor_sdk_profile,
                         help="Explicit original SDK gait profile; no automatic selection on failure")
     parser.add_argument("--scene", default=cfg.scene,
                         choices=["furnished_room_v1", "diagnostic_room_v1"],
@@ -153,10 +164,16 @@ def main():
     if not 0 < args.control_window_s <= 3 or not 0 < args.frame_max_age_s <= 3:
         parser.error("Control and image windows must be within (0, 3] seconds")
     cfg = replace(cfg, backend=args.backend, vendor_sdk_profile=args.sdk_profile,
+                  vendor_sdk_callback=VENDOR_SDK_CALLBACKS[args.sdk_profile],
                   scene=args.scene, observation_experiments=args.observation_experiments,
                   registration_enabled=args.registration,
                   software_render_threads=args.render_threads,
                   stream_jpeg_quality=args.jpeg_quality)
+    if cfg.backend == "hiwonder_sdk_qemu_v1" and cfg.vendor_sdk_profile == "joystick-autogait":
+        sdk = VendorSdkSettings()
+        # Original joystick envelope; the bridge and SDK guest enforce the same bound.
+        cfg = replace(cfg, manual_speed_cm_s=sdk.joystick_forward_max_cm_s, manual_yaw_rad_s=sdk.joystick_yaw_rad_s,
+                      maximum_forward_m_s=sdk.joystick_forward_max_cm_s / 100)
     if args.serve:
         profile = json.loads((args.serve / "profile.json").read_text())
         serve(profile, args.serve, args.relay_port, args.app_port, args.data_dir,

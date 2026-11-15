@@ -102,7 +102,7 @@ def prepare(config, output):
         if (initial["sdk_sha256"] != config["vendor_sdk_sha256"]
                 or initial["driver_sha256"] != config["vendor_sdk_driver_sha256"]
                 or initial.get("profile_key") != config["vendor_sdk_profile"]
-                or initial.get("callback") != "VelocityFun"):
+                or initial.get("callback") != config["vendor_sdk_callback"]):
             raise RuntimeError("SDK spawn target source mismatch")
         joints = initial["initial"]["positions"]
         expected = {leg + "_joint" + str(i) for leg in ("lf", "rf", "lb", "rb") for i in (1, 2)}

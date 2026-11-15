@@ -166,6 +166,16 @@ class AssistantSettings:
     demo_output_dir: str = "runs/assistant-demo"
 
 
+# Original puppy.py velocity callback selected by each SDK profile. The
+# joystick profile reproduces the vendor manual-control path
+# (remote_control_joystick.py publishes to /puppy_control/velocity/autogait).
+VENDOR_SDK_CALLBACKS = {
+    "stand-slow": "VelocityFun",
+    "stand-fast": "VelocityFun",
+    "joystick-autogait": "VelocityAutogaitFun",
+}
+
+
 @dataclass(frozen=True)
 class VendorSdkSettings:
     """Explicit optional CPU compatibility experiment; not a native SDK port."""
@@ -180,7 +190,14 @@ class VendorSdkSettings:
     cpu_limit: float = 2.0
     memory_limit: str = "768m"
     timeout_s: float = 40.0
-    profile: str = field(default_factory=lambda: os.getenv("PUPPYPI_SDK_PROFILE", "stand-slow"))
+    profile: str = field(default_factory=lambda: os.getenv("PUPPYPI_SDK_PROFILE", "joystick-autogait"))
+    # Original joystick envelope (robot-backup remote_control_joystick.py:51,
+    # 89-90, 184-187): forward/back speed 5..25 cm/s starting at 15; turns use a
+    # fixed +/-20 deg/s. Lower speeds are outside every vendor client.
+    joystick_forward_min_cm_s: float = 5.0
+    joystick_forward_default_cm_s: float = 15.0
+    joystick_forward_max_cm_s: float = 25.0
+    joystick_yaw_rad_s: float = math.radians(20.0)
 
 
 @dataclass(frozen=True)
@@ -204,6 +221,11 @@ class MobileSettings:
     frame_buffer_size: int = 12
     max_frame_age_s: float = 1.0
     manual_speed_cm_s: float = 6.0
+    # "proportional" scales both axes; "vendor_joystick" mirrors the original
+    # joystick: forward magnitude zero or >= manual_forward_min_cm_s, turn -1/0/1.
+    drive_mode: str = "proportional"
+    manual_forward_min_cm_s: float = 0.0
+    manual_forward_default_cm_s: float | None = None
     manual_pitch_rad: float | None = None
     manual_yaw_rate_rad_s: float = math.radians(20.0)
     max_upload_bytes: int = 4 * 1024 * 1024
@@ -571,6 +593,7 @@ class GazeboSettings:
     vendor_sdk_sha256: str = VendorSdkSettings().sdk_sha256
     vendor_sdk_driver_sha256: str = VendorSdkSettings().driver_sha256
     vendor_sdk_profile: str = field(default_factory=lambda: VendorSdkSettings().profile)
+    vendor_sdk_callback: str = field(default_factory=lambda: VENDOR_SDK_CALLBACKS[VendorSdkSettings().profile])
     vendor_sdk_io_timeout_s: float = .05
     vendor_sdk_target_max_age_s: float = .08
     profile: str = "hiwonder_vm_gazebo_classic_v1"

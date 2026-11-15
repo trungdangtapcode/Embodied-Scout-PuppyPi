@@ -78,3 +78,36 @@ def test_each_status_challenge_has_its_own_unchanged_network_budget():
     assert gate._fresh(fresh)
     now[0] = 0.53
     assert not gate._fresh(fresh)
+
+
+def _joystick_settings():
+    from dataclasses import replace
+
+    cfg = Settings()
+    return replace(
+        cfg,
+        motion=replace(cfg.motion, max_vx_cm_s=25.0),
+        mobile=replace(cfg.mobile, drive_mode="vendor_joystick", manual_speed_cm_s=25.0,
+                       manual_yaw_rate_rad_s=math.radians(20), manual_forward_min_cm_s=5.0,
+                       manual_forward_default_cm_s=15.0),
+    )
+
+
+def test_vendor_joystick_mode_sends_original_fixed_turn_and_speed_envelope():
+    gate = ControlGate(_joystick_settings())
+    challenge = gate.challenge()
+    epoch = gate.arm("alice", challenge, ready=True)
+    command = gate.drive("alice", epoch, 1, challenge, 15 / 25, 1, ready=True)
+    assert command.vx_cm_s == pytest.approx(15) and command.yaw_rate_rad_s == pytest.approx(math.radians(20))
+    assert gate.drive("alice", epoch, 2, challenge, -1, -1, ready=True).vx_cm_s == pytest.approx(-25)
+    assert gate.drive("alice", epoch, 3, challenge, 0, 0, ready=True).vx_cm_s == 0
+
+
+@pytest.mark.parametrize("forward,turn", [(0.1, 0), (-0.19, 0), (0.6, 0.5), (0, -0.3)])
+def test_vendor_joystick_mode_rejects_speeds_and_turns_no_vendor_client_sends(forward, turn):
+    gate = ControlGate(_joystick_settings())
+    challenge = gate.challenge()
+    epoch = gate.arm("alice", challenge, ready=True)
+    with pytest.raises(AssistantError, match="original joystick envelope"):
+        gate.drive("alice", epoch, 1, challenge, forward, turn, ready=True)
+    assert gate.owner is None and gate.command.vx_cm_s == 0 and gate.reason == "invalid_command"

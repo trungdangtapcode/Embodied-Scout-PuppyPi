@@ -14,7 +14,7 @@ import urllib.request
 from uuid import uuid4
 import zipfile
 
-from teach_and_find.config import VendorSdkSettings
+from teach_and_find.config import VENDOR_SDK_CALLBACKS, VendorSdkSettings
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -144,18 +144,18 @@ def stop_guest(name, run):
 def start_guest(run, profile=None):
     cfg = VendorSdkSettings()
     selected = cfg.profile if profile is None else profile
-    if selected not in {"stand-slow", "stand-fast"}:
+    if selected not in VENDOR_SDK_CALLBACKS:
         raise ValueError("Unknown original SDK gait profile: " + str(selected))
     lock = json.loads((ROOT / cfg.lock_path).read_text())
     name = "puppypi-vendor-sdk-" + run.name
     arguments = ["--sdk", "/vendor/HiwonderPuppy.so", "--driver", "/original/puppy.py",
                  "--socket", "/out/vendor-sdk.sock", "--initial-output", "/out/vendor-sdk-initial.json",
                  "--expected-sdk", cfg.sdk_sha256, "--expected-driver", cfg.driver_sha256,
-                 "--profile", selected]
+                 "--profile", selected, "--callback", VENDOR_SDK_CALLBACKS[selected]]
     command = runtime_command(cfg, lock, run, name, "vendor_sdk_guest.py", arguments, detached=True)
     (run / "sdk-manifest.json").write_text(json.dumps({"command": command, "lock": lock,
          "native_x86_port": False, "sdk_sha256": cfg.sdk_sha256, "driver_sha256": cfg.driver_sha256,
-         "profile_key": selected,
+         "profile_key": selected, "callback": VENDOR_SDK_CALLBACKS[selected],
          "adapters": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (run / "sdk-adapters").iterdir()}}, indent=2) + "\n")
     subprocess.run(command, check=True, capture_output=True)
     try:

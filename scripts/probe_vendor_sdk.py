@@ -18,7 +18,11 @@ import time
 from types import SimpleNamespace
 
 
-SDK_GAIT_PROFILES = {"stand-slow": "GaitConfigSlow", "stand-fast": "GaitConfigFast"}
+# The joystick profile keeps puppy.py's boot gait (GaitConfig = GaitConfigFast.copy());
+# its original VelocityAutogaitFun then derives timing from the commanded speed.
+SDK_GAIT_PROFILES = {"stand-slow": "GaitConfigSlow", "stand-fast": "GaitConfigFast",
+                     "joystick-autogait": "GaitConfigFast"}
+SDK_CALLBACK_NAMES = ("VelocityFun", "VelocityAutogaitFun")
 
 
 def original_profile(path, np, profile):
@@ -27,7 +31,8 @@ def original_profile(path, np, profile):
         raise ValueError("Unknown original SDK gait profile: " + str(profile))
     constants = original_constants(path, np)
     gait_name = SDK_GAIT_PROFILES[profile]
-    return constants["Stand"], constants[gait_name], "original_Stand_{}_v1".format(gait_name)
+    prefix = "original_joystick_autogait_" if profile == "joystick-autogait" else "original_"
+    return constants["Stand"], constants[gait_name], "{}Stand_{}_v1".format(prefix, gait_name)
 
 
 def original_constants(path, np=None):
@@ -67,14 +72,24 @@ def original_geometry(path, np):
     return namespace["stance"], namespace["joint_targets"]
 
 
-def original_velocity_callback(path, np, pose):
-    """Run the exact vendor callback; replace only its debug logging I/O."""
+def original_velocity_callback(path, np, pose, name="VelocityFun", gait=None):
+    """Run the exact vendor callback; replace only its debug logging I/O.
+
+    VelocityAutogaitFun mutates puppy.py's module-level GaitConfig dict, so it
+    receives a private copy of the selected original gait constants.
+    """
+    if name not in SDK_CALLBACK_NAMES:
+        raise ValueError("Unsupported original velocity callback: " + str(name))
     tree = ast.parse(path.read_text())
     cls = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "PUPPY")
-    callback = next(n for n in cls.body if isinstance(n, ast.FunctionDef) and n.name == "VelocityFun")
+    callback = next(n for n in cls.body if isinstance(n, ast.FunctionDef) and n.name == name)
     ns = {"np": np, "PuppyPose": pose, "rospy": SimpleNamespace(logdebug=lambda msg: None)}
+    if name == "VelocityAutogaitFun":
+        if gait is None:
+            raise ValueError("VelocityAutogaitFun requires the original gait constants")
+        ns["GaitConfig"] = dict(gait)
     exec(compile(ast.Module(body=[callback], type_ignores=[]), str(path), "exec"), ns)
-    return ns["VelocityFun"]
+    return ns[name]
 
 
 def main():

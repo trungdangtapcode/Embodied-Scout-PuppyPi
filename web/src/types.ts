@@ -50,6 +50,9 @@ export interface State {
     challenge_window_s?: number;
     max_forward_cm_s: number;
     max_yaw_rad_s: number;
+    drive_mode?: "proportional" | "vendor_joystick";
+    min_forward_cm_s?: number;
+    default_forward_cm_s?: number | null;
     stop_acknowledged?: boolean;
     trace?: ControlTrace | null;
     diagnostic_connection_id?: string | null;

@@ -19,7 +19,7 @@ import time
 from types import SimpleNamespace
 from uuid import uuid4
 
-from probe_vendor_sdk import SDK_GAIT_PROFILES, original_profile, original_geometry, original_velocity_callback
+from probe_vendor_sdk import SDK_CALLBACK_NAMES, SDK_GAIT_PROFILES, original_profile, original_geometry, original_velocity_callback
 
 
 def receive(sock, count):
@@ -33,7 +33,7 @@ def receive(sock, count):
 
 
 class VendorController:
-    def __init__(self, sdk_path, driver, expected_sdk, expected_driver, profile):
+    def __init__(self, sdk_path, driver, expected_sdk, expected_driver, profile, callback="VelocityFun"):
         self.sdk_hash = hashlib.sha256(sdk_path.read_bytes()).hexdigest()
         self.driver_hash = hashlib.sha256(driver.read_bytes()).hexdigest()
         if self.sdk_hash != expected_sdk or self.driver_hash != expected_driver:
@@ -57,7 +57,10 @@ class VendorController:
         self.pose, self.gait, self.profile_name = original_profile(driver, np, profile)
         stance, self.joint_targets = original_geometry(driver, np)
         self.holder = type("VendorInputs", (), {"puppy": self.puppy, "stance": stance})()
-        self.velocity = original_velocity_callback(driver, np, self.pose)
+        self.callback = callback
+        self.velocity = original_velocity_callback(driver, np, self.pose, callback, self.gait)
+        # Project envelope: the joystick path accepts the original 25 cm/s maximum.
+        self.max_forward_cm_s = 25. if callback == "VelocityAutogaitFun" else 6.
         tree = ast.parse(driver.read_text())
         cls = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "PUPPY")
         init = next(n for n in cls.body if isinstance(n, ast.FunctionDef) and n.name == "__init__")
@@ -125,7 +128,7 @@ class VendorController:
                 return {"protocol_version": 3, "sdk_sha256": self.sdk_hash, "driver_sha256": self.driver_hash,
                         "method": "original_hiwonder_arm_sdk_and_original_joint_mapping_qemu_v1",
                         "profile": self.profile_name, "profile_key": self.profile_key,
-                        "callback": "VelocityFun", "native_x86_port": False,
+                        "callback": self.callback, "native_x86_port": False,
                         "pose": self.pose, "gait": self.gait, "initial": self.initial,
                         "python": sys.version, "numpy": self.np.__version__}
             if op == "halt":
@@ -157,7 +160,7 @@ class VendorController:
                 values = (command["x_cm_s"], command["yaw_rad_s"])
                 if any(type(v) not in (int, float) or not math.isfinite(v) for v in values):
                     raise ValueError("Invalid SDK velocity")
-                if abs(values[0]) > 6 or abs(values[1]) > .6:
+                if abs(values[0]) > self.max_forward_cm_s or abs(values[1]) > .6:
                     raise ValueError("SDK command outside experimental simulation envelope")
                 source = command["source_id"]
                 if not isinstance(source, str) or not 1 <= len(source) <= 200:
@@ -186,11 +189,12 @@ def main():
     parser.add_argument("--expected-sdk", required=True)
     parser.add_argument("--expected-driver", required=True)
     parser.add_argument("--profile", choices=SDK_GAIT_PROFILES, required=True)
+    parser.add_argument("--callback", choices=SDK_CALLBACK_NAMES, required=True)
     args = parser.parse_args()
     done = threading.Event()
     signal.signal(signal.SIGTERM, lambda *_: done.set())
     signal.signal(signal.SIGINT, lambda *_: done.set())
-    control = VendorController(args.sdk, args.driver, args.expected_sdk, args.expected_driver, args.profile)
+    control = VendorController(args.sdk, args.driver, args.expected_sdk, args.expected_driver, args.profile, args.callback)
     metadata = control.request({"version": 3, "op": "metadata"})
     pending = args.initial_output.with_suffix(".partial")
     pending.write_text(json.dumps(metadata, indent=2) + "\n")

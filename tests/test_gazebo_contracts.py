@@ -107,7 +107,8 @@ def test_required_solver_and_backend_failures_never_select_a_substitute():
 def test_default_simulation_requires_original_sdk_without_kdl_fallback():
     config = asdict(Settings().gazebo)
     assert config["backend"] == "hiwonder_sdk_qemu_v1"
-    assert config["vendor_sdk_profile"] == "stand-slow"
+    assert config["vendor_sdk_profile"] == "joystick-autogait"
+    assert config["vendor_sdk_callback"] == "VelocityAutogaitFun"
     with pytest.raises(LocomotionFault, match="REQUIRES_ACTUAL_MODEL_LIMITS"):
         create_backend(config["backend"], config, {})
 

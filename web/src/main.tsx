@@ -217,7 +217,9 @@ function CameraView({
                     ? "Gazebo RGB · Hiwonder Slow / QEMU"
                     : state.simulation.backend_status?.profile_key === "stand-fast"
                       ? "Gazebo RGB · Hiwonder Fast / QEMU"
-                      : "Gazebo RGB · SDK profile unverified"
+                      : state.simulation.backend_status?.profile_key === "joystick-autogait"
+                        ? "Gazebo RGB · Hiwonder joystick autogait / QEMU"
+                        : "Gazebo RGB · SDK profile unverified"
                   : state.simulation?.backend === "custom_kdl_trot_v1"
                     ? "Gazebo RGB · custom gait"
                     : "Gazebo RGB · backend unverified")

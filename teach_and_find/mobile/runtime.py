@@ -461,6 +461,9 @@ class OperatorRuntime:
                     "challenge_window_s": self.settings.mobile.control_challenge_s,
                     "max_forward_cm_s": self.settings.mobile.manual_speed_cm_s,
                     "max_yaw_rad_s": self.settings.mobile.manual_yaw_rate_rad_s,
+                    "drive_mode": self.settings.mobile.drive_mode,
+                    "min_forward_cm_s": self.settings.mobile.manual_forward_min_cm_s,
+                    "default_forward_cm_s": self.settings.mobile.manual_forward_default_cm_s,
                 },
                 "telemetry": {
                     "battery_percent": None,
