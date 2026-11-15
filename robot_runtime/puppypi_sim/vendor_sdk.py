@@ -48,7 +48,9 @@ class VendorSdkBackend:
                 or self.metadata["driver_sha256"] != config["vendor_sdk_driver_sha256"]
                 or self.metadata["method"] != self.method
                 or self.metadata.get("profile_key") != config["vendor_sdk_profile"]
-                or self.metadata.get("callback") != config["vendor_sdk_callback"]):
+                or self.metadata.get("callback") != config["vendor_sdk_callback"]
+                or self.metadata.get("board_sha256") != config["vendor_sdk_board_sha256"]
+                or self.metadata.get("servo_policy", {}).get("method") != config["vendor_sdk_servo_policy"]):
             self.sock.close()
             raise LocomotionFault("ORIGINAL_SDK_IDENTITY_MISMATCH")
         self.session = self.metadata["initial"]["session"]
@@ -126,6 +128,8 @@ class VendorSdkBackend:
                 "profile": self.metadata["profile"],
                 "profile_key": self.metadata["profile_key"],
                 "callback": self.metadata["callback"],
+                "servo_policy": self.latest.get("servo_policy") if self.latest else self.metadata["servo_policy"],
+                "board_sha256": self.metadata["board_sha256"],
                 "latest_sdk_target": ({**{k: self.latest[k] for k in (
                     "session", "sequence", "snapshot_monotonic", "timestamp_basis",
                     "command_count", "stop_count")},

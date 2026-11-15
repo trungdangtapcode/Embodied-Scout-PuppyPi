@@ -52,3 +52,44 @@ def test_unknown_callback_is_rejected_without_substitution():
     pose, gait, _ = original_profile(DRIVER, np, "stand-slow")
     with pytest.raises(ValueError, match="Unsupported original velocity callback"):
         original_velocity_callback(DRIVER, np, pose, "VelocityMoveFun", gait)
+
+
+def test_real_board_pulse_limits_are_read_from_the_robot_backup():
+    from vendor_sdk_runtime import original_servo_limits
+
+    limits = original_servo_limits(VendorSdkSettings())
+    assert limits[2] == [650, 2300] and limits[6] == [650, 2300]
+    assert limits[4] == [700, 2350] and limits[8] == [700, 2350]
+    assert all(limits[servo] == [500, 2500] for servo in (1, 3, 5, 7))
+
+
+
+def test_original_board_clamps_thresholds_and_rejects_global_range():
+    from types import SimpleNamespace
+    from vendor_servo_policy import original_set_pulse
+
+    cfg = VendorSdkSettings()
+    path = ROOT / cfg.servo_board_dir / "pwm_servo_control.py"
+    method = original_set_pulse(path, cfg.pwm_servo_control_sha256)
+    emitted = []
+    virtual = SimpleNamespace(
+        board=SimpleNamespace(pwm_servo_set_position=lambda *a: emitted.append(a)),
+        pwm_servo_threshold={2: {"min": 650, "max": 2300}},
+        pwm_servo_duty_now={})
+    method(virtual, 2, 564, 100)
+    assert emitted == [(0.1, [[2, 650]])]
+    assert virtual.pwm_servo_duty_now[2] == 650
+    # The original board rejects these rather than clamping to 500 or 2500.
+    for rejected in (499, 2501):
+        assert method(virtual, 2, rejected, 100) is False
+        assert len(emitted) == 1
+        assert virtual.pwm_servo_duty_now[2] == 650
+
+
+def test_changed_board_source_is_rejected(tmp_path):
+    from vendor_servo_policy import original_set_pulse
+
+    path = tmp_path / "pwm_servo_control.py"
+    path.write_text("raise RuntimeError('must not execute changed source')")
+    with pytest.raises(RuntimeError, match="source hash mismatch"):
+        original_set_pulse(path, VendorSdkSettings().pwm_servo_control_sha256)

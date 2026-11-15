@@ -19,7 +19,9 @@ import time
 from types import SimpleNamespace
 from uuid import uuid4
 
-from probe_vendor_sdk import SDK_CALLBACK_NAMES, SDK_GAIT_PROFILES, original_profile, original_geometry, original_velocity_callback
+from vendor_servo_policy import ServoPulsePolicy
+
+from probe_vendor_sdk import SDK_CALLBACK_NAMES, SDK_GAIT_PROFILES, original_profile, original_geometry, original_joint_conversion, original_velocity_callback
 
 
 def receive(sock, count):
@@ -33,8 +35,14 @@ def receive(sock, count):
 
 
 class VendorController:
-    def __init__(self, sdk_path, driver, expected_sdk, expected_driver, profile, callback="VelocityFun"):
+    def __init__(self, sdk_path, driver, expected_sdk, expected_driver, profile, callback="VelocityFun",
+                 servo_limits=None, board_path=None, board_hash=None, active_output_max_age_s=None):
+        if active_output_max_age_s is None or not 0 < active_output_max_age_s <= .08:
+            raise ValueError("Invalid active SDK pulse deadline")
+        self.active_output_max_age_s = active_output_max_age_s
+        self.motion_started = None
         self.sdk_hash = hashlib.sha256(sdk_path.read_bytes()).hexdigest()
+        self.board_hash = board_hash
         self.driver_hash = hashlib.sha256(driver.read_bytes()).hexdigest()
         if self.sdk_hash != expected_sdk or self.driver_hash != expected_driver:
             raise RuntimeError("Original SDK/source hash mismatch")
@@ -46,6 +54,7 @@ class VendorController:
         self.np = np
         self.lock = threading.RLock()
         self.pulse_lock = threading.Lock()
+        self.latest_pulse = {}
         self.pulses = 0
         self.last_pulse_at = None
         self.errors = []
@@ -55,7 +64,9 @@ class VendorController:
         self.puppy.imu = None
         self.profile_key = profile
         self.pose, self.gait, self.profile_name = original_profile(driver, np, profile)
-        stance, self.joint_targets = original_geometry(driver, np)
+        self.servo_policy = ServoPulsePolicy(self.puppy.servo_params, servo_limits, board_path, board_hash)
+        stance, self.unfiltered_joint_targets = original_geometry(driver, np)
+        self.joint_conversion = original_joint_conversion(driver)
         self.holder = type("VendorInputs", (), {"puppy": self.puppy, "stance": stance})()
         self.callback = callback
         self.velocity = original_velocity_callback(driver, np, self.pose, callback, self.gait)
@@ -75,6 +86,9 @@ class VendorController:
         self.puppy.gait_config(**self.gait)
         self.puppy.start()
         ns["go_home"](self.holder)
+        deadline = time.monotonic() + 1.0
+        while len(self.servo_policy.accepted) != 8 and not self.errors and time.monotonic() < deadline:
+            time.sleep(0.01)
         self.session = str(uuid4())
         self.moving = False
         self.last_refresh = 0.
@@ -91,6 +105,8 @@ class VendorController:
         with self.pulse_lock:
             self.pulses += 1
             self.last_pulse_at = time.monotonic()
+            self.latest_pulse[int(id)] = float(pulse)
+        self.servo_policy.receive(id, pulse, use_time)
 
     def halt(self):
         with self.lock:
@@ -103,7 +119,11 @@ class VendorController:
         if self.errors:
             raise RuntimeError("Original SDK worker failed: " + repr(self.errors))
         coords = self.puppy.get_coord().copy()
-        targets = self.joint_targets(self.holder, coords)
+        pulse_angles, pulse_record = self.servo_policy.read()
+        if (self.moving and time.monotonic() - max(pulse_record["source_monotonic"], self.motion_started)
+                > self.active_output_max_age_s):
+            raise RuntimeError("ORIGINAL_SDK_ACTIVE_PULSE_OUTPUT_STALE")
+        targets = self.joint_conversion(pulse_angles)
         if len(targets) != 8 or not self.np.isfinite(targets).all():
             raise RuntimeError("Invalid original joint output")
         self.sequence += 1
@@ -111,12 +131,13 @@ class VendorController:
             pulses, pulse_at = self.pulses, self.last_pulse_at
         return {"session": self.session, "sequence": self.sequence,
                 "snapshot_monotonic": time.monotonic(),
-                "timestamp_basis": "read_of_original_sdk_target_not_measured_joint_feedback",
+                "timestamp_basis": "read_of_held_original_sdk_virtual_target_not_physical_feedback",
                 "sequence_basis": "snapshot_read_counter_not_sdk_internal_generation",
                 "positions": dict(zip(self.names, map(float, targets))),
                 "coords_cm": coords.tolist(), "virtual_servo_calls": pulses,
                 "last_virtual_servo_monotonic": pulse_at,
                 "command_count": self.command_count, "stop_count": self.stop_count,
+                "servo_policy": {k: pulse_record[k] for k in ("method", "pulse_sequence", "source_monotonic", "clamps", "rejections")},
                 "fault": self.fault}
 
     def request(self, payload):
@@ -130,6 +151,8 @@ class VendorController:
                         "profile": self.profile_name, "profile_key": self.profile_key,
                         "callback": self.callback, "native_x86_port": False,
                         "pose": self.pose, "gait": self.gait, "initial": self.initial,
+                        "servo_policy": self.servo_policy.read()[1],
+                        "board_sha256": self.board_hash,
                         "python": sys.version, "numpy": self.np.__version__}
             if op == "halt":
                 self.halt()
@@ -140,7 +163,8 @@ class VendorController:
                 coords = self.np.asarray(payload["coords_cm"], dtype=float)
                 if coords.shape != (3, 4) or not self.np.isfinite(coords).all():
                     raise ValueError("Invalid comparison coordinates")
-                return {"positions": dict(zip(self.names, map(float, self.joint_targets(self.holder, coords))))}
+                return {"positions": dict(zip(self.names, map(float, self.unfiltered_joint_targets(self.holder, coords)))),
+                        "scope": "unfiltered original geometry diagnostic; not board-policy target"}
             if op != "sample" or self.fault:
                 raise RuntimeError(self.fault or "Unsupported SDK operation")
             deadline = payload.get("deadline_monotonic")
@@ -171,7 +195,10 @@ class VendorController:
                     self.velocity(self.holder, SimpleNamespace(x=values[0], y=0., yaw_rate=values[1]))
                     self.last_source = source
                     self.command_count += 1
+                    was_moving = self.moving
                     self.moving = bool(any(values))
+                    if self.moving and not was_moving:
+                        self.motion_started = time.monotonic()
                     if not self.moving:
                         self.stop_count += 1
             if not active and self.moving:
@@ -190,11 +217,17 @@ def main():
     parser.add_argument("--expected-driver", required=True)
     parser.add_argument("--profile", choices=SDK_GAIT_PROFILES, required=True)
     parser.add_argument("--callback", choices=SDK_CALLBACK_NAMES, required=True)
+    parser.add_argument("--servo-limits", type=json.loads, required=True,
+                        help="Real board pulse limits per servo id, JSON {id: [min, max]}")
+    parser.add_argument("--board-source", type=Path, required=True)
+    parser.add_argument("--expected-board", required=True)
+    parser.add_argument("--active-output-max-age-s", type=float, required=True)
     args = parser.parse_args()
     done = threading.Event()
     signal.signal(signal.SIGTERM, lambda *_: done.set())
     signal.signal(signal.SIGINT, lambda *_: done.set())
-    control = VendorController(args.sdk, args.driver, args.expected_sdk, args.expected_driver, args.profile, args.callback)
+    control = VendorController(args.sdk, args.driver, args.expected_sdk, args.expected_driver, args.profile, args.callback,
+                               args.servo_limits, args.board_source, args.expected_board, args.active_output_max_age_s)
     metadata = control.request({"version": 3, "op": "metadata"})
     pending = args.initial_output.with_suffix(".partial")
     pending.write_text(json.dumps(metadata, indent=2) + "\n")

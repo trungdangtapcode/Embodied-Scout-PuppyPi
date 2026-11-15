@@ -115,3 +115,20 @@ Remove/fail the SDK worker and confirm no replacement backend runs. Preserve
 timeouts, ABI warnings, limit violations and failed runs. No host GPU, paid API
 or physical robot is needed or authorized by this experiment. Physical stepping
 in place remains FAIL until later measured on the real kit.
+
+## 2026-11-16 original board-policy target path
+
+Fresh worker startup now requires the acquired board source in addition to the
+SDK and driver. Actual SDK virtual servo writes execute the original
+`PWMServoControl.setPulse`; SDK PWMServoParams decode the accepted latched
+setpoints before the original Gazebo knee conversion. Out-of-global-range
+rejection retains the previous setpoint, while per-servo threshold clipping
+changes it. Neither is approximated by a guessed joint-angle clamp.
+
+Unchanged writes may be omitted by the SDK. Preserve individual source times;
+this stream is not an atomic eight-servo gait frame or measured physical joint
+feedback. Startup requires all targets and active output has an 80 ms age bound;
+RPC deadlines remain 50 ms. Source/policy mismatches fail explicitly. The older
+unfiltered original conversion remains a labeled diagnostic, not the selected
+board-policy output. Physical offsets/dynamics and locomotion remain unverified.
+The already-running older app is not updated by these source changes.

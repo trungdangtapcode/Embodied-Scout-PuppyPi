@@ -190,6 +190,7 @@ class VendorSdkSettings:
     cpu_limit: float = 2.0
     memory_limit: str = "768m"
     timeout_s: float = 40.0
+    active_output_max_age_s: float = .08
     profile: str = field(default_factory=lambda: os.getenv("PUPPYPI_SDK_PROFILE", "joystick-autogait"))
     # Original joystick envelope (robot-backup remote_control_joystick.py:51,
     # 89-90, 184-187): forward/back speed 5..25 cm/s starting at 15; turns use a
@@ -198,6 +199,11 @@ class VendorSdkSettings:
     joystick_forward_default_cm_s: float = 15.0
     joystick_forward_max_cm_s: float = 25.0
     joystick_yaw_rad_s: float = math.radians(20.0)
+    # Real board pulse limits: setThreshold calls in servo_controller.py and the
+    # 500..2500 us default in pwm_servo_control.py (robot backup).
+    servo_board_dir: str = ".upstream/puppypi-device-20261112/noetic/files/home/ubuntu/software/puppypi_control"
+    servo_controller_sha256: str = "88fed926be902d6716017984bbf8028f0fa5a05fa6b889038c5ca76e352714c9"
+    pwm_servo_control_sha256: str = "c810be865a1e18793f0f0ec5189b6992ce28d59d373341a135f6995b2fd3e74a"
 
 
 @dataclass(frozen=True)
@@ -597,6 +603,8 @@ class GazeboSettings:
     # "puppypi_published_specs_v1" applies robot_runtime/puppypi_sim/physical_model
     # (published mass/servo specs); "vendor_cad_v1" keeps the vendor CAD inertials.
     physical_model: str = "puppypi_published_specs_v1"
+    vendor_sdk_board_sha256: str = VendorSdkSettings().pwm_servo_control_sha256
+    vendor_sdk_servo_policy: str = "original_sdk_output_and_board_setPulse_v1"
     vendor_sdk_io_timeout_s: float = .05
     vendor_sdk_target_max_age_s: float = .08
     profile: str = "hiwonder_vm_gazebo_classic_v1"

@@ -24,7 +24,6 @@ SDK_GAIT_PROFILES = {"stand-slow": "GaitConfigSlow", "stand-fast": "GaitConfigFa
                      "joystick-autogait": "GaitConfigFast"}
 SDK_CALLBACK_NAMES = ("VelocityFun", "VelocityAutogaitFun")
 
-
 def original_profile(path, np, profile):
     """Select named upstream constants, with no replacement values or fallback."""
     if profile not in SDK_GAIT_PROFILES:
@@ -48,25 +47,34 @@ def original_constants(path, np=None):
     return namespace
 
 
-def original_geometry(path, np):
-    """Use the original stance method and joint conversion, without ROS I/O."""
+def original_joint_conversion(path):
+    """Execute the acquired driver's exact servo-angle -> Gazebo polynomial."""
     tree = ast.parse(path.read_text())
-    original = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "PUPPY")
-    stance = next(n for n in original.body if isinstance(n, ast.FunctionDef) and n.name == "stance")
-    pub = next(n for n in original.body if isinstance(n, ast.FunctionDef) and n.name == "pub")
+    cls = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "PUPPY")
+    pub = next(n for n in cls.body if isinstance(n, ast.FunctionDef) and n.name == "pub")
     loop = next(n for n in pub.body if isinstance(n, ast.While))
-    branch = next(n for n in loop.body if isinstance(n, ast.If)
-                  and isinstance(n.test, ast.BoolOp))
-    # Retain the exact upstream SDK call, flattening and polynomial. ROS publish
-    # statements are I/O; the original math is executed unchanged, not rewritten.
-    prefix = branch.body[:2]
+    branch = next(n for n in loop.body if isinstance(n, ast.If) and isinstance(n.test, ast.BoolOp))
     conversion = next(n for n in branch.body if isinstance(n, ast.For))
-    polynomial = next(n for n in conversion.body if isinstance(n, ast.If)
-                      and isinstance(n.test, ast.Compare))
-    conversion.body = [polynomial]
+    conversion.body = [next(n for n in conversion.body if isinstance(n, ast.If)
+                            and isinstance(n.test, ast.Compare))]
+    fn = ast.parse("def convert(data):\n    data = list(data)\n").body[0]
+    fn.body += [conversion, ast.Return(value=ast.Name(id="data", ctx=ast.Load()))]
+    namespace = {}
+    exec(compile(ast.fix_missing_locations(ast.Module(body=[fn], type_ignores=[])), str(path), "exec"), namespace)
+    return namespace["convert"]
+
+
+def original_geometry(path, np):
+    """Original stance and IK + conversion for unfiltered diagnostic comparison."""
+    tree = ast.parse(path.read_text())
+    cls = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "PUPPY")
+    stance = next(n for n in cls.body if isinstance(n, ast.FunctionDef) and n.name == "stance")
+    pub = next(n for n in cls.body if isinstance(n, ast.FunctionDef) and n.name == "pub")
+    loop = next(n for n in pub.body if isinstance(n, ast.While))
+    branch = next(n for n in loop.body if isinstance(n, ast.If) and isinstance(n.test, ast.BoolOp))
     fn = ast.parse("def joint_targets(self, coord):\n    pass\n").body[0]
-    fn.body = prefix + [conversion, ast.Return(value=ast.Name(id="data", ctx=ast.Load()))]
-    namespace = {"np": np}
+    fn.body = branch.body[:2] + ast.parse("return convert(data)").body
+    namespace = {"np": np, "convert": original_joint_conversion(path)}
     module = ast.fix_missing_locations(ast.Module(body=[stance, fn], type_ignores=[]))
     exec(compile(module, str(path), "exec"), namespace)
     return namespace["stance"], namespace["joint_targets"]
