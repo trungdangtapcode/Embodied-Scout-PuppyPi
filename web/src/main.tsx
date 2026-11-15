@@ -212,7 +212,15 @@ function CameraView({
           {state?.mode === "synthetic"
             ? t("Scripted OpenCV · kinematic")
             : state?.mode === "simulation"
-              ? t("Gazebo RGB · custom gait")
+              ? t(state.simulation?.backend === "hiwonder_sdk_qemu_v1"
+                  ? state.simulation.backend_status?.profile_key === "stand-slow"
+                    ? "Gazebo RGB · Hiwonder Slow / QEMU"
+                    : state.simulation.backend_status?.profile_key === "stand-fast"
+                      ? "Gazebo RGB · Hiwonder Fast / QEMU"
+                      : "Gazebo RGB · SDK profile unverified"
+                  : state.simulation?.backend === "custom_kdl_trot_v1"
+                    ? "Gazebo RGB · custom gait"
+                    : "Gazebo RGB · backend unverified")
               : state
                 ? t("Robot relay · RGB")
                 : t("Source unavailable")}
@@ -221,7 +229,7 @@ function CameraView({
       </div>
       {driving && <DriveFailure robot={robot} />}
       <div class="camera-image">
-        {image && live ? (
+        {image ? (
           <img
             src={image.url}
             alt={t("Robot camera view")}
@@ -254,7 +262,7 @@ function CameraView({
 
         <div class="camera-caption">
           <span>
-            <Camera size={16} /> {live ? t("Front view") : t("No live image")}
+            <Camera size={16} /> {live ? t("Front view") : image ? t("Last image · connection interrupted") : t("No live image")}
           </span>
           <span>
             {state?.mode === "synthetic"
@@ -336,6 +344,16 @@ function App() {
     setAuth("unpaired");
     setNotice(t("Your session expired. Enter the host pairing code again."));
   });
+  useEffect(() => {
+    const lockLandscape = () => {
+      const orientation = (screen as Screen & { orientation?: { lock?: (o: string) => Promise<void> } })
+        .orientation;
+      orientation?.lock?.("landscape")?.catch(() => {});
+    };
+    lockLandscape();
+    window.addEventListener("pointerdown", lockLandscape, { once: true, passive: true });
+    return () => window.removeEventListener("pointerdown", lockLandscape);
+  }, []);
   const changeLanguage = (value: Locale) => {
     if (auth === "paired") robot.stop();
     setLocale(value);
@@ -994,14 +1012,22 @@ function App() {
                     "Scripted Python/OpenCV scene with predefined objects and poses; kinematic preview, no RL policy or physical verification.",
                   )
                 : robot.state?.mode === "simulation"
-                  ? t(
-                      "Hiwonder robot model · Gazebo physics/RGB · Project classical gait + KDL IK. Authored room and virtual camera; no Hiwonder gait SDK or RL.",
-                    )
+                  ? t(robot.state.simulation?.backend === "hiwonder_sdk_qemu_v1"
+                      ? "Hiwonder robot model and adapted original launch · Gazebo physics/RGB · Original Hiwonder SDK via QEMU. Authored room/camera and virtual servo I/O; not the complete manufacturer hardware workflow, a native x64 port or physical validation."
+                      : robot.state.simulation?.backend === "custom_kdl_trot_v1"
+                        ? "Hiwonder robot model · Gazebo physics/RGB · Project classical gait + KDL IK. Authored room and virtual camera; no Hiwonder gait SDK or RL."
+                        : "Gazebo backend has not been verified. Inspect the selected runtime before making controller claims.")
                   : t(
                       "ACK confirms adapter receipt. Measured position and motion feedback are unavailable.",
                     )}
             </span>
           </div>
+          {robot.state?.simulation?.backend === "hiwonder_sdk_qemu_v1" && (
+            <p class="hint">
+              {t("Original SDK profile")}: {robot.state.simulation.backend_status?.profile || t("Unavailable")}
+              {" · "}{robot.state.simulation.backend_status?.callback || t("Unavailable")}
+            </p>
+          )}
           <p class="hint">
             {t(
               "Lease {seconds}s · stale frames or a lost session revoke control. Keep the physical stop available.",

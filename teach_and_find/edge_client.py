@@ -108,6 +108,12 @@ class RemotePuppyPiClient:
         """Send an immediate zero-velocity command before disconnecting."""
         self.send_action(PuppyActionCommand.clamped(self.cfg.motion))
 
+    def set_io_timeout(self, seconds: float) -> None:
+        """Select a finite transport deadline after an explicit startup phase."""
+        if not math.isfinite(seconds) or seconds <= 0:
+            raise ValueError("A positive finite I/O timeout is required")
+        self._sock.settimeout(seconds)
+
     def close(self, *, stop_motion: bool = True) -> None:
         try:
             if stop_motion:

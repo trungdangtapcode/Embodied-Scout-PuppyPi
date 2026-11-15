@@ -199,29 +199,56 @@ function Trajectory({ job, now }: { job: Probe; now: number }) {
           {t("Input age upper bound")}: {ageBound(job, now).toFixed(1)} s
         </span>
       </div>
-      <details class="waypoint-data">
-        <DisclosureSummary>{t("Waypoint coordinates")}</DisclosureSummary>
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>x · m</th>
-              <th>y · m</th>
-              <th>yaw · rad</th>
-            </tr>
-          </thead>
-          <tbody>
-            {points.map((p, i) => (
-              <tr>
-                <td>{i + 1}</td>
-                {p.map((n) => (
-                  <td>{n.toFixed(3)}</td>
+      <div class="waypoint-path-disclosures">
+        <details class="waypoint-data">
+          <DisclosureSummary>{t("Waypoint coordinates")}</DisclosureSummary>
+          <div class="waypoint-overlay-sheet">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>x · m</th>
+                  <th>y · m</th>
+                  <th>yaw · rad</th>
+                </tr>
+              </thead>
+              <tbody>
+                {points.map((p, i) => (
+                  <tr>
+                    <td>{i + 1}</td>
+                    {p.map((n) => (
+                      <td>{n.toFixed(3)}</td>
+                    ))}
+                  </tr>
                 ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </details>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <details class="waypoint-data">
+          <DisclosureSummary>{t("Run details")}</DisclosureSummary>
+          <div class="waypoint-overlay-sheet">
+            <div class="waypoint-timing">
+              <span>
+                {t("Model step")} <strong>{job.result!.e2e_ms?.toFixed(0) ?? "—"} ms</strong>
+              </span>
+              <span>
+                {t("Host round trip")} <strong>{job.roundtrip_ms?.toFixed(0) ?? "—"} ms</strong>
+              </span>
+            </div>
+            <p class="hint">
+              {t("Submitted query")}: {job.instruction}
+            </p>
+            <p class="hint">
+              {t("Source")}: {job.frame_id}
+            </p>
+            <p class="hint">
+              {t("Proposed velocity, never executed")}:{" "}
+              {job.result!.base_velocity.map((n) => n.toFixed(2)).join(" / ")} m/s, m/s, rad/s
+            </p>
+          </div>
+        </details>
+      </div>
     </section>
   );
 }
@@ -599,17 +626,21 @@ export function WaypointConsole({
             <p class="hint">{t("Capture one frame for MiniCPM. DAM disabled.")}</p>
             {!backend?.ready && (
               <div class="waypoint-prerequisite" role="status">
-                <strong>{t("Model worker required")}</strong>
+                <div class="waypoint-prerequisite-head">
+                  <strong>{t("Model worker required")}</strong>
+                  <code>make waypoint-worker</code>
+                </div>
                 <p>{backend?.message || t("Checking the dedicated CUDA worker…")}</p>
                 {startup && (
                   <details>
                     <DisclosureSummary>{t("Last recorded startup attempt")}</DisclosureSummary>
-                    <code>{startup.code}</code>
-                    <p>{startup.message}</p>
-                    <time>{startup.utc}</time>
+                    <div class="waypoint-overlay-sheet">
+                      <code>{startup.code}</code>
+                      <p>{startup.message}</p>
+                      <time>{startup.utc}</time>
+                    </div>
                   </details>
                 )}
-                <code>make waypoint-worker</code>
               </div>
             )}
             {robot.armed && (
@@ -640,30 +671,7 @@ export function WaypointConsole({
             </p>
           )
         ) : job?.result ? (
-          <>
-            <Trajectory job={job} now={clock} />
-            <details class="waypoint-data">
-              <DisclosureSummary>{t("Run details")}</DisclosureSummary>
-              <div class="waypoint-timing">
-                <span>
-                  {t("Model step")} <strong>{job.result.e2e_ms?.toFixed(0) ?? "—"} ms</strong>
-                </span>
-                <span>
-                  {t("Host round trip")} <strong>{job.roundtrip_ms?.toFixed(0) ?? "—"} ms</strong>
-                </span>
-              </div>
-              <p class="hint">
-                {t("Submitted query")}: {job.instruction}
-              </p>
-              <p class="hint">
-                {t("Source")}: {job.frame_id}
-              </p>
-              <p class="hint">
-                {t("Proposed velocity, never executed")}:{" "}
-                {job.result.base_velocity.map((n) => n.toFixed(2)).join(" / ")} m/s, m/s, rad/s
-              </p>
-            </details>
-          </>
+          <Trajectory job={job} now={clock} />
         ) : (
           <p class="hint">
             {running ? t("Waiting for the predicted path…") : t("No model path yet")}

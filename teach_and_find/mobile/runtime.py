@@ -44,6 +44,8 @@ class OperatorRuntime:
         self.motion_stopped = threading.Event()
         self.motion_stopped.set()
         self.zero_requested = threading.Event()
+        self.recovery_requested = threading.Event()
+        self.control_recovery = {"state": "idle", "at": None, "error": None}
         self.enrollment_active = threading.Event()
         self.frames: OrderedDict[str, tuple[CameraFrame, bytes]] = OrderedDict()
         self.events: deque[dict] = deque(maxlen=settings.mobile.event_limit)
@@ -117,7 +119,9 @@ class OperatorRuntime:
         )
 
     def _ready(self) -> bool:
-        return self.motion_enabled and self.connected and self._fresh(self.latest)
+        return (self.motion_enabled and self.connected and self._fresh(self.latest)
+                and not getattr(self.device, "control_fault", None)
+                and self.control_recovery["state"] not in {"pending", "checking", "failed"})
 
     def motion_observation(self):
         """Optional measured evidence; never used by authority or readiness."""
@@ -202,6 +206,10 @@ class OperatorRuntime:
         attempted = False
         try:
             while not self.stop_event.is_set():
+                if self.recovery_requested.is_set():
+                    self._recover_control()
+                    attempted = False
+                    continue
                 with self.lock:
                     previous = self.gate.owner
                     command = self.gate.tick(ready=self._ready())
@@ -242,6 +250,7 @@ class OperatorRuntime:
                     except (OSError, ValueError, RuntimeError):
                         with self.lock:
                             self.gate.stop("command_connection_lost")
+                            self.motion_stopped.clear()
                             self.motion_generation = str(uuid4())
                             self.zero_requested.clear()
                             self.last_ack_at = None
@@ -260,6 +269,44 @@ class OperatorRuntime:
                     )
                 except (OSError, ValueError, RuntimeError):
                     pass
+
+    def request_control_recovery(self) -> dict:
+        """One zero-only request; never queue motion or restore old authority."""
+        with self.lock:
+            if not isinstance(self.device, RelayRobot) or not self.motion_enabled:
+                raise AssistantError("RECOVERY_UNSUPPORTED", "This backend does not support physical connection recovery.")
+            if self.control_recovery["state"] in {"pending", "checking"}:
+                return dict(self.control_recovery)
+            self.stop("transport_recovery")
+            self.control_recovery = {"state": "pending", "at": utc_now(), "error": None}
+            self.recovery_requested.set()
+            self.event("control_recovery_requested", "Zero-only physical transport recovery requested; authority revoked.")
+        self.wake_control.set()
+        return dict(self.control_recovery)
+
+    def _recover_control(self) -> None:
+        # Same worker owns all command I/O, including recovery. No concurrent
+        # Stop socket or old held command can overtake this replacement channel.
+        with self.lock:
+            self.control_recovery = {"state": "checking", "at": utc_now(), "error": None}
+        try:
+            self.device.recover_control()
+        except (OSError, ValueError, RuntimeError) as error:
+            with self.lock:
+                self.last_ack_at = None
+                self.motion_stopped.clear()
+                self.control_recovery = {"state": "failed", "at": utc_now(), "error": type(error).__name__}
+                self.event("control_recovery_failed", "Zero acknowledgement failed: " + type(error).__name__)
+        else:
+            with self.lock:
+                self.last_sent = PuppyActionCommand.clamped(self.settings.motion)
+                self.last_ack_at = utc_now()
+                self.motion_stopped.set()
+                self.zero_requested.clear()
+                self.control_recovery = {"state": "succeeded", "at": utc_now(), "error": None}
+                self.event("control_recovered", "Zero acknowledged on new connection. Explicit Arm required; physical stopping unmeasured.")
+        finally:
+            self.recovery_requested.clear()
 
     def arm(
         self, owner: str, challenge: str, frame_id: str, motion_generation=None
@@ -397,6 +444,8 @@ class OperatorRuntime:
                 },
                 "control": {
                     "enabled": self.motion_enabled,
+                    "fault": getattr(self.device, "control_fault", None),
+                    "recovery": dict(self.control_recovery),
                     "ready": self._ready() and not self.enrollment_active.is_set(),
                     "diagnostic_connection_id": owner,
                     "armed": self.gate.owner is not None,
@@ -409,6 +458,7 @@ class OperatorRuntime:
                     "trace": self.control_trace.latest(owner),
                     "ack_meaning": "accepted_by_adapter_not_measured_motion",
                     "lease_s": self.settings.mobile.command_lease_s,
+                    "challenge_window_s": self.settings.mobile.control_challenge_s,
                     "max_forward_cm_s": self.settings.mobile.manual_speed_cm_s,
                     "max_yaw_rad_s": self.settings.mobile.manual_yaw_rate_rad_s,
                 },

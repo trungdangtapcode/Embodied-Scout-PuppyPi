@@ -27,9 +27,10 @@ class ControlGate:
         self.epoch: str | None = None
         self.sequence = -1
         self.expires_at = 0.0
-        self.command = PuppyActionCommand.clamped(settings.motion)
+        self.command = PuppyActionCommand.clamped(settings.motion, pitch_rad=settings.mobile.manual_pitch_rad)
         self.reason = "disarmed"
-        self.challenges: deque[tuple[str, float]] = deque(maxlen=32)
+        self.challenges: deque[tuple[str, float]] = deque(maxlen=max(32, min(512,
+            math.ceil(settings.mobile.control_challenge_s / settings.mobile.control_tick_s) * 8)))
 
     def challenge(self) -> str:
         # A status must carry a challenge issued for this snapshot. Reusing a
@@ -103,6 +104,7 @@ class ControlGate:
             self.settings.motion,
             vx_cm_s=forward * self.settings.mobile.manual_speed_cm_s,
             yaw_rate_rad_s=turn * self.settings.mobile.manual_yaw_rate_rad_s,
+            pitch_rad=self.settings.mobile.manual_pitch_rad,
             description="manual_operator",
         )
         self.reason = "moving" if forward or turn else "armed"
@@ -112,7 +114,7 @@ class ControlGate:
         self.owner = None
         self.epoch = None
         self.expires_at = 0.0
-        self.command = PuppyActionCommand.clamped(self.settings.motion)
+        self.command = PuppyActionCommand.clamped(self.settings.motion, pitch_rad=self.settings.mobile.manual_pitch_rad)
         self.reason = reason
         self.challenges.clear()
 

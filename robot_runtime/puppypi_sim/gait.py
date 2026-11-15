@@ -160,7 +160,10 @@ class ClassicalKdlTrot:
         return JointTargets(result, self.method, bool(moving))
 
 
-def create_backend(name, config, solvers):
+def create_backend(name, config, solvers, urdf=None):
+    if name == "hiwonder_sdk_qemu_v1":
+        from .vendor_sdk import VendorSdkBackend
+        return VendorSdkBackend(config, urdf)
     if name == "custom_kdl_trot_v1":
         return ClassicalKdlTrot(config, solvers)
     if name == "hiwonder_sdk":

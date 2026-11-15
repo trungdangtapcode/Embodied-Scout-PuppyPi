@@ -91,7 +91,7 @@ class FixtureLeg:
 
 
 def test_required_solver_and_backend_failures_never_select_a_substitute():
-    config = asdict(Settings().gazebo)
+    config = asdict(replace(Settings().gazebo, backend="custom_kdl_trot_v1"))
     for name in ["hiwonder_sdk", "typo"]:
         with pytest.raises(LocomotionFault):
             create_backend(name, config, {})
@@ -102,6 +102,50 @@ def test_required_solver_and_backend_failures_never_select_a_substitute():
     assert backend.status()["fault"] and backend.status()["desired_velocity"] == [0, 0]
     with pytest.raises(LocomotionFault):
         backend.command(.02, 0, 10.1)
+
+
+def test_default_simulation_requires_original_sdk_without_kdl_fallback():
+    config = asdict(Settings().gazebo)
+    assert config["backend"] == "hiwonder_sdk_qemu_v1"
+    assert config["vendor_sdk_profile"] == "stand-slow"
+    with pytest.raises(LocomotionFault, match="REQUIRES_ACTUAL_MODEL_LIMITS"):
+        create_backend(config["backend"], config, {})
+
+
+def test_adapted_launch_keeps_original_vendor_nodes_and_controller_configuration(tmp_path):
+    from robot_runtime.puppypi_sim.scene import adapt_vendor_launch
+
+    source = (Path(__file__).resolve().parents[1] /
+              "robot_runtime/vendor/puppy_description/launch/gazebo.launch").read_text()
+    original = ET.fromstring(source)
+    # Declared input fixture for launch routing only, not SDK/locomotion evidence.
+    joints = {leg + "_joint" + str(i): .9 if i == 1 else -.2 for leg in LEGS for i in (1, 2)}
+    adapted = ET.fromstring(adapt_vendor_launch(source, tmp_path, joints))
+    assert [n.attrib for n in adapted.findall("rosparam")] == [n.attrib for n in original.findall("rosparam")]
+    for before, after in zip(original.findall("node"), adapted.findall("node")):
+        if before.get("name") != "urdf_spawner":
+            assert ET.tostring(before).split() == ET.tostring(after).split()
+        else:
+            args = after.get("args").split()
+            observed = {args[i + 1]: float(args[i + 2]) for i, arg in enumerate(args) if arg == "-J"}
+            assert observed == joints
+    assert adapted.find("param[@name='robot_description']").get("textfile") == str(tmp_path / "robot.urdf")
+    original.remove(original.find("node[@name='controller_spawner']"))
+    with pytest.raises(RuntimeError, match="Required original vendor launch"):
+        adapt_vendor_launch(ET.tostring(original), tmp_path, joints)
+
+
+def test_vendor_source_changes_are_rejected_before_simulator_execution(tmp_path):
+    from robot_runtime.puppypi_sim.scene import verify_vendor_sources
+
+    vendor = Path(__file__).resolve().parents[1] / "robot_runtime/vendor"
+    target = tmp_path / "puppy_description"
+    shutil.copytree(vendor / "puppy_description", target)
+    verify_vendor_sources(target, vendor / "provenance.json")
+    launch = target / "launch/gazebo.launch"
+    launch.write_text(launch.read_text().replace('value="100"', 'value="50"'))
+    with pytest.raises(RuntimeError, match="missing or changed: launch/gazebo.launch"):
+        verify_vendor_sources(target, vendor / "provenance.json")
 
 
 def test_host_rejects_inflight_motion_from_previous_arm_generation():

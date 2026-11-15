@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1150" viewBox="0 0 1040 1150">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#526777"/></marker></defs>
+<rect width="1040" height="1150" fill="#ffffff"/>
+<style>text{font-family:Arial,sans-serif;fill:#18313f}.tag{font-size:15px;font-weight:bold;letter-spacing:1px}.title{font-size:24px;font-weight:bold}.body{font-size:19px}.small{font-size:17px}</style>
+<text x="32" y="34" class="tag">EXECUTED ARCHITECTURE · SDK/QEMU PROTOCOL 3 · 13 NOV 2026</text>
+<rect x="32" y="60" width="976" height="140" rx="10" fill="#edf3f6" stroke="#b6c8d2" stroke-width="2"/>
+<text x="54" y="86" class="tag">PRESENTATION · BROWSER / APK</text>
+<text x="54" y="117" class="title">Host-served console</text>
+<text x="54" y="147" class="body">Arm / Drive / Stop; actual decoded Gazebo camera</text>
+<text x="54" y="172" class="body">Public-browser evidence recorded; physical-phone acceptance remains open.</text>
+<path d="M520 200V243" stroke="#526777" stroke-width="2" marker-end="url(#arrow)"/><text x="542" y="227" class="small">admitted command identity / camera return path</text>
+<rect x="32" y="250" width="976" height="140" rx="10" fill="#edf3f6" stroke="#b6c8d2" stroke-width="2"/>
+<text x="54" y="276" class="tag">HOST · PYTHON ENVIRONMENT</text>
+<text x="54" y="307" class="title">Existing application and motion authority</text>
+<text x="54" y="337" class="body">Lease, source freshness, command identity and zero acknowledgement</text>
+<text x="54" y="362" class="body">One pending intent; one bounded SDK request in flight.</text>
+<path d="M520 390V433" stroke="#526777" stroke-width="2" marker-end="url(#arrow)"/><text x="542" y="417" class="small">private Unix socket · protocol 3</text>
+<rect x="32" y="440" width="976" height="140" rx="10" fill="#e7f1eb" stroke="#8eb4a0" stroke-width="2"/>
+<text x="54" y="466" class="tag">ISOLATED SDK CONTAINER · CPU</text>
+<text x="54" y="497" class="title">QEMU + ARM Python + unchanged HiwonderPuppy.so</text>
+<text x="54" y="527" class="body">Original VelocityFun, Stand/Slow profile and original joint conversion</text>
+<text x="54" y="552" class="body">Virtual servo I/O; no board, serial or IMU device access.</text>
+<path d="M520 580V623" stroke="#526777" stroke-width="2" marker-end="url(#arrow)"/><text x="542" y="607" class="small">original eight joint targets; targets are not measured feedback</text>
+<rect x="32" y="630" width="976" height="140" rx="10" fill="#edf3f6" stroke="#b6c8d2" stroke-width="2"/>
+<text x="54" y="656" class="tag">ROS / GAZEBO CONTAINER · CPU SOFTWARE RENDERING</text>
+<text x="54" y="687" class="title">Adapted original launch + vendor model / controllers / Gazebo</text>
+<text x="54" y="717" class="body">Measured simulator joints / ModelStates; actual rendered RGB</text>
+<text x="54" y="742" class="body">No runtime body teleport; KDL gait is not selected.</text>
+<rect x="32" y="800" width="976" height="140" rx="10" fill="#fff4dc" stroke="#d5b05f" stroke-width="2"/>
+<text x="54" y="826" class="tag">FAULT BOUNDARY</text>
+<text x="54" y="857" class="title">Required SDK failure locks motion</text>
+<text x="54" y="887" class="body">No KDL substitution or held-motion replay.</text>
+<text x="54" y="912" class="body">Camera monitoring remains available with the original control fault.</text>
+<rect x="32" y="970" width="976" height="140" rx="10" fill="#faeeeb" stroke="#ce9c91" stroke-width="2"/>
+<text x="54" y="996" class="tag">SEPARATE VALIDATION GATE · PHYSICAL ROBOT OFFLINE</text>
+<text x="54" y="1027" class="title">Real body translation: FAIL / not verified</text>
+<text x="54" y="1057" class="body">Last observed physical result: stepping in place.</text>
+<text x="54" y="1082" class="body">Same SDK does not reproduce real servo calibration, power or contacts.</text>
+</svg>

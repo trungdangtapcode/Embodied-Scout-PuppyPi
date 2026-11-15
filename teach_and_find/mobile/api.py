@@ -569,6 +569,12 @@ def create_app(
         cancel_search("operator_stop")
         return {"requested": "stop", "physical_result": "unverified"}
 
+    @app.post("/api/control/recover", status_code=202)
+    def recover_control(session=Depends(authorized)):
+        result = robot.request_control_recovery()
+        cancel_search("transport_recovery")
+        return result
+
     @app.get("/api/objects")
     def objects(archived: bool = False, session=Depends(authorized)):
         with services() as (library, _):

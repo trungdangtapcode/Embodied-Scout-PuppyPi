@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "kind": "ARM64 SDK execution on x86_64 through QEMU; NOT a native SDK port",
+  "qemu": {
+    "url": "https://deb.debian.org/debian/pool/main/q/qemu/qemu-user-static_7.2+dfsg-7+deb12u18+b3_amd64.deb",
+    "sha256": "c3e3ba2bd87f8c5b9a5da5ef21b5a3b82d7c63b89dd448d9ddaa4eabc5b6e402",
+    "binary_sha256": "4f55e2e88dc05dc0f619562d5795b8eb25ed2ad2547504fb4835207a6911c350"
+  },
+  "python": {
+    "image": "python@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f",
+    "image_id": "sha256:989bb9480c980a0e6722f366bf7dbf68bf6c097e66ed1fe450885989e5ef0b49",
+    "platform": "linux/arm64",
+    "executable": "/usr/local/bin/python3.8"
+  },
+  "wheels": [
+    {
+      "name": "numpy",
+      "version": "1.23.5",
+      "url": "https://files.pythonhosted.org/packages/bf/d1/1017fe3f5d65c4fe054a793f18f940d913868bb2846a02d3f6244a829a30/numpy-1.23.5-cp38-cp38-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+      "sha256": "92c8c1e89a1f5028a4c6d9e3ccbe311b6ba53694811269b992c0b224269e2398"
+    },
+    {
+      "name": "transforms3d",
+      "version": "0.4.2",
+      "url": "https://files.pythonhosted.org/packages/61/7a/f38385f1b2d5f54221baf1db3d6371dc6eef8041d95abff39576c694e9d9/transforms3d-0.4.2-py3-none-any.whl",
+      "sha256": "1c70399d9e9473ecc23311fd947f727f7c69ed0b063244828c383aa1aefa5941"
+    }
+  ]
+}

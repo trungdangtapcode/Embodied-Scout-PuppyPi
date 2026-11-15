@@ -1,7 +1,87 @@
 # PuppyPi capability and evidence status
 
-Status date: 2026-11-12. This is the current entry point for interpreting the
+Status date: 2026-11-13. This is the current entry point for interpreting the
 original prototype documents and the expanded R&D roadmap.
+
+**Current deployed simulation: original SDK Slow and adapted original vendor launch.**
+The [approved alignment](70-vendor-simulation-alignment.md) is implemented and
+[actually executed](research/2026-11-13-vendor-alignment/report.md). Normal Gazebo
+startup requires SDK Slow; KDL is explicit comparison only. Original vendor package
+hashes and worker profile identity are checked, and the launch retains the original
+node/controller graph. The selected app/public 60% direction and failure subsets
+pass, but **complete control quality is still FAIL**: 20% Forward ends backward
+after Stop, turn-in-place translation and requested speed accuracy remain
+unqualified. Full original hardware ROS workflow, native x64 compilation, phone
+and physical locomotion are not established. The existing URL/Library are preserved.
+
+**SDK/Gazebo directional correction:** the recorded positive Forward request
+produced approximately 3.368 cm backward travel and 6.397 degrees of right yaw.
+Forward control is **FAIL**. The earlier 3.369 cm number is displacement magnitude
+only; the browser gate did not check direction. See the
+[directional audit](research/2026-11-13-original-sdk/report.md#directional-audit-forward-is-fail).
+Original SDK execution is established; correct locomotion and its root cause are not.
+
+**Subsequent isolated direction research:** the
+[source/experiment study](research/2026-11-13-sdk-direction/report.md) reproduces
+low-speed backward motion with Fast at both 50 and 100 Hz. Raising the velocity
+limit alone does not fix it. The unchanged original Slow profile moves forward
+in three +2.16 cm/s observations, with smaller measured joint errors; the original
+adaptive callback also improves direction in one sequence. Slow remains a proposed
+method revision, not the deployed profile. Distance error, turn translation,
+contact fidelity and physical travel remain unqualified.
+
+**Current live experiment uses the actual Hiwonder SDK through QEMU.** The user
+approved this alternative after a native x64 source/build was not found.
+[Actual execution](research/2026-11-13-original-sdk/report.md) includes unchanged
+SDK hash checks, exact parity of 592 joint values, explicit worker-failure handling
+and 3.369 cm measured Gazebo displacement through the public app. It is no longer
+the KDL gait in this selected session. Native x64 recompilation, full original
+ROS driver parity, actual phone acceptance and real body translation remain
+unqualified/FAIL. See the [profile and commands](69-vendor-sdk-gazebo-experiment.md).
+
+**2026-11-13 physical validation audit:** the user has no robot available now.
+The [offline comparison and failed validation review](review/2026-11-13-physical-locomotion-validation-failure.md)
+establish that the prior native trials did not reproduce the complete original
+pose/gait/velocity demo. Physical stepping-in-place remains FAIL with root cause
+undetermined. Simulation and transport evidence cannot qualify real locomotion.
+
+**Earlier KDL session, following the user's physical power-off.**
+The physical host is stopped. The CPU-only furnished-room simulation reuses
+the phone tunnel on app port 18082 with explicit 2.5 s acceptance windows.
+An actual public-browser Arm/Forward/release/Stop run measured 2.01 cm displacement
+from Gazebo ModelStates, received zero ACK and ended unarmed without a backend
+fault. This is simulation evidence using the project KDL gait and vendor robot
+model, not resolution of physical stepping-in-place. Two older owned Gazebo
+containers were stopped/removed; historical artifacts and other containers remain.
+
+**Physical transport recovery:** the phone timeout recurred after split SSH.
+The first recovery phone retry also failed on stale status/displayed evidence.
+The user subsequently approved a 2–3 second tolerance; the current physical
+profile advertises 2.5 seconds, with short motion lease/watchdog unchanged.
+[Actual zero-only recovery and retained-camera execution](68-physical-transport-recovery.md)
+now exercise the real Pi through the app after deliberate socket failure.
+Recovery confirms zero and stays unarmed; offline monitoring retains the last
+image. Nonzero deadlines are unchanged. Actual-phone retry and body translation
+remain OPEN / FAIL; the earlier short Stop pass is not sustained acceptance.
+
+**Physical PuppyPi: relay deployed; body translation still FAIL.**
+The [ROS 1 control guide](65-physical-pi-control.md) records actual SSH access to
+a Pi 4/Noetic kit, source-hash-verified relay startup and genuine camera frames.
+The real app reached Arm but later failed on camera transport timeouts. Direct
+vendor ROS commands produced stepping legs, but the user reported no meaningful
+body translation in both short trials. A nominal 5 cm command is not measured
+travel. [Backup of onboard source/SDK/configuration](66-onboard-backup.md) is now
+downloaded and hash-verified, with a [ten-file model inventory](67-onboard-model-inventory.md).
+A subsequent CPU-only relay restart and real app gesture produced two nonzero
+publications to the vendor driver. The first phone tunnel failed for the user.
+The replacement uses the existing HTTP/2/IPv4 profile. A public Stop failure
+occurred while image and command shared SSH; distinct command/camera SSH masters
+subsequently passed a real public zero/ACK subset without changing deadlines.
+The subsequent physical phone retry still failed; the current live profile is
+the SDK/Gazebo experiment above. Physical phone acceptance and meaningful body
+translation remain OPEN / FAIL. No host GPU or
+AI worker is used. Single-threaded OpenCV is a new runtime configuration, not
+proof of the cause of the earlier timeout.
 
 **Recovery-contract correction and detailed PDF.** The [new source/execution study](research/2026-11-12-follow-resolution/report.md)
 and [PDF](research/2026-11-12-follow-resolution/report.pdf) establish that nonzero
@@ -62,13 +142,16 @@ published documentation images. Physical DJI/QGC usability remains untested.
 
 **Waypoints camera-first interface.** [App recording and execution evidence](design/2026-11-11-waypoint-camera/report.md)
 show the live camera continuing through real snapshot inference and optional
-still inspection. A subsequent CPU/UI pass docks `Mission tools` into `.topbar`
-and moves the capture/Drive bar into the right-hand rail in landscape, raising
-the contained 4:3 camera image at `900×420` from `269×202` to `435×326`
-regular and `400×300` to `496×372` expanded (`367×275` to `436×327` at
-`667×375`) and adding a job-bound `Open result` notice (273 Python, 77 browser
-and 8 scheduler tests passing). The separate experimental worker and Gazebo
-session were stopped at the user's request. The phone deployment is unchanged.
+still inspection. A subsequent CPU/UI pass locks landscape orientation, docks
+`Mission tools` into `.topbar`, moves the capture/Drive bar into the right-hand
+rail, uses corner-anchored perimeter HUD pills in both regular and expanded
+modes, and replaces scrolling panels with fixed instrument cards, raising the
+contained 4:3 camera image at `900×420` from `269×202` to `480×360` regular and
+`400×300` to `496×372` expanded (`440×330` to `456×342` at `844×390`; `367×275`
+to `436×327` at `667×375`) and adding a job-bound `Open result` notice (273
+Python, 77 browser and 8 scheduler tests passing). The separate experimental
+worker and Gazebo session were stopped at the user's request. The phone
+deployment is unchanged.
 
 **MiniCPM SigLIP INT8 in Waypoints: experimental local app PASS.**
 [Chromium and live Gazebo evidence](research/2026-11-11-siglip-int8-app/report.md)

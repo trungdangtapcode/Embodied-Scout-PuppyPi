@@ -75,7 +75,21 @@ def container_run_command(profile, name, run, image_id):
             "--env", "LP_NUM_THREADS={}".format(threads), image_id]
 
 
-def serve(profile, run, relay_port, app_port, data_dir=None):
+def capture_scene_artifacts(name, run):
+    """Retain the actual generated launch/robot without delaying cleanup on failure."""
+    outcomes = {}
+    for filename in ("vendor-launch.json", "vendor-launch.patch", "simulation.launch", "robot.urdf"):
+        try:
+            result = subprocess.run(["docker", "cp", name + ":/tmp/puppypi-scene/" + filename,
+                                     str(run / filename)], capture_output=True, timeout=3)
+            outcomes[filename] = {"copied": result.returncode == 0,
+                                  "error": result.stderr.decode(errors="replace")[:500] if result.returncode else None}
+        except subprocess.TimeoutExpired:
+            outcomes[filename] = {"copied": False, "error": "artifact copy deadline exceeded"}
+    (run / "scene-artifact-capture.json").write_text(json.dumps(outcomes, indent=2))
+
+
+def serve(profile, run, relay_port, app_port, data_dir=None, control_window_s=None, frame_max_age_s=None):
     import uvicorn
     from teach_and_find.mobile.api import create_app
     from teach_and_find.sim.gazebo_device import GazeboRuntime
@@ -91,6 +105,9 @@ def serve(profile, run, relay_port, app_port, data_dir=None):
                   edge_relay=replace(cfg.edge_relay, host="127.0.0.1", port=relay_port),
                   assistant=replace(cfg.assistant, data_dir=str(session_data_dir(profile, run, data_dir))),
                   mobile=replace(cfg.mobile, port=app_port, jpeg_quality=gazebo_profile.stream_jpeg_quality,
+                                 control_challenge_s=control_window_s if control_window_s is not None else cfg.mobile.control_challenge_s,
+                                 max_frame_age_s=frame_max_age_s if frame_max_age_s is not None else cfg.mobile.max_frame_age_s,
+                                 manual_pitch_rad=gazebo_profile.neutral_pitch_rad,
                                  frame_poll_s=1.0 / gazebo_profile.camera_hz, manual_speed_cm_s=profile["manual_speed_cm_s"],
                                  manual_yaw_rate_rad_s=profile["manual_yaw_rad_s"]))
     app = create_app(cfg, runtime=GazeboRuntime(cfg))
@@ -114,6 +131,11 @@ def main():
     parser.add_argument("--data-dir", type=Path, help="Explicit persistent evidence store; registration defaults to data/gazebo-registration")
     parser.add_argument("--relay-port", type=int, default=cfg.relay_port)
     parser.add_argument("--app-port", type=int, default=cfg.app_port)
+    parser.add_argument("--control-window-s", type=float, default=Settings().mobile.control_challenge_s)
+    parser.add_argument("--frame-max-age-s", type=float, default=Settings().mobile.max_frame_age_s)
+    parser.add_argument("--backend", choices=["custom_kdl_trot_v1", "hiwonder_sdk_qemu_v1"], default=cfg.backend)
+    parser.add_argument("--sdk-profile", choices=["stand-slow", "stand-fast"], default=cfg.vendor_sdk_profile,
+                        help="Explicit original SDK gait profile; no automatic selection on failure")
     parser.add_argument("--scene", default=cfg.scene,
                         choices=["furnished_room_v1", "diagnostic_room_v1"],
                         help="Explicit authored Gazebo world; never a fallback")
@@ -128,13 +150,17 @@ def main():
         parser.error("--jpeg-quality must be between 1 and 100")
     if not 1 <= args.render_threads <= 16:
         parser.error("--render-threads must be between 1 and 16")
-    cfg = replace(cfg, scene=args.scene, observation_experiments=args.observation_experiments,
+    if not 0 < args.control_window_s <= 3 or not 0 < args.frame_max_age_s <= 3:
+        parser.error("Control and image windows must be within (0, 3] seconds")
+    cfg = replace(cfg, backend=args.backend, vendor_sdk_profile=args.sdk_profile,
+                  scene=args.scene, observation_experiments=args.observation_experiments,
                   registration_enabled=args.registration,
                   software_render_threads=args.render_threads,
                   stream_jpeg_quality=args.jpeg_quality)
     if args.serve:
         profile = json.loads((args.serve / "profile.json").read_text())
-        serve(profile, args.serve, args.relay_port, args.app_port, args.data_dir)
+        serve(profile, args.serve, args.relay_port, args.app_port, args.data_dir,
+              args.control_window_s, args.frame_max_age_s)
         return
     if args.action == "setup":
         setup(cfg)
@@ -164,8 +190,13 @@ def main():
     tunnel_log = None
     container_log = None
     container_logger = None
+    sdk_guest = None
+    sdk_exit_recorded = False
     try:
         store_lock = lock_session_store(data_dir)
+        if cfg.backend == "hiwonder_sdk_qemu_v1":
+            from vendor_sdk_runtime import start_guest
+            sdk_guest = start_guest(run, cfg.vendor_sdk_profile)
         subprocess.run(container_run_command(profile, name, run, identity["Id"]),
                        check=True, stdout=subprocess.DEVNULL)
         # Keep the container until cleanup and stream logs, including startup
@@ -175,7 +206,9 @@ def main():
                                              stdout=container_log, stderr=subprocess.STDOUT)
         app = subprocess.Popen([sys.executable, str(Path(__file__).resolve()), "run", "--serve", str(run),
                                 "--relay-port", str(args.relay_port), "--app-port", str(args.app_port),
-                                "--data-dir", str(data_dir)], cwd=ROOT)
+                                "--data-dir", str(data_dir),
+                                "--control-window-s", str(args.control_window_s),
+                                "--frame-max-age-s", str(args.frame_max_age_s)], cwd=ROOT)
         if cfg.registration_enabled:
             worker_python = ROOT / ".venv-tracking/bin/python"
             if not worker_python.is_file():
@@ -193,6 +226,19 @@ def main():
                                       stdout=tunnel_log, stderr=subprocess.STDOUT)
         print("Session artifacts: " + str(run), flush=True)
         while app.poll() is None:
+            if sdk_guest:
+                sdk_state = subprocess.run(["docker", "inspect", "-f", "{{.State.Running}}", sdk_guest],
+                                           text=True, capture_output=True)
+                if sdk_state.returncode or sdk_state.stdout.strip() != "true":
+                    if not sdk_exit_recorded:
+                        # The bridge latches SDK disconnection and revokes motion.
+                        # Keep real camera/monitoring alive to expose that fault.
+                        failure = {"event": "required_sdk_guest_stopped", "container": sdk_guest,
+                                   "motion": "unavailable_no_alternative_controller",
+                                   "monitoring": "retained_until_operator_stops_session"}
+                        (run / "sdk-exit.json").write_text(json.dumps(failure, indent=2) + "\n")
+                        print(json.dumps(failure), flush=True)
+                        sdk_exit_recorded = True
             if registration_worker and registration_worker.poll() is not None:
                 raise RuntimeError("Required SAM registration worker stopped; no fallback")
             if tunnel:
@@ -238,6 +284,7 @@ def main():
                 app.terminate()
                 app.wait(timeout=5)
         # Exact owned name only; no docker system/image/volume prune.
+        capture_scene_artifacts(name, run)
         subprocess.run(["docker", "stop", "--time", "8", name], capture_output=True)
         if container_logger:
             try:
@@ -248,6 +295,9 @@ def main():
         if container_log:
             container_log.close()
         subprocess.run(["docker", "rm", name], capture_output=True)
+        if sdk_guest:
+            from vendor_sdk_runtime import stop_guest
+            stop_guest(sdk_guest, run)
         if store_lock:
             store_lock.close()
 

@@ -7,6 +7,10 @@ import { DriveDiagnostics, frameAgeBound } from "./driveDiagnostics";
 
 // Preserve the existing one-second browser liveness contract for image transfer.
 const LIVE_TIMEOUT_MS = 1000;
+// Configured explicitly by the host profile; no browser-specific safety default.
+// Motion goes stale at one second. A monitor socket gets time to recover
+// without forcing a reconnect loop on every mobile-network pause.
+const RECONNECT_TIMEOUT_MS = 5000;
 const STOP_REASONS: Record<string, string> = {
   command_expired: "Control lease expired. Release the input and arm again.",
   stale_command: "Control update expired in transit. Release the input and arm again.",
@@ -48,6 +52,7 @@ export function useRobot(
   const statusReceivedAt = useRef(0);
   const displayed = useRef("");
   const previewPaused = useRef(false);
+  const controlWindowMs = () => (latest.current?.control.challenge_window_s ?? LIVE_TIMEOUT_MS / 1000) * 1000;
   const epoch = useRef("");
   const pendingArm = useRef(false);
   const armSent = useRef(false);
@@ -129,6 +134,7 @@ export function useRobot(
     if (
       epoch.current ||
       pendingArm.current ||
+      performance.now() - statusReceivedAt.current > controlWindowMs() ||
       !latest.current?.control.ready ||
       !displayed.current ||
       !readyImage.current ||
@@ -155,6 +161,9 @@ export function useRobot(
         `${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/api/live`,
       );
       socket.current = ws;
+      ws.onopen = () => {
+        lastStatus = Date.now();
+      };
       ws.onmessage = (event) => {
         const message = JSON.parse(event.data);
         if (message.type === "status") {
@@ -229,8 +238,6 @@ export function useRobot(
         }
         clear();
         setOnline(false);
-        displayed.current = "";
-        readyImage.current = false;
         if (event.code === 1008 && !disposed) {
           onExpired();
           return;
@@ -241,14 +248,14 @@ export function useRobot(
     connect();
     const heartbeat = setInterval(() => {
       if (
-        Date.now() - lastStatus > LIVE_TIMEOUT_MS &&
+        Date.now() - lastStatus > controlWindowMs() &&
         socket.current?.readyState === WebSocket.OPEN
       ) {
-        clear();
+        if (epoch.current || pendingArm.current || direction.current.some(Boolean)) clear();
         setOnline(false);
-        socket.current.close();
+        if (Date.now() - lastStatus > RECONNECT_TIMEOUT_MS) socket.current.close();
       }
-      if (pendingArm.current && performance.now() - armRequestedAt.current > LIVE_TIMEOUT_MS) {
+      if (pendingArm.current && performance.now() - armRequestedAt.current > controlWindowMs()) {
         setControlErrorCode("ARM_TIMEOUT");
         setControlFailure(t("Arm acknowledgement timed out. Controls remain locked."));
         stop();
@@ -335,7 +342,7 @@ export function useRobot(
 
   const frameId = online && state?.camera.available ? state.camera.frame_id : null;
   useEffect(() => {
-    if (!paired || !online) return;
+    if (!paired) return;
     const stream = latestFrameReader(
       async (id, signal) => {
         const requestStarted = performance.now();
@@ -390,16 +397,15 @@ export function useRobot(
         setImage(next);
       },
       () => {
-        displayed.current = "";
-        readyImage.current = false;
-        setPaintedImage(null);
+        // Retain the last complete image and its original age. A failed
+        // replacement is not evidence that the painted image disappeared.
         if (epoch.current || pendingArm.current) {
           setControlErrorCode("CAMERA_TRANSFER_FAILED");
           setControlFailure(t("Camera transfer failed. Controls locked; wait for a fresh image."));
           stop();
         }
       },
-      LIVE_TIMEOUT_MS,
+      () => Math.max(LIVE_TIMEOUT_MS, controlWindowMs()),
       2,
     );
     reader.current = stream;
@@ -413,7 +419,7 @@ export function useRobot(
       for (const old of images.current.values()) URL.revokeObjectURL(old.url);
       images.current.clear();
     };
-  }, [paired, online]);
+  }, [paired]);
   useEffect(() => {
     if (frameId && !previewPaused.current) reader.current?.offer(frameId);
   }, [frameId, paired, online]);
@@ -441,6 +447,12 @@ export function useRobot(
     displayed,
     arm,
     stop,
+    recoverControl: async () => {
+      clear();
+      await post("/control/recover");
+      setControlFailure("");
+      setControlErrorCode("");
+    },
     hold,
     pausePreview: (paused: boolean) => {
       previewPaused.current = paused;

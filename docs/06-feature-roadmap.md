@@ -38,6 +38,38 @@ recognition-quality pass. These outstanding gates remain required.
 
 ## Status and priority
 
+The later approved [vendor alignment](70-vendor-simulation-alignment.md) deploys
+SDK Slow and an adapter of the original manufacturer launch as the default
+Gazebo path. [Actual execution](research/2026-11-13-vendor-alignment/report.md)
+passes bounded higher-cap app/direction/source/failure checks; **20% complete-cycle
+Forward and broader control quality still FAIL**. KDL is explicit comparison,
+and source identity does not establish full manufacturer/physical equivalence.
+
+The [SDK/Gazebo direction study](research/2026-11-13-sdk-direction/report.md)
+preserves the deployed Fast profile's Forward **FAIL** and measures separate
+original Slow/adaptive-callback candidates. Slow improves signed direction and
+joint tracking in bounded CPU trials; no production profile was changed and
+physical locomotion remains FAIL / unverified.
+
+The user-approved [original-SDK/QEMU Gazebo experiment](69-vendor-sdk-gazebo-experiment.md)
+now runs the real SDK and original joint conversion in the app. Its bounded
+execution/parity/failure subsets pass; native x64 compilation, full-driver timing,
+phone and physical quality do not. The earlier KDL run is a separate controller
+comparison and must not qualify the hardware driver.
+
+The [physical recovery revision](68-physical-transport-recovery.md) executes
+zero-only recovery after real socket failure and preserves camera presentation
+during network gaps. A 36-second real public-camera/ten-Stop subset passes;
+phone motion and physical body translation remain unqualified/FAIL. This does
+not relax nonzero-command deadlines or deliver the remaining Follow pipeline.
+
+The [physical Pi control commissioning](65-physical-pi-control.md) now has actual
+Pi 4/ROS 1 source, deployed relay and real camera/Arm evidence. Subsequent camera
+timeouts block the app. Direct original-driver commands produced stepping legs
+but no clear body translation according to the user. Translation and phone-control
+gates remain open; the requested onboard backup is in progress. No GPU/model
+worker or replacement gait was used.
+
 The [source-grounded recovery study and PDF](research/2026-11-12-follow-resolution/report.md)
 correct the interpretation of absent-visible-target waypoint probes. Original
 ReferTrack intentionally supports lost-target motion, and the actual clean-scene

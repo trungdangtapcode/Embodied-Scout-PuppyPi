@@ -4,6 +4,13 @@ Updated: 2026-11-03 JST. Status: original components and a separate mixed-source
 Gazebo app profile execute. The recorded development directional/stop/reconnect
 acceptance passes; physical control, exact velocity tracking and AI on these new
 images remain unqualified. See the [execution report](research/2026-11-03-gazebo-app/report.md).
+
+Later explicit comparison backend: the user approved the
+[original SDK / QEMU experiment](69-vendor-sdk-gazebo-experiment.md) on 2026-11-13.
+Its [actual execution](research/2026-11-13-original-sdk/report.md) is separate from
+the KDL controller described in this historical integration report. The current
+selected phone session uses the SDK; the older KDL result cannot qualify it or
+physical locomotion.
 The existing kinematic backend remains a separate, explicitly labeled profile.
 
 The default scene is now [furnished_room_v1](research/2026-11-03-furnished-gazebo/report.md),

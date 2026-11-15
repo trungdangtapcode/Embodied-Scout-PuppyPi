@@ -114,21 +114,58 @@ class RelayRobot:
     mode = "physical"
 
     def __init__(self, settings: Settings):
+        self.camera_settings = settings
         self.settings = replace(
             settings,
             edge_relay=replace(
                 settings.edge_relay,
+                port=(settings.edge_relay.port if settings.edge_relay.command_port is None
+                      else settings.edge_relay.command_port),
                 socket_timeout_s=settings.mobile.transport_timeout_s,
             ),
         )
         self.frames: RemotePuppyPiClient | None = None
         self.commands: RemotePuppyPiClient | None = None
         self.closed = False
+        self.control_fault: dict | None = None
+
+    def prepare_control(self) -> None:
+        """Explicit zero-only commissioning preflight; never arm or reconnect."""
+        if self.commands is not None:
+            raise RuntimeError("Control transport was already prepared")
+        initial = replace(self.settings, edge_relay=replace(
+            self.settings.edge_relay,
+            socket_timeout_s=self.camera_settings.edge_relay.socket_timeout_s,
+        ))
+        client = RemotePuppyPiClient(initial)
+        try:
+            client.stop_motion()
+            client.set_io_timeout(self.settings.edge_relay.socket_timeout_s)
+        except Exception:
+            client.close(stop_motion=False)
+            raise
+        self.commands = client
+
+    def recover_control(self) -> None:
+        """Called only by the command worker, with authority already revoked."""
+        if self.commands is not None:
+            self.commands.close(stop_motion=False)
+            self.commands = None
+        try:
+            self.prepare_control()
+        except (OSError, ValueError, RuntimeError) as error:
+            self._record_control_failure(error)
+            raise
+        # Clear only after the replacement connection acknowledged zero.
+        self.control_fault = None
 
     def read_frame(self) -> CameraFrame | None:
         try:
             if self.frames is None:
-                self.frames = RemotePuppyPiClient(self.settings)
+                # A complete image transfer has its own I/O budget. The runtime
+                # still rejects stale sources independently; command ACKs retain
+                # their shorter deadline and separate connection.
+                self.frames = RemotePuppyPiClient(self.camera_settings)
             return self.frames.get_frame_sample()
         except (OSError, ValueError, RuntimeError):
             if self.frames:
@@ -137,15 +174,37 @@ class RelayRobot:
             raise
 
     def send_command(self, command: PuppyActionCommand) -> None:
+        nonzero = any((command.vx_cm_s, command.vy_cm_s, command.yaw_rate_rad_s))
+        if self.control_fault and nonzero:
+            raise RuntimeError("Physical command transport fault is latched")
         try:
             if self.commands is None:
-                self.commands = RemotePuppyPiClient(self.settings)
+                initial = self.settings if nonzero else replace(
+                    self.settings, edge_relay=replace(self.settings.edge_relay,
+                        socket_timeout_s=self.camera_settings.edge_relay.socket_timeout_s))
+                self.commands = RemotePuppyPiClient(initial)
+            # Waiting longer for a ZERO receipt cannot authorize late motion.
+            # Nonzero commands retain the original short deadline. A zero ACK
+            # never clears a latched fault; explicit recovery is still required.
+            self.commands.set_io_timeout(self.settings.edge_relay.socket_timeout_s if nonzero
+                                         else self.camera_settings.edge_relay.socket_timeout_s)
             self.commands.send_action(command)
-        except (OSError, ValueError, RuntimeError):
+            self.commands.set_io_timeout(self.settings.edge_relay.socket_timeout_s)
+        except (OSError, ValueError, RuntimeError) as error:
+            self._record_control_failure(error)
             if self.commands:
                 self.commands.close(stop_motion=False)
                 self.commands = None
             raise
+
+    def _record_control_failure(self, error: Exception) -> None:
+        if self.control_fault is None:
+            self.control_fault = {
+                "code": "PHYSICAL_COMMAND_TRANSPORT_FAULT",
+                "at": utc_now(),
+                "message": f"Command acknowledgement failed: {type(error).__name__}",
+                "remedy": "Release input, then use Recover connection to confirm zero motion. Arm again explicitly after recovery.",
+            }
 
     def close(self) -> None:
         for client in (self.commands, self.frames):

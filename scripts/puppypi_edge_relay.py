@@ -49,6 +49,7 @@ class EdgeRelayServer:
         get_frame_bundle_fn: Callable[[], tuple[np.ndarray | None, dict]] | None = None,
         max_clients: int = 8,
         client_timeout_s: float = 2.0,
+        keep_idle_connections: bool = False,
     ) -> None:
         self.get_frame_fn = get_frame_fn
         self.apply_cmd_fn = apply_cmd_fn
@@ -62,6 +63,7 @@ class EdgeRelayServer:
             raise ValueError("Positive relay capacity and I/O deadline are required.")
         self.max_clients = max_clients
         self.client_timeout_s = client_timeout_s
+        self.keep_idle_connections = keep_idle_connections
         self.session_id = str(uuid4())
         self._clients: set[socket.socket] = set()
         self._threads: list[threading.Thread] = []
@@ -141,7 +143,15 @@ class EdgeRelayServer:
         with conn:
             while not self._stop_evt.is_set():
                 try:
-                    op = _recv_exact(conn, 1)
+                    try:
+                        op = _recv_exact(conn, 1)
+                    except socket.timeout:
+                        if self.keep_idle_connections:
+                            # Only an entirely idle opcode wait may persist.
+                            # Partial requests retain the I/O deadline, and the
+                            # independent movement watchdog is never renewed.
+                            continue
+                        raise
                     if op == b"M":
                         if self.get_frame_bundle_fn is None:
                             frame, metadata = self.get_frame_fn(), {"freshness_verified": False, "age_s": None, "sequence": None}

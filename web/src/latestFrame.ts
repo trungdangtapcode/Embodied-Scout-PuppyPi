@@ -21,7 +21,7 @@ export function latestFrameReader(
     bodyReadyAt?: number;
   }) => void,
   failed: (error: unknown) => void,
-  timeoutMs: number,
+  timeoutMs: number | (() => number),
   capacity = 1,
 ) {
   if (![1, 2].includes(capacity)) throw new Error("Image read capacity must be 1 or 2");
@@ -39,7 +39,7 @@ export function latestFrameReader(
     const controller = new AbortController();
     active.set(id, controller);
     peak = Math.max(peak, active.size);
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    const timer = setTimeout(() => controller.abort(), typeof timeoutMs === "function" ? timeoutMs() : timeoutMs);
     try {
       const frame = await read(id, controller.signal);
       const captured = frame.capturedAt === null ? null : Date.parse(frame.capturedAt);

@@ -6,8 +6,32 @@
   display: grid;
   grid-template-columns: 56px minmax(0, 1fr);
   overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  overscroll-behavior: none;
   --radius: 6px;
   --radius-sm: 4px;
+}
+.native-console input,
+.native-console textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+.native-console textarea {
+  resize: none;
+}
+.native-console :focus-visible {
+  outline: 1px solid var(--instrument-amber);
+  outline-offset: -1px;
+}
+.native-console *,
+.native-console *::before,
+.native-console *::after {
+  scrollbar-width: none;
+}
+.native-console *::-webkit-scrollbar {
+  display: none;
 }
 .native-console > .sidebar {
   position: static;
@@ -968,4 +992,20 @@
   max-height: 30%;
   overflow-y: auto;
   overscroll-behavior: contain;
+}
+.native-console .drive-failure .control-recover {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: 4px 0;
+  padding: 6px 12px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  color: var(--amber, #eeb660);
+  font: inherit;
+}
+.native-console .drive-failure .control-recover:disabled {
+  opacity: .55;
 }

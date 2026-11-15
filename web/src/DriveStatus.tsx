@@ -1,9 +1,11 @@
-import { Activity, Check, Clock3, ChevronRight } from "lucide-preact";
+import { Activity, Check, Clock3, ChevronRight, RefreshCw } from "lucide-preact";
 import { t } from "./i18n";
 import type { Robot } from "./useRobot";
+import { useState } from "preact/hooks";
 
 export function driveFeedback(robot: Robot): string {
   if (!robot.online) return "Disconnected";
+  if (robot.state?.control.fault) return "Physical control fault";
   if (robot.state?.simulation?.fault) return "Simulation control fault";
   if (robot.arming) return "Arming…";
   if (robot.armed) {
@@ -22,6 +24,45 @@ export function driveFeedback(robot: Robot): string {
 }
 
 export function DriveFailure({ robot }: { robot: Robot }) {
+  const [requesting, setRequesting] = useState(false);
+  const [error, setError] = useState("");
+  const fault = robot.state?.control.fault;
+  const recovery = robot.state?.control.recovery;
+  const recovering = requesting || recovery?.state === "pending" || recovery?.state === "checking";
+  if (fault) {
+    return (
+      <div class="drive-failure" role="alert" aria-label={t("Physical control fault")}>
+        <strong>
+          {fault.code}: {fault.message}
+        </strong>
+        <button
+          class="control-recover"
+          disabled={!robot.online || recovering}
+          onClick={async () => {
+            setRequesting(true);
+            setError("");
+            try {
+              await robot.recoverControl();
+            } catch (e) {
+              setError(String(e));
+            } finally {
+              setRequesting(false);
+            }
+          }}
+        >
+          <RefreshCw size={16} />
+          {t(recovering ? "Confirming stop…" : "Recover connection")}
+        </button>
+        <span>{t(fault.remedy)}</span>
+        <span>
+          {t("Recorded at")}: {fault.at}
+        </span>
+        {(error || recovery?.state === "failed") && (
+          <span>{error || `${t("Recovery failed")}: ${recovery?.error}`}</span>
+        )}
+      </div>
+    );
+  }
   const simulation = robot.state?.simulation;
   if (simulation?.fault) {
     const context = simulation.control_failure_context;
@@ -52,7 +93,7 @@ export function DriveFailure({ robot }: { robot: Robot }) {
   }
   if (!robot.controlFailure) return null;
   const code = robot.controlErrorCode;
-  const recovery =
+  const recoveryHint =
     code.includes("STALE_FRAME") || code.includes("FRAME_EXPIRED")
       ? "Release the input. Wait for a fresh displayed image, then arm again."
       : code.includes("STALE_CONTROL") ||
@@ -66,7 +107,7 @@ export function DriveFailure({ robot }: { robot: Robot }) {
         {code && !robot.controlFailure.startsWith(code) ? `${code}: ` : ""}
         {robot.controlFailure}
       </strong>
-      <span>{t(recovery)}</span>
+      <span>{t(recoveryHint)}</span>
     </div>
   );
 }
@@ -122,7 +163,17 @@ export function DriveStatus({
           </strong>
         </div>
         <div class="drive-stage">
-          <span>{t(robot.armed ? "SIMULATED MOTION" : "LAST SIM SHIFT")}</span>
+          <span>
+            {t(
+              robot.state?.mode === "physical"
+                ? robot.armed
+                  ? "MEASURED MOTION"
+                  : "LAST MEASURED SHIFT"
+                : robot.armed
+                  ? "SIMULATED MOTION"
+                  : "LAST SIM SHIFT",
+            )}
+          </span>
           <strong>
             {displacement !== null
               ? `${displacement.toFixed(1)} cm · ${(trace?.measured_yaw_delta_deg ?? 0).toFixed(1)}°`

@@ -4,19 +4,67 @@ This deployment wrapper invokes original xacro, spawn_model, Gazebo and ROS
 controllers. It never changes inertias, joint limits, contact or body poses.
 """
 
+import difflib
+import hashlib
 import json
 import math
 from pathlib import Path
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
+from xml.dom import minidom
 
 from .world_assets import copy_world
+
+
+def verify_vendor_sources(description, provenance):
+    """Require the unchanged acquired manufacturer package before using it."""
+    manifest = json.loads(Path(provenance).read_text())
+    for filename, expected in manifest["files"].items():
+        source = Path(description) / filename
+        if not source.is_file() or hashlib.sha256(source.read_bytes()).hexdigest() != expected:
+            raise RuntimeError("Required vendor source is missing or changed: " + filename)
+    return manifest
+
+
+def adapt_vendor_launch(source, output, sdk_joints=None):
+    """Adapt original launch inputs while preserving the vendor's node graph."""
+    root = ET.fromstring(source)
+    include = root.find("include[@file='$(find gazebo_ros)/launch/empty_world.launch']")
+    description = root.find("param[@name='robot_description']")
+    spawn = root.find("node[@name='urdf_spawner']")
+    required = {"joint_state_publisher", "urdf_spawner", "controller_spawner", "robot_state_publisher"}
+    if (include is None or description is None or spawn is None
+            or "command" not in description.attrib
+            or not required <= {n.get("name") for n in root.findall("node")}
+            or root.find("rosparam[@file='$(find puppy_description)/config/gazebo_control.yaml']") is None):
+        raise RuntimeError("Required original vendor launch structure is missing")
+    for name, value in (("world_name", str(output / "room.world")), ("gui", "false")):
+        arg = include.find("arg[@name='{}']".format(name))
+        if arg is None:
+            raise RuntimeError("Required original launch argument is missing: " + name)
+        arg.set("value", value)
+    del description.attrib["command"]
+    description.set("textfile", str(output / "robot.urdf"))
+    if sdk_joints is not None:
+        tokens = spawn.attrib["args"].split()
+        actual = {}
+        for i, token in enumerate(tokens):
+            if token == "-J":
+                actual[tokens[i + 1]] = i + 2
+        if set(actual) != set(sdk_joints):
+            raise RuntimeError("Original vendor launch joint layout differs from SDK")
+        for name, index in actual.items():
+            tokens[index] = str(sdk_joints[name])
+        spawn.set("args", " ".join(tokens))
+    formatted = minidom.parseString(ET.tostring(root, encoding="utf-8")).toprettyxml(indent="  ")
+    return "\n".join(line for line in formatted.splitlines() if line.strip()) + "\n"
 
 
 def prepare(config, output):
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
+    verify_vendor_sources("/ws/src/puppy_description", "/opt/puppypi/vendor/provenance.json")
     urdf = subprocess.check_output([
         "xacro", "/ws/src/puppy_description/urdf/puppy.urdf.xacro",
     ], text=True)
@@ -48,24 +96,35 @@ def prepare(config, output):
     ET.ElementTree(model).write(str(output / "robot.urdf"), encoding="unicode")
     # World composition is declarative SDF; Gazebo owns rendering and contact.
     copy_world(config["scene"], output / "room.world")
-    # Original vendor spawn preset and controller set; deployment-only world,
-    # GUI and description arguments differ from the preserved vendor launch.
-    (output / "simulation.launch").write_text('''<launch>
-      <include file="$(find gazebo_ros)/launch/empty_world.launch">
-        <arg name="world_name" value="{root}/room.world"/>
-        <arg name="gui" value="false"/><arg name="paused" value="true"/>
-        <arg name="use_sim_time" value="true"/>
-      </include>
-      <param name="robot_description" textfile="{root}/robot.urdf"/>
-      <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" output="screen"
-        args="-urdf -model puppy -param robot_description -z 0.1 -J lf_joint1 0.8 -J rf_joint1 0.8 -J rb_joint1 0.8 -J lb_joint1 0.8 -J lf_joint2 0 -J rf_joint2 0 -J rb_joint2 0 -J lb_joint2 0"/>
-      <rosparam file="$(find puppy_description)/config/gazebo_control.yaml" command="load"/>
-      <node name="controller_spawner" pkg="controller_manager" type="spawner" ns="/puppy" output="screen"
-        args="joint_state_controller joint1_position_controller joint2_position_controller joint3_position_controller joint4_position_controller joint5_position_controller joint6_position_controller joint7_position_controller joint8_position_controller"/>
-      <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher">
-        <remap from="/joint_states" to="/puppy/joint_states"/>
-      </node>
-    </launch>'''.format(root=output))
+    joints = None
+    if config["backend"] == "hiwonder_sdk_qemu_v1":
+        initial = json.loads(Path("/session/vendor-sdk-initial.json").read_text())
+        if (initial["sdk_sha256"] != config["vendor_sdk_sha256"]
+                or initial["driver_sha256"] != config["vendor_sdk_driver_sha256"]
+                or initial.get("profile_key") != config["vendor_sdk_profile"]
+                or initial.get("callback") != "VelocityFun"):
+            raise RuntimeError("SDK spawn target source mismatch")
+        joints = initial["initial"]["positions"]
+        expected = {leg + "_joint" + str(i) for leg in ("lf", "rf", "lb", "rb") for i in (1, 2)}
+        if set(joints) != expected or not all(math.isfinite(v) for v in joints.values()):
+            raise RuntimeError("SDK spawn joint targets invalid")
+        # Initial pose comes from the unchanged SDK, not a new custom solver.
+        # Runtime body motion still comes exclusively from Gazebo dynamics.
+    # The actual original launch remains the source of nodes/controllers/rates.
+    source_path = Path("/ws/src/puppy_description/launch/gazebo.launch")
+    source = source_path.read_text()
+    adapted = adapt_vendor_launch(source, output, joints)
+    (output / "simulation.launch").write_text(adapted)
+    patch = "".join(difflib.unified_diff(source.splitlines(True), adapted.splitlines(True),
+                                      fromfile=str(source_path), tofile="simulation.launch"))
+    (output / "vendor-launch.patch").write_text(patch)
+    manifest = {"source_path": str(source_path), "source_sha256": hashlib.sha256(source_path.read_bytes()).hexdigest(),
+                "adapted_sha256": hashlib.sha256(adapted.encode()).hexdigest(),
+                "patch_sha256": hashlib.sha256(patch.encode()).hexdigest(),
+                "modifications": ["world", "headless GUI", "camera-bearing description"]
+                    + (["original SDK initial joints"] if joints else [])}
+    (output / "vendor-launch.json").write_text(json.dumps(manifest, indent=2))
+    print(json.dumps({"event": "original_vendor_launch_adapted", **manifest}), flush=True)
 
 
 if __name__ == "__main__":

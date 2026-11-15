@@ -3,6 +3,7 @@ export UV_PROJECT_ENVIRONMENT
 UV_RUN = uv run --locked --extra dev
 APP_BUILD_DIR ?=
 GAZEBO_ARGS ?=
+PI_CONTROL_WINDOW_S ?= 2.5
 
 .PHONY: setup setup-sim hooks check test build benchmark render-3d tags demo-assistant app-setup app-build app app-test
 
@@ -19,10 +20,10 @@ hooks:
 gazebo-setup:
 	$(UV_RUN) --extra app python scripts/gazebo_session.py setup
 
-gazebo:
+gazebo: app-build
 	$(UV_RUN) --extra app python scripts/gazebo_session.py run $(GAZEBO_ARGS)
 
-phone-gazebo:
+phone-gazebo: app-build
 	$(UV_RUN) --extra app python scripts/gazebo_session.py run --tunnel $(GAZEBO_ARGS)
 
 .PHONY: enrollment-setup enrollment-worker gazebo-register phone-gazebo-register
@@ -75,6 +76,48 @@ app:
 
 app-test:
 	npm --prefix web test
+
+.PHONY: pi-deploy pi-status pi-stop pi-forward pi-control-forward pi-ui pi-console pi-tunnel
+
+.PHONY: vendor-sdk-setup vendor-sdk-probe gazebo-vendor-sdk phone-gazebo-vendor-sdk gazebo-kdl-comparison
+vendor-sdk-setup:
+	$(UV_RUN) --extra app python scripts/vendor_sdk_runtime.py setup
+
+vendor-sdk-probe:
+	CUDA_VISIBLE_DEVICES=-1 $(UV_RUN) --extra app python scripts/vendor_sdk_runtime.py probe --profile stand-slow $(SDK_ARGS)
+
+gazebo-vendor-sdk: app-build
+	CUDA_VISIBLE_DEVICES=-1 $(UV_RUN) --extra app python scripts/gazebo_session.py run --backend hiwonder_sdk_qemu_v1 --control-window-s 2.5 --frame-max-age-s 2.5 $(GAZEBO_ARGS)
+
+phone-gazebo-vendor-sdk: app-build
+	CUDA_VISIBLE_DEVICES=-1 $(UV_RUN) --extra app python scripts/gazebo_session.py run --backend hiwonder_sdk_qemu_v1 --control-window-s 2.5 --frame-max-age-s 2.5 --tunnel $(GAZEBO_ARGS)
+
+gazebo-kdl-comparison:
+	CUDA_VISIBLE_DEVICES=-1 $(UV_RUN) --extra app python scripts/gazebo_session.py run --backend custom_kdl_trot_v1 $(GAZEBO_ARGS)
+
+pi-deploy:
+	$(UV_RUN) python scripts/pi_relay.py deploy --allow-motion $(PI_ARGS)
+
+pi-status:
+	$(UV_RUN) python scripts/pi_relay.py status $(PI_ARGS)
+
+pi-stop:
+	$(UV_RUN) python scripts/pi_relay.py stop $(PI_ARGS)
+
+pi-forward:
+	$(UV_RUN) python scripts/pi_relay.py forward $(PI_ARGS)
+
+pi-control-forward:
+	$(UV_RUN) python scripts/pi_relay.py control-forward $(PI_ARGS)
+
+pi-tunnel:
+	$(UV_RUN) python scripts/pi_tunnel.py
+
+pi-ui:
+	$(MAKE) app-build APP_BUILD_DIR=runs/pi-control/static
+
+pi-console: pi-ui
+	CUDA_VISIBLE_DEVICES=-1 PUPPYPI_MEMORY_ENABLED=0 PUPPYPI_VISION_ENABLED=0 PUPPYPI_TRACKING_ENABLED=0 PUPPYPI_ENROLLMENT_ENABLED=0 PUPPYPI_SEARCH_ENABLED=0 PUPPYPI_WAYPOINT_ENABLED=0 PUPPYPI_APP_STATIC_DIR=$(abspath runs/pi-control/static) $(UV_RUN) --extra app python -m teach_and_find.mobile --robot relay --relay-host 127.0.0.1 --relay-port 18769 --relay-command-port 18771 --port 18082 --allow-motion --prepare-relay --manual-speed-cm-s 2 --manual-yaw-rad-s 0.1 --manual-pitch-deg 0 --control-window-s $(PI_CONTROL_WINDOW_S) --frame-max-age-s $(PI_CONTROL_WINDOW_S) --data-dir data/physical-pi
 
 .PHONY: memory-setup memory-worker
 memory-setup:

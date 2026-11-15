@@ -143,6 +143,7 @@ class EdgeRelaySettings:
     port: int = field(
         default_factory=lambda: int(os.getenv("PUPPYPI_RELAY_PORT", "18765"))
     )
+    command_port: int | None = None
     jpeg_quality: int = 85
     socket_timeout_s: float = 2.0
     watchdog_timeout_s: float = 0.30
@@ -166,6 +167,23 @@ class AssistantSettings:
 
 
 @dataclass(frozen=True)
+class VendorSdkSettings:
+    """Explicit optional CPU compatibility experiment; not a native SDK port."""
+
+    tools_dir: str = ".toolchains/puppypi-vendor-sdk"
+    lock_path: str = "configs/vendor-sdk-runtime.lock.json"
+    sdk_path: str = ".upstream/puppypi-device-20261112/noetic/files/home/ubuntu/software/puppypi_control/HiwonderPuppy.so"
+    sdk_sha256: str = "00d6c7b31d7e9e1dd688f945d0f550b80a71479382afff384fa2f6c5cac4ff12"
+    driver_sha256: str = "eb706f48115e51be034ada9a29fe77e6b46b506d8dacf0eaed39f5890cd7950d"
+    driver_dir: str = ".upstream/puppypi-device-20261112/noetic/files/home/ubuntu/puppypi/src/puppy_control/scripts"
+    run_dir: str = "runs/vendor-sdk"
+    cpu_limit: float = 2.0
+    memory_limit: str = "768m"
+    timeout_s: float = 40.0
+    profile: str = field(default_factory=lambda: os.getenv("PUPPYPI_SDK_PROFILE", "stand-slow"))
+
+
+@dataclass(frozen=True)
 class MobileSettings:
     """Local operator console; hardware access must be explicitly selected."""
 
@@ -186,6 +204,7 @@ class MobileSettings:
     frame_buffer_size: int = 12
     max_frame_age_s: float = 1.0
     manual_speed_cm_s: float = 6.0
+    manual_pitch_rad: float | None = None
     manual_yaw_rate_rad_s: float = math.radians(20.0)
     max_upload_bytes: int = 4 * 1024 * 1024
     max_image_pixels: int = 8_000_000
@@ -544,10 +563,16 @@ class PhoneSessionSettings:
 
 @dataclass(frozen=True)
 class GazeboSettings:
-    """Explicit mixed-source simulation profile; no vendor gait SDK or RL claim."""
+    """Original SDK simulation by default; custom KDL requires explicit selection."""
 
     diagnostic_model_name: str = "puppy"
-    backend: str = "custom_kdl_trot_v1"
+    backend: str = "hiwonder_sdk_qemu_v1"
+    vendor_sdk_socket: str = "/session/vendor-sdk.sock"
+    vendor_sdk_sha256: str = VendorSdkSettings().sdk_sha256
+    vendor_sdk_driver_sha256: str = VendorSdkSettings().driver_sha256
+    vendor_sdk_profile: str = field(default_factory=lambda: VendorSdkSettings().profile)
+    vendor_sdk_io_timeout_s: float = .05
+    vendor_sdk_target_max_age_s: float = .08
     profile: str = "hiwonder_vm_gazebo_classic_v1"
     observation_experiments: bool = False
     registration_enabled: bool = False

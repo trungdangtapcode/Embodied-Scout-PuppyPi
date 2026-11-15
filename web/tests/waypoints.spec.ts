@@ -43,8 +43,8 @@ test("recorded startup capacity fault remains visible outside the query scroller
 for (const viewport of [
   { width: 1440, height: 900 },
   { width: 900, height: 420 },
+  { width: 844, height: 390 },
   { width: 667, height: 375 },
-  { width: 390, height: 844 },
 ]) {
   test(`waypoint dashboard shows honest missing-worker state and fits ${viewport.width}`, async ({
     page,
@@ -57,6 +57,24 @@ for (const viewport of [
     await expect(page.getByText("Model worker required", { exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "Capture & run" })).toBeDisabled();
     await page.getByLabel("Target instruction").fill("Follow the person wearing a red jacket.");
+    expect(
+      await page
+        .getByLabel("Target instruction")
+        .evaluate((node) => getComputedStyle(node).resize === "none"),
+    ).toBe(true);
+    expect(
+      await page
+        .locator(".native-console")
+        .evaluate((node) => getComputedStyle(node).userSelect === "none"),
+    ).toBe(true);
+    expect(
+      await page
+        .locator(".waypoint-pane-scroll")
+        .evaluate(
+          (panel) =>
+            panel.scrollHeight <= panel.clientHeight && panel.scrollWidth <= panel.clientWidth,
+        ),
+    ).toBe(true);
     await expect(page.getByRole("button", { name: "Capture & run" })).toBeInViewport({
       ratio: 1,
     });
@@ -80,8 +98,8 @@ for (const viewport of [
       return { width: node.naturalWidth * scale, height: node.naturalHeight * scale };
     });
     if (viewport.width === 900) {
-      expect(containedRegular.width).toBeGreaterThanOrEqual(420);
-      expect(containedRegular.height).toBeGreaterThanOrEqual(315);
+      expect(containedRegular.width).toBeGreaterThanOrEqual(460);
+      expect(containedRegular.height).toBeGreaterThanOrEqual(345);
     } else if (viewport.width === 667) {
       expect(containedRegular.width).toBeGreaterThanOrEqual(350);
       expect(containedRegular.height).toBeGreaterThanOrEqual(260);

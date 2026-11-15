@@ -103,6 +103,8 @@ class SimulationBridge:
         # No solver, image conversion, ROS wait or socket operation on this path.
         with self.lock:
             self.authority.revoke("stop_or_transport_loss")
+            if self.backend and hasattr(self.backend, "request_halt"):
+                self.backend.request_halt()
 
     def apply(self, payload):
         with self.lock:
@@ -125,6 +127,9 @@ class SimulationBridge:
                     raise ValueError("The selected planar backend does not support strafe")
                 self.authority.drive(payload["epoch"], payload["sequence"],
                                      float(velocity["x"]) / 100, float(velocity["yaw_rate"]), now)
+                if hasattr(self.backend, "accept_command"):
+                    self.backend.accept_command("{}:{}".format(payload["epoch"], payload["sequence"]),
+                                                float(velocity["x"]) / 100, float(velocity["yaw_rate"]))
             else:
                 self.authority.revoke("invalid_operation")
                 raise ValueError("Unknown simulation command operation")
@@ -156,6 +161,7 @@ class SimulationBridge:
                     "targets_sent": self.targets_sent, "unpaired_replacements": self.camera.replaced,
                     "max_control_gap_s": self.max_control_gap_s,
                     "control_failure_context": self.control_failure_context,
+                    "backend_status": self.backend.status() if self.backend else None,
                     "diagnostic_motion": self.motion_observer.snapshot(),
                 },
             }
@@ -203,10 +209,12 @@ class SimulationBridge:
         if rospy.is_shutdown():
             raise RuntimeError("Simulation startup cancelled")
         print("Simulation startup: controllers and feedback ready", flush=True)
-        solvers = urdf_leg_solvers("/opt/puppypi/lib/libpuppypi_kdl.so",
-                                  rospy.get_param("/robot_description"), self.config)
+        solvers = (urdf_leg_solvers("/opt/puppypi/lib/libpuppypi_kdl.so",
+                                   rospy.get_param("/robot_description"), self.config)
+                   if self.config["backend"] == "custom_kdl_trot_v1" else {})
         try:
-            self.backend = create_backend(self.config["backend"], self.config, solvers)
+            self.backend = create_backend(self.config["backend"], self.config, solvers,
+                                          rospy.get_param("/robot_description"))
             self.server.start()
             previous = None
             while not rospy.is_shutdown():
@@ -225,7 +233,14 @@ class SimulationBridge:
                     elif stamp > previous:
                         self.max_control_gap_s = max(self.max_control_gap_s, stamp - previous)
                         try:
-                            self.backend.command(*velocity, now)
+                            # Capture admitted intent and authority under the
+                            # same lock; a newer command must wait for the next
+                            # tick rather than be discarded with an old velocity.
+                            with self.lock:
+                                now = time.monotonic()
+                                velocity = self.authority.tick(now)
+                                epoch = self.authority.epoch
+                                self.backend.command(*velocity, now)
                             targets = self.backend.step(stamp - previous, joints, age, now)
                             with self.lock:
                                 self.authority.tick(time.monotonic())
@@ -233,7 +248,7 @@ class SimulationBridge:
                                     for name, angle in targets.positions.items():
                                         self.publishers[name].publish(angle)
                                     self.targets_sent += 1
-                                else:
+                                elif self.authority.epoch is None:
                                     self.backend.stop()
                         except RuntimeError as error:
                             with self.lock:
@@ -252,6 +267,8 @@ class SimulationBridge:
         finally:
             self.halt()
             self.server.stop()
+            if self.backend and hasattr(self.backend, "close"):
+                self.backend.close()
             for solver in solvers.values():
                 solver.close()
 

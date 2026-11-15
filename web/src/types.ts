@@ -32,6 +32,12 @@ export interface State {
     freshness_verified: boolean;
   };
   control: {
+    fault?: { code: string; at: string; message: string; remedy: string } | null;
+    recovery?: {
+      state: "idle" | "pending" | "checking" | "failed" | "succeeded";
+      at: string | null;
+      error: string | null;
+    };
     enabled: boolean;
     ready: boolean;
     armed: boolean;
@@ -41,6 +47,7 @@ export interface State {
     command: { vx_cm_s: number; yaw_rate_rad_s: number };
     last_ack_at: string | null;
     lease_s: number;
+    challenge_window_s?: number;
     max_forward_cm_s: number;
     max_yaw_rad_s: number;
     stop_acknowledged?: boolean;
@@ -49,7 +56,14 @@ export interface State {
   };
   telemetry?: { measured_pose: MotionObservation | null; reason: string };
   simulation?: {
+    backend?: string;
+    method?: string;
     fault: string | null;
+    backend_status?: {
+      profile?: string;
+      profile_key?: string;
+      callback?: string;
+    };
     control_failure_context?: {
       sim_dt_s: number;
       joint_age_s: number;

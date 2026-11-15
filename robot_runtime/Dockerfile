@@ -7,6 +7,7 @@ RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-ins
     ros-noetic-robot-state-publisher ros-noetic-xacro ros-noetic-cv-bridge \
     ros-noetic-kdl-parser xvfb && rm -rf /var/lib/apt/lists/*
 COPY vendor/puppy_description /ws/src/puppy_description
+COPY vendor/provenance.json /opt/puppypi/vendor/provenance.json
 WORKDIR /ws
 RUN /bin/bash -c 'source /opt/ros/noetic/setup.bash && catkin_make'
 COPY native /opt/puppypi/native

@@ -18,13 +18,20 @@ Physical-phone operation remains unverified; packaging does not run AI on Androi
 
 ## Current capability
 
-A separate [Gazebo simulation profile](docs/34-hiwonder-simulation-integration.md)
-now connects the app to the actual Hiwonder VM robot model, Gazebo dynamics/RGB,
-original KDL and a disclosed custom classical gait. [Recorded local acceptance](docs/research/2026-11-03-gazebo-app/report.md)
-passes directional control and Stop/reconnect; Internet-tunnel acceptance FAILS
-on stale displayed frames. No vendor gait SDK, RL or physical validation is claimed.
-Use `make gazebo-setup` then `make gazebo`; the older phone commands retain their
-separate kinematic backend and evidence.
+The [vendor simulation alignment](docs/70-vendor-simulation-alignment.md) selects
+the actual ARM Hiwonder SDK through QEMU, the original Slow gait constants,
+an adapted original Gazebo launch and unchanged vendor model/controllers.
+The [direction study](docs/research/2026-11-13-sdk-direction/report.md) preserves
+the previous Fast-profile backward-motion failure and separate diagnostic
+improvements. QEMU, virtual servo I/O, the authored room and camera remain
+explicit integration boundaries; this is not a native x64 SDK, a complete
+manufacturer hardware workflow, RL or physical validation.
+
+With the private device SDK/source backup configured, run `make vendor-sdk-setup`,
+`make gazebo-setup`, then `make gazebo` or `make phone-gazebo-vendor-sdk`.
+Missing SDK/source/profile fails without a substitute. The former custom gait is
+available explicitly through `make gazebo-kdl-comparison`; its historical
+results do not qualify the vendor SDK profile.
 
 The [current code-integrity audit](docs/review/2026-11-01-code-integrity-audit.md)
 maps actual runtime methods to sources. The app exposes the same method inventory:

@@ -786,6 +786,57 @@ relax limits, repaint older source responses or transfer AI qualifications.
 
 ## Verification and commits
 
+- The user approved the original Slow / closer-vendor simulation revision after
+  [the direction study](docs/research/2026-11-13-sdk-direction/report.md). Normal
+  Gazebo startup selects original SDK Slow; KDL is explicit comparison only.
+  Read [the alignment contract](docs/70-vendor-simulation-alignment.md) and
+  [actual deployment](docs/research/2026-11-13-vendor-alignment/report.md).
+  Validate source and selected profile/callback identity, including startup
+  targets; a genuine SDK checksum does not qualify a different running profile.
+  Preserve the original launch node graph and per-run adaptation/hash evidence.
+  The manufacturer's documented VM workflow uses the physical Pi controller;
+  QEMU components/virtual I/O are not the full original hardware ROS workflow.
+- Evaluate an action's complete lifecycle in the requested coordinate frame:
+  initialization, held input, release, posture return, Stop and observed settling.
+  Signed goal progress and requested-versus-measured direction/distance matter;
+  an unsigned displacement or positive held segment cannot qualify a gesture
+  that ends behind its start. Preserve held and post-release evidence separately.
+  The actual SDK Slow 20% case (held +0.312 cm, net -0.573 cm) remains FAIL.
+  Never silently raise the slider minimum, switch callbacks, retune the model
+  or weaken the evaluation to conceal that failure. An original source/profile
+  and passing software tests do not confer full operating-envelope quality.
+
+- The user approved the `hiwonder_sdk_qemu_v1` experimental Gazebo backend on
+  2026-11-13 after native x64 source/build acquisition did not succeed. Read
+  [the contract](docs/69-vendor-sdk-gazebo-experiment.md) and
+  [actual execution](docs/research/2026-11-13-original-sdk/report.md). Execute the
+  actual pinned ARM SDK, original callbacks and joint conversion; never substitute
+  the KDL gait. Keep virtual actuation, original SDK target reads, measured Gazebo
+  feedback and physical outcomes distinct. QEMU is not a native x64 port. Preserve
+  ABI warnings, NumPy/cadence differences, failed runs and the real stepping-in-place
+  FAIL. Protocol 3 deadlines must reject expired intent before SDK execution;
+  reconnect/unpause must never restore held motion. Snapshot guest adapter code
+  per run and never overwrite mapped dependency libraries during repeated setup.
+  An explicit idle Stop must deliver another original zero callback. Preserve
+  newer pending intent when discarding an old epoch's result; capture command
+  and authority together. SDK process failure must lock motion while retaining
+  actual camera monitoring and its original control fault.
+
+- When physical access is time-limited, establish the smallest genuine upstream
+  hardware baseline and measured physical outcome before iterating on surrounding
+  app/network layers. Reaching an original callback, seeing legs move or receiving
+  an ACK does not qualify locomotion. Compare the full selected pose/gait/velocity
+  setup and command ownership, not only a topic name. Preserve the
+  [failed hardware-window case](docs/review/2026-11-13-physical-locomotion-validation-failure.md).
+
+- Separate motion deadlines from monitoring/recovery patience. A transient ACK
+  failure must revoke authority; recovery can confirm zero over a replacement
+  connection without restarting the whole console. Never retry held motion,
+  clear a fault merely because images return, or rearm automatically. Keep
+  recovery single-owner, bounded, explicit and observable; a longer zero-only
+  receipt budget does not authorize relaxing a nonzero-command deadline.
+  Preserve the [actual Pi counterexample and recovery limits](docs/68-physical-transport-recovery.md).
+
 - Use `make setup` and the isolated `.venv-dev/`; preserve an existing `.venv/`.
 - Prefix direct `uv` project commands with `UV_PROJECT_ENVIRONMENT=.venv-dev`;
   Make's exported setting does not persist into later shell commands.
