@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "scope": "Experimental authored search bounds; not measured hardware parameters",
+  "parameters": {
+    "foot_mu": {"initial": 0.4, "low": 0.1, "high": 1.2},
+    "joint_p": {"initial": 3.0, "low": 1.0, "high": 20.0},
+    "joint_damping": {"initial": 0.0337, "low": 0.005, "high": 0.15}
+  },
+  "residual_scales": {"forward_m": 0.02, "left_m": 0.02, "yaw_rad": 0.17453292519943295},
+  "runner_timeout_s": 240
+}

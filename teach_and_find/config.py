@@ -603,6 +603,7 @@ class GazeboSettings:
     # "puppypi_published_specs_v1" applies robot_runtime/puppypi_sim/physical_model
     # (published mass/servo specs); "vendor_cad_v1" keeps the vendor CAD inertials.
     physical_model: str = "puppypi_published_specs_v1"
+    calibration_candidate: dict | None = None
     vendor_sdk_board_sha256: str = VendorSdkSettings().pwm_servo_control_sha256
     vendor_sdk_servo_policy: str = "original_sdk_output_and_board_setPulse_v1"
     vendor_sdk_io_timeout_s: float = .05
@@ -642,6 +643,7 @@ class GazeboSettings:
     ik_tolerance_m: float = 0.000001
     ik_iterations: int = 500
     stream_jpeg_quality: int = 80
+    camera_model: str = "pi_backup_brown_v1"
     camera_hz: float = 10.0
     camera_width: int = 960
     camera_height: int = 720

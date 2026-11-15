@@ -1,7 +1,7 @@
-"""Attach an authored virtual RGB sensor/room to the unchanged vendor dynamics.
+"""Apply explicit room/camera/physical overlays to the acquired vendor model.
 
 This deployment wrapper invokes original xacro, spawn_model, Gazebo and ROS
-controllers. It never changes inertias, joint limits, contact or body poses.
+controllers. Selected overlays are recorded; body poses are never scripted.
 """
 
 import difflib
@@ -14,6 +14,8 @@ import sys
 import xml.etree.ElementTree as ET
 from xml.dom import minidom
 
+from .calibration_candidate import apply_candidate, pid_override
+from .camera_model import BrownCamera, load_camera_profile
 from .physical_model import apply_physical_model
 from .world_assets import copy_world
 
@@ -28,7 +30,7 @@ def verify_vendor_sources(description, provenance):
     return manifest
 
 
-def adapt_vendor_launch(source, output, sdk_joints=None):
+def adapt_vendor_launch(source, output, sdk_joints=None, candidate=None):
     """Adapt original launch inputs while preserving the vendor's node graph."""
     root = ET.fromstring(source)
     include = root.find("include[@file='$(find gazebo_ros)/launch/empty_world.launch']")
@@ -58,6 +60,8 @@ def adapt_vendor_launch(source, output, sdk_joints=None):
         for name, index in actual.items():
             tokens[index] = str(sdk_joints[name])
         spawn.set("args", " ".join(tokens))
+    if candidate is not None:
+        pid_override(root, output, candidate)
     formatted = minidom.parseString(ET.tostring(root, encoding="utf-8")).toprettyxml(indent="  ")
     return "\n".join(line for line in formatted.splitlines() if line.strip()) + "\n"
 
@@ -93,9 +97,29 @@ def prepare(config, output):
       </sensor></gazebo>'''.format(
         rate=config["camera_hz"], lens=-lens, yaw=-math.pi / 2,
         fov=config["camera_horizontal_fov_rad"], width=config["camera_width"], height=config["camera_height"]))
+    camera = load_camera_profile(config["camera_model"])
+    if camera is not None:
+        cam = sensor.find("sensor/camera")
+        sensor_model = BrownCamera(camera)
+        width, height = sensor_model.render_width, sensor_model.render_height
+        render_K = sensor_model.render_K.reshape(-1).tolist()
+        cam.find("image/width").text = str(width)
+        cam.find("image/height").text = str(height)
+        cam.find("horizontal_fov").text = str(2 * math.atan(width / (2 * camera["K"][0])))
+        intrinsic = ET.SubElement(ET.SubElement(cam, "lens"), "intrinsics")
+        for key, value in (("fx", render_K[0]), ("fy", render_K[4]),
+                           ("cx", render_K[2]), ("cy", render_K[5]), ("s", 0)):
+            ET.SubElement(intrinsic, key).text = str(value)
+    (output / "camera-model.json").write_text(json.dumps({"profile": config["camera_model"],
+                                                         "calibration": camera}, indent=2))
     model.append(sensor)
-    physical = apply_physical_model(model, config.get("physical_model", "vendor_cad_v1"),
+    physical = apply_physical_model(model, config["physical_model"],
                                     "/ws/src/puppy_description/meshes")
+    candidate = config.get("calibration_candidate")
+    if candidate is not None:
+        apply_candidate(model, candidate)
+        physical["experimental_calibration_candidate"] = candidate
+        physical["physical_validation"] = "UNVERIFIED; never applied to live defaults"
     (output / "physical-model.json").write_text(json.dumps(physical, indent=2) + "\n")
     print(json.dumps({"event": "physical_model_applied", "profile": physical["profile"],
                       "total_mass_kg": physical.get("total_mass_kg")}), flush=True)
@@ -121,7 +145,7 @@ def prepare(config, output):
     # The actual original launch remains the source of nodes/controllers/rates.
     source_path = Path("/ws/src/puppy_description/launch/gazebo.launch")
     source = source_path.read_text()
-    adapted = adapt_vendor_launch(source, output, joints)
+    adapted = adapt_vendor_launch(source, output, joints, candidate)
     (output / "simulation.launch").write_text(adapted)
     patch = "".join(difflib.unified_diff(source.splitlines(True), adapted.splitlines(True),
                                       fromfile=str(source_path), tofile="simulation.launch"))
@@ -130,7 +154,8 @@ def prepare(config, output):
                 "adapted_sha256": hashlib.sha256(adapted.encode()).hexdigest(),
                 "patch_sha256": hashlib.sha256(patch.encode()).hexdigest(),
                 "modifications": ["world", "headless GUI", "camera-bearing description"]
-                    + (["original SDK initial joints"] if joints else [])}
+                    + (["original SDK initial joints"] if joints else [])
+                    + (["experimental calibration PID override"] if candidate is not None else [])}
     (output / "vendor-launch.json").write_text(json.dumps(manifest, indent=2))
     print(json.dumps({"event": "original_vendor_launch_adapted", **manifest}), flush=True)
 

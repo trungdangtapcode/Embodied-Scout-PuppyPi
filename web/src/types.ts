@@ -62,11 +62,13 @@ export interface State {
     backend?: string;
     method?: string;
     physical_model?: string;
+    camera_model?: string;
     fault: string | null;
     backend_status?: {
       profile?: string;
       profile_key?: string;
       callback?: string;
+      servo_policy?: { method?: string };
     };
     control_failure_context?: {
       sim_dt_s: number;

@@ -660,5 +660,10 @@
   "Waypoint coordinates": "Tọa độ điểm đường đi",
   "Loading captured frame…": "Đang tải ảnh chụp…",
   "Run details": "Chi tiết lượt chạy",
-  "Waiting for the predicted path…": "Đang chờ đường đi dự đoán…"
+  "Waiting for the predicted path…": "Đang chờ đường đi dự đoán…",
+  "Servo target policy": "Cơ chế tạo mục tiêu servo",
+  "Actual SDK pulses through original board clipping/rejection; virtual targets, not measured joints.": "Xung SDK thật qua xử lý giới hạn/từ chối gốc của board; đây là mục tiêu ảo, không phải góc khớp đo được.",
+  "Camera model": "Mô hình camera",
+  "Gazebo projection + OpenCV lens distortion from backed-up calibration; physical mount unverified.": "Phép chiếu Gazebo và méo ống kính OpenCV theo calibration đã sao lưu; chưa kiểm chứng gá camera thật.",
+  "Authored ideal Gazebo camera": "Camera Gazebo lý tưởng do project thiết lập"
 }

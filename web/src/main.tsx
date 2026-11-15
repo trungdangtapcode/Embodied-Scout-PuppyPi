@@ -1035,6 +1035,15 @@ function App() {
                 : robot.state.simulation.physical_model === "vendor_cad_v1"
                   ? t("Vendor CAD defaults (placeholder mass)")
                   : t("Unavailable")}
+              <br />
+              {t("Servo target policy")}: {robot.state.simulation.backend_status?.servo_policy?.method === "original_sdk_output_and_board_setPulse_v1"
+                ? t("Actual SDK pulses through original board clipping/rejection; virtual targets, not measured joints.")
+                : t("Unavailable")}
+              <br />
+              {t("Camera model")}: {robot.state.simulation.camera_model === "pi_backup_brown_v1"
+                ? t("Gazebo projection + OpenCV lens distortion from backed-up calibration; physical mount unverified.")
+                : robot.state.simulation.camera_model === "authored_ideal_v1"
+                  ? t("Authored ideal Gazebo camera") : t("Unavailable")}
             </p>
           )}
           <p class="hint">

@@ -1,5 +1,13 @@
 # Simulation versus real PuppyPi: end-to-end fidelity audit
 
+> 2026-11-16 correction: this historical audit contains hypotheses, not physical
+> measurements. Raw SDK servo-space scaling is 636.62 µs/rad for hips and knees;
+> the larger knee regression coefficient was against converted URDF angles.
+> The small-stride 28–53% horizontal-envelope comparison is not a general link
+> scale error. Wider SDK/KDL validation still fails after a bounded fit. Actual
+> servo stiffness/deadband and the cause of earlier timeout events remain unknown.
+> See [the source/execution continuation](../2026-11-16-claude-continuation/report.md).
+
 Date: 2026-11-15. Read-only audit, using:
 
 - an independent reviewer that was given code and vendor sources, not prior

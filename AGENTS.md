@@ -786,9 +786,37 @@ relax limits, repaint older source responses or transfer AI qualifications.
 
 ## Verification and commits
 
+- The 2026-11-16 continuation reads actual Claude session
+  `6e6b1583-8af0-42ee-ade8-03fe35700f85`. The user approved A + B (SDK geometry,
+  original pulse limits, backed-up camera calibration, physical measurement/fit
+  preparation) and baseline commits. See [the current contract](docs/72-simulation-calibration.md)
+  and [actual execution](docs/research/2026-11-16-claude-continuation/report.md).
+  The earlier approved joystick-autogait code default is distinct from the old
+  live Slow process. Do not infer deployment from a new image or source default.
+  Geometry fit remains FAIL (held-out max 4.77 mm > 2.5 mm); do not apply it,
+  widen its gate or replace its method without the pending user revision.
+- Apply actual actuator-interface semantics, not only similar numeric bounds.
+  Execute the pinned upstream pulse policy; rejection can retain the previous
+  command while threshold clipping changes it. SDKs may omit unchanged writes;
+  never fabricate an atomic frame or require a guessed fixed batch. Preserve
+  per-actuator source times separately from current reads, and distinguish
+  commanded targets from measured physical feedback. The actual failed batch
+  experiment and source-age guard in the continuation are regression evidence.
+- Camera calibration belongs to a particular camera/resolution/model, with
+  exact source and coordinate conventions. Reusing raw K/D does not validate
+  mount/exposure/noise/current hardware. Inverse distortion may require render
+  overscan; validate actual rays and output pixels, not only CameraInfo labels.
+  Physical parameter fits require disjoint held-out evidence and verified
+  command execution/clock alignment. An optimizer result, video-only geometry,
+  authored trial schedule or nominal velocity×time cannot establish sim-to-real
+  fidelity or authorize replacing the live model.
+
+
 - The user approved the original Slow / closer-vendor simulation revision after
   [the direction study](docs/research/2026-11-13-sdk-direction/report.md). Normal
-  Gazebo startup selects original SDK Slow; KDL is explicit comparison only.
+  Gazebo startup selected original SDK Slow at that revision; current fresh-start
+  defaults follow the approved joystick work and continuation above. KDL remains
+  explicit comparison only.
   Read [the alignment contract](docs/70-vendor-simulation-alignment.md) and
   [actual deployment](docs/research/2026-11-13-vendor-alignment/report.md).
   Validate source and selected profile/callback identity, including startup

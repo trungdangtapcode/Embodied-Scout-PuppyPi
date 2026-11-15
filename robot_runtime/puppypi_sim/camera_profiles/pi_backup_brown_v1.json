@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "source_file": "head_camera.yaml",
+  "source_sha256": "15a235ddf27dadc5f740597c7f55a28cf52d1097cbc6ad90bcad05ad2d283412",
+  "acquisition": "Robot backup 2026-11-12; home/ubuntu/.ros/camera_info/head_camera.yaml",
+  "width": 640,
+  "height": 480,
+  "K": [
+    506.4536862513443,
+    0,
+    285.7966668791104,
+    0,
+    507.4927363490041,
+    222.5630906816579,
+    0,
+    0,
+    1
+  ],
+  "D": [
+    -0.4663150259957571,
+    0.1826231002923694,
+    0.003223117856470455,
+    0.0009033804379350779,
+    0
+  ],
+  "model": "plumb_bob",
+  "method": "Gazebo native ideal intrinsics + original OpenCV Brown-model inverse remap",
+  "physical_validation": "UNVERIFIED; source configuration is not a new calibration"
+}

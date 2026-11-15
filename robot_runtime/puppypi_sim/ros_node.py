@@ -22,6 +22,7 @@ from std_srvs.srv import Empty
 
 from puppypi_edge_relay import EdgeRelayServer
 from puppypi_sim.authority import MotionAuthority
+from puppypi_sim.camera_model import BrownCamera, load_camera_profile
 from puppypi_sim.camera_mailbox import CameraMailbox
 from puppypi_sim.gait import create_backend
 from puppypi_sim.kinematics import urdf_leg_solvers
@@ -34,6 +35,8 @@ class SimulationBridge:
         self.config = config
         self.lock = threading.RLock()
         self.camera = CameraMailbox()
+        camera_profile = load_camera_profile(config["camera_model"])
+        self.sensor_model = BrownCamera(camera_profile) if camera_profile is not None else None
         self.cv = CvBridge()
         self.intrinsics = None
         self.joints = {}
@@ -148,12 +151,15 @@ class SimulationBridge:
                 "freshness_verified": latest is not None and self.camera.age(time.time_ns()) is not None,
                 "timestamp_basis": "gazebo_render_callback_wall_clock",
                 "source": "gazebo_classic_rgb_original_ros_camera_with_clock_wrapper",
-                "calibration_id": "authored_gazebo_camera_mount_v1",
-                "intrinsics": self.intrinsics,
+                "calibration_id": "authored_gazebo_camera_mount_v1:" + self.config["camera_model"],
+                "intrinsics": self.sensor_model.intrinsics() if self.sensor_model else self.intrinsics,
+                "camera_model": self.config["camera_model"],
+                "sensor_method": "Gazebo ideal projection + original OpenCV Brown remap" if self.sensor_model else "authored ideal Gazebo camera",
                 "simulation": {
                     "profile": self.config["profile"], "scene": self.config["scene"], "backend": self.config["backend"],
+                    "camera_model": self.config["camera_model"],
                     "method": self.backend.method if self.backend else None,
-                    "model": "hiwonder_vm_puppy_description", "physical_model": self.config.get("physical_model", "vendor_cad_v1"),
+                    "model": "hiwonder_vm_puppy_description", "physical_model": self.config["physical_model"],
                     "physics_render": "gazebo_classic",
                     "ready": ready, "fault": self.fault,
                     "authority_epoch": self.authority.epoch, "authority_reason": self.authority.reason,
@@ -172,7 +178,10 @@ class SimulationBridge:
             else:
                 message = None
         # Only the camera thread does image conversion/JPEG; control never waits.
-        return (None if message is None else self.cv.imgmsg_to_cv2(message, desired_encoding="bgr8"), metadata)
+        frame = None if message is None else self.cv.imgmsg_to_cv2(message, desired_encoding="bgr8")
+        if frame is not None and self.sensor_model is not None:
+            frame = self.sensor_model.render(frame)
+        return frame, metadata
 
     def run(self):
         timeout = self.config["startup_timeout_s"]

@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "scope": "Template only; replace mounting assertion, video windows, floor and battery records before measurement",
+  "camera_fixed": true,
+  "tag_id": 7,
+  "tag_size_m": 0.1,
+  "body_from_tag": [
+    [
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ]
+  ],
+  "body_from_tag_provenance": "UNVERIFIED template; measure and replace",
+  "max_frames": 30000,
+  "max_anchor_error_s": 0.05,
+  "maximum_reprojection_rms_px": 1.0,
+  "minimum_pose_error_ratio": 2.0,
+  "gates_origin": "authored measurement filters; not a validated accuracy guarantee",
+  "trials": [
+    {
+      "id": "fwd5-r1",
+      "split": "fit",
+      "sdk_profile": "joystick-autogait",
+      "x_cm_s": 5.0,
+      "yaw_rad_s": 0.0,
+      "start_s": 1.0,
+      "release_s": 3.0,
+      "settled_s": 4.5
+    },
+    {
+      "id": "fwd5-r2",
+      "split": "validation",
+      "sdk_profile": "joystick-autogait",
+      "x_cm_s": 5.0,
+      "yaw_rad_s": 0.0,
+      "start_s": 6.0,
+      "release_s": 8.0,
+      "settled_s": 9.5
+    }
+  ],
+  "evidence_environment": "physical_video"
+}

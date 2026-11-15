@@ -1,0 +1,20 @@
+image_width: 640
+image_height: 480
+camera_name: head_camera
+camera_matrix:
+  rows: 3
+  cols: 3
+  data: [506.4536862513443, 0, 285.7966668791104, 0, 507.4927363490041, 222.5630906816579, 0, 0, 1]
+distortion_model: plumb_bob
+distortion_coefficients:
+  rows: 1
+  cols: 5
+  data: [-0.4663150259957571, 0.1826231002923694, 0.003223117856470455, 0.0009033804379350779, 0]
+rectification_matrix:
+  rows: 3
+  cols: 3
+  data: [1, 0, 0, 0, 1, 0, 0, 0, 1]
+projection_matrix:
+  rows: 3
+  cols: 4
+  data: [388.2945855601974, 0, 267.9644581416964, 0, 0, 445.4235829766347, 219.2268909968113, 0, 0, 0, 1, 0]

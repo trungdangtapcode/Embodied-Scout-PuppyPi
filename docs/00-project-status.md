@@ -1,12 +1,24 @@
 # PuppyPi capability and evidence status
 
-Status date: 2026-11-13. This is the current entry point for interpreting the
+Status date: 2026-11-16. This is the current entry point for interpreting the
 original prototype documents and the expanded R&D roadmap.
+
+**2026-11-16 continuation: source-bound simulation alignment, not physical acceptance.**
+The [Claude continuation and measured report](research/2026-11-16-claude-continuation/report.md)
+implements the approved original board pulse path, backed-up camera K/D and
+[offline measurement/calibration tools](72-simulation-calibration.md). Actual
+isolated CPU SDK/Gazebo trials ran; a final guarded two-case process exited 0.
+Geometry fitting still **FAILS** its held-out maximum-error gate and is not
+applied. No physical fit, physical locomotion confirmation, phone retry or
+live-app migration occurred. Current fresh-start code uses the earlier approved
+joystick-autogait default; the still-running November 13 app remains its old
+Slow profile. Camera/servo dynamics and physical quality remain unqualified.
+The older deployment/direction records below retain their historical scope.
 
 **Current deployed simulation: original SDK Slow and adapted original vendor launch.**
 The [approved alignment](70-vendor-simulation-alignment.md) is implemented and
 [actually executed](research/2026-11-13-vendor-alignment/report.md). Normal Gazebo
-startup requires SDK Slow; KDL is explicit comparison only. Original vendor package
+startup on November 13 required SDK Slow; KDL was explicit comparison only. Original vendor package
 hashes and worker profile identity are checked, and the launch retains the original
 node/controller graph. The selected app/public 60% direction and failure subsets
 pass, but **complete control quality is still FAIL**: 20% Forward ends backward

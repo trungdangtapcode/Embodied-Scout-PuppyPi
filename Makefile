@@ -207,3 +207,13 @@ apk-release:
 
 apk-install:
 	python3 scripts/android_app.py install --serial "$(ANDROID_SERIAL)"
+
+.PHONY: calibration-setup calibration-measure calibration-fit
+calibration-setup:
+	uv sync --locked --extra dev --extra app --extra calibration
+
+calibration-measure:
+	$(UV_RUN) --extra calibration python scripts/calibrate_simulation.py measure $(CALIBRATION_ARGS)
+
+calibration-fit:
+	$(UV_RUN) --extra calibration python scripts/calibrate_simulation.py fit --runner scripts/run_calibration_gazebo.py $(CALIBRATION_ARGS)

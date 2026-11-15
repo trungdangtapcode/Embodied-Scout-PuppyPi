@@ -78,7 +78,7 @@ def container_run_command(profile, name, run, image_id):
 def capture_scene_artifacts(name, run):
     """Retain the actual generated launch/robot without delaying cleanup on failure."""
     outcomes = {}
-    for filename in ("vendor-launch.json", "vendor-launch.patch", "simulation.launch", "robot.urdf"):
+    for filename in ("vendor-launch.json", "vendor-launch.patch", "simulation.launch", "robot.urdf", "camera-model.json", "physical-model.json"):
         try:
             result = subprocess.run(["docker", "cp", name + ":/tmp/puppypi-scene/" + filename,
                                      str(run / filename)], capture_output=True, timeout=3)
