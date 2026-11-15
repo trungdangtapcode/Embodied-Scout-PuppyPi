@@ -61,6 +61,7 @@ export interface State {
   simulation?: {
     backend?: string;
     method?: string;
+    physical_model?: string;
     fault: string | null;
     backend_status?: {
       profile?: string;

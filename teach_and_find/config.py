@@ -594,6 +594,9 @@ class GazeboSettings:
     vendor_sdk_driver_sha256: str = VendorSdkSettings().driver_sha256
     vendor_sdk_profile: str = field(default_factory=lambda: VendorSdkSettings().profile)
     vendor_sdk_callback: str = field(default_factory=lambda: VENDOR_SDK_CALLBACKS[VendorSdkSettings().profile])
+    # "puppypi_published_specs_v1" applies robot_runtime/puppypi_sim/physical_model
+    # (published mass/servo specs); "vendor_cad_v1" keeps the vendor CAD inertials.
+    physical_model: str = "puppypi_published_specs_v1"
     vendor_sdk_io_timeout_s: float = .05
     vendor_sdk_target_max_age_s: float = .08
     profile: str = "hiwonder_vm_gazebo_classic_v1"

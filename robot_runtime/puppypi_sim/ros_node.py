@@ -153,7 +153,7 @@ class SimulationBridge:
                 "simulation": {
                     "profile": self.config["profile"], "scene": self.config["scene"], "backend": self.config["backend"],
                     "method": self.backend.method if self.backend else None,
-                    "model": "hiwonder_vm_puppy_description",
+                    "model": "hiwonder_vm_puppy_description", "physical_model": self.config.get("physical_model", "vendor_cad_v1"),
                     "physics_render": "gazebo_classic",
                     "ready": ready, "fault": self.fault,
                     "authority_epoch": self.authority.epoch, "authority_reason": self.authority.reason,

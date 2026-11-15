@@ -14,6 +14,7 @@ import sys
 import xml.etree.ElementTree as ET
 from xml.dom import minidom
 
+from .physical_model import apply_physical_model
 from .world_assets import copy_world
 
 
@@ -93,6 +94,11 @@ def prepare(config, output):
         rate=config["camera_hz"], lens=-lens, yaw=-math.pi / 2,
         fov=config["camera_horizontal_fov_rad"], width=config["camera_width"], height=config["camera_height"]))
     model.append(sensor)
+    physical = apply_physical_model(model, config.get("physical_model", "vendor_cad_v1"),
+                                    "/ws/src/puppy_description/meshes")
+    (output / "physical-model.json").write_text(json.dumps(physical, indent=2) + "\n")
+    print(json.dumps({"event": "physical_model_applied", "profile": physical["profile"],
+                      "total_mass_kg": physical.get("total_mass_kg")}), flush=True)
     ET.ElementTree(model).write(str(output / "robot.urdf"), encoding="unicode")
     # World composition is declarative SDF; Gazebo owns rendering and contact.
     copy_world(config["scene"], output / "room.world")

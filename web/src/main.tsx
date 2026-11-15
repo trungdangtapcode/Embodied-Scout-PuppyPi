@@ -1028,6 +1028,13 @@ function App() {
             <p class="hint">
               {t("Original SDK profile")}: {robot.state.simulation.backend_status?.profile || t("Unavailable")}
               {" · "}{robot.state.simulation.backend_status?.callback || t("Unavailable")}
+              <br />
+              {t("Physical model")}:{" "}
+              {robot.state.simulation.physical_model === "puppypi_published_specs_v1"
+                ? t("Vendor geometry + published mass/servo specs (unvalidated)")
+                : robot.state.simulation.physical_model === "vendor_cad_v1"
+                  ? t("Vendor CAD defaults (placeholder mass)")
+                  : t("Unavailable")}
             </p>
           )}
           <p class="hint">

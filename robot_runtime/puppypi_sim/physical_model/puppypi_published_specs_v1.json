@@ -1,0 +1,39 @@
+{
+  "name": "puppypi_published_specs_v1",
+  "status": "Published-specification corrections to the vendor Gazebo model; NOT validated against physical measurements",
+  "nominal_battery_v": 7.4,
+  "total_mass_kg": {
+    "value": 0.720,
+    "source": "Hiwonder PuppyPi specification as listed by retailers: 'Product Weight: 720g' (probots.co.in, thinkrobotics.com, robotshop.com)",
+    "evidence": "published_spec"
+  },
+  "leg_density_kg_m3": {
+    "value": 2700.0,
+    "source": "PuppyPi material 'aluminium alloy' (published spec); nominal aluminium density. Applied to the vendor leg CAD mesh volumes",
+    "evidence": "published_material_times_vendor_cad_volume",
+    "assumption": "Leg meshes are treated as solid aluminium; parts of other materials are not modelled separately"
+  },
+  "foot_mass_kg": {
+    "value": 0.002,
+    "source": "Vendor foot link carries a 0.0391 kg placeholder with ~1e-12 inertia; a small foot tip is assumed",
+    "evidence": "assumption"
+  },
+  "servo": {
+    "model": "HPS-0618SG",
+    "source": "Hiwonder HPS-0618SG listing: 'Anti-blocking torque: 6KG.cm at 8.4V', 'Rotation speed: <=0.06sec/60 deg at 8.4V', 'Weight: 14.5g'; PuppyPi uses 8x HPS-0618SG",
+    "rated_v": 8.4,
+    "stall_torque_kgcm_at_rated_v": 6.0,
+    "seconds_per_60deg_at_rated_v": 0.06,
+    "evidence": "published_spec",
+    "assumption": "Torque and no-load speed scale linearly with supply voltage (permanent-magnet DC motor model) to the 7.4 V nominal battery"
+  },
+  "joint_damping_from_motor_line": {
+    "evidence": "derived",
+    "formula": "stall_torque / no_load_speed (linear speed-torque line of a DC servo motor)"
+  },
+  "unchanged": {
+    "controller_pid": "Vendor gazebo_control.yaml p=3.0, i=0, d=0 retained; real servo internal gain is unpublished",
+    "foot_friction_mu": "Vendor mu1=mu2=0.4 retained; floor and foot material are unmeasured",
+    "geometry_and_kinematics": "Vendor meshes, joint origins and axes retained"
+  }
+}

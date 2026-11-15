@@ -147,6 +147,9 @@ def main():
     parser.add_argument("--backend", choices=["custom_kdl_trot_v1", "hiwonder_sdk_qemu_v1"], default=cfg.backend)
     parser.add_argument("--sdk-profile", choices=sorted(VENDOR_SDK_CALLBACKS), default=cfg.vendor_sdk_profile,
                         help="Explicit original SDK gait profile; no automatic selection on failure")
+    parser.add_argument("--physical-model", choices=["puppypi_published_specs_v1", "vendor_cad_v1"],
+                        default=cfg.physical_model,
+                        help="Explicit robot physical parameters; vendor_cad_v1 keeps vendor CAD-default inertials")
     parser.add_argument("--scene", default=cfg.scene,
                         choices=["furnished_room_v1", "diagnostic_room_v1"],
                         help="Explicit authored Gazebo world; never a fallback")
@@ -165,6 +168,7 @@ def main():
         parser.error("Control and image windows must be within (0, 3] seconds")
     cfg = replace(cfg, backend=args.backend, vendor_sdk_profile=args.sdk_profile,
                   vendor_sdk_callback=VENDOR_SDK_CALLBACKS[args.sdk_profile],
+                  physical_model=args.physical_model,
                   scene=args.scene, observation_experiments=args.observation_experiments,
                   registration_enabled=args.registration,
                   software_render_threads=args.render_threads,
