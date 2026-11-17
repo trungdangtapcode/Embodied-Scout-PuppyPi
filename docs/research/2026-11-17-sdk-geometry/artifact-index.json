@@ -1,0 +1,652 @@
+[
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/ablation.json",
+    "sha256": "a5f6d4a9f42b784733fccd179e05e8ea4dc7057ccebe9fb7114bb77d5da8ccfa",
+    "bytes": 586100
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/ablation.log",
+    "sha256": "16195c80436c69a0465ee5c8db6fc1ab4ba888115ea2327b5f4a343f9758e588",
+    "bytes": 599
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/analyze_angles.py",
+    "sha256": "1fd9d0aad30b1e3b70dcc75b1fad36096db4184ab2828db162733f104bd35406",
+    "bytes": 2568
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/angle-comparison.json",
+    "sha256": "e1cfaf86036f0162f14eb556819fb2a74dee3cec1944b5527e494186eba3979c",
+    "bytes": 1962821
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/angle-summary.log",
+    "sha256": "d4d6f953dc7b754432fc4a13f0c08ff40765e2ca8d8f9db0458ec6f040953036",
+    "bytes": 2765
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/classify_grid.py",
+    "sha256": "a1b2b9ddf7df96c058b764eed6b8f0470ed7f06dd0777f22914e0356a4737652",
+    "bytes": 2201
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/dense-sdk/execution.log",
+    "sha256": "542c99960243f094fe15ccf2390b3df6af614751745c70495a4ecff43b36a6e8",
+    "bytes": 874
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/dense-sdk/inputs.json",
+    "sha256": "68fb21cbdcec6ee65e5c6f132688be6b8bfbcfc2190478734e6d90642da910d5",
+    "bytes": 325
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/dense-sdk/manifest.json",
+    "sha256": "e4aecbf4e9dc757f81d6dc50b215df8935b648b5a206b81cc8e2b873f269324f",
+    "bytes": 2454
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/dense-sdk/sdk-adapters/probe_vendor_sdk.py",
+    "sha256": "ee435fadd6666983236552fd795f72ec98b2eca1f9b03ba5853958c67092256d",
+    "bytes": 11445
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/dense-sdk/sdk-adapters/vendor_sdk_guest.py",
+    "sha256": "674f7a28804e226cf0276c29b387828ff147f71d7a1dcff20c2d7100ac63573f",
+    "bytes": 4150
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/dense-sdk/sdk-adapters/vendor_servo_policy.py",
+    "sha256": "d8b6e02a5376798bc0f8fabe4d891472f2cb7a1098544cb9c7deae611d80bf94",
+    "bytes": 4960
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/dense-sdk-v2/execution.log",
+    "sha256": "0ab645e90a8d4e74da9fc5f13a138426aa95c4110aa96c56228f5626f18313c0",
+    "bytes": 874
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/dense-sdk-v2/inputs.json",
+    "sha256": "68fb21cbdcec6ee65e5c6f132688be6b8bfbcfc2190478734e6d90642da910d5",
+    "bytes": 325
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/dense-sdk-v2/manifest.json",
+    "sha256": "477b496442e909768152827f6c7cc53d9705af93dae46d4271ecdde97b2c37d3",
+    "bytes": 2469
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/dense-sdk-v2/sdk-adapters/probe_vendor_sdk.py",
+    "sha256": "ee435fadd6666983236552fd795f72ec98b2eca1f9b03ba5853958c67092256d",
+    "bytes": 11445
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/dense-sdk-v2/sdk-adapters/vendor_sdk_guest.py",
+    "sha256": "7bdcba4bfaca30d6c9f5228ad4c8ddcdc9b1ce157305aa7d106d7d8763f299ef",
+    "bytes": 4214
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/dense-sdk-v2/sdk-adapters/vendor_servo_policy.py",
+    "sha256": "d8b6e02a5376798bc0f8fabe4d891472f2cb7a1098544cb9c7deae611d80bf94",
+    "bytes": 4960
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/dense-sdk-v3/execution.log",
+    "sha256": "0e3005c482c16db1fec3c80397bb7aafa1088d915892e714424b22c6e22c29a6",
+    "bytes": 874
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/dense-sdk-v3/inputs.json",
+    "sha256": "68fb21cbdcec6ee65e5c6f132688be6b8bfbcfc2190478734e6d90642da910d5",
+    "bytes": 325
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/dense-sdk-v3/manifest.json",
+    "sha256": "22f696dd0652f7f29882b56c0bd703b4ab993da563d7bfc835fb576f55fcc71e",
+    "bytes": 2469
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/dense-sdk-v3/sdk-adapters/probe_vendor_sdk.py",
+    "sha256": "ee435fadd6666983236552fd795f72ec98b2eca1f9b03ba5853958c67092256d",
+    "bytes": 11445
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/dense-sdk-v3/sdk-adapters/vendor_sdk_guest.py",
+    "sha256": "580680b9fe491d89601556f4035238295276441c75d54859788611a34c9f6275",
+    "bytes": 4241
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/dense-sdk-v3/sdk-adapters/vendor_servo_policy.py",
+    "sha256": "d8b6e02a5376798bc0f8fabe4d891472f2cb7a1098544cb9c7deae611d80bf94",
+    "bytes": 4960
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/dense-sdk-v4/execution.log",
+    "sha256": "83ce22c47f970193e0c2746a27bf21d7b6d09b054694da64f75315ef8c18be04",
+    "bytes": 2128
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/dense-sdk-v4/inputs.json",
+    "sha256": "68fb21cbdcec6ee65e5c6f132688be6b8bfbcfc2190478734e6d90642da910d5",
+    "bytes": 325
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/dense-sdk-v4/manifest.json",
+    "sha256": "70648f84d05d3112578de53aa8723303724aa4ce880cac6535c6d98011b5a04c",
+    "bytes": 2469
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/dense-sdk-v4/results.json",
+    "sha256": "f345810c90d94958a76c5ff7b3975089c961e93e105d6ad7d0362569e052db00",
+    "bytes": 1302567
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/dense-sdk-v4/sdk-adapters/probe_vendor_sdk.py",
+    "sha256": "ee435fadd6666983236552fd795f72ec98b2eca1f9b03ba5853958c67092256d",
+    "bytes": 11445
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/dense-sdk-v4/sdk-adapters/vendor_sdk_guest.py",
+    "sha256": "0ccd79d45edaa79fb313d57a048979c141e4e4c54b783dcd45147d58f92f8b6c",
+    "bytes": 4226
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/dense-sdk-v4/sdk-adapters/vendor_servo_policy.py",
+    "sha256": "d8b6e02a5376798bc0f8fabe4d891472f2cb7a1098544cb9c7deae611d80bf94",
+    "bytes": 4960
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/dense-sdk-v4/static.json",
+    "sha256": "41bef0c7a7ced56d2f6cbee4c8c43e467c5cc1f7950b3960934cd631a8b59fe3",
+    "bytes": 516271
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/dense-sdk-v5/execution.log",
+    "sha256": "90c983a9a1cc0917190409b5c15d4dd0b391efe00a1ea1e5457f4927d03f0eae",
+    "bytes": 2128
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/dense-sdk-v5/inputs.json",
+    "sha256": "68fb21cbdcec6ee65e5c6f132688be6b8bfbcfc2190478734e6d90642da910d5",
+    "bytes": 325
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/dense-sdk-v5/manifest.json",
+    "sha256": "27ccb61106b2d69093cfa36ddd63e8e8266855404f21b97e196ca0b0d89d7fce",
+    "bytes": 2469
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/dense-sdk-v5/results.json",
+    "sha256": "5bc9e3c33d55bfef8b07faabf1aefb7d462faaa6d83887e999f510495cd3be47",
+    "bytes": 1281338
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/dense-sdk-v5/sdk-adapters/probe_vendor_sdk.py",
+    "sha256": "ee435fadd6666983236552fd795f72ec98b2eca1f9b03ba5853958c67092256d",
+    "bytes": 11445
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/dense-sdk-v5/sdk-adapters/vendor_sdk_guest.py",
+    "sha256": "cc4ce8a669d8fb88685e3f8c595e6b0fc515c77bdfeaae236c058906fa82f030",
+    "bytes": 4378
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/dense-sdk-v5/sdk-adapters/vendor_servo_policy.py",
+    "sha256": "d8b6e02a5376798bc0f8fabe4d891472f2cb7a1098544cb9c7deae611d80bf94",
+    "bytes": 4960
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/dense-sdk-v5/static.json",
+    "sha256": "fae4ab1f3d8681c0e29e99fc426ece30bd7f876c458dfa23c2d7846a73f2bcdc",
+    "bytes": 517073
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/fit_interpolator.py",
+    "sha256": "6b2e9d3687b6ca4ba675b32226d7f5c76aa388d69bfce3121cd9a261a2daf914",
+    "bytes": 2157
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/fresh-validation-plan.md",
+    "sha256": "4c7c0bf58da1b5eb59e0e03e87197da166cf509523b207bc6cb035a9b6d4cb3d",
+    "bytes": 752
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/fresh-validation.json",
+    "sha256": "7393c75fcf7fe1bdd41ceca9ffcd249e99964abebe1d2cc62936a069a84d1524",
+    "bytes": 250928
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/fresh-validation.log",
+    "sha256": "2cc0c681f7ad9924f72c7a1f3a50b4b80191ef14b2f18680263d52bb4ff0cc81",
+    "bytes": 501
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/geometry-source.urdf",
+    "sha256": "6f1f0be36ee7ff891e6d3196a9d18234b28d084ada6d81974751b1e272df4c09",
+    "bytes": 20367
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/grid-admission.json",
+    "sha256": "0be80a8c57c58825b4ba2e9bde4c8c8de8e9cf3d983a77801d92aa12cb3dcb9f",
+    "bytes": 59447
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/interpolation-plan.md",
+    "sha256": "9e46f77c400f32cc7b960474b2ae547b5d3dcfa613742469ba10120523ee9b9b",
+    "bytes": 1156
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/kdl-service.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/kdl_service.py",
+    "sha256": "f1009f1b266ea33febefea18e94959f173d03e4741dc940cba675088f4075188",
+    "bytes": 651
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/linkage-example/execution-v2.log",
+    "sha256": "54a7c03172ee4fddf6f3dbbe93fdfdd6fbcdcba7db8317084fe056ba7328c65a",
+    "bytes": 1048
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/linkage-example/execution.log",
+    "sha256": "943c5c5740cccf4a9aa37759fec8856fa5fc7fb9e240e2b8d3f98dbdecbceab2",
+    "bytes": 1222
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/linkage-example/model.sdf",
+    "sha256": "06e070edc3981e22bd0199942a30fa57859aa551485091039f73c25d8f015efc",
+    "bytes": 3851
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/linkage-example/parsed-v2.sdf",
+    "sha256": "7e6dae3da2f5fe27ceeb7af1509632280eb91833af0a59b06e3544662c506376",
+    "bytes": 3896
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/linkage-example/parsed.sdf",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/materials/Kinematics.py",
+    "sha256": "f75a6d1e8b5dbf8c7e11ad1131cfa1c4495d5718348c2f9258e1b22c394027d9",
+    "bytes": 3324
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/materials/sources.json",
+    "sha256": "92a07f74d689664201fa82ff2b746cacaffb5faecc688ceb4142493c7aa0c4cb",
+    "bytes": 5782
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/native-runtime-compat.json",
+    "sha256": "04d3b7d21b329ee7e00f7e8a20b3b94cb95dbe15fc78d9d1b00ce69d9fefac0a",
+    "bytes": 444
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/native-runtime-compat.log",
+    "sha256": "7b1a5f422609e7f1ce1328d6f5927e23e93bc2745b34631eef97e6846277ecc4",
+    "bytes": 4428
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/pchip-and-clipping.json",
+    "sha256": "be6cb43d73e5abf68cb3abea11bbf3f1654f9a798ff51c33ed797059bfb20966",
+    "bytes": 294583
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/pchip-diagnostic.json",
+    "sha256": "a96bc87ab0a89130e5b59c1cc130e78a6150a184e1e784217825cf5aee5ef680",
+    "bytes": 81309
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/pchip-fk.log",
+    "sha256": "917357d7aa0fa8ba79eeb1d6bd6c4a4d04795893f1ec78e6294fd7970c34cbc0",
+    "bytes": 1802
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/pdf-inspection.json",
+    "sha256": "60079c6a76e78a3c9ac3254cd98413d95590444f534db8a806063f6f872c6e00",
+    "bytes": 177
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/plan.md",
+    "sha256": "7dedd4ee18022e21a9c4ac894102f712af9957e2ea41a17dd04ccc20a3bdabb2",
+    "bytes": 1603
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/publish_evidence.py",
+    "sha256": "41bdc7c3fa89b6c8c80c8a26970d4673276dde439667e0e50649cc4752106b64",
+    "bytes": 12478
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/pulse-cases/execution.log",
+    "sha256": "c93e29c38a846cdada9de824d660b404e7bb341f66c2aa2236073db8b437abd2",
+    "bytes": 573
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/pulse-cases/inputs.json",
+    "sha256": "68fb21cbdcec6ee65e5c6f132688be6b8bfbcfc2190478734e6d90642da910d5",
+    "bytes": 325
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/pulse-cases/manifest.json",
+    "sha256": "e2a6bef09d17dd0ccbe7c0023e4840a4ad4b08925efbddb7a725585e76ee9b34",
+    "bytes": 2464
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/pulse-cases/pulse-cases.json",
+    "sha256": "af3e84206bbab13d34c07112c275ac011bbe96a9c479e63dce830d606138a8de",
+    "bytes": 27135
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/pulse-cases/sdk-adapters/probe_vendor_sdk.py",
+    "sha256": "ee435fadd6666983236552fd795f72ec98b2eca1f9b03ba5853958c67092256d",
+    "bytes": 11445
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/pulse-cases/sdk-adapters/vendor_sdk_guest.py",
+    "sha256": "472f0a1c4cd664d32cfd22007281069c409fae01d90193b05d3ae93cc98332d8",
+    "bytes": 1366
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/pulse-cases/sdk-adapters/vendor_servo_policy.py",
+    "sha256": "d8b6e02a5376798bc0f8fabe4d891472f2cb7a1098544cb9c7deae611d80bf94",
+    "bytes": 4960
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/pupper-comparison.json",
+    "sha256": "6e54915a76b86f7d9e4f2f9005673badec2508ee2be15574a095afedcff5bf1f",
+    "bytes": 4813
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/render_pdf.py",
+    "sha256": "51f0f7bebf527b1e4b687a9a665b64ff25e18911ce27767bcac115f75510ac29",
+    "bytes": 5275
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/replay.log",
+    "sha256": "535c8ab1cb9cf521eab9c1d21bb83451df443c9c58dfbcf52cad26b6e142cbc2",
+    "bytes": 4617
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/replay_residuals.py",
+    "sha256": "bf75f4cfa5bbf3b4b557b7ceefe96d17e04a7c990fdd141d982c4c9d3b36f9a3",
+    "bytes": 4550
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/residuals.json",
+    "sha256": "81613ac33891cf8e870e985e5d3c92d4144866f8f879c17a816912b4295d8b30",
+    "bytes": 648203
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/run_ablation.py",
+    "sha256": "d83ead960bc0a2b1f2ae7835a931f0a62dc2240fb841305d2f70d565cb7673fe",
+    "bytes": 4733
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/run_dense.py",
+    "sha256": "6ba01f5766a4e41b654e317e3282a5972ec67bad08c32304d96fbeff51db8b38",
+    "bytes": 1128
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/run_dense_with_board.py",
+    "sha256": "9b08af1f3730c80e0f116588c4b4f517a80c0ad898303d7ad01650a4b5c89f5a",
+    "bytes": 1139
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/run_example.py",
+    "sha256": "2901b035f97496ca3b8c76f1309c4d0ba32c56ec395e4d5fc642c6a33547942f",
+    "bytes": 1143
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/run_example_wait.py",
+    "sha256": "00048fb855576943c37cdff35d41f3df0789063c922a9bbc07949be610db4573",
+    "bytes": 1158
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/run_fresh_validation.py",
+    "sha256": "405b275aa3e1a2536b0520b3665e42958d49f949b47355a833f3e713b6051088",
+    "bytes": 5709
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/run_pchip_fk.py",
+    "sha256": "aa01737c8cbfd8ab985978297cf81427c8ccb20dc403aee697d0155ef70e90d8",
+    "bytes": 5885
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/run_pulse_cases.py",
+    "sha256": "1418a5923559bdedda1936a361520f78362b96c2a63230e28e3a92600645a1ce",
+    "bytes": 1132
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/run_sdk_probe.py",
+    "sha256": "60f0f14f307a69e9e08c30e7138b17069e7c4b94f132f45936dedf4e994f08e1",
+    "bytes": 951
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/run_semantics.py",
+    "sha256": "fae63fc554c0effcdf8da9385ca3bb3170eabdc2ed9f1a2e7bac9713f5f52d03",
+    "bytes": 1134
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/run_semantics_v2.py",
+    "sha256": "7e9bc4433d925fe74b410d3befcad91cf11e018db64acf7a3187ccfabf9cd850",
+    "bytes": 1143
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/runtime_compat.py",
+    "sha256": "f7b635b9a072b0d6d2b5e05e2db9fe587b365e80ef1c06c45e50611de89976ad",
+    "bytes": 1337
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/sdk-probe/execution.log",
+    "sha256": "decb45b4ea5b83bbd3461b5628b9e6e8a50555c9f901bb8c9c96aa2fa9715095",
+    "bytes": 10702
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/sdk-probe/manifest.json",
+    "sha256": "53005c057c8a97644d2e83323f6d2cc6aa7458e95c9fb69be0ea0e30dfdaa4e2",
+    "bytes": 2463
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/sdk-probe/sdk-adapters/probe_vendor_sdk.py",
+    "sha256": "ee435fadd6666983236552fd795f72ec98b2eca1f9b03ba5853958c67092256d",
+    "bytes": 11445
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/sdk-probe/sdk-adapters/vendor_sdk_guest.py",
+    "sha256": "bb221f634e877c96937e236be90af728e35b0872203e8cd16a7ea65ae36b9086",
+    "bytes": 1499
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/sdk-probe/sdk-adapters/vendor_servo_policy.py",
+    "sha256": "d8b6e02a5376798bc0f8fabe4d891472f2cb7a1098544cb9c7deae611d80bf94",
+    "bytes": 4960
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/sdk-probe/sdk-probe.json",
+    "sha256": "1521ff955a27ad72ef400f2b54cb560aad8fab3dffd0e0840d8d648cc8d7e02b",
+    "bytes": 10547
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/sdk-semantics/execution.log",
+    "sha256": "90d34cce9ef1c95992d6c9daf0b12ec08dc6e6154356af2c626da2b4ee259cba",
+    "bytes": 862
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/sdk-semantics/inputs.json",
+    "sha256": "68fb21cbdcec6ee65e5c6f132688be6b8bfbcfc2190478734e6d90642da910d5",
+    "bytes": 325
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/sdk-semantics/manifest.json",
+    "sha256": "9396316a33f5aa592d1a32a2ce90b43764de1d1d7add71fb1ba96366f32a2e53",
+    "bytes": 2474
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/sdk-semantics/sdk-adapters/probe_vendor_sdk.py",
+    "sha256": "ee435fadd6666983236552fd795f72ec98b2eca1f9b03ba5853958c67092256d",
+    "bytes": 11445
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/sdk-semantics/sdk-adapters/vendor_sdk_guest.py",
+    "sha256": "563b198c3999e27f6344f96a4189ec838ca336b4c387a2f4235a41cf61f32284",
+    "bytes": 1667
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/sdk-semantics/sdk-adapters/vendor_servo_policy.py",
+    "sha256": "d8b6e02a5376798bc0f8fabe4d891472f2cb7a1098544cb9c7deae611d80bf94",
+    "bytes": 4960
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/sdk-semantics/semantics.json",
+    "sha256": "7ac3290d20a8f40ec40e6adfe1aa65d8984b2732cebe3b4d99489bcbdf08c56f",
+    "bytes": 2144
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/sdk-semantics-v2/execution.log",
+    "sha256": "a7bb791c4a4ed38b41621154255964c7cf5a5ed17493652281226a3cdfeb0d96",
+    "bytes": 790
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/sdk-semantics-v2/inputs.json",
+    "sha256": "68fb21cbdcec6ee65e5c6f132688be6b8bfbcfc2190478734e6d90642da910d5",
+    "bytes": 325
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/sdk-semantics-v2/manifest.json",
+    "sha256": "8ef048d97897d8827da09463ed726349610c0e6c018ec1a7f337a061183f8540",
+    "bytes": 2489
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/sdk-semantics-v2/sdk-adapters/probe_vendor_sdk.py",
+    "sha256": "ee435fadd6666983236552fd795f72ec98b2eca1f9b03ba5853958c67092256d",
+    "bytes": 11445
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/sdk-semantics-v2/sdk-adapters/vendor_sdk_guest.py",
+    "sha256": "9330a776107b8ddd373ab32d628751c048c562f7a2e86ddb03e4d3b9778ed1b3",
+    "bytes": 2221
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/sdk-semantics-v2/sdk-adapters/vendor_servo_policy.py",
+    "sha256": "d8b6e02a5376798bc0f8fabe4d891472f2cb7a1098544cb9c7deae611d80bf94",
+    "bytes": 4960
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/sdk-semantics-v2/semantics.json",
+    "sha256": "92817164549fdce2ec02c7f5895db2ebc01daa46e504ac924b15c1d036f22b46",
+    "bytes": 2951
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/sdk_dense.py",
+    "sha256": "0ccd79d45edaa79fb313d57a048979c141e4e4c54b783dcd45147d58f92f8b6c",
+    "bytes": 4226
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/sdk_dense_with_board.py",
+    "sha256": "cc4ce8a669d8fb88685e3f8c595e6b0fc515c77bdfeaae236c058906fa82f030",
+    "bytes": 4378
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/sdk_probe.py",
+    "sha256": "bb221f634e877c96937e236be90af728e35b0872203e8cd16a7ea65ae36b9086",
+    "bytes": 1499
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/sdk_pulse_cases.py",
+    "sha256": "472f0a1c4cd664d32cfd22007281069c409fae01d90193b05d3ae93cc98332d8",
+    "bytes": 1366
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/sdk_semantics.py",
+    "sha256": "563b198c3999e27f6344f96a4189ec838ca336b4c387a2f4235a41cf61f32284",
+    "bytes": 1667
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/sdk_semantics_v2.py",
+    "sha256": "9330a776107b8ddd373ab32d628751c048c562f7a2e86ddb03e4d3b9778ed1b3",
+    "bytes": 2221
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/upstream-example/execution.log",
+    "sha256": "3cc6ab190af780dc47e0c3bb3090dc70906f61daa8d65f6b869cfad7432aaa4b",
+    "bytes": 625
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/upstream-example/inputs.json",
+    "sha256": "68fb21cbdcec6ee65e5c6f132688be6b8bfbcfc2190478734e6d90642da910d5",
+    "bytes": 325
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/upstream-example/manifest.json",
+    "sha256": "99c36b5bab0e6067af6dda9f75bf55909c0f1784a558173f2019e5805498dd27",
+    "bytes": 2489
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/upstream-example/sdk-adapters/probe_vendor_sdk.py",
+    "sha256": "ee435fadd6666983236552fd795f72ec98b2eca1f9b03ba5853958c67092256d",
+    "bytes": 11445
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/upstream-example/sdk-adapters/vendor_sdk_guest.py",
+    "sha256": "cc47f52e1ace3e63ed13ab45c159c9c2bca6ada39a3699482a58522b8a6191f9",
+    "bytes": 1134
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/upstream-example/sdk-adapters/vendor_servo_policy.py",
+    "sha256": "d8b6e02a5376798bc0f8fabe4d891472f2cb7a1098544cb9c7deae611d80bf94",
+    "bytes": 4960
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/upstream-example-wait/example.json",
+    "sha256": "cfe054e28621c480fa33b31facc9f51109964a50220bafd995f07d513460d81c",
+    "bytes": 2295
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/upstream-example-wait/execution.log",
+    "sha256": "f771364a5626d0f1dc83075f5ae3123510bfd947a5cd3e9c049761c2579266a8",
+    "bytes": 299
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/upstream-example-wait/inputs.json",
+    "sha256": "68fb21cbdcec6ee65e5c6f132688be6b8bfbcfc2190478734e6d90642da910d5",
+    "bytes": 325
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/upstream-example-wait/manifest.json",
+    "sha256": "8b366feea5e3a664375ea878997f40b32e89733202feea39c5979208e2a27a0e",
+    "bytes": 2514
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/upstream-example-wait/sdk-adapters/probe_vendor_sdk.py",
+    "sha256": "ee435fadd6666983236552fd795f72ec98b2eca1f9b03ba5853958c67092256d",
+    "bytes": 11445
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/upstream-example-wait/sdk-adapters/vendor_sdk_guest.py",
+    "sha256": "421104a935206501e20d71fdf9092b16432dd4d98195070c1ac793a54ef49564",
+    "bytes": 1179
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/upstream-example-wait/sdk-adapters/vendor_servo_policy.py",
+    "sha256": "d8b6e02a5376798bc0f8fabe4d891472f2cb7a1098544cb9c7deae611d80bf94",
+    "bytes": 4960
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/upstream_example.py",
+    "sha256": "cc47f52e1ace3e63ed13ab45c159c9c2bca6ada39a3699482a58522b8a6191f9",
+    "bytes": 1134
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/upstream_example_wait.py",
+    "sha256": "421104a935206501e20d71fdf9092b16432dd4d98195070c1ac793a54ef49564",
+    "bytes": 1179
+  },
+  {
+    "path": "runs/2026-11-17-sdk-geometry-research/verification.json",
+    "sha256": "26b3f2acf4c1dfd0933f9f92e5fd2a8cc10a6a38ea4fd9986e4648008e1e419c",
+    "bytes": 378
+  }
+]

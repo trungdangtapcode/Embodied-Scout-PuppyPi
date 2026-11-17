@@ -11,6 +11,7 @@ Makefile text eol=lf
 *.STL binary
 *.png binary
 *.gif binary
+*.pdf binary
 # Preserve the acquired vendor source bytes, including original CRLF/whitespace.
 robot_runtime/vendor/puppy_description/** -text -whitespace
 robot_runtime/vendor/room_assets/** -text -whitespace

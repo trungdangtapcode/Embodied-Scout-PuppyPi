@@ -1,0 +1,114 @@
+[
+  {
+    "name": "Hiwonder ROS1",
+    "url": "https://github.com/Hiwonder/PuppyPi-ROS.git",
+    "revision": "210708b5f89c1efa176a707599830d6c1970d52e",
+    "local_path": ".upstream/hiwonder-puppypi-ros1/puppy_control/scripts/puppy.py",
+    "sha256": "70403ce85c39fb3819a2def470e9e4d878a50aaeceba3e9e390adee689a84f8d",
+    "license": "Package license TODO; redistribution permission not established"
+  },
+  {
+    "name": "Hiwonder documentation",
+    "url": "https://github.com/Hiwonder-docs/PuppyPi.git",
+    "revision": "3c883537cc105a1c11d5c8e63531bb0b215ecac0",
+    "local_path": ".upstream/hiwonder-puppypi-docs/source/docs/4.ROS1_Motion_Control_Course.md",
+    "sha256": "f2877b67cc90f27380e0f2f1d8a2655dbef9cb327a0b143c8f31ac600da1104f",
+    "license": "No independently established repository license"
+  },
+  {
+    "name": "Hiwonder simulation guide",
+    "url": "https://github.com/Hiwonder-docs/PuppyPi.git",
+    "revision": "3c883537cc105a1c11d5c8e63531bb0b215ecac0",
+    "local_path": ".upstream/hiwonder-puppypi-docs/source/docs/6.ROS1_Simulation_Course.md",
+    "sha256": "a9aa49d72b5038b670c85ac393ad846292dd55f7a36977512c7115fce0731326",
+    "license": "No independently established repository license"
+  },
+  {
+    "name": "Stanford original leg IK",
+    "url": "https://github.com/stanfordroboticsclub/StanfordQuadruped.git",
+    "revision": "dc0c5e2089cf2c0aac3c59982a4f140c31803175",
+    "local_path": ".upstream/stanford-quadruped/pupper/Kinematics.py",
+    "sha256": "f75a6d1e8b5dbf8c7e11ad1131cfa1c4495d5718348c2f9258e1b22c394027d9",
+    "license": "MIT"
+  },
+  {
+    "name": "SciPy host",
+    "url": "https://github.com/scipy/scipy.git",
+    "revision": "e29dcb65a2040f04819b426a04b60d44a8f69c04",
+    "local_path": ".upstream/scipy-calibration-1.15.3/scipy/interpolate/_cubic.py",
+    "sha256": "6e86074508cb86cf4f94847958e168932f0ca07db11303547081f12b7b7d27e4",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "name": "SciPy native Noetic compatibility",
+    "url": "https://github.com/scipy/scipy.git",
+    "revision": "802f4eac0eadd6c1372b0cf6c04d97ea26c00c57",
+    "local_path": ".upstream/scipy-calibration-1.3.3/scipy/interpolate/_cubic.py",
+    "sha256": "f747909a855d55258a7adf2175111dbc6b1280e8639afa3acdea76b322d153ac",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "name": "Gazebo loop tutorial",
+    "url": "https://github.com/osrf/gazebo_tutorials.git",
+    "revision": "5413e61d9dfb47a2ce5880b4e7ab184608728713",
+    "local_path": ".upstream/gazebo-linkage-tutorials/kinematic_loop/four_bar_sdf/model.sdf",
+    "sha256": "06e070edc3981e22bd0199942a30fa57859aa551485091039f73c25d8f015efc",
+    "license": "No independently established repository license; inspected/parser test only"
+  },
+  {
+    "name": "ROS1 SimpleTransmission",
+    "url": "https://github.com/ros-controls/ros_control.git",
+    "revision": "6b9fd8b3605e047ae1b925857c92998074c803c4",
+    "local_path": ".upstream/ros-control-0.20.0/transmission_interface/include/transmission_interface/simple_transmission.h",
+    "sha256": "d737c7d055581122ac1f39fd1258815b693185c21dd8504a564069fc0f08736d",
+    "license": "BSD package declaration"
+  },
+  {
+    "name": "Gazebo default hardware simulation",
+    "url": "https://github.com/ros-simulation/gazebo_ros_pkgs.git",
+    "revision": "cd9cc952402375be5f274f39b29399c4087aa839",
+    "local_path": ".upstream/gazebo-ros-pkgs/gazebo_ros_control/src/default_robot_hw_sim.cpp",
+    "sha256": "80067631a318fb9e4e15e646474351647b46a2ecf0fe0a439792a68008232a5d",
+    "license": "BSD package declaration"
+  },
+  {
+    "name": "Orocos KDL FK",
+    "url": "https://github.com/orocos/orocos_kinematics_dynamics.git",
+    "revision": "eaa92da4bbc2f6156d1f1a895c76ac16fd832a20",
+    "local_path": ".upstream/orocos-kinematics-dynamics/orocos_kdl/src/chainfksolverpos_recursive.cpp",
+    "sha256": "efa2a813fbdb880244d396c707e2ab3215626a8a520cfa28c60b6e3f8a6d9462",
+    "license": "LGPL package declaration"
+  },
+  {
+    "name": "Actual backed-up ARM SDK",
+    "url": "user-authorized Pi backup over SSH, 2026-11-12",
+    "revision": "content-addressed device backup",
+    "local_path": ".upstream/puppypi-device-20261112/noetic/files/home/ubuntu/software/puppypi_control/HiwonderPuppy.so",
+    "sha256": "00d6c7b31d7e9e1dd688f945d0f550b80a71479382afff384fa2f6c5cac4ff12",
+    "license": "Vendor/device material; public redistribution permission not established"
+  },
+  {
+    "name": "Original board pulse policy",
+    "url": "user-authorized Pi backup over SSH, 2026-11-12",
+    "revision": "content-addressed device backup",
+    "local_path": ".upstream/puppypi-device-20261112/noetic/files/home/ubuntu/software/puppypi_control/pwm_servo_control.py",
+    "sha256": "c810be865a1e18793f0f0ec5189b6992ce28d59d373341a135f6995b2fd3e74a",
+    "license": "Vendor/device material; public redistribution permission not established"
+  },
+  {
+    "name": "Actual backed-up ROS driver",
+    "url": "user-authorized Pi backup over SSH, 2026-11-12",
+    "revision": "content-addressed device backup",
+    "local_path": ".upstream/puppypi-device-20261112/noetic/files/home/ubuntu/puppypi/src/puppy_control/scripts/puppy.py",
+    "sha256": "eb706f48115e51be034ada9a29fe77e6b46b506d8dacf0eaed39f5890cd7950d",
+    "license": "Vendor/device material; public redistribution permission not established"
+  },
+  {
+    "name": "Original static IK example",
+    "url": "user-authorized Pi backup over SSH, 2026-11-12",
+    "revision": "content-addressed device backup",
+    "local_path": ".upstream/puppypi-device-20261112/noetic/files/home/ubuntu/puppypi/src/puppy_control/scripts/puppy_IK_demo.py",
+    "sha256": "6ca94b7cda66620fe944f3838facea1a1c0ed4c89a15d026689ce2d6e9ed0ddd",
+    "license": "Vendor/device material; public redistribution permission not established"
+  }
+]

@@ -1,7 +1,22 @@
 # PuppyPi capability and evidence status
 
-Status date: 2026-11-16. This is the current entry point for interpreting the
+Status date: 2026-11-17. This is the current entry point for interpreting the
 original prototype documents and the expanded R&D roadmap.
+
+**2026-11-17 geometry follow-up: researched candidate, no deployed correction.**
+The [actual SDK/KDL study](research/2026-11-17-sdk-geometry/report.md) isolates a
+folded-knee discrepancy in the original manufacturer's approximate conversion
+and separately records actual SDK saturation/original board clipping. An actual
+SciPy PCHIP experiment on unchanged vendor geometry improves the unsaturated
+component maximum to 1.789 mm (old pose split) and 1.493 mm (fresh-angle sweep).
+These are reference-space diagnostics, not complete acceptance: actual accepted
+pulse cases still include 5.788 mm and 20.938 mm errors. The original full gate
+remains **FAIL**; physical stepping-in-place is still unresolved. The
+[versioned conversion proposal](73-sdk-transmission-calibration-proposal.md)
+requires a method decision before integration. No runtime code, live process,
+URDF, deadline or supported profile changed; CPU-only research containers were
+cleaned up. The [PDF](research/2026-11-17-sdk-geometry/report.pdf) includes all
+five figures and the proposed contract.
 
 **2026-11-16 continuation: source-bound simulation alignment, not physical acceptance.**
 The [Claude continuation and measured report](research/2026-11-16-claude-continuation/report.md)

@@ -50,6 +50,7 @@ Python versus native code, and venv versus Docker/ROS before the research plans.
 | [Contributor guide](../CONTRIBUTING.md) | Setup, checks, commit conventions, review and evidence workflow |
 | [Agent instructions](../AGENTS.md) | Repository-specific instructions for coding agents |
 | [Simulation calibration](72-simulation-calibration.md) | Original SDK pulse policy, source camera model and offline measurement/fit tools; geometry/physical gates remain open |
+| [SDK transmission calibration proposal](73-sdk-transmission-calibration-proposal.md) | Actual conversion/saturation diagnostics, original SciPy candidate, figures/PDF; not integrated or physically qualified |
 | [2026-11-16 handoff](handoffs/2026-11-16-handoff.md) | Claude continuation, measured SDK/Gazebo results, failures and next physical-data requirements |
 | [2026-10-31 handoff](handoffs/2026-10-31-handoff.md) | Repository bootstrap, verification, and next implementation steps |
 

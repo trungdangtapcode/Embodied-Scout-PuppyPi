@@ -6,6 +6,11 @@ phone retry, tunnel restart or live-app migration in this work.
 [PDF with figures](report.pdf) · [machine-readable evidence](evidence.json) ·
 [operating contract and commands](../../72-simulation-calibration.md).
 
+Follow-up, 2026-11-17: the [conversion/saturation study](../2026-11-17-sdk-geometry/report.md)
+diagnoses this retained geometry failure and proposes a separate experiment.
+It does not apply the failed fit, close the full gate or establish physical
+locomotion. This November 16 execution record remains historical evidence.
+
 ## Result and acceptance dimensions
 
 **Physical locomotion remains unverified/FAIL from the prior stepping-in-place

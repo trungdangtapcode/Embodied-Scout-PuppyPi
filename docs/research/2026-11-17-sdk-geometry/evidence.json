@@ -1,0 +1,156 @@
+{
+  "date": "2026-11-17",
+  "scope": "CPU-only offline SDK/KDL diagnostics; no integrated replacement, new Gazebo dynamics run or physical actuation",
+  "baseline_head": "330041a478f5b09b5be5466da51396199a23659d",
+  "production_applied": false,
+  "original_geometry_gate": "FAIL; unchanged RMS <= 1 mm and max <= 2.5 mm",
+  "component_results": {
+    "vendor_mapping_vendor_geometry": {
+      "validation_rms_mm": 1.397890762666895,
+      "validation_max_mm": 5.9939721624239075
+    },
+    "geometric_reference_vendor_geometry": {
+      "validation_rms_mm": 0.943365807860217,
+      "validation_max_mm": 1.8426334296734044
+    },
+    "vendor_mapping_fitted_geometry": {
+      "validation_rms_mm": 0.8563794117146809,
+      "validation_max_mm": 4.774224697712733
+    },
+    "geometric_reference_fitted_geometry": {
+      "validation_rms_mm": 0.31608173630569014,
+      "validation_max_mm": 0.6688141151704848
+    },
+    "pchip_vendor_geometry": {
+      "validation_rms_mm": 0.938685330654493,
+      "validation_max_mm": 1.7890786170934927
+    },
+    "pchip_fitted_geometry": {
+      "validation_rms_mm": 0.3288781478804389,
+      "validation_max_mm": 0.8565869541804214
+    }
+  },
+  "actual_accepted_pulse_cases": [
+    {
+      "x_cm": -0.5,
+      "z_cm": -10.0,
+      "accepted_pchip_error_mm": 0.0,
+      "accepted_vendor_error_mm": 0.0
+    },
+    {
+      "x_cm": 0.0,
+      "z_cm": -5.5,
+      "accepted_pchip_error_mm": 1.139756448186894,
+      "accepted_vendor_error_mm": 3.0582355025237526
+    },
+    {
+      "x_cm": 0.0,
+      "z_cm": -5.6,
+      "accepted_pchip_error_mm": 1.1717696311610413,
+      "accepted_vendor_error_mm": 3.8658476712503225
+    },
+    {
+      "x_cm": 0.0,
+      "z_cm": -5.8,
+      "accepted_pchip_error_mm": 1.1672593830153069,
+      "accepted_vendor_error_mm": 2.23762444470827
+    },
+    {
+      "x_cm": 0.0,
+      "z_cm": -5.0,
+      "accepted_pchip_error_mm": 5.787890522342575,
+      "accepted_vendor_error_mm": 2.5420530179510874
+    },
+    {
+      "x_cm": -4.0,
+      "z_cm": -5.0,
+      "accepted_pchip_error_mm": 20.937543869923427,
+      "accepted_vendor_error_mm": 20.81153337688572
+    },
+    {
+      "x_cm": 4.0,
+      "z_cm": -5.0,
+      "accepted_pchip_error_mm": 1.0177658465720099,
+      "accepted_vendor_error_mm": 1.2655894845804507
+    },
+    {
+      "x_cm": -4.0,
+      "z_cm": -14.0,
+      "accepted_pchip_error_mm": 1.1567682925263143,
+      "accepted_vendor_error_mm": 1.0858672576349997
+    },
+    {
+      "x_cm": 4.0,
+      "z_cm": -14.0,
+      "accepted_pchip_error_mm": 0.6737119912390729,
+      "accepted_vendor_error_mm": 0.6386954583247065
+    },
+    {
+      "x_cm": -0.5,
+      "z_cm": -10.0,
+      "accepted_pchip_error_mm": 0.0,
+      "accepted_vendor_error_mm": 0.0
+    }
+  ],
+  "fresh_validation": {
+    "requested": 211,
+    "rejected_outside_support": 20,
+    "inrange": 191,
+    "vendor": {
+      "all_inrange_rms_mm": 1.620040923166715,
+      "all_inrange_max_mm": 6.954811620768962,
+      "fresh_angle_pose_count": 181,
+      "fresh_angle_rms_mm": 1.6388864050264544,
+      "fresh_angle_max_mm": 6.954811620768962
+    },
+    "pchip": {
+      "all_inrange_rms_mm": 0.8382988715113455,
+      "all_inrange_max_mm": 1.4926836249720115,
+      "fresh_angle_pose_count": 181,
+      "fresh_angle_rms_mm": 0.8360372854755558,
+      "fresh_angle_max_mm": 1.4926836249720115
+    }
+  },
+  "native_runtime": {
+    "scipy": "1.3.3",
+    "numpy": "1.17.4",
+    "paired_points": 323,
+    "max_absolute_difference_rad": 0.0,
+    "four_knee_evaluation_us": {
+      "p50": 7.824506610631943,
+      "p95": 16.274815425276714,
+      "max": 65.95626473426819
+    },
+    "runtime_source_sha256": "f747909a855d55258a7adf2175111dbc6b1280e8639afa3acdea76b322d153ac",
+    "scope": "isolated native PCHIP evaluation; excludes SDK RPC, ROS, physics, transport and actual physical quality"
+  },
+  "static_sdk_v4_v5_max_difference_rad": 0.0,
+  "sdk_virtual_gait_sample_count": 587,
+  "physical_locomotion": "UNVERIFIED; previous stepping-in-place failure unresolved",
+  "input_receipts": [
+    {
+      "path": "runs/2026-11-16-claude-continuation/sdk-geometry/samples.json",
+      "sha256": "6a6a83ebfbce8de0d339beb6ef7649517233b175ab23b85d3333529d13df099e"
+    },
+    {
+      "path": "runs/2026-11-16-claude-continuation/geometry-fit.json",
+      "sha256": "e59f0c9e87032c0988294d598d853483ae38581fba109709b9c60ad79e22c5a4"
+    },
+    {
+      "path": "runs/2026-11-17-sdk-geometry-research/geometry-source.urdf",
+      "sha256": "6f1f0be36ee7ff891e6d3196a9d18234b28d084ada6d81974751b1e272df4c09"
+    },
+    {
+      "path": "configs/vendor-sdk-runtime.lock.json",
+      "sha256": "e6c4777bf096469d938c21bcd15daaf05a807079a50002aa09cba07fe88dafef"
+    },
+    {
+      "path": "scripts/vendor_sdk_guest.py",
+      "sha256": "eae4c3bf4d8c8cb0ea4696ff2f98b8b5752d84cba9d7fc964a3e6603c723ec85"
+    },
+    {
+      "path": "scripts/vendor_sdk_runtime.py",
+      "sha256": "e642789f29a5345cd72cc3426015ab9c878c1970cc43a033448b6f4cdfab47d1"
+    }
+  ]
+}
