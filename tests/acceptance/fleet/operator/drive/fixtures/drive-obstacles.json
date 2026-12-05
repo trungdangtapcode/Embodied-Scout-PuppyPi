@@ -1,0 +1,4 @@
+[
+  { "name": "rear-wall", "models": ["rear_wall", "rear_wainscot", "rear_skirting"], "x": -1.23, "y": 0.65, "direction": -1 },
+  { "name": "orange-cube", "models": ["orange_cube"], "x": 1.78, "y": -0.1, "direction": 1 }
+]

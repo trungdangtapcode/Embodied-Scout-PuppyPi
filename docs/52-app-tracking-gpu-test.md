@@ -61,10 +61,10 @@ Run the original project worker in the separate shell, bounded to 90 seconds:
 
 ```bash
 timeout --signal=TERM --kill-after=3s 90s \
-  .venv-tracking/bin/python -m teach_and_find.tracking_worker
+  .venv-tracking/bin/python -m teach_and_find.tracking.worker
 ```
 
-Only after the worker is ready, execute `scripts/research_tracking_handoff.mjs`
+Only after the worker is ready, execute `scripts/experiments/tracking/handoff.mjs`
 with explicit `PUPPYPI_HANDOFF_URL=http://127.0.0.1:18770`, a fresh
 `PUPPYPI_HANDOFF_RUN`, the launcher's actual private pairing-file path,
 `PUPPYPI_HANDOFF_EXPECT_DEVICE=cuda:0`, `PUPPYPI_HANDOFF_RECORD_VIDEO=1`, a bounded

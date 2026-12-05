@@ -12,7 +12,9 @@ For offline loopback testing on a workstation without ROS 2:
 from __future__ import annotations
 
 import argparse
+from enum import Enum
 import json
+import os
 import socket
 import struct
 import threading
@@ -22,6 +24,10 @@ from uuid import uuid4
 
 import cv2
 import numpy as np
+
+
+class CommissioningBurstExpired(ValueError):
+    """The physical commissioning time limit was reached."""
 
 
 def _recv_exact(conn: socket.socket, n: int) -> bytes:
@@ -34,13 +40,19 @@ def _recv_exact(conn: socket.socket, n: int) -> bytes:
     return bytes(buf)
 
 
+class CommandPeer(Enum):
+    """An applied command can explicitly relinquish disconnect ownership."""
+
+    RELEASED = "released"
+
+
 class EdgeRelayServer:
     """Length-prefixed TCP server streaming JPEG frames & forwarding ROS commands."""
 
     def __init__(
         self,
         get_frame_fn: Callable[[], np.ndarray | None],
-        apply_cmd_fn: Callable[[dict[str, Any]], None],
+        apply_cmd_fn: Callable[[dict[str, Any]], CommandPeer | None],
         halt_fn: Callable[[], None],
         host: str = "0.0.0.0",
         port: int = 18765,
@@ -50,6 +62,8 @@ class EdgeRelayServer:
         max_clients: int = 8,
         client_timeout_s: float = 2.0,
         keep_idle_connections: bool = False,
+        retire_expired_motion: bool = False,
+        robot_id: str | None = None,
     ) -> None:
         self.get_frame_fn = get_frame_fn
         self.apply_cmd_fn = apply_cmd_fn
@@ -62,9 +76,12 @@ class EdgeRelayServer:
         if max_clients < 1 or client_timeout_s <= 0:
             raise ValueError("Positive relay capacity and I/O deadline are required.")
         self.max_clients = max_clients
+        self.trace_admission = os.environ.get("PUPPYPI_SDK_RPC_TRACE") == "1"
         self.client_timeout_s = client_timeout_s
         self.keep_idle_connections = keep_idle_connections
+        self.retire_expired_motion = retire_expired_motion
         self.session_id = str(uuid4())
+        self.robot_id = robot_id
         self._clients: set[socket.socket] = set()
         self._threads: list[threading.Thread] = []
 
@@ -74,6 +91,7 @@ class EdgeRelayServer:
         self._lock = threading.Lock()
         self._command_lock = threading.Lock()
         self._command_owner: socket.socket | None = None
+        self._expired_command_peers: set[socket.socket] = set()
         self._sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         self._sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         self._sock.bind((self.host, self.port))
@@ -111,12 +129,22 @@ class EdgeRelayServer:
         while not self._stop_evt.is_set():
             time.sleep(0.05)
             with self._command_lock:
-                with self._lock:
-                    expired = self._moving and (time.monotonic() - self._last_cmd_ts > self.watchdog_timeout_s)
-                    if expired:
-                        self._moving = False
-                if expired:
-                    self.halt_fn()
+                self._expire_motion()
+
+    def _expire_motion(self) -> None:
+        """Called under the command lock, before the next publication as well as on ticks."""
+        if not self._moving or time.monotonic() - self._last_cmd_ts <= self.watchdog_timeout_s:
+            return
+        self._moving = False
+        self.halt_fn()
+        if self.retire_expired_motion and self._command_owner is not None:
+            peer = self._command_owner
+            self._expired_command_peers.add(peer)
+            self._command_owner = None
+            try:
+                peer.shutdown(socket.SHUT_RDWR)
+            except OSError:
+                pass
 
     def _accept_loop(self) -> None:
         while not self._stop_evt.is_set():
@@ -130,6 +158,9 @@ class EdgeRelayServer:
             conn.settimeout(self.client_timeout_s)
             with self._lock:
                 if len(self._clients) >= self.max_clients:
+                    if self.trace_admission:
+                        print(json.dumps({"event": "relay_client_rejected", "reason": "client_limit",
+                                          "wall_unix_ns": time.time_ns(), "max_clients": self.max_clients}), flush=True)
                     conn.close()
                     continue
                 self._clients.add(conn)
@@ -152,7 +183,13 @@ class EdgeRelayServer:
                             # independent movement watchdog is never renewed.
                             continue
                         raise
-                    if op == b"M":
+                    if op == b"I" and self.robot_id is not None:
+                        body = json.dumps({
+                            "schema_version": 1, "robot_id": self.robot_id,
+                            "session_id": self.session_id,
+                        }).encode()
+                        conn.sendall(struct.pack("!I", len(body)) + body)
+                    elif op == b"M":
                         if self.get_frame_bundle_fn is None:
                             frame, metadata = self.get_frame_fn(), {"freshness_verified": False, "age_s": None, "sequence": None}
                         else:
@@ -180,17 +217,34 @@ class EdgeRelayServer:
                         if length > 16384:
                             raise ValueError("Oversized command.")
                         payload = json.loads(_recv_exact(conn, length).decode("utf-8"))
+                        limited = False
+                        ownership = None
                         with self._command_lock:
                             if self._stop_evt.is_set():
                                 raise ConnectionError("Relay is stopping.")
-                            self.apply_cmd_fn(payload)
+                            if self.retire_expired_motion:
+                                self._expire_motion()
+                                if conn in self._expired_command_peers:
+                                    raise ConnectionError("Relay watchdog retired the command connection.")
+                            try:
+                                ownership = self.apply_cmd_fn(payload)
+                            except CommissioningBurstExpired:
+                                # Return the limit receipt only after publishing zero.
+                                # Retire this peer so its held input cannot resume.
+                                self.halt_fn()
+                                limited = True
                             vel = payload.get("velocity_fields", {})
-                            nonzero = any(abs(float(vel.get(k, 0.0))) > 1e-4 for k in ("x", "y", "yaw_rate"))
+                            nonzero = not limited and any(float(vel.get(k, 0.0)) != 0 for k in ("x", "y", "yaw_rate"))
                             with self._lock:
                                 self._last_cmd_ts = time.monotonic()
                                 self._moving = nonzero
-                                self._command_owner = conn
-                        conn.sendall(b"O")
+                                self._command_owner = (
+                                    None if limited or ownership is CommandPeer.RELEASED else conn
+                                )
+                        conn.sendall(b"B" if limited else b"O")
+                        if limited:
+                            print(json.dumps({"event": "commissioning_burst_ended", "monotonic": time.monotonic()}), flush=True)
+                            break
                     else:
                         raise ValueError("Unsupported protocol operation.")
                 except (ConnectionError, OSError, ValueError, TypeError, KeyError):
@@ -200,6 +254,8 @@ class EdgeRelayServer:
                                 self._command_owner = None
                                 self.halt_fn()
                     break
+        with self._command_lock:
+            self._expired_command_peers.discard(conn)
         with self._lock:
             self._clients.discard(conn)
 

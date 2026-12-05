@@ -165,13 +165,13 @@ explicitly authorized budget; do not rerun merely to get a favorable answer.
 ```bash
 make app-build
 # Only with explicit authorization for this new paid run:
-.venv-dev/bin/python scripts/research_stream_app.py \
+.venv-dev/bin/python scripts/experiments/streaming/benchmark.py \
   --directory runs/NEW-stream-run --allow-paid-api --max-api-calls 15
 # Optional lower-rate diagnostic, sharing the SAME authorization ledger:
-PUPPYPI_TRACKING_OFFER_HZ=3 .venv-dev/bin/python scripts/research_stream_app.py \
+PUPPYPI_TRACKING_OFFER_HZ=3 .venv-dev/bin/python scripts/experiments/streaming/benchmark.py \
   --directory runs/NEW-diagnostic --allow-paid-api --max-api-calls 15 \
   --budget-file runs/NEW-stream-run/paid-attempts.json --scenario tracking-diagnostic
-.venv-dev/bin/python scripts/research_stream_app_report.py \
+.venv-dev/bin/python scripts/experiments/streaming/report.py \
   --full runs/NEW-stream-run --diagnostic runs/NEW-diagnostic \
   --output runs/NEW-reviewed-report
 ```

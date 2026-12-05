@@ -36,8 +36,16 @@ The real device's private SDK/source backup must exist at the paths configured i
 runtime and wheels, not the proprietary SDK. Missing or mismatching SDK/source
 fails explicitly.
 
+The hosted Compose, Fleet and native Gazebo acceptance launchers run a shared
+SDK preflight before building the UI or runtime. It checks the pinned SDK,
+driver, both board files and QEMU executable, and checks that the installed
+Python dependency directory exists. The failure includes the path and the
+recovery action. Guest startup still validates the runtime and imported
+implementation.
+
 ```bash
 make vendor-sdk-setup
+uv run --locked --extra dev --extra app python scripts/vendor_sdk_runtime.py preflight
 make gazebo-setup
 make vendor-sdk-probe
 make phone-gazebo-vendor-sdk

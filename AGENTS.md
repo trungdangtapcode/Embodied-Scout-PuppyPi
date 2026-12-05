@@ -161,6 +161,11 @@ are examples of this same general failure, not the boundaries of this rule.
   Root scroll-height clamps do not establish that child content/actions fit;
   inspect actual rectangles, scroll ownership and contained image pixels.
   Preserve agreed whole-frame/target-size criteria instead of hiding overflow.
+- A presentation filter must preserve an in-flight action for the same target
+  and its diagnostic. When the host inventory withdraws a Start or Stop
+  action during an operation, retain the disabled pending control until that
+  operation settles. Keep its target identity and test with a real request
+  across filtering and a fresh inventory read during the transition.
 - Keep native shell navigation, web route/overlay state and motion authority
   separate. An intentional old Back/background policy may need a reviewed UX
   revision; do not call it an implementation error or change it silently.
@@ -237,6 +242,9 @@ are examples of this same general failure, not the boundaries of this rule.
 - This is the standalone PuppyPi repository rooted at this directory. Check
   `git rev-parse --show-toplevel` before Git operations; do not edit or commit
   the surrounding ECUS project as part of PuppyPi work.
+- Use the [project structure map](docs/project-structure.md) when adding or
+  moving code. Keep feature-owned files, framework adapters and shared
+  contracts in their existing ownership boundaries.
 - Read `docs/00-project-status.md`, `docs/06-feature-roadmap.md`, and the relevant
   research track before changing behavior. Prioritize working application
   features with observable acceptance criteria and reusable research components.
@@ -379,7 +387,7 @@ are examples of this same general failure, not the boundaries of this rule.
 - Keep local visual-target checking separate from global answer readiness. Sparse
   recorded captures cannot establish current state, continuous coverage, exact
   identity, autonomous navigation or a learned predictive world model.
-- `scripts/research_memory_app.py --allow-paid-api` is an explicitly opt-in,
+- `scripts/experiments/recorded_memory/app.py --allow-paid-api` is an explicitly opt-in,
   synthetic acceptance experiment, never a default test or physical robot demo.
   Consult `docs/22-mind-palace-app.md` and its actual execution report before
   promoting this profile's status or claiming a research advantage.
@@ -689,6 +697,22 @@ relax limits, repaint older source responses or transfer AI qualifications.
 - A driver ending with `failure: null` is not a pass if mandatory arrays/statuses
   show errors or no accepted commands. Assert the actual action, command, stop,
   capture and measured-result gates and preserve incomplete/failed phases.
+- Routine navigation, dialog opening, focus loss and socket teardown may
+  disarm only the current connection's motion grant. Keep the operator's
+  explicit robot-wide STOP independent of the caller's Drive ownership.
+  Verify both behaviors with two browser views of the same robot and
+  original SDK zero acknowledgement. See the
+  [single-robot ownership case](docs/78-compose-browser-acceptance.md#drive-authority-in-two-single-robot-views).
+- Session revocation applies to motion grants and jobs owned or delegated by
+  that authenticated session. Exercise separate and shared sessions through
+  the actual browser logout. Preserve an independent operator's motion and
+  confirm zero when the revoked session owns the grant.
+- A worker's own valid pairing and fresh renewals cannot extend motion
+  delegated by an expired operator session. Bind the grant to the delegator's
+  host monotonic deadline, reject later motion admission and run the existing
+  zero-acknowledgement path independently of client traffic. Test expiry
+  during observed nonzero motion with an independently paired observer.
+  Keep the terminal cause and forbid automatic rearm.
 - Control snapshots must not reuse an older nonce while implying a new network
   budget. The current repair mints a new nonce per status, preserving the bounded
   ledger and 0.45-second expiry; never refresh the timestamp of an old token.
@@ -743,8 +767,9 @@ relax limits, repaint older source responses or transfer AI qualifications.
   Use original vendored uPlot and pinned MCAP/psutil dependencies; preserve the
   author licenses and declaration-only reserved-label repair. Never relabel a
   standalone specimen, old bundle or current phone v1 as the deployed new workspace.
-- Telemetry is read-only with respect to motion. Opening Health explicitly stops;
-  import/history/zoom/export/closing never replay commands, mint authority or rearm.
+- Telemetry is read-only with respect to motion. Opening it disarms its
+  driving connection. The visible STOP is robot-wide.
+  Import/history/zoom/export/closing never replay commands, mint authority or rearm.
   No hashing, disk/network/model initialization or process enumeration under the
   runtime control lock. Preserve separate bounded collector, admission and writer.
 - Live history must jump to the latest bounded page, not catch an advancing spool.

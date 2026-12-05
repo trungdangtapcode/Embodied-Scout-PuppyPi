@@ -1,0 +1,102 @@
+.report-panel {
+  margin-top: 24px;
+}
+
+.report-meta {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: var(--secondary);
+  font-size: 10px;
+}
+
+.result-counts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 24px 0;
+  gap: 8px;
+}
+
+.result-counts > div {
+  background: var(--paper-inset);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+}
+
+.result-counts strong {
+  display: block;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.result-counts span {
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.result-counts .pass {
+  color: var(--green);
+}
+
+.result-counts .fail {
+  color: var(--red);
+}
+
+.result-counts .unknown {
+  color: var(--amber);
+}
+
+.finding {
+  display: grid;
+  grid-template-columns: clamp(72px, 24%, 148px) minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.finding-image {
+  min-width: 0;
+  margin: 0;
+}
+
+.finding-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: var(--paper-inset);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.finding-image figcaption {
+  margin-top: 4px;
+  font-size: 10px;
+  line-height: 1.4;
+  color: var(--secondary);
+  overflow-wrap: anywhere;
+}
+
+.finding > div {
+  overflow-wrap: anywhere;
+}
+
+.finding strong,
+.finding small {
+  display: block;
+}
+
+.finding strong {
+  font-size: 13px;
+}
+
+.finding small {
+  font-size: 11px;
+  color: var(--secondary);
+}
+
+.report-panel > label {
+  margin-top: 24px;
+}

@@ -13,8 +13,9 @@ import time
 import cv2
 import numpy as np
 
-from teach_and_find.config import Settings
+from teach_and_find.config import Settings, WONDERPI_NORMAL
 from teach_and_find.camera import CameraFrame
+from teach_and_find.errors import CommissioningBurstEnded
 from teach_and_find.mission import PuppyActionCommand
 from teach_and_find.ros2_bridge import PublishedRosCommand, translate_action_to_ros_payload
 
@@ -41,11 +42,46 @@ class RemotePuppyPiClient:
         self.cfg = settings or Settings()
         self.host = host or self.cfg.edge_relay.host
         self.port = port if port is not None else self.cfg.edge_relay.port
-        self._sock = socket.create_connection(
-            (self.host, self.port),
-            timeout=self.cfg.edge_relay.socket_timeout_s,
-        )
-        self._sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+        relay = self.cfg.edge_relay
+        if relay.unix_socket:
+            self._sock = socket.socket(socket.AF_UNIX)
+            self._sock.settimeout(relay.socket_timeout_s)
+            try:
+                self._sock.connect(relay.unix_socket)
+            except OSError:
+                self._sock.close()
+                raise
+        else:
+            self._sock = socket.create_connection(
+                (self.host, self.port), timeout=relay.socket_timeout_s,
+            )
+            self._sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+        self.relay_session: str | None = None
+        if relay.expected_robot_id:
+            try:
+                self._sock.sendall(b"I")
+                identity = self._read_metadata()
+                session = identity.get("session_id")
+                if (
+                    identity.get("schema_version") != 1
+                    or identity.get("robot_id") != relay.expected_robot_id
+                    or not isinstance(session, str)
+                    or not session
+                ):
+                    raise ValueError("Relay identity does not match the selected kit.")
+                self.relay_session = session
+            except (OSError, ValueError, RuntimeError):
+                self._sock.close()
+                raise
+
+    def _read_metadata(self) -> dict:
+        (size,) = struct.unpack("!I", _recv_exact(self._sock, 4))
+        if size > 16384:
+            raise ValueError("Oversized relay metadata.")
+        metadata = json.loads(_recv_exact(self._sock, size))
+        if not isinstance(metadata, dict):
+            raise ValueError("Relay metadata must be an object.")
+        return metadata
 
     def get_frame(self) -> np.ndarray | None:
         """Fetch and decode the latest 640x480 BGR camera frame from PuppyPi."""
@@ -60,9 +96,13 @@ class RemotePuppyPiClient:
     def send_action(self, cmd: PuppyActionCommand, include_gait: bool = False) -> PublishedRosCommand:
         """Translate PuppyActionCommand to ROS 2 fields and transmit over TCP."""
         ros_cmd = translate_action_to_ros_payload(cmd, self.cfg, include_gait=include_gait)
+        if self.cfg.edge_relay.control_profile == WONDERPI_NORMAL:
+            ros_cmd = dataclasses.replace(ros_cmd, velocity_topic="/puppy_control/velocity/autogait")
         body = json.dumps(dataclasses.asdict(ros_cmd)).encode("utf-8")
         self._sock.sendall(b"C" + struct.pack("!I", len(body)) + body)
         ack = _recv_exact(self._sock, 1)
+        if ack == b"B":
+            raise CommissioningBurstEnded("Drive limit reached; relay published zero.")
         if ack != b"O":
             raise RuntimeError("Unexpected ACK from PuppyPi edge relay.")
         return ros_cmd
@@ -76,12 +116,9 @@ class RemotePuppyPiClient:
         """
         started = time.monotonic()
         self._sock.sendall(b"M")
-        (metadata_size,) = struct.unpack("!I", _recv_exact(self._sock, 4))
-        if metadata_size > 16384:
-            raise ValueError("Oversized relay metadata.")
-        metadata = json.loads(_recv_exact(self._sock, metadata_size))
-        if not isinstance(metadata, dict):
-            raise ValueError("Relay metadata must be an object.")
+        metadata = self._read_metadata()
+        if self.relay_session is not None and metadata.get("session_id") != self.relay_session:
+            raise ValueError("Frame session does not match the verified relay.")
         (size,) = struct.unpack("!I", _recv_exact(self._sock, 4))
         if size > 8 * 1024 * 1024:
             raise ValueError("Oversized relay frame.")
@@ -101,6 +138,8 @@ class RemotePuppyPiClient:
         provenance = {**metadata, "transport_rtt_s": received - started,
                       "capture_time_basis": "host_receive_minus_conservative_age" if verified else "host_receive_only",
                       "cross_device_clock_synchronized": False}
+        if self.relay_session is not None:
+            provenance["robot_id"] = self.cfg.edge_relay.expected_robot_id
         return CameraFrame(image, f"{metadata.get('session_id')}:{metadata.get('sequence')}",
                            captured_at, received, age, verified, provenance)
 

@@ -3,7 +3,7 @@
 import argparse
 from dataclasses import replace
 
-from teach_and_find.config import Settings
+from teach_and_find.config import Settings, WONDERPI_FORWARD_CM_S, WONDERPI_NORMAL, WONDERPI_YAW_RAD_S
 from teach_and_find.mobile.api import create_app
 
 
@@ -19,6 +19,10 @@ def main():
     parser.add_argument("--relay-port", type=int, default=cfg.edge_relay.port)
     parser.add_argument("--relay-command-port", type=int)
     parser.add_argument("--allow-motion", action="store_true")
+    parser.add_argument("--wonderpi-normal", action="store_true",
+                        help="Require the Hiwonder Normal drive profile on the physical relay")
+    parser.add_argument("--continuous-drive", action="store_true",
+                        help="Require the relay's continuous WonderPi Normal Drive policy")
     parser.add_argument("--prepare-relay", action="store_true",
                         help="Explicit zero-only physical relay preflight before serving")
     parser.add_argument("--manual-speed-cm-s", type=float, default=cfg.mobile.manual_speed_cm_s)
@@ -31,11 +35,24 @@ def main():
     parser.add_argument("--data-dir", default=cfg.assistant.data_dir)
     parser.add_argument("--ssl-certfile")
     parser.add_argument("--ssl-keyfile")
+    parser.add_argument("--admin-port", type=int, help="Enable loopback Admin for calibrated search-sim")
+    parser.add_argument("--admin-static-dir")
+    parser.add_argument("--credentials-dir", help="Write the pairing and Admin codes to private files")
     args = parser.parse_args()
     if args.robot == "relay" and not args.relay_host:
         parser.error("--robot relay requires an explicitly selected --relay-host")
     if args.prepare_relay and (args.robot != "relay" or not args.allow_motion):
         parser.error("--prepare-relay requires --robot relay and --allow-motion")
+    if args.continuous_drive and not args.wonderpi_normal:
+        parser.error("--continuous-drive requires --wonderpi-normal")
+    if args.wonderpi_normal:
+        if args.robot != "relay":
+            parser.error("--wonderpi-normal requires --robot relay")
+        if args.allow_motion and not args.prepare_relay:
+            parser.error("Motion-enabled WonderPi Normal requires --prepare-relay")
+        args.manual_speed_cm_s = WONDERPI_FORWARD_CM_S
+        args.manual_yaw_rad_s = WONDERPI_YAW_RAD_S
+        cfg = replace(cfg, motion=replace(cfg.motion, max_vx_cm_s=WONDERPI_FORWARD_CM_S))
     if args.relay_command_port is not None and not 1 <= args.relay_command_port <= 65535:
         parser.error("Invalid command relay port")
     if not 0 < args.manual_speed_cm_s <= cfg.motion.max_vx_cm_s:
@@ -57,6 +74,7 @@ def main():
             manual_speed_cm_s=args.manual_speed_cm_s,
             manual_yaw_rate_rad_s=args.manual_yaw_rad_s,
             control_challenge_s=args.control_window_s,
+            continuous_drive=args.continuous_drive,
             max_frame_age_s=args.frame_max_age_s,
             manual_pitch_rad=(cfg.mobile.manual_pitch_rad if args.manual_pitch_deg is None
                               else math.radians(args.manual_pitch_deg)),
@@ -67,8 +85,24 @@ def main():
             host=args.relay_host or cfg.edge_relay.host,
             port=args.relay_port,
             command_port=args.relay_command_port,
+            control_profile=WONDERPI_NORMAL if args.wonderpi_normal else None,
         ),
     )
+    if args.admin_port is not None:
+        if args.ssl_certfile or args.ssl_keyfile or args.host not in {"127.0.0.1", "0.0.0.0"}:
+            parser.error("Managed search-sim uses the operator's IPv4 loopback HTTP endpoint.")
+        if not 1 <= args.admin_port <= 65535 or args.admin_port == args.port:
+            parser.error("Use a distinct Admin port between 1 and 65535.")
+        from teach_and_find.mobile.search_console import DEFAULT_STATIC, configured_search, search_console
+
+        try:
+            cfg = configured_search(cfg, args.port)
+        except ValueError as error:
+            parser.error(str(error))
+        with search_console(cfg, args.admin_port, static_dir=args.admin_static_dir or DEFAULT_STATIC,
+                            credentials_dir=args.credentials_dir) as app:
+            uvicorn.run(app, host=args.host, port=args.port, access_log=False)
+        return
     if args.prepare_relay:
         from teach_and_find.mobile.devices import RelayRobot
         from teach_and_find.mobile.runtime import OperatorRuntime

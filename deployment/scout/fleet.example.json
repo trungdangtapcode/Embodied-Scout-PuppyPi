@@ -1,0 +1,5 @@
+[
+  {"id": "alpha", "name": "PuppyPi Alpha", "relay_host": "alpha"},
+  {"id": "bravo", "name": "PuppyPi Bravo", "relay_host": "bravo"},
+  {"id": "charlie", "name": "PuppyPi Charlie", "relay_host": "charlie"}
+]

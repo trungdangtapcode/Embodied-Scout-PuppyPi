@@ -103,8 +103,8 @@ by default tests or installed merely to add a feature name.
 | Visual review | [scene.py](../teach_and_find/scene.py): existing foreground proposals/encoder/matcher, immutable analysis snapshot, atomic operator confirmation |
 | Storage | [storage.py](../teach_and_find/storage.py): append-only migration to SQLite v4 adds query/analysis/confirmation tables and indexes; existing images and observations preserved |
 | Host transport | [mobile/api.py](../teach_and_find/mobile/api.py): authenticated same-origin room/analysis routes; existing control channel unchanged |
-| Browser | [RoomConsole.tsx](../web/src/RoomConsole.tsx), [roomTypes.ts](../web/src/roomTypes.ts): Monitor subview, region filtering, query form, image review and JSON download |
-| Verification | [test_room.py](../tests/test_room.py), [test_mobile.py](../tests/test_mobile.py), [console.spec.ts](../web/tests/console.spec.ts) |
+| Browser | [RoomConsole.tsx](../web/src/features/memory/RoomConsole.tsx), [roomTypes.ts](../web/src/features/memory/roomTypes.ts): Monitor subview, region filtering, query form, image review and JSON download |
+| Verification | [test_room.py](../tests/application/test_room.py), [test_mobile.py](../tests/operator/test_mobile.py), [console.spec.ts](../web/tests/console.spec.ts) |
 
 The core imports no FastAPI, ROS or UI framework. Host Python does the image
 analysis and persistence; the browser presents results. The Pi gains no new

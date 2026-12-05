@@ -1,0 +1,6 @@
+services:
+  scout:
+    environment:
+      PUPPYPI_MEMORY_ENABLED: "1"
+      PUPPYPI_MEMORY_MODEL: ${PUPPYPI_MEMORY_MODEL:-gpt-6-luna}
+      PUPPYPI_MIND_PALACE_PATH: ${PUPPYPI_MIND_PALACE_PATH:-.upstream/mind-palace}

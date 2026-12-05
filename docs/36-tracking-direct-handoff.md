@@ -107,7 +107,7 @@ file and `PUPPYPI_HANDOFF_BOX` to an operator-inspected `[left,top,right,bottom]
 Then run:
 
 ```bash
-node scripts/research_tracking_handoff.mjs
+node scripts/experiments/tracking/handoff.mjs
 ```
 
 The script requires local simulation and a ready v3 worker, requests 300 seconds,

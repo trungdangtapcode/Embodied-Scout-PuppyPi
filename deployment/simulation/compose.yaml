@@ -1,0 +1,41 @@
+services:
+  sdk:
+    network_mode: none
+    environment:
+      PUPPYPI_SDK_RPC_TRACE: ${PUPPYPI_SDK_RPC_TRACE:-0}
+    healthcheck:
+      # Connecting here would compete with Gazebo for the single SDK RPC connection.
+      test: [CMD, /qemu, /usr/local/bin/python3.8, -I, -S, /sdk_readiness.py]
+      interval: 2s
+      timeout: 3s
+      retries: 18
+    stop_grace_period: 6s
+
+  gazebo:
+    init: true
+    environment:
+      PUPPYPI_SDK_RPC_TRACE: ${PUPPYPI_SDK_RPC_TRACE:-0}
+    tmpfs:
+      - /tmp:mode=1777,size=256m
+    depends_on:
+      sdk:
+        condition: service_healthy
+    healthcheck:
+      # One bounded, read-only request. An open port alone does not prove RGB.
+      test: [CMD, python3, -m, puppypi_sim.readiness, /session/profile.json]
+      interval: 3s
+      timeout: 2s
+      retries: 15
+    labels:
+      io.puppypi.owner: embodied-scout
+    shm_size: 256m
+    stop_grace_period: 8s
+    networks:
+      simulation:
+        aliases:
+          - ${SCOUT_SIMULATOR_NAME:?Set the deployment simulator name}
+
+networks:
+  simulation:
+    external: true
+    name: ${SCOUT_SIMULATION_NETWORK:?Set the shared simulation network name}

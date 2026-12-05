@@ -31,7 +31,7 @@ load-readiness and explicit mask/crop approval remain mandatory.
 
 Original [Panzoom](https://github.com/timmywil/panzoom), pinned package
 `@panzoom/panzoom@4.6.2`, MIT license, is imported by
-[ImageViewport](../web/src/ImageViewport.tsx). The source was cloned into ignored
+[ImageViewport](../web/src/shared/ImageViewport.tsx). The source was cloned into ignored
 `.upstream/panzoom` at `1c8de6bc5d644419f22319243cb013aa2dda9ef7`.
 The package's `src/panzoom.ts`, `src/types.ts`, `src/pointers.ts` and MIT license
 are byte-identical to the inspected checkout. The original README example ran

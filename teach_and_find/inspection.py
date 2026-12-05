@@ -235,6 +235,12 @@ class InspectionService:
             )
         return json.loads(row[0])
 
+    def list_reports(self) -> list[dict]:
+        rows = self.store.db.execute(
+            "SELECT report_json FROM inspection_reports ORDER BY created_at DESC LIMIT 30"
+        )
+        return [json.loads(row[0]) for row in rows]
+
     def export(self, report_id: str, destination: str | Path) -> dict:
         report = self.report(report_id)
         destination = Path(destination).expanduser().resolve()

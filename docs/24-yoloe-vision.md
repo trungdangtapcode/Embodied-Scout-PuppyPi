@@ -180,7 +180,7 @@ Run the disposable rendered-camera experiment after preparing Chromium:
 
 ```bash
 PYTHONPATH=. CUDA_VISIBLE_DEVICES=-1 MPLBACKEND=Agg .venv-dev/bin/python \
-  scripts/research_vision_app.py --directory runs/my-new-vision-run
+  scripts/experiments/vision/app.py --directory runs/my-new-vision-run
 ```
 
 This owns/stops a synthetic camera server and actual CPU model worker, enrolls
@@ -196,7 +196,7 @@ downloading its author-linked weights, verify/run it separately:
 
 ```bash
 PYTHONPATH=. CUDA_VISIBLE_DEVICES=-1 .venv-vision/bin/python \
-  scripts/research_yoloe_example.py \
+  scripts/experiments/vision/upstream_yoloe.py \
   --checkpoint data/models/yoloe/yoloe-v8l-seg.pt \
   --directory runs/my-new-upstream-example
 ```

@@ -1,0 +1,26 @@
+.saved-capture-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.native-console .camera-tools-button {
+  min-width: 44px;
+}
+
+.native-console .has-saved-capture {
+  color: var(--instrument-amber);
+}
+
+.saved-capture-source {
+  overflow-wrap: anywhere;
+}
+
+.saved-capture-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

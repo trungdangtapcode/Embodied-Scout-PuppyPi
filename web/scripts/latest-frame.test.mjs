@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { latestFrameReader } from "../src/latestFrame.ts";
+import { latestFrameReader } from "../src/shared/latestFrame.ts";
 
 const drain = () => new Promise((resolve) => setImmediate(resolve));
 function fixture() {
@@ -17,12 +17,12 @@ function fixture() {
     1000,
     2,
   );
-  const finish = (request, source, time) =>
+  const finish = (request, source, time, session = "test-camera-session") =>
     request.resolve({
       frameId: source,
       capturedAt: new Date(time).toISOString(),
       blob: new Blob([source]),
-      order: { session: "test-camera-session", sequence: time / 1000 },
+      order: { session, sequence: time / 1000 },
     });
   return { reader, requests, delivered, errors, finish };
 }
@@ -104,6 +104,36 @@ test("source order remains authoritative when conservative timestamp estimates m
     });
     await drain();
     assert.deepEqual(f.delivered, ["s:1", "s:2"]);
+  } finally {
+    f.reader.close();
+  }
+});
+
+test("status selects the restarted camera while late old reads remain in flight", async () => {
+  const f = fixture();
+  try {
+    f.reader.selectSession("old-camera");
+    f.reader.offer("old-camera:32");
+    f.finish(f.requests[0], "old-camera:32", 32000, "old-camera");
+    await drain();
+    f.reader.offer("old-camera:33");
+    f.reader.offer("old-camera:34");
+
+    f.reader.selectSession("new-camera");
+    f.reader.offer("new-camera:1");
+    assert(f.requests[1].signal.aborted && f.requests[2].signal.aborted);
+    f.requests[1].reject(new Error("Retired camera aborted"));
+    await drain();
+    f.finish(f.requests[3], "new-camera:1", 1000, "new-camera");
+    f.finish(f.requests[2], "old-camera:34", 34000, "old-camera");
+    await drain();
+    f.reader.offer("new-camera:2");
+    f.finish(f.requests[4], "old-camera:35", 35000, "old-camera");
+    await drain();
+
+    assert.deepEqual(f.delivered, ["old-camera:32", "new-camera:1"]);
+    assert.deepEqual(f.errors, []);
+    assert.equal(f.reader.metrics().peak, 2);
   } finally {
     f.reader.close();
   }

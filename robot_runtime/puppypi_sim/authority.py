@@ -54,3 +54,7 @@ class MotionAuthority:
         if self.epoch is not None and (now < self.received_at or now - self.received_at > self.lease_s):
             self.revoke("lease_expired")
         return self.velocity
+
+    def can_publish_targets(self, sampled_epoch, targets):
+        # An SDK-confirmed halt still takes priority when a fresh Arm arrives during the sample.
+        return self.epoch == sampled_epoch or (targets.halt_confirmed and not targets.moving)

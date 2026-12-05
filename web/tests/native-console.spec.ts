@@ -66,7 +66,7 @@ test("native Back protocol closes overlays, restores safe context and never rest
   await page.getByRole("button", { name: "Drive", exact: true }).click();
   await page.getByRole("button", { name: "Arm controls", exact: true }).click();
   await expect(page.getByRole("button", { name: "Forward", exact: true })).toBeEnabled();
-  await page.getByRole("button", { name: "Health", exact: true }).click();
+  await page.getByRole("button", { name: "Telemetry", exact: true }).click();
   await expect(page.getByRole("dialog", { name: "Telemetry Console", exact: true })).toBeVisible();
   const back = (generation: string, id: number) =>
     page.evaluate(
@@ -98,6 +98,16 @@ test("native Back protocol closes overlays, restores safe context and never rest
     (window as any).nativeReplies.filter((v: any) => v.type === "back_result"),
   );
   expect(replies.at(-1)).toMatchObject({ id: 3, action: "handled" });
+
+  await page.getByRole("button", { name: "Console settings", exact: true }).click();
+  await page.getByRole("dialog", { name: "Console settings", exact: true })
+    .getByRole("button", { name: "Sign out this device", exact: true }).click();
+  await expect(page.getByLabel("Pairing code")).toBeVisible();
+  await back("test-page", 4);
+  const afterSignOut = await page.evaluate(() =>
+    (window as any).nativeReplies.filter((v: any) => v.type === "back_result").at(-1),
+  );
+  expect(afterSignOut).toMatchObject({ id: 4, action: "exit" });
 });
 test("Live samples advance while archive requests fail and archive recording is unavailable", async ({
   page,
@@ -110,7 +120,7 @@ test("Live samples advance while archive requests fail and archive recording is 
       body: JSON.stringify({ detail: "Injected unavailable archive" }),
     }),
   );
-  await page.getByRole("button", { name: "Health", exact: true }).click();
+  await page.getByRole("button", { name: "Telemetry", exact: true }).click();
   const status = page.locator(".telemetry-state");
   await expect(status).toContainText("Live");
   await expect(page.getByRole("alert")).toContainText("Archive / collector warning");

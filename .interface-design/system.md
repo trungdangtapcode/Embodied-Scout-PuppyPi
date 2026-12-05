@@ -28,6 +28,10 @@ Generated ideation is historical design material, never application evidence.
 - Drive uses a compact command rail beside video: button/joystick input mode,
   explicit speed cap, requested-command readout and prominent Arm/Stop authority.
 - Observe/Missions/Memory have contextual tabs; one task panel at a time on phones.
+- Console notifications share a normal-flow status row above the workspace.
+  Drive uses the row above its camera, leaving the command rail at full height.
+  Feedback wraps and has a 44px dismiss target. Contextual errors stay in their
+  own action pane.
 - Capture carries the actual frame ID across Memory and Replay. Evidence uses
   timestamps, provenance and clear unavailable/failed states rather than badges
   that imply verified AI, live location or measured physical motion.

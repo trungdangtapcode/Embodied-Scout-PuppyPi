@@ -1,0 +1,36 @@
+services:
+  scout:
+    command: ["python", "-m", "teach_and_find.mobile.fleet", "--registry=/registry.json",
+              "--profiles=/runtime", "--data-dir=/data", "--credentials-dir=/run/scout",
+              "--management-dir=/management"]
+    volumes:
+      - type: bind
+        source: ${SCOUT_FLEET_MANAGEMENT:?Set the owner-only fleet management directory}
+        target: /management
+        bind:
+          create_host_path: false
+
+  scout-admin:
+    image: ${SCOUT_APP_IMAGE:?Set the built Scout image}
+    pull_policy: never
+    init: true
+    command: ["python", "-m", "teach_and_find.mobile.admin", "--management-dir=/management",
+              "--static-dir=/opt/scout/ui/admin", "--credentials-dir=/run/scout"]
+    ports:
+      - "127.0.0.1:${SCOUT_ADMIN_PORT:-18084}:8080"
+    tmpfs:
+      - /run/scout:mode=0700
+    volumes:
+      - type: bind
+        source: ${SCOUT_FLEET_MANAGEMENT:?Set the owner-only fleet management directory}
+        target: /management
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8080/', timeout=1).close()"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+    labels:
+      io.puppypi.owner: embodied-scout

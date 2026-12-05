@@ -54,9 +54,9 @@ Implementation: [runtime](../../../teach_and_find/mobile/runtime.py),
 [API/schema](../../../teach_and_find/mobile/api.py),
 [Gazebo adapter](../../../teach_and_find/sim/gazebo_device.py),
 [read-only observer](../../../robot_runtime/puppypi_sim/motion_observer.py),
-[browser timing](../../../web/src/driveDiagnostics.ts),
-[camera/control lifecycle](../../../web/src/useRobot.ts) and
-[stage/failure presentation](../../../web/src/DriveStatus.tsx).
+[browser timing](../../../web/src/features/drive/driveDiagnostics.ts),
+[camera/control lifecycle](../../../web/src/features/drive/useRobot.ts) and
+[stage/failure presentation](../../../web/src/features/drive/DriveStatus.tsx).
 
 ## Results: keep failed and passing profiles separate
 

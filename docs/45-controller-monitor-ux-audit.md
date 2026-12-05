@@ -119,11 +119,11 @@ this audit does not invent a passing duration requirement after the failure.
 | U10 | P2, source/visual critique | Small debug typography, technical connection prose and mixed page/panel hierarchy increase cognitive effort | Keep SCOUT tokens and 44 px controls, use readable primary labels and progressive technical detail. Do not add decorative glass, gauges without data, a fake map or marketing headings to the operator workspace. |
 | U11 | P0, actual deployed failure | The archive fills during ordinary runtime and its failed state removes the UI's Live path | Restore independent latest Live transport, measure byte rate/duration on actual native inputs, and separately approve a sensible image retention policy. Preserve the failed archive and independent Stop. |
 
-Evidence entry points: [main navigation](../web/src/main.tsx),
-[landscape sizing](../web/src/field-console.css),
-[contextual tool rows](../web/src/mission-console.css),
+Evidence entry points: [main navigation](../web/src/app/App.tsx),
+[landscape sizing](../web/src/app/field-console.css),
+[contextual tool rows](../web/src/app/mission-console.css),
 [Android Back/background](../mobile/android/app/src/main/java/io/embodiedscout/puppypi/ConsoleActivity.java),
-[existing registration resume](../web/src/useRegistration.ts),
+[existing registration resume](../web/src/features/registration/useRegistration.ts),
 [Connection screen](../mobile/src/main.tsx).
 
 Back-to-Connection and destroying the page on ordinary background are deliberate

@@ -196,7 +196,7 @@ Run from the repository root, with a new output directory:
 
 ```bash
 OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 .venv-tracking/bin/python \
-  scripts/research_tracking_probe.py \
+  scripts/experiments/tracking/probe.py \
   --sources runs/interactive-tracking-research-2026-11-02 \
   --weights data/models/tracking \
   --input runs/tracking-probe-2026-11-02/moving-input.json \

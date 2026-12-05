@@ -207,7 +207,7 @@ source and Chromium. It refuses to attach to an occupied acceptance port.
 
 ```bash
 # Run only when paid model calls are intended and OPENAI_API_KEY is exported.
-UV_PROJECT_ENVIRONMENT=.venv-dev uv run --locked --extra dev --extra app python scripts/research_memory_app.py \
+UV_PROJECT_ENVIRONMENT=.venv-dev uv run --locked --extra dev --extra app python scripts/experiments/recorded_memory/app.py \
   --allow-paid-api --directory runs/my-new-memory-acceptance
 ```
 

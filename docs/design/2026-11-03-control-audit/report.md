@@ -33,8 +33,8 @@ UI framework, model or theme is introduced.
 | Upload button retained browser chrome | Object enrollment file input | Style the real `::file-selector-button`; keep native file selection, filenames, accept/multiple/required and actual upload path |
 | Tracking prompt selection had no distinct pressed style | Point/exclude/box buttons set `aria-pressed` without matching visual treatment | Add Lucide tool icons and selected surface/border, preserving the existing selection handlers |
 
-Implementation: [UIControls.tsx](../../../web/src/UIControls.tsx),
-[controls.css](../../../web/src/controls.css), and the existing feature components.
+Implementation: [UIControls.tsx](../../../web/src/shared/UIControls.tsx),
+[controls.css](../../../web/src/shared/controls.css), and the existing feature components.
 No custom select/checkbox keyboard state machine was written. Native date/time
 pickers, number steppers, the expanded select menu and system file dialogs remain
 platform-controlled intentionally; their contents were not rebuilt or declared

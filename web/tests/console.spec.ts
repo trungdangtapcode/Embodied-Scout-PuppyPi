@@ -1,7 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import { mkdir } from "node:fs/promises";
-import vietnamese from "../src/locales/vi.json" with { type: "json" };
-import type { SceneAnalysis } from "../src/roomTypes";
+import vietnamese from "../src/shared/locales/vi.json" with { type: "json" };
+import type { SceneAnalysis } from "../src/features/memory/roomTypes";
 
 async function enter(page: Page) {
   await page.goto("/");
@@ -11,6 +11,21 @@ async function enter(page: Page) {
   await expect(page.getByAltText("Robot camera view")).toBeVisible();
   await expect(page.getByText("Ready to observe")).toBeVisible();
 }
+
+test("a paired HTTP console outside loopback opens Drive", async ({ playwright }) => {
+  const browser = await playwright.chromium.launch({
+    args: ["--host-resolver-rules=MAP scout.test 127.0.0.1", "--no-proxy-server"],
+  });
+  try {
+    const page = await browser.newPage({ baseURL: "http://scout.test:18766" });
+    await enter(page);
+    expect(await page.evaluate(() => isSecureContext)).toBe(false);
+    await page.getByRole("button", { name: "Drive", exact: true }).click();
+    await expect(page.getByRole("button", { name: "Arm controls", exact: true })).toBeEnabled();
+  } finally {
+    await browser.close();
+  }
+});
 
 test("landscape controls and camera fit together and issue actual drive input", async ({
   page,
@@ -130,7 +145,7 @@ test("English default ignores browser locale; explicit localization persists and
     await page.reload();
     await expect(page.getByRole("button", { name: vietnamese.Memory, exact: true })).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("lang", "vi");
-    await page.getByRole("button", { name: "Console settings", exact: true }).click();
+    await page.getByRole("button", { name: vietnamese["Console settings"], exact: true }).click();
     await page.getByRole("combobox", { name: vietnamese.Language }).selectOption("en");
     await page.getByRole("button", { name: "Close", exact: true }).click();
     await page.getByRole("button", { name: "Drive", exact: true }).click();
@@ -145,7 +160,7 @@ test("English default ignores browser locale; explicit localization persists and
     await expect
       .poll(async () => (await (await page.request.get("/api/state")).json()).control.armed)
       .toBe(false);
-    await page.getByRole("button", { name: "Console settings", exact: true }).click();
+    await page.getByRole("button", { name: vietnamese["Console settings"], exact: true }).click();
     await page.getByRole("combobox", { name: vietnamese.Language }).selectOption("en");
     await page.getByRole("button", { name: "Close", exact: true }).click();
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
@@ -176,7 +191,9 @@ test("desktop library, evidence assessment, portable export and screenshots", as
   expect((await downloaded).suggestedFilename()).toMatch(/puppypi-report-.*\.zip/);
   await page.getByRole("combobox", { name: "Object", exact: true }).selectOption({ index: 1 });
   await page.getByRole("button", { name: "Capture & record" }).click();
-  await expect(page.getByRole("status")).toContainText("Image and operator assertion saved.");
+  await expect(
+    page.getByRole("status").filter({ hasText: "Image and operator assertion saved." }),
+  ).toBeVisible();
   await page.getByRole("button", { name: "Assess", exact: true }).click();
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({ path: "../runs/mobile-preview/desktop-inspect.png", fullPage: true });
@@ -345,6 +362,8 @@ test("room memory links suggestions, confirmed sightings and conservative tempor
   await page.getByLabel("Candidate object 1", { exact: true }).selectOption(object.id);
   await page.getByRole("button", { name: "Confirm sighting", exact: true }).first().click();
   await expect(page.getByRole("button", { name: "Sighting recorded", exact: true })).toBeVisible();
+  await page.getByText("Operator assertions and appearance baseline", { exact: true }).click();
+  await page.getByText("Recorded sightings and queries", { exact: true }).click();
   await page.getByRole("combobox", { name: "Object", exact: true }).selectOption(object.id);
   await page.getByRole("button", { name: "Ask from evidence" }).click();
   await expect(
@@ -353,6 +372,7 @@ test("room memory links suggestions, confirmed sightings and conservative tempor
   await expect(
     page.getByLabel("Room answer").getByText("Browser shelf", { exact: true }),
   ).toBeVisible();
+  await expect(page.getByLabel("Room answer")).toContainText("Operator assertion");
   await page.getByRole("combobox", { name: "Question", exact: true }).selectOption("stayed_at");
   await page.getByLabel("Region", { exact: true }).fill("Browser shelf");
   await expect.poll(() => Date.now() - Date.parse(analysis.captured_at)).toBeGreaterThan(1100);
@@ -376,7 +396,7 @@ test("room memory links suggestions, confirmed sightings and conservative tempor
   await page.reload();
   await page.getByRole("button", { name: "Memory", exact: true }).click();
   await page.getByRole("button", { name: "Room memory", exact: true }).click();
-  await page.getByText("Operator assertions and appearance baseline", { exact: true }).click();
+  await page.getByText("Recorded sightings and queries", { exact: true }).click();
   await page.getByText("Saved answers", { exact: true }).click();
   await page
     .getByRole("button", { name: "Temporal browser case Stayed throughout a time range" })
@@ -512,7 +532,7 @@ test("tracking fails visibly without the required original-model worker", async 
   await page.getByRole("button", { name: "Track target", exact: true }).click();
   const panel = page.getByRole("region", { name: "Interactive target tracking" });
   await expect(panel.getByText("Tracking worker unavailable", { exact: true })).toBeVisible();
-  await expect(panel.getByRole("button", { name: "Select target", exact: true })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Select target", exact: true })).toBeDisabled();
   const state = await (await page.request.get("/api/state")).json();
   const response = await page.request.post("/api/tracking/anchors", {
     data: { frame_id: state.camera.frame_id, request_key: "missing-model-test" },
@@ -628,9 +648,11 @@ test("capture persists into Memory and read-only Replay, session records command
     .getByRole("button", { name: "Capture", exact: true })
     .click();
   const capture = await (await response).json();
+  await expect(page.getByRole("dialog", { name: "Camera tools", exact: true })).toHaveCount(0);
+  await page.getByRole("button", { name: "Camera tools", exact: true }).click();
   await page.getByRole("button", { name: "Use capture in memory", exact: true }).click();
   await expect(page.getByAltText("Selected recorded capture")).toHaveAttribute(
-    "src",
+    "data-source-url",
     `/api/recordings/${capture.id}/frames/0`,
   );
   await expect(page.getByRole("button", { name: "Add saved capture to episode" })).toBeVisible();
@@ -739,10 +761,13 @@ test("native export sends actual ZIP bytes and reports native failure without br
   expect([200, 409]).toContain(seeded.status());
   if (seeded.status() === 409)
     expect((await seeded.json()).detail).toBe("Demo data requires an empty library.");
+  await page.reload();
   await page.getByRole("button", { name: "Missions", exact: true }).click();
   await page.getByRole("button", { name: "Checklists", exact: true }).click();
+  const download = page.getByLabel("Download report ZIP");
+  await expect(download).toBeVisible();
   const dialog = page.waitForEvent("dialog");
-  await page.getByLabel("Download report ZIP").click();
+  await download.click();
   const error = await dialog;
   expect(error.message()).toBe("Native save was rejected for this test.");
   await error.dismiss();
@@ -758,21 +783,39 @@ test("native export sends actual ZIP bytes and reports native failure without br
 
 test("stale metadata cannot force selection of a stale camera image", async ({ page }) => {
   const selected: string[] = [];
+  const recentAnnouncements: string[] = [];
+  let newerImageReceived = false;
   page.on("request", (request) => {
     if (request.url().includes("/api/frame.jpg")) selected.push(request.url());
   });
-  // A delayed WS announcement still triggers a GET of the latest host frame.
+  page.on("response", (response) => {
+    if (!response.url().includes("/api/frame.jpg") || !response.ok()) return;
+    const announced = new URL(response.url()).searchParams.get("trigger");
+    const returned = response.headers()["x-frame-id"];
+    if (!announced || !returned) return;
+    const [announcedSource, announcedSequence] = announced.split(":");
+    const [returnedSource, returnedSequence] = returned.split(":");
+    if (announcedSource === returnedSource && Number(returnedSequence) > Number(announcedSequence))
+      newerImageReceived = true;
+  });
+  // Delay by two distinct frames. Status can repeat one frame several times.
   await page.routeWebSocket("**/api/live", (ws) => {
     const server = ws.connectToServer();
     server.onMessage((message) => {
       const value = JSON.parse(String(message));
-      if (value.type === "status") value.camera.frame_id = "expired-" + value.camera.frame_id;
+      if (value.type === "status" && value.camera.frame_id) {
+        const frame = value.camera.frame_id;
+        if (recentAnnouncements.at(-1) !== frame) recentAnnouncements.push(frame);
+        if (recentAnnouncements.length > 3) recentAnnouncements.shift();
+        value.camera.frame_id = recentAnnouncements[0];
+      }
       ws.send(JSON.stringify(value));
     });
   });
   await enter(page);
   await expect.poll(() => selected.length).toBeGreaterThan(0);
   expect(selected.every((url) => !new URL(url).searchParams.has("id"))).toBe(true);
+  await expect.poll(() => newerImageReceived).toBe(true);
   await page.getByRole("button", { name: "Drive", exact: true }).click();
   await expect(page.getByRole("button", { name: "Arm controls", exact: true })).toBeEnabled();
   await page.getByRole("button", { name: "Camera tools", exact: true }).click();
@@ -780,7 +823,7 @@ test("stale metadata cannot force selection of a stale camera image", async ({ p
     .getByRole("dialog", { name: "Camera tools", exact: true })
     .getByRole("button", { name: "Capture", exact: true })
     .click();
-  await expect(page.locator(".capture-saved")).toBeVisible();
+  await expect(page.getByRole("status").filter({ hasText: /^Saved capture$/ })).toHaveCount(1);
 });
 
 test("fresh host camera cannot enable controls for a stale displayed image", async ({ page }) => {

@@ -1,0 +1,34 @@
+services:
+  scout:
+    extends:
+      file: operator-runtime.yaml
+      service: operator
+    environment:
+      - PUPPYPI_OPERATOR_SESSION_SECONDS
+    command: ["python", "-m", "teach_and_find.mobile.fleet", "--registry=/registry.json",
+              "--profiles=/runtime", "--data-dir=/data", "--credentials-dir=/run/scout"]
+    volumes:
+      - type: bind
+        source: ${SCOUT_FLEET_REGISTRY:?Set the fleet registry file}
+        target: /registry.json
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${SCOUT_FLEET_PROFILES:?Set the prepared simulator directories}
+        target: /runtime
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${SCOUT_DATA_DIR:?Set the persistent fleet evidence directory}
+        target: /data
+        bind:
+          create_host_path: false
+    stop_grace_period: 15s
+    networks: [simulation]
+
+networks:
+  simulation:
+    external: true
+    name: ${SCOUT_SIMULATION_NETWORK:?Set the shared simulation network name}

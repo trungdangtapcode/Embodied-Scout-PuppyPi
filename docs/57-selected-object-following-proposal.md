@@ -76,7 +76,7 @@ Checkpoints, preprocessing, FP32 behavior, source integrity and the disabled SAM
 postprocessing configuration remain as recorded in the existing adapters. Any
 change to precision, internal resolution, memory cadence, temporal sampling or
 checkpoint is a separate versioned experiment, not an automatic optimization.
-Checkpoint hashes are already enforced in `teach_and_find/tracking_models.py`.
+Checkpoint hashes are already enforced in `teach_and_find/tracking/models.py`.
 
 ViSP source is locally pinned under `.upstream/follow-visp/`. Relevant originals:
 

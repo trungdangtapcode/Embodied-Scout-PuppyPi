@@ -22,7 +22,7 @@ from uuid import uuid4
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 from teach_and_find.config import Settings, VendorSdkSettings
-from gazebo_session import container_run_command, capture_scene_artifacts, source_hashes
+from deployment.simulation.runtime_container import container_run_command, capture_scene_artifacts, source_hashes
 from vendor_sdk_runtime import start_guest, stop_guest
 
 

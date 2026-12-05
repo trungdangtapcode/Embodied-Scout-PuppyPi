@@ -1,7 +1,469 @@
 # PuppyPi capability and evidence status
 
-Status date: 2026-11-17. This is the current entry point for interpreting the
+Status date: 2026-12-05. This is the current entry point for interpreting the
 original prototype documents and the expanded R&D roadmap.
+
+**2026-12-05 Hosted catalog evidence audit.** `matrix.py --audit` rechecks
+fingerprints, report bytes and lifecycle receipts for each latest recorded
+PASS. Both private Docker Engine outages and the normal missing-image
+Replay successor passed. The audit keeps Android device availability,
+the Fleet 1 cm stop endpoint and Tracking duration as distinct open gates.
+[Hosted evidence](../tests/acceptance/catalog-audit.md#december-5-execution)
+
+**2026-12-05 Compose SDK socket teardown.** The simulator teardown command
+verifies the project and prepared directory. After removing the project,
+it uses the SDK guest's lifetime lock to reclaim a stale socket. Hosted
+Chromium observed the locked Drive and continuing camera after the SDK
+crash. Teardown removed the socket before any restart and retained the
+original Capture bytes. Fleet Admin SDK recovery also passed.
+[Hosted evidence](../tests/acceptance/compose/lifecycle/sdk-crash-teardown.md#december-5-hosted-repeat)
+
+**2026-12-05 Gazebo deployment boundaries.** The existing CLI dispatches
+to separate runtime preparation, operator hosting, and native session
+modules. Real Compose preparations matched before and after the move.
+Single-robot Compose passed the hosted operator journey. All ten native
+scenarios passed after the Replay test was updated to hash the JPEG
+actually rendered in the browser.
+[Hosted evidence](../tests/acceptance/gazebo-deployment-layout.md#hosted-execution-on-december-5)
+
+**2026-12-05 Simulator clock fault diagnostics.** A real Gazebo rate
+change triggered the original SDK bridge's timing limit. Drive, the
+clipboard report and Compose healthcheck expose the sampled clock ratio
+and elapsed intervals. The hosted Admin restart restored the original
+physics profile, a new camera and acknowledged SDK zero before Arm became
+available. The trigger of the previous spontaneous startup fault is unknown.
+[Hosted evidence](../tests/acceptance/fleet/operator/recovery/simulator-clock.md#december-5-hosted-results)
+
+**2026-12-05 Recording ownership across robot switches.** Camera tools
+use the current viewer's permission to present the active recording
+action. Hosted Fleet verified two paired operators, independent Alpha and
+Bravo recording, and reopening the original Alpha JPEG after Finish.
+[Hosted evidence](../tests/acceptance/fleet/evidence/recording-handoff.md#december-5-hosted-result)
+
+**2026-12-05 Recording command reconciliation.** A finished Fleet
+recording no longer exposes the old Finish action while recording
+inventory catches up. Hosted Replay verified the pending state across
+Camera tools navigation, one request during a lost acknowledgement and
+the committed Capture remaining in the original robot's store.
+[Hosted evidence](../tests/acceptance/fleet/evidence/replay.md#december-5-recording-command-result)
+
+**2026-12-05 Admin actions across robot navigation.** Hosted Scout
+kept Bravo's registration Stop pending after switching to Alpha and
+back. The original rejection was displayed in Bravo and the original
+SAM worker stayed active. The same registration journey passed pause,
+slot transfer, original worker recovery and exact reference checks.
+[Hosted evidence](../tests/acceptance/fleet/perception/registration.md#return-to-the-same-module-after-selecting-another-robot)
+
+**2026-12-05 Fleet Gazebo relay aliases.** The hosted launcher and
+simulator supervisor now select Gazebo entries from the same validated
+registry. A mixed Fleet with simulator ID `sim` and relay alias
+`lab-sim-camera` recovered through Scout restart and Admin Stop/Start.
+The physical rows were offline during verification.
+[Hosted evidence](../tests/acceptance/fleet/physical/mixed-relay-alias.md)
+
+**2026-12-05 Checklist report rendering.** Hosted Chromium reproduced
+evidence images overlapping labels on desktop and the Capture panel
+covering the report on portrait. The rebuilt Scout showed both the
+recorded Gazebo image and reference crop in all four tested viewports.
+Saved report selection, ZIP evidence hashes and capture after a delayed
+JPEG all passed.
+[Hosted evidence](../tests/acceptance/fleet/evidence/checklists.md#hosted-repeat)
+
+**2026-12-05 Drive body-motion transport age.** A delayed genuine
+WebSocket status previously brought an expired Gazebo measurement back
+into the Drive footer. The rebuilt Fleet uses a conservative host
+deadline tied to the painted JPEG request. Hosted Chromium withheld a
+status for 871 ms and kept the readout unavailable until fresh status
+resumed. The measured body velocity remains independent of zero ACK.
+[Hosted evidence](../tests/acceptance/fleet/operator/drive/drive-motion-readout.md#hosted-repeat)
+
+**2026-12-05 Fleet robot list recovery.** Hosted Chromium recovered
+stalled list requests on landing and on an open robot page. Retry
+and automatic polling both recovered in place. The browser submitted
+the current host generation after another tab changed the selection.
+The hosted selection and Admin request-ordering repeats passed.
+[Hosted evidence](../tests/acceptance/fleet/operator/selection/inventory-recovery.md#hosted-repeat)
+
+**2026-12-05 Scout session recovery on startup.** Fleet landing and
+robot pages now use a bounded session check. Hosted Chromium recovered
+an aborted request and a held reply in the same document without
+re-pairing. A real 401 after sign-out restored pairing and a late 200
+left that state in place. The single-robot Compose repeat also passed.
+[Hosted evidence](../tests/acceptance/fleet/operator/sessions/session-recovery.md#original-failure-and-repair)
+
+**2026-12-05 Telemetry during a Fleet camera interruption.** Host
+diagnostics and psutil kept updating while Admin stopped Bravo.
+Disconnected host samples no longer carry an old image or camera age.
+The restart restored the camera in the same Telemetry stream and
+archive. History retained the disconnect event's original frame.
+[Hosted evidence](../tests/acceptance/fleet/evidence/telemetry-camera-restart.md#hosted-repeat)
+
+**2026-12-05 Replay across a simulator restart.** Admin stopped and
+restarted only Bravo while Scout recorded. The recorder now saves a
+camera gap instead of repeating the last image through the outage. The
+same recording continued with a new source and Replay kept the scrubber
+fixed at both tested viewport sizes.
+[Hosted evidence](../tests/acceptance/fleet/evidence/recording-restart.md#observed-failure-and-repair)
+
+**2026-12-05 Gazebo Stop ordering and distance.** Hosted Scout drops an
+unsent motion command when STOP has already revoked its authority. The
+retest observed a genuine halt, an acknowledgement and measured travel
+after an explicit new Arm. The native distance check now rejects gaps
+over 50 ms. All eight windows in the latest loss sweep met that
+observation requirement, and two still failed the 1 cm distance gate.
+[Dispatch evidence](79-fleet-acceptance.md#stop-during-gazebo-command-preparation)
+[Distance evidence](79-fleet-acceptance.md#endpoint-coverage-after-the-host-dispatch-fix)
+
+**2026-12-04 Admin during model supervisor loss.** Hosted Fleet kept the
+worker state unknown while the original PID still existed. Camera, Telemetry
+and the shared CPU slot retained their separate behavior. The replacement
+supervisor started a new worker after the old one exited, and Scout used it
+for a fresh original SAM preview.
+[Execution evidence](80-observation-acceptance.md#worker-status-when-the-model-supervisor-is-unreachable)
+
+**2026-12-04 Mind Palace overview ordering.** Hosted Scout dismissed an
+older queued snapshot after the same saved-capture job was cancelled.
+The browser retained the last confirmed overview during a timed-out
+read and recovered on the next poll. The worker stayed off and all
+three Gazebo camera sources advanced.
+[Execution evidence](80-observation-acceptance.md#mind-palace-overview-after-cancellation)
+
+**2026-12-04 Replay image recovery.** Hosted Chromium retried a missing
+recorded JPEG in place and verified the original image and export
+hashes. A held image stopped playback at its deadline and a late
+response kept the new selection intact. Replay withheld Capture
+handoffs until the source image decoded.
+[Execution evidence](../tests/acceptance/compose/recording/replay-missing-image.md#source-image-retry-without-reopening-replay)
+
+**2026-12-04 Fleet capacity during Docker pause.** A paused Gazebo/SDK
+pair retains its supervisor reservation. Admin shows the blocked
+Start or Stop and holds Drive. The hosted browser repeat rejected a
+30-CPU admission under a 20-CPU budget and recovered another simulator
+after a confirmed normal Stop freed capacity.
+[Execution evidence](79-fleet-acceptance.md#paused-simulator-capacity-and-lifecycle)
+
+**2026-12-04 Live Capture feedback.** Hosted Scout at 667 × 375
+kept the live Gazebo frame and controls clear after a capture. An older
+capture response preserved the current Settings dialog and focus.
+Chromium reopened the scoped JPEG in Memory and Replay, and verified
+the committed recording after an acknowledgement timeout.
+[Execution evidence](79-fleet-acceptance.md#capture-feedback-and-delayed-acknowledgement)
+
+**2026-12-04 Fleet landscape navigation.** Hosted Chromium and Firefox
+completed the revised tool navigation at four landscape widths. The compact
+control keeps full tool labels discoverable and the global Stop retains its
+hit area while pressed. Two independently paired Chromium operators also
+drove separate Gazebo targets concurrently and received independent Stop
+acknowledgements. [Execution evidence](79-fleet-acceptance.md#discoverable-fleet-tools-in-narrow-landscape)
+
+**2026-12-04 Operator notifications.** The Scout confirmation row stays above
+the active workspace. In Drive it sits above the camera and preserves the
+command rail. The hosted touch retry reached Object comparison while the
+Library notice stayed visible, and the compact Drive check recorded a real
+Stop acknowledgement. [Execution evidence](79-fleet-acceptance.md#operator-feedback-without-covering-actions)
+
+**2026-12-04 Camera source integrity.** A hosted Scout repeat now rejects a
+Gazebo source ID whose original capture clock changes while its JPEG bytes
+stay the same. The conflicting ID is unavailable for fresh evidence and the
+browser can capture a new valid frame after the same camera session resumes.
+[Execution evidence](80-observation-acceptance.md#camera-clock-identity-before-tracking-admission)
+
+**2026-12-04 Fleet SDK timeout recovery.** Chromium exercised the original
+Hiwonder SDK and Gazebo through the Fleet Compose profile. An explicit
+recovery after a short pause confirmed zero and the same SDK session.
+The operator armed again and measured fresh forward travel. A longer
+pause reached the SDK watchdog and kept Drive locked, with the reason and
+restart instruction visible in a 667 × 375 landscape viewport. The
+separate 1 cm stop endpoint remains failed.
+[Execution evidence](79-fleet-acceptance.md#same-session-sdk-timeout-recovery-in-fleet)
+
+**2026-12-04 Tracking gap evidence.** An actual Gazebo/Hiwonder SDK
+browser run with original SAM/Cutie reported a 676 ms source gap against
+its 600 ms limit and retained the historical image/mask pair. The profile 2
+benchmark now rejects a completed window with no fresh live paint. The
+separate FP32 CPU replay reduced median model time on these clips through
+a channels-last diagnostic. The host deployment retains its pinned
+model configuration, and the sustained 300-second, 5 FPS gate remains
+failed.
+[Execution evidence](80-observation-acceptance.md#measured-frame-gap-diagnostics-on-the-hosted-tracking-console)
+
+**2026-12-04 Admin Object comparison.** The native calibrated host owns
+the actual YOLOE, DINOv2 and ByteTrack CPU worker from the separate Admin.
+Hosted Chromium exercised worker Off, Stop during original inference,
+switching to Search and back, operator Cancel, worker crash and host loss.
+The camera continued during worker changes. Exact-instance identity still
+fails on the same-visible-appearance test.
+[Execution evidence](80-observation-acceptance.md#object-comparison-lifecycle-in-calibrated-admin)
+
+**2026-12-03 Simulator fleet.** The
+[fleet acceptance record](79-fleet-acceptance.md) covers three actual
+Gazebo/Hiwonder SDK targets through one paired operator origin, including
+held-motion handoff, a blocked handoff during relay loss, and robot-scoped
+JPEGs. The separately paired Admin used the host supervisor to stop and
+start a simulator, while the other robots supplied frames. Physical Fleet
+and installed Android acceptance remain open.
+
+**2026-12-04 Mixed Fleet.** The same Scout client accepts Pi and
+Gazebo targets from one registry. The
+[hosted mixed run](79-fleet-acceptance.md#mixed-fleet-with-both-physical-entries-offline)
+walked one live Gazebo and two offline Pi entries with separate Admin.
+The browser repeat stopped and restarted Gazebo from Admin while Operator
+stayed on offline Pi B. The same paired Operator later painted the new
+simulator source and awaited explicit Arm.
+The private relay transport passed a local OpenSSH and container-mount
+test. The live two-Pi and installed Android commissioning cases remain open.
+
+**2026-12-03 Fleet Admin interactive tracking.** The opt-in Compose
+overlay exposes the original CPU SAM/Cutie worker in the same Admin that
+manages Camera registration. The hosted run started the worker, rejected
+competing CPU work, stopped an open preview, transferred between robot
+stores, and recovered from a killed model process. The new target ran
+original Cutie on a fresh camera source. This qualifies the tested worker
+lifecycle. The sustained 5 FPS test on CPU still fails, and held-out
+tracking quality remains unverified.
+[Execution evidence](80-observation-acceptance.md#fleet-admin-tracking-lifecycle)
+
+**2026-12-03 Concurrent Fleet workload.** A hosted Chromium run verified
+measured Alpha Drive during original Bravo Cutie execution, then stopped
+Bravo's worker during another Alpha gesture while Charlie kept recording.
+The recorded Bravo image and mask matched the browser paint, and the
+retrieved Charlie JPEG matched its archived hash. Removing the worker's
+post-publication wait cut the next inference start from roughly 51–57 ms
+to 10–11 ms in the final Fleet repeat. A separate native duration repeat
+still failed its 600 ms source-gap limit after 2.71 seconds.
+[Execution evidence](80-observation-acceptance.md#drive-tracking-and-recording-on-the-same-fleet)
+
+**2026-12-03 Fleet Admin Mind Palace.** The opt-in Compose profile
+adds per-robot Start and Stop for the original recorded-memory host
+worker. The hosted run observed a durable camera capture queued while
+the worker was off, then executed the job through the paid-call guard.
+Admin displayed the matching worker heartbeat and the missing-key
+variation's actual startup error. These runs qualify the tested local
+lifecycle. The paid service has its own acceptance gate.
+[Execution evidence](80-observation-acceptance.md#admin-operated-mind-palace-worker)
+
+**2026-12-03 Admin on calibrated Station Search.** The native
+`search-sim` console can start and stop the owned original Search
+worker through a separate loopback Admin. In the hosted browser run,
+Admin stopped a moving search and the renderer kept the same pose over
+25 frames. A new worker required a fresh explicit search. Publication
+qualification remains bound to the exact evaluated profile and gallery.
+[Execution evidence](80-observation-acceptance.md#admin-start-and-stop-on-calibrated-search-sim)
+
+**2026-12-03 Fleet SDK-only failure.** The
+[hosted fault case](79-fleet-acceptance.md#sdk-only-failure-during-drive)
+reproduced the Admin reporting gap when a live Gazebo bridge acknowledged
+Halt after its SDK was already dead. The updated Admin requires an actual
+SDK maintenance receipt and uses a disarmed simulator-only restart to
+recover the pair. The full browser repeat observed a new SDK receipt and
+measured Bravo moving again after explicit Arm.
+
+**2026-12-03 Fleet supervisor recovery.** The
+[hosted Compose interruption case](79-fleet-acceptance.md#supervisor-loss-during-compose-start)
+kept the original Start ID after restarting the supervisor and rejected a
+competing operation while the first Docker CLI was still alive. Bravo
+returned disarmed after a new SDK zero receipt. Alpha and Charlie kept their
+running camera sessions.
+
+**2026-12-03 Independent Admin observation.** The
+[supervisor-loss repeat](79-fleet-acceptance.md#live-admin-during-deployment-service-loss)
+kept live inventory and Telemetry controls available while the simulator
+supervisor was down. In the inverse test, stopping Scout marked cached
+robot rows unavailable until Scout recovered. The mixed Fleet passed
+that test with both physical kits offline.
+
+**2026-12-03 Android APK rebuild.** The
+[Android trial](37-android-apk.md#december-3-build-and-android-runtime-attempt)
+produced a signed debug APK and passed its five Java tests. Android 13 in
+the CPU-only emulator hit a guest watchdog twice before Scout could launch.
+The installed Android and physical-phone cases remain unverified.
+
+**2026-12-03 Fleet recording recovery.** The
+[hosted Replay case](79-fleet-acceptance.md#recording-storage-fault-and-replay)
+held a genuine SQLite write reservation during recording. Alpha continued
+publishing live frames and finished its failed recording after release with
+all five committed samples. The earlier export and JPEG persisted. Delayed
+Alpha Replay data stayed isolated from Bravo after a robot switch.
+
+**2026-12-03 Fleet browser loss and selection.** The
+[hosted Drive fault case](79-fleet-acceptance.md#abrupt-browser-loss-during-drive)
+tested a direct Chromium SIGKILL and another while the original upstream
+connection remained open. Scout revoked motion, rejected the retained
+heartbeat and required explicit Arm after reopening. The UI now names the
+zero command ACK. Gazebo pose around ACK varied across runs. The
+[competing tab run](79-fleet-acceptance.md#competing-selections-across-two-tabs)
+rejected a stale generation and completed six quick target changes.
+
+**2026-12-03 Independent Fleet operators.** The
+[two-browser host test](79-fleet-acceptance.md#independent-operator-sessions)
+first reproduced a normal switch that cut another operator's Alpha motion.
+The repair correlates an actual stop receipt with its Arm and scopes routine
+stops to the driving connection. The retest checked 16 independent changes,
+an explicit global STOP, and sign-out while the other session kept video.
+
+**2026-12-03 Fleet operator expiry.** The
+[hosted expiry case](79-fleet-acceptance.md#operator-session-expiry-during-drive)
+observed natural operator expiry during motion, a new zero ACK and continued
+Admin access. The updated Fleet picker and Drive both opened pairing. The
+operator re-paired through the picker and selected and armed the robot again.
+
+**2026-12-03 Fleet landscape controls.** The
+[hosted workspace walk](79-fleet-acceptance.md#landscape-workspace-walk)
+reproduced 14 instances of a clipped global Stop control across two browser
+sizes. The repaired workspace fits both viewports, keeps Stop available
+and confines Fleet retry feedback below its picker. The retest captured
+and replayed actual Gazebo pixels and withheld an image to verify the
+browser keeps Arm disabled until the source frame paints.
+
+**2026-12-03 Fleet camera registration.** The
+[hosted registration test](79-fleet-acceptance.md#camera-registration-under-fleet-admin)
+used Admin to start the original SAM 2.1 tiny CPU worker for Bravo. Chrome
+paused and resumed the same Gazebo image, refined a mask with the original
+parent logits and saved an operator-approved reference. Asset hashes remained
+valid across worker restart and supervisor loss. This qualifies the recorded
+software path; held-out mask quality and recognition remain open.
+
+**2026-12-03 Hosted Scout Compose test.** The
+[browser acceptance record](78-compose-browser-acceptance.md) covers
+local single-robot deployment with the original SDK, isolated Admin login,
+Telemetry archive stop/start and simulator restart in the same browser tab.
+The restart test exposed and reproduced two failures before repair: stale Xvfb
+locks and a browser that kept rejecting the restarted camera's new session ID.
+The same [acceptance record](78-compose-browser-acceptance.md#landscape-input-and-accessibility)
+includes the 844 × 390 keyboard and touch walk on the hosted app. Physical
+commissioning and the installed Android shell remain open.
+
+**2026-12-03 Repository structure.** The
+[source map](project-structure.md) shows the operator and Admin entry points,
+workspace ownership, HTTP/WebSocket adapters, media and Telemetry services,
+deployment groups and hosted test runner.
+
+**2026-12-03 Hosted observation rerun.** The
+[CPU tracking run](80-observation-acceptance.md) used actual Gazebo and
+original SAM/Cutie through the moved worker. It entered the experimental
+live state and failed the steady temporal guard after four observations.
+The five-minute and 5 FPS gates remain FAIL. The recorded-memory import
+probe sent zero provider requests. The
+[thirteen-case Search repeat](80-observation-acceptance.md#search-v4-qualification-repeat-and-recorded-history)
+qualified only the evaluated synthetic reference galleries. A different
+gallery with a confirmed diagnostic was still blocked from publication.
+
+**2026-12-03 Compare objects and recovery.** The
+[hosted comparison and tracking cases](80-observation-acceptance.md#checkpoint-failure-and-selecting-a-fresh-target-after-worker-restart)
+now retain a usable live source when starting a comparison or selecting a
+new target after a worker interruption. Nine authored comparison cases
+executed their original models on CPU. The identical-appearance scene
+still produced false identity support in all 12 frames.
+
+**2026-12-02 Admin registration controls.** In an admin-enabled Gazebo session
+with Camera registration off at launch, the [host dashboard](76-module-dashboard.md#manage-camera-registration-in-the-dashboard)
+can start and stop the prepared original SAM 2.1 CPU worker. A Chromium run
+exercised real SAM selection and a saved reference across two worker cycles.
+An isolated host process kill released the worker and its locks. Other
+module lifecycle controls and multi-repository administration remain open.
+
+**2026-12-02 Gazebo launcher recovery.** The
+[supervisor revision and test results](76-module-dashboard.md#launcher-supervision)
+qualify automatic cleanup after launcher-only SIGKILL, during startup and
+while a browser is driving and recording. The ten-scenario Scout suite also
+passed switching from the furnished room to a diagnostic room with independent
+storage and back. The earlier running operator session was outside the isolated
+test deployments.
+
+**2026-12-02 Host administration.** The
+[standalone loopback dashboard](76-module-dashboard.md) on port 18084 shows 15
+runtime modules, effective feature flags, worker heartbeat state and launch
+commands. The Gazebo operator console on port 18081 retained its evidence store
+and pairing code. Live Chromium verified disarmed Drive readiness, the absence
+of an admin route in the operator app, separate admin authentication, the
+simulator snapshot and worker command clipboard. Starting and stopping Scout
+workers remains part of the existing host launch workflow. An isolated Compose
+probe verified project teardown and state retention across a healthy restart.
+Multi-repository lifecycle management is a proposal.
+
+**2026-12-02 Gazebo restart.** Scout is running again at `127.0.0.1:18081`
+with the original Hiwonder autogait SDK and board pulse policy via QEMU.
+The host had no physical console or Pi forward open before startup. In three
+Chromium trials, an approximately 0.8 s Forward hold produced 12.1–13.1 cm
+of net forward simulated body displacement. All three ended with zero ACK
+and no SDK fault. A separate invalid-challenge injection verified the real
+server rejection, Drive banner and **Copy error** clipboard output. The
+session is left ready and disarmed. Video, diagnostic result and screenshot
+are retained in `runs/2026-12-02-simulator/`. This qualifies the bounded
+simulator rerun. The late-packet counterexample on the physical route stays open.
+
+**2026-12-02 Gazebo contact-view repair.** The subsequent user-reported
+see-through wall and prop failure was reproduced using the actual RGB stream.
+The [incident and retest](review/2026-12-02-gazebo-near-contact.md) show the
+revised camera mount, solid CAD-bounded chassis collision and matching wall
+trim colliders. The four local approach trials retain the obstacle face in
+view and acknowledge Stop. The reopened simulation uses the normal spawn pose.
+
+**2026-11-26 physical Drive.** The operator observed body movement through
+Scout with the installed Hiwonder ROS 1 autogait controller. A neutral lease
+gap and the one-second commissioning cutoff interrupted that first trial.
+The [continuous Drive revision](75-continuous-physical-drive.md) is deployed
+on the Pi-local console, with a passing browser run on the isolated software
+fixture and a passing live Pi stationary Arm and Stop run. The new profile's
+physical Edge trial reached the relay and acknowledged release, but sustained
+control still failed on late browser updates. The follow-up log and Copy error
+verification are recorded in the same document.
+
+**2026-11-21 sustained local simulator Drive.** The original Hiwonder SDK and
+board policy in QEMU passed 41 Chromium Drive cycles, including 40 after
+12 minutes of live camera idle, with no spontaneous timeout. The 50 ms SDK
+deadline remains in effect. A separate worker loss and recovery check passed.
+The [deadline review](review/2026-11-21-sdk-drive-deadline.md) records the
+reproduced counterexamples and the tested scheduling and framing changes.
+That session later stopped. Physical locomotion and actual Android acceptance
+are not part of this result.
+
+**2026-11-19 WonderPi locomotion route.** The signed WonderPi 6.0.4 Android
+release established the actual Hiwonder `go_home` and autogait path for basic
+Drive. The [Pi-local runbook](74-pi-local-browser.md#wonderpi-normal-drive-profile)
+records the 16 cm/s normal Forward command, zero semantics and the explicit
+Scout integration. TCP publication and browser regressions passed. A Pi-local
+monitor-only deployment is running because the robot is on a table. The
+motion profile awaits a clear-floor trial. Physical locomotion remains
+unqualified.
+
+**2026-11-19 Pi-local Drive cutover.** The user approved moving the console to
+the physical Pi. The [Pi-local runbook and evidence](74-pi-local-browser.md)
+record an actual ARM64 deployment and 30/30 zero ACKs on Pi loopback with a real
+camera workload (median 1.54 ms, maximum 8.81 ms). The old offboard console and
+its tunnel were stopped. Windows Chrome through the private SSH forward reached
+the Pi app and sent real Drive commands. The hold that ended with
+`ConnectionError` closely matched the one-second commissioning cutoff. A
+distinct zero-publication receipt now disarms with a clear Drive limit message.
+The revised Pi deployment passed camera and zero preflight, then logged 40
+nonzero operator publications and a final acknowledged Stop without a transport
+fault. A subsequent browser hold exercised the cutoff on the Pi, with zero
+publication after 1,059.35 ms and the dedicated message visible in Chrome.
+Physical body movement remains FAIL based on operator observation.
+
+**2026-11-19 Android Drive trial: FAIL after the original SDK RPC timed out.**
+The phone initially had authority and sent accepted movement. A native simulator
+control fault revoked authority before the phone received `NOT_CONTROLLER`.
+The [incident and recovery proposal](review/2026-11-19-phone-sdk-timeout.md)
+records the actual ordering, a separate zero-only reconnect diagnostic and an
+Drive presentation correction. The later explicit **Recover controller**
+implementation succeeded in an isolated real SDK/Gazebo/browser induced-timeout
+case. Spontaneous timeouts still occurred while driving, so sustained control
+remains FAIL. The live simulation was stopped on the user's switch to physical
+work. The Pi SSH endpoint must be restored before physical preflight can run.
+
+**2026-11-18 phone-trial session: tested subset, then stopped at user request.**
+The old SDK Slow session had a latched RPC timeout despite fresh camera images.
+It was stopped and its artifacts retained. The replacement uses actual SDK Slow,
+original board pulse handling, explicit `vendor_cad_v1`, the backed-up Brown
+camera profile and the existing public tunnel/Library. No GPU, AI worker or
+PCHIP runs. One public-browser 60% Forward gesture measured +3.553 cm while held
+and +3.184 cm after release/Stop/settling, with zero ACK, unarmed end state and
+no backend fault. This is a short simulated control subset, not sustained or
+physical-phone/robot qualification. All earlier geometry/low-speed/dynamics
+failures remain open. Read the [operational handoff](handoffs/2026-11-18-handoff.md).
+The user subsequently requested shutdown: the API, existing phone tunnel and
+both session containers are stopped/removed; Library and run evidence remain.
 
 **2026-11-17 geometry follow-up: researched candidate, no deployed correction.**
 The [actual SDK/KDL study](research/2026-11-17-sdk-geometry/report.md) isolates a

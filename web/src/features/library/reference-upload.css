@@ -1,0 +1,31 @@
+.reference-upload .upload-field {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 10px;
+  padding: 10px 14px;
+}
+
+.reference-upload .upload-field input {
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding: 0;
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+  .reference-upload-dialog {
+    padding: 14px 20px;
+  }
+
+  .reference-upload-dialog .modal-head,
+  .reference-upload-dialog form label {
+    margin-bottom: 10px;
+  }
+
+  .reference-upload-dialog > .muted {
+    margin: 0 0 12px;
+  }
+
+  .reference-upload-dialog .notice-inline {
+    margin: 0 0 10px;
+  }
+}

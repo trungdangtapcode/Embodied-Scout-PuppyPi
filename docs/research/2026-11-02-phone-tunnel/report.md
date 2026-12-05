@@ -65,7 +65,7 @@ browser service time; no maximum hardware throughput is established.
 - The original UI aborted an active JPEG request on every newer frame metadata
   update and revoked the displayed object URL before its replacement decoded.
   That caused starvation and a silently ineffective Arm action. The corrected
-  [latest-image reader](../../../web/src/latestFrame.ts) coalesces pending IDs
+  [latest-image reader](../../../web/src/shared/latestFrame.ts) coalesces pending IDs
   while completing the active request; decoded URLs have explicit lifetimes.
   A public-tunnel hold/release/Stop smoke check then passed. The slow-JPEG browser
   regression passed on the disposable synthetic server.

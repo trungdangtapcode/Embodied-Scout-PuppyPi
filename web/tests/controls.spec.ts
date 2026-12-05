@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { mkdir } from "node:fs/promises";
+import { openWorkspaceTool } from "../../tests/acceptance/common/workspace-tools.mjs";
 
 // Real UI on the disposable synthetic server; no AI or hardware evidence.
 for (const viewport of [
@@ -61,7 +62,7 @@ for (const viewport of [
     await expect(page.getByRole("dialog")).toHaveCount(0);
 
     await page.getByRole("button", { name: "Missions", exact: true }).click();
-    await page.getByRole("button", { name: "Checklists", exact: true }).click();
+    await openWorkspaceTool(page, "Checklists");
     const checklist = page.getByRole("combobox", { name: "Checklist", exact: true });
     await checklist.selectOption({ index: 1 });
     await page.screenshot({
@@ -91,7 +92,7 @@ for (const viewport of [
     await page.keyboard.press("Escape");
 
     await page.getByRole("button", { name: "Memory", exact: true }).click();
-    await page.getByRole("button", { name: "Library", exact: true }).click();
+    await openWorkspaceTool(page, "Library");
     await page.getByRole("button", { name: "Upload references", exact: true }).click();
     await page
       .getByLabel("Object name", { exact: true })

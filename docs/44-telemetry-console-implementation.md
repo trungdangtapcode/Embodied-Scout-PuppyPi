@@ -73,3 +73,38 @@ it without changing camera/control. It does not reconstruct activity from the ol
 phone v1 session. Data lives in the selected store's `telemetry.sqlite3`.
 If storage/session quota prevents a new recorder, delete an inactive session and
 restart the host deliberately; no hidden recorder restart or control rearm occurs.
+
+## Admin archive controls
+
+On 2026-12-03 the Gazebo admin gained explicit **Start recording** and
+**Stop recording** controls for the current telemetry archive. Live collection,
+camera and motion authority have separate lifecycles. Stopping drains the
+bounded archive writer and ends the session. Starting creates a new session
+while the current Live stream keeps its identity.
+
+**Keep archive & start recording** is available after active storage or session
+quota failure while the single retained slot is free. It checkpoints and closes
+SQLite, then atomically moves the closed database to
+`telemetry-retained/telemetry.sqlite3` in the same store and initializes a new
+active database. The retained sessions and original images stay readable and
+exportable through the same telemetry API. They are read-only. A second retained
+database would exceed this operation's fixed storage budget and is refused.
+The active database keeps its 64 MiB logical, 96 MiB page and 32-session limits.
+
+Chromium exercised the deployed action against the existing full Gazebo archive.
+All four prior sessions retained their IDs and outcomes, a prior JPEG matched
+its original SHA-256, and the new archive received real samples with Drive
+disarmed. The isolated Gazebo trial also exercised stop/start and verified that
+Live timestamps advance while archive recording is stopped. Evidence is under
+`runs/2026-12-03-telemetry-admin/`.
+
+## Camera interruption during Live collection
+
+The [Fleet Telemetry interruption charter](../tests/acceptance/fleet/evidence/telemetry-camera-restart.md)
+exercises Admin Stop and Start while Live and recording remain active.
+Periodic host samples have no camera age, frame ID or JPEG while the
+runtime reports it disconnected. The host receipt and process sampling
+remain current. The disconnect event retains its labelled last-known
+frame for historical inspection. The new Gazebo camera session joins
+the same Telemetry archive and the genuine MCAP export preserves the
+camera gaps and both sources.

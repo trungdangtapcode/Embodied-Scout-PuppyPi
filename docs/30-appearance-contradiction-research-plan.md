@@ -84,7 +84,7 @@ Important source constraints found before promising deployment:
 
 ### Actual original AnomalyDINO notebook execution
 
-`scripts/research_anomaly_contradiction.py` extracts **the exact original
+`scripts/experiments/identity/anomaly_contradiction.py` extracts **the exact original
 `score_single_image` code cell** from the pinned notebook and invokes it without
 rewriting its patch-memory, normalization, FAISS search, mask or top-1% scoring.
 It uses original `DINOv2Wrapper` and verified original DINOv2 ViT-S/14 weights.
@@ -130,7 +130,7 @@ uv pip install --python .venv-anomaly/bin/python \
   numpy==1.26.4 opencv-python==4.11.0.86 scipy==1.15.3 scikit-learn==1.7.2 \
   faiss-cpu==1.12.0 matplotlib==3.10.1 pandas==2.2.3 tifffile==2025.6.11 \
   tqdm==4.67.1 PyYAML==6.0.2
-PYTHONPATH=. .venv-anomaly/bin/python scripts/research_anomaly_contradiction.py \
+PYTHONPATH=. .venv-anomaly/bin/python scripts/experiments/identity/anomaly_contradiction.py \
   --source runs/completion-research-2026-11-02/AnomalyDINO \
   --runs runs/search-segment-fixed-2026-11-02 \
     runs/search-qualification-v2-2026-11-02/unknown-hidden-808 \
@@ -145,7 +145,7 @@ reviewed revision; it is not silently part of the current app method.
 
 ### Actual LPIPS diagnostic
 
-`scripts/research_identity_contradiction.py` invokes original
+`scripts/experiments/identity/perceptual_contradiction.py` invokes original
 `lpips.LPIPS(net='squeeze', spatial=True).forward` with released ImageNet trunk
 and LPIPS v0.1 weights. The original example produces a `1×1×64×64` map, mean
 `0.71102309`, on CPU. Actual app crop/reference inputs use declared custom
@@ -167,7 +167,7 @@ as development data. The experiment writes no app verdicts or memory records.
 Reproduce with no GPU, paid API or robot:
 
 ```bash
-PYTHONPATH=. .venv-vision/bin/python scripts/research_identity_contradiction.py \
+PYTHONPATH=. .venv-vision/bin/python scripts/experiments/identity/perceptual_contradiction.py \
   --source runs/completion-research-2026-11-02/PerceptualSimilarity \
   --runs runs/search-segment-fixed-2026-11-02 \
     runs/search-qualification-v2-2026-11-02/unknown-hidden-808 \

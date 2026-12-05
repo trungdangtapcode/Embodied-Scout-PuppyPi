@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { DriveDiagnostics, frameAgeBound } from "../src/driveDiagnostics.ts";
+import { DriveDiagnostics } from "../src/features/drive/driveDiagnostics.ts";
+import { frameAgeBound } from "../src/shared/latestFrame.ts";
 
 test("frame age includes response transfer and elapsed time without phone wall clock", () => {
   assert.equal(frameAgeBound(140, 400, 1000, 1100), 640);

@@ -1,0 +1,19 @@
+# Shared runtime settings for the Scout operator container.
+services:
+  operator:
+    image: ${SCOUT_APP_IMAGE:?Set the built Scout image}
+    pull_policy: never
+    init: true
+    environment:
+      - PUPPYPI_TELEMETRY_ARCHIVE_BYTES
+    ports:
+      - "127.0.0.1:${SCOUT_OPERATOR_PORT:-18081}:8080"
+    tmpfs:
+      - /run/scout:mode=0700
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8080/api/health', timeout=1).close()"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+    labels:
+      io.puppypi.owner: embodied-scout

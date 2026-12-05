@@ -8,12 +8,17 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tarfile
 import time
 import urllib.request
 from uuid import uuid4
 import zipfile
 
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from deployment.simulation.sdk_socket import reclaim_sdk_socket
 from teach_and_find.config import VENDOR_SDK_CALLBACKS, VendorSdkSettings
 
 
@@ -23,6 +28,35 @@ ROOT = Path(__file__).resolve().parents[1]
 def check_hash(path, expected):
     if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
         raise RuntimeError("SHA-256 mismatch: " + str(path))
+
+
+def check_launch_inputs(cfg, lock):
+    backup = "Restore the exact file from the authorized PuppyPi backup."
+    setup_hint = "Run make vendor-sdk-setup."
+    board = ROOT / cfg.servo_board_dir
+    tools = ROOT / cfg.tools_dir
+    qemu = tools / "qemu/usr/bin/qemu-aarch64-static"
+    qemu_setup = f"{setup_hint} Move an invalid existing QEMU copy aside first."
+    for path, expected, remedy in (
+        (ROOT / cfg.sdk_path, cfg.sdk_sha256, backup),
+        (ROOT / cfg.driver_dir / "puppy.py", cfg.driver_sha256, backup),
+        (board / "servo_controller.py", cfg.servo_controller_sha256, backup),
+        (board / "pwm_servo_control.py", cfg.pwm_servo_control_sha256, backup),
+        (qemu, lock["qemu"]["binary_sha256"], qemu_setup),
+    ):
+        try:
+            check_hash(path, expected)
+        except OSError as error:
+            raise RuntimeError(f"Cannot read {path} ({error.strerror}). {remedy}") from error
+        except RuntimeError as error:
+            raise RuntimeError(f"{error}. {remedy}") from error
+    if not os.access(qemu, os.X_OK):
+        raise RuntimeError(
+            f"QEMU is not executable at {qemu}. Restore execute permission on the verified binary."
+        )
+    site = tools / "site"
+    if not site.is_dir():
+        raise RuntimeError(f"SDK Python dependencies are missing at {site}. {setup_hint}")
 
 
 def fetch(url, path, expected):
@@ -91,11 +125,14 @@ def setup(cfg, lock):
     print("ARM SDK compatibility runtime prepared. Native x86 port: NOT AVAILABLE.")
 
 
-def runtime_command(cfg, lock, run, name, program, arguments, detached=False):
+def guest_service(cfg, lock, run, program, arguments):
     adapters = run / "sdk-adapters"
     adapters.mkdir(exist_ok=True)
     for filename in {"probe_vendor_sdk.py", "vendor_servo_policy.py", program}:
         shutil.copy2(ROOT / "scripts" / filename, adapters / filename)
+    sdk_support = ("sdk_wire.py", "sdk_readiness.py") if program == "vendor_sdk_guest.py" else ()
+    for filename in sdk_support:
+        shutil.copy2(ROOT / "robot_runtime/puppypi_sim" / filename, adapters / filename)
     tools = ROOT / cfg.tools_dir
     qemu = tools / "qemu/usr/bin/qemu-aarch64-static"
     check_hash(qemu, lock["qemu"]["binary_sha256"])
@@ -104,26 +141,56 @@ def runtime_command(cfg, lock, run, name, program, arguments, detached=False):
     image = json.loads(subprocess.check_output(["docker", "image", "inspect", lock["python"]["image"]]))[0]
     if image["Id"] != lock["python"]["image_id"] or image["Architecture"] != "arm64":
         raise RuntimeError("Incompatible or unexpected Python image")
-    security = json.loads(subprocess.check_output(["docker", "info", "--format", "{{json .SecurityOptions}}"] ))
+    security = json.loads(subprocess.check_output(["docker", "info", "--format", "{{json .SecurityOptions}}"]))
     user = "0:0" if "name=rootless" in security else str(os.getuid()) + ":" + str(os.getgid())
-    command = ["docker", "run", "--rm", "--name", name, "--label", "io.puppypi.owner=embodied-scout",
-        "--platform", "linux/arm64", "--network", "none", "--read-only", "--cpus", str(cfg.cpu_limit),
-        "--memory", cfg.memory_limit, "--pids-limit", "128", "--cap-drop", "ALL",
-        "--security-opt", "no-new-privileges", "--user", user,
-        "--env", "OPENBLAS_NUM_THREADS=1", "--env", "PYTHONDONTWRITEBYTECODE=1",
-        "--env", "PYTHONPATH=/vendor:/site"]
-    if detached:
-        command.remove("--rm")
-        command.append("--detach")
-    for source, target, readonly in [(qemu, "/qemu", True), (tools / "site", "/site", True),
+    files = [
+        (qemu, "/qemu", True), (tools / "site", "/site", True),
         (sdk, "/vendor/HiwonderPuppy.so", True), (ROOT / cfg.driver_dir, "/original", True),
         (adapters / "probe_vendor_sdk.py", "/probe_vendor_sdk.py", True),
         (adapters / "vendor_servo_policy.py", "/vendor_servo_policy.py", True),
         (ROOT / cfg.servo_board_dir, "/board-source", True),
-        (adapters / program, "/runner.py", True), (run, "/out", False)]:
-        command.extend(["--mount", "type=bind,source={},target={}{}".format(source, target, ",readonly" if readonly else "")])
-    command.extend(["--entrypoint", "/qemu", image["Id"], lock["python"]["executable"], "/runner.py", *arguments])
+        (adapters / program, "/runner.py", True), (run, "/out", False),
+    ]
+    files.extend((adapters / filename, f"/{filename}", True) for filename in sdk_support)
+    environment = {"OPENBLAS_NUM_THREADS": "1", "PYTHONDONTWRITEBYTECODE": "1", "PYTHONPATH": "/vendor:/site"}
+    if os.environ.get("PUPPYPI_SDK_RPC_TRACE") == "1":
+        environment["PUPPYPI_SDK_RPC_TRACE"] = "1"
+    return {
+        "image": image["Id"], "platform": "linux/arm64", "network_mode": "none",
+        "read_only": True, "cpus": cfg.cpu_limit, "mem_limit": cfg.memory_limit,
+        "pids_limit": 128, "cap_drop": ["ALL"], "security_opt": ["no-new-privileges"],
+        "user": user, "environment": environment, "labels": {"io.puppypi.owner": "embodied-scout"},
+        "volumes": [{"type": "bind", "source": str(source), "target": target, "read_only": readonly}
+                    for source, target, readonly in files],
+        "entrypoint": ["/qemu"],
+        "command": [lock["python"]["executable"], "/runner.py", *arguments],
+    }
+
+
+def docker_guest_command(service, name, *, detached=False):
+    command = ["docker", "run", "--detach" if detached else "--rm", "--name", name,
+               "--platform", service["platform"], "--network", service["network_mode"],
+               "--read-only", "--cpus", str(service["cpus"]), "--memory", service["mem_limit"],
+               "--pids-limit", str(service["pids_limit"]), "--user", service["user"]]
+    for label, value in service["labels"].items():
+        command.extend(["--label", f"{label}={value}"])
+    for value in service["cap_drop"]:
+        command.extend(["--cap-drop", value])
+    for value in service["security_opt"]:
+        command.extend(["--security-opt", value])
+    for key, value in service["environment"].items():
+        command.extend(["--env", f"{key}={value}"])
+    for volume in service["volumes"]:
+        mount = "type=bind,source={},target={}{}".format(
+            volume["source"], volume["target"], ",readonly" if volume["read_only"] else ""
+        )
+        command.extend(["--mount", mount])
+    command.extend(["--entrypoint", service["entrypoint"][0], service["image"], *service["command"]])
     return command
+
+
+def runtime_command(cfg, lock, run, name, program, arguments, detached=False):
+    return docker_guest_command(guest_service(cfg, lock, run, program, arguments), name, detached=detached)
 
 
 def stop_guest(name, run):
@@ -141,6 +208,7 @@ def stop_guest(name, run):
         with (run / "sdk-worker.log").open("wb") as log:
             subprocess.run(["docker", "logs", name], stdout=log, stderr=subprocess.STDOUT, check=False)
         subprocess.run(["docker", "rm", name], check=True, capture_output=True)
+    reclaim_sdk_socket(run)
 
 
 def original_servo_limits(cfg):
@@ -165,7 +233,7 @@ def original_servo_limits(cfg):
     return limits
 
 
-def start_guest(run, profile=None):
+def prepare_guest(run, profile=None):
     cfg = VendorSdkSettings()
     selected = cfg.profile if profile is None else profile
     if selected not in VENDOR_SDK_CALLBACKS:
@@ -180,23 +248,41 @@ def start_guest(run, profile=None):
                  "--board-source", "/board-source/pwm_servo_control.py",
                  "--expected-board", cfg.pwm_servo_control_sha256,
                  "--active-output-max-age-s", str(cfg.active_output_max_age_s)]
-    command = runtime_command(cfg, lock, run, name, "vendor_sdk_guest.py", arguments, detached=True)
-    (run / "sdk-manifest.json").write_text(json.dumps({"command": command, "lock": lock,
+    python_switch = os.environ.get("PUPPYPI_SDK_PYTHON_SWITCH_S")
+    if python_switch is None and selected == "joystick-autogait":
+        python_switch = str(cfg.joystick_python_switch_s)
+    if python_switch is not None:
+        arguments.extend(["--python-switch-s", python_switch])
+    service = guest_service(cfg, lock, run, "vendor_sdk_guest.py", arguments)
+    command = docker_guest_command(service, name, detached=True)
+    (run / "sdk-manifest.json").write_text(json.dumps({"container_name": name, "command": command, "lock": lock,
          "native_x86_port": False, "sdk_sha256": cfg.sdk_sha256, "driver_sha256": cfg.driver_sha256,
          "board_sha256": cfg.pwm_servo_control_sha256,
          "threshold_source_sha256": cfg.servo_controller_sha256,
          "profile_key": selected, "callback": VENDOR_SDK_CALLBACKS[selected],
          "adapters": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (run / "sdk-adapters").iterdir()}}, indent=2) + "\n")
-    subprocess.run(command, check=True, capture_output=True)
+    return cfg, name, service, command
+
+
+def start_guest(run, profile=None, *, stopping=None):
+    cfg, name, _, command = prepare_guest(run, profile)
     try:
+        if stopping is not None and stopping():
+            raise KeyboardInterrupt
+        subprocess.run(command, check=True, capture_output=True)
         deadline = time.monotonic() + cfg.timeout_s
         while time.monotonic() < deadline:
+            if stopping is not None and stopping():
+                raise KeyboardInterrupt
             if (run / "vendor-sdk.sock").exists() and (run / "vendor-sdk-initial.json").is_file():
                 return name
             state = subprocess.run(["docker", "inspect", "-f", "{{.State.Running}}", name], capture_output=True, text=True)
             if state.returncode or state.stdout.strip() != "true":
                 raise RuntimeError("Original SDK guest stopped during startup")
-            time.sleep(.1)
+            if stopping is None:
+                time.sleep(.1)
+            elif stopping(.1):
+                raise KeyboardInterrupt
         raise RuntimeError("Original SDK guest startup timed out")
     except BaseException:
         stop_guest(name, run)
@@ -232,7 +318,7 @@ def probe(cfg, lock, profile, repeat_command_s=None, original_velocity_callback=
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["setup", "probe"])
+    parser.add_argument("action", choices=["setup", "preflight", "probe"])
     parser.add_argument("--profile", choices=["demo", "stand-slow", "stand-fast"])
     parser.add_argument("--repeat-command-s", type=float)
     parser.add_argument("--original-velocity-callback", action="store_true")
@@ -241,6 +327,12 @@ def main():
     lock = json.loads((ROOT / cfg.lock_path).read_text())
     if args.action == "setup":
         setup(cfg, lock)
+    elif args.action == "preflight":
+        try:
+            check_launch_inputs(cfg, lock)
+        except RuntimeError as error:
+            parser.exit(1, f"Original Hiwonder SDK preflight failed. {error}\n")
+        print("Original Hiwonder SDK launch inputs verified.")
     else:
         if args.profile is None:
             parser.error("Probe requires an explicitly selected --profile")

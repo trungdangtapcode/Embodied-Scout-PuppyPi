@@ -1,0 +1,5 @@
+[
+  {"id": "pi-a", "name": "PuppyPi A", "kind": "physical"},
+  {"id": "pi-b", "name": "PuppyPi B", "kind": "physical"},
+  {"id": "sim", "name": "PuppyPi Simulator", "kind": "gazebo", "relay_host": "lab-sim-camera"}
+]

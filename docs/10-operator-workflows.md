@@ -151,13 +151,13 @@ default spatial backend for offline workflows.
 
 | Feature | Entry point | Evidence and failure coverage |
 | --- | --- | --- |
-| F01, F10 | `objects teach/list/rename/archive` | [Library tests](../tests/test_library.py): restart, stable IDs, replacement, duplicate-name rollback, model mismatch |
+| F01, F10 | `objects teach/list/rename/archive` | [Library tests](../tests/application/test_library.py): restart, stable IDs, replacement, duplicate-name rollback, model mismatch |
 | F11, F14 | `history`, `last-seen` | Capture ordering, historical-versus-current distinction, mode isolation |
-| F13 | `observe` plus inspection gates | [Inspection tests](../tests/test_inspection.py): obscured views retain unknown; raw assertion preserved |
+| F13 | `observe` plus inspection gates | [Inspection tests](../tests/application/test_inspection.py): obscured views retain unknown; raw assertion preserved |
 | F20 | `checklists create/list` | Durable rules and enrollment references; archived identities handled |
 | F21, F23 | `inspect` | Recorded presence/absence/misplacement rules; stale and conflicting facts, cleared locations |
 | F25 | `export` | Immutable snapshots, escaped HTML, portable images, missing-image/overwrite errors |
-| Operator integration | `python -m teach_and_find` | [CLI test](../tests/test_cli.py): independent processes through enrollment, history, checklist, export, archive |
+| Operator integration | `python -m teach_and_find` | [CLI test](../tests/application/test_cli.py): independent processes through enrollment, history, checklist, export, archive |
 
 F13/F21/F23 remain prototypes: assigning assertions and visibility is manual in
 the supported CLI. No claim of autonomous visual inspection follows from these

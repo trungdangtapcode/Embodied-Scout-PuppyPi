@@ -30,6 +30,7 @@ class JointTargets:
     positions: dict
     method: str
     moving: bool
+    halt_confirmed: bool = False
 
 
 class ClassicalKdlTrot:

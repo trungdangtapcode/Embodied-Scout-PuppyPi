@@ -164,7 +164,7 @@ The actual application experiment is separately opt-in:
 make vision-setup
 make app-build
 PYTHONPATH=. CUDA_VISIBLE_DEVICES=-1 MPLBACKEND=Agg .venv-dev/bin/python \
-  scripts/research_vision_app.py --directory runs/my-new-combined-vision-run
+  scripts/experiments/vision/app.py --directory runs/my-new-combined-vision-run
 ```
 
 The launcher requires a new disposable directory, owns/stops the loopback server

@@ -45,7 +45,7 @@ Reproduce after separately preparing the pinned DINOv2 source and checkpoint:
 
 ```bash
 PYTHONPATH=. CUDA_VISIBLE_DEVICES=-1 MPLBACKEND=Agg .venv-vision/bin/python \
-  scripts/research_dinov2_probe.py \
+  scripts/experiments/vision/dinov2_probe.py \
   --directory runs/vision-app-2026-11-01-acceptance \
   --source .upstream/dinov2 \
   --checkpoint data/models/dinov2/dinov2_vits14_pretrain.pth \

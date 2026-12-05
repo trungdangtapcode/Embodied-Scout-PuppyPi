@@ -3,6 +3,8 @@
 from dataclasses import replace
 import os
 from pathlib import Path
+import signal
+import subprocess
 import tempfile
 
 import uvicorn
@@ -13,6 +15,16 @@ from teach_and_find.mobile.api import create_app
 
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory(prefix="puppypi-browser-") as directory:
+        if bundle := os.getenv("PUPPYPI_BROWSER_STATIC_DIR"):
+            static = Path(bundle).resolve(strict=True)
+        else:
+            static = Path(directory) / "frontend"
+            subprocess.run(
+                ["npm", "--prefix", "web", "run", "build", "--", "--outDir", str(static)],
+                cwd=Path(__file__).resolve().parents[1], check=True,
+            )
+        if not (static / "index.html").is_file():
+            raise ValueError("Browser test bundle has no index.html")
         cfg = Settings()
         cfg = replace(
             cfg,
@@ -26,19 +38,10 @@ if __name__ == "__main__":
                 robot_mode="mock",
                 allow_physical_motion=False,
                 pairing_token="synthetic-browser-test",
+                static_dir=str(static),
             ),
         )
         app = create_app(cfg)
-        # Explicit test-only bundle selection keeps an ongoing phone trial's
-        # host-served assets untouched. API/data remain disposable synthetic.
-        if os.getenv("PUPPYPI_BROWSER_STATIC_DIR"):
-            from fastapi.staticfiles import StaticFiles
-            selected = Path(os.environ["PUPPYPI_BROWSER_STATIC_DIR"]).resolve(strict=True)
-            if not (selected / "index.html").is_file():
-                raise ValueError("Browser test bundle has no index.html")
-            mount = next(route for route in app.routes if getattr(route, "name", None) == "mobile")
-            mount.app = StaticFiles(directory=selected, html=True)
-
         @app.middleware("http")
         async def isolate_successful_pairing_attempts(request, call_next):
             response = await call_next(request)
@@ -50,4 +53,7 @@ if __name__ == "__main__":
                     app.state.sessions.attempts.pop(request.client.host, None)
             return response
 
-        uvicorn.run(app, host="127.0.0.1", port=18766, access_log=False)
+        server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=18766, access_log=False))
+        for name in (signal.SIGINT, signal.SIGTERM):
+            signal.signal(name, server.handle_exit)
+        server.run()

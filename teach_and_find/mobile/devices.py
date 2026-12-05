@@ -14,6 +14,7 @@ import numpy as np
 from teach_and_find.camera import CameraFrame
 from teach_and_find.config import Settings
 from teach_and_find.edge_client import RemotePuppyPiClient
+from teach_and_find.errors import CommissioningBurstEnded
 from teach_and_find.library import utc_now
 from teach_and_find.mission import PuppyActionCommand
 from teach_and_find.planner import StationNode, TopologicalGraph
@@ -121,6 +122,7 @@ class RelayRobot:
                 settings.edge_relay,
                 port=(settings.edge_relay.port if settings.edge_relay.command_port is None
                       else settings.edge_relay.command_port),
+                unix_socket=settings.edge_relay.command_unix_socket or settings.edge_relay.unix_socket,
                 socket_timeout_s=settings.mobile.transport_timeout_s,
             ),
         )
@@ -128,6 +130,25 @@ class RelayRobot:
         self.commands: RemotePuppyPiClient | None = None
         self.closed = False
         self.control_fault: dict | None = None
+        if settings.edge_relay.expected_robot_id and settings.mobile.allow_physical_motion:
+            self._require_preflight()
+
+    def _require_preflight(self) -> None:
+        self.control_fault = {
+            "code": "PHYSICAL_CONTROL_PREFLIGHT_REQUIRED",
+            "at": utc_now(),
+            "message": "Confirm zero before arming this relay.",
+            "remedy": "Use Recover connection to confirm zero motion.",
+        }
+
+    def _check_relay_pair(self, sample: CameraFrame) -> None:
+        command_client = self.commands
+        if (
+            command_client
+            and command_client.relay_session is not None
+            and sample.provenance.get("session_id") != command_client.relay_session
+        ):
+            self._record_control_failure(ValueError("Camera and command relay sessions differ."))
 
     def prepare_control(self) -> None:
         """Explicit zero-only commissioning preflight; never arm or reconnect."""
@@ -145,6 +166,7 @@ class RelayRobot:
             client.close(stop_motion=False)
             raise
         self.commands = client
+        self.control_fault = None
 
     def recover_control(self) -> None:
         """Called only by the command worker, with authority already revoked."""
@@ -157,7 +179,6 @@ class RelayRobot:
             self._record_control_failure(error)
             raise
         # Clear only after the replacement connection acknowledged zero.
-        self.control_fault = None
 
     def read_frame(self) -> CameraFrame | None:
         try:
@@ -166,18 +187,41 @@ class RelayRobot:
                 # still rejects stale sources independently; command ACKs retain
                 # their shorter deadline and separate connection.
                 self.frames = RemotePuppyPiClient(self.camera_settings)
-            return self.frames.get_frame_sample()
+            sample = self.frames.get_frame_sample()
+            if sample:
+                self._check_relay_pair(sample)
+            return sample
         except (OSError, ValueError, RuntimeError):
             if self.frames:
                 self.frames.close(stop_motion=False)
                 self.frames = None
             raise
 
+    def matches_control_profile(self, sample: CameraFrame | None) -> bool:
+        expected = self.settings.edge_relay.control_profile
+        if expected is None:
+            return True
+        if sample is None:
+            return False
+        data = sample.provenance
+        mobile = self.settings.mobile
+        return (data.get("control_profile") == expected
+                and (not self.settings.edge_relay.expected_robot_id
+                     or bool(self.commands and self.commands.relay_session == data.get("session_id")))
+                and data.get("motion_enabled") is mobile.allow_physical_motion
+                and data.get("continuous_drive", False) is mobile.continuous_drive
+                and data.get("max_forward_cm_s") == mobile.manual_speed_cm_s
+                and data.get("max_yaw_rad_s") == mobile.manual_yaw_rate_rad_s)
+
     def send_command(self, command: PuppyActionCommand) -> None:
         nonzero = any((command.vx_cm_s, command.vy_cm_s, command.yaw_rate_rad_s))
         if self.control_fault and nonzero:
             raise RuntimeError("Physical command transport fault is latched")
         try:
+            if nonzero and self.settings.edge_relay.expected_robot_id:
+                if not (self.commands and self.frames
+                        and self.commands.relay_session == self.frames.relay_session):
+                    raise RuntimeError("Nonzero command requires the verified paired relay session.")
             if self.commands is None:
                 initial = self.settings if nonzero else replace(
                     self.settings, edge_relay=replace(self.settings.edge_relay,
@@ -190,6 +234,13 @@ class RelayRobot:
                                          else self.camera_settings.edge_relay.socket_timeout_s)
             self.commands.send_action(command)
             self.commands.set_io_timeout(self.settings.edge_relay.socket_timeout_s)
+        except CommissioningBurstEnded:
+            if self.commands:
+                self.commands.close(stop_motion=False)
+                self.commands = None
+            if self.settings.edge_relay.expected_robot_id:
+                self._require_preflight()
+            raise
         except (OSError, ValueError, RuntimeError) as error:
             self._record_control_failure(error)
             if self.commands:
@@ -198,11 +249,14 @@ class RelayRobot:
             raise
 
     def _record_control_failure(self, error: Exception) -> None:
-        if self.control_fault is None:
+        if self.control_fault is None or self.control_fault["code"] == "PHYSICAL_CONTROL_PREFLIGHT_REQUIRED":
+            detail = (
+                str(error) if self.settings.edge_relay.expected_robot_id else type(error).__name__
+            )
             self.control_fault = {
                 "code": "PHYSICAL_COMMAND_TRANSPORT_FAULT",
                 "at": utc_now(),
-                "message": f"Command acknowledgement failed: {type(error).__name__}",
+                "message": f"Command acknowledgement failed: {detail}",
                 "remedy": "Release input, then use Recover connection to confirm zero motion. Arm again explicitly after recovery.",
             }
 

@@ -201,11 +201,11 @@ Commands require the real pinned local sources/checkpoints and new output paths:
 
 ```bash
 CUDA_VISIBLE_DEVICES=-1 PYTHONPATH=. .venv-vision/bin/python \
-  scripts/research_geometry_regression.py \
+  scripts/experiments/identity/geometry_regression.py \
   --run runs/identity-fix-2026-11-02/qualification-state-verified/hidden-20202 \
   --output runs/geometry-replay-new.json
 
-PYTHONPATH=. .venv-dev/bin/python scripts/run_search_protocol.py \
+PYTHONPATH=. .venv-dev/bin/python scripts/experiments/search/protocol.py \
   --protocol docs/research/2026-11-02-geometry-fix/protocol-v4.json \
   --output runs/geometry-batch-new --workers 3 --base-port 18900
 ```

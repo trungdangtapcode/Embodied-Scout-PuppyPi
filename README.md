@@ -4,6 +4,10 @@ An application and R&D platform for **Hiwonder PuppyPi**, built on the existing
 **Teach and Find** Python core. The roadmap combines object search, temporal
 memory, interactive clarification, workspace inspection, and active vision.
 
+[Project structure](docs/project-structure.md) ·
+[Local Compose deployment](deployment/README.md) ·
+[Hosted acceptance tests](tests/acceptance/README.md)
+
 ## Android APK
 
 ```bash

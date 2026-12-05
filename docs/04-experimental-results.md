@@ -15,7 +15,7 @@ Reproducible command:
 ```bash
 source /home/nguyentnt/PDWAIA/ecus/hi/.venv/bin/activate
 pytest
-python scripts/run_experiments.py
+python scripts/experiments/heuristic/benchmark.py
 ```
 
 ---
@@ -62,7 +62,7 @@ Each trial randomizes target hiding location (with non-uniform realistic station
 
 Reproducible command (headless GPU EGL rendering, works directly over VS Code Remote SSH):
 ```bash
-MUJOCO_GL=egl python scripts/render_3d_puppypi_sim.py
+MUJOCO_GL=egl python scripts/experiments/heuristic/mujoco_storyboard.py
 ```
 
 ![3D PuppyPi MuJoCo Simulation Overview](../outputs/puppypi_3d_overview.png)

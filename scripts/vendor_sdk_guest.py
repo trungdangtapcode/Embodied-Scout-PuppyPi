@@ -6,9 +6,11 @@ Original stance, velocity callback and joint conversion come from pinned source.
 
 import argparse
 import ast
+import fcntl
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import signal
 import socket
@@ -20,18 +22,14 @@ from types import SimpleNamespace
 from uuid import uuid4
 
 from vendor_servo_policy import ServoPulsePolicy
+from sdk_wire import read_frame
 
 from probe_vendor_sdk import SDK_CALLBACK_NAMES, SDK_GAIT_PROFILES, original_profile, original_geometry, original_joint_conversion, original_velocity_callback
 
 
-def receive(sock, count):
-    value = bytearray()
-    while len(value) < count:
-        data = sock.recv(count - len(value))
-        if not data:
-            raise ConnectionError("SDK client closed")
-        value.extend(data)
-    return bytes(value)
+def mark(timing, stage):
+    if timing is not None:
+        timing[stage] = (time.monotonic(), time.thread_time())
 
 
 class VendorController:
@@ -95,6 +93,7 @@ class VendorController:
         self.last_source = None
         self.command_count = 0
         self.stop_count = 0
+        self.last_motion_stop = None
         self.sequence = 0
         self.fault = None
         self.initial = self.snapshot()
@@ -108,18 +107,44 @@ class VendorController:
             self.latest_pulse[int(id)] = float(pulse)
         self.servo_policy.receive(id, pulse, use_time)
 
+    def heartbeat_expired(self):
+        return self.moving and time.monotonic() - self.last_refresh > .3
+
     def halt(self):
         with self.lock:
+            if self.heartbeat_expired():
+                self.fault = "SDK_HEARTBEAT_EXPIRED"
+            started_ns = time.time_ns() if self.moving else None
             self.velocity(self.holder, SimpleNamespace(x=0., y=0., yaw_rate=0.))
+            returned = (time.time_ns(), time.monotonic()) if started_ns is not None else None
             self.moving = False
             self.last_source = None
-            self.stop_count += 1
+            self.record_zero_callback(started_ns, returned, "halt")
 
-    def snapshot(self):
+    def record_zero_callback(self, started_ns, returned, cause):
+        self.stop_count += 1
+        if returned is not None:
+            returned_ns, returned_monotonic = returned
+            self.last_motion_stop = {
+                "stop_count": self.stop_count,
+                "command_count": self.command_count,
+                "cause": cause,
+                "callback_entered_unix_ns": started_ns,
+                "callback_returned_unix_ns": returned_ns,
+                "callback_returned_monotonic": returned_monotonic,
+            }
+
+    def snapshot(self, timing=None, *, diagnostics=True):
         if self.errors:
             raise RuntimeError("Original SDK worker failed: " + repr(self.errors))
-        coords = self.puppy.get_coord().copy()
-        pulse_angles, pulse_record = self.servo_policy.read()
+        mark(timing, "snapshot_enter")
+        coords = self.puppy.get_coord().copy() if diagnostics else None
+        mark(timing, "coords_read")
+        stopped_transition = not self.moving and self.last_motion_stop is not None
+        pulse_angles, pulse_record = self.servo_policy.read(
+            diagnostics=diagnostics, include_accepted_times=stopped_transition,
+        )
+        mark(timing, "pulse_read")
         if (self.moving and time.monotonic() - max(pulse_record["source_monotonic"], self.motion_started)
                 > self.active_output_max_age_s):
             raise RuntimeError("ORIGINAL_SDK_ACTIVE_PULSE_OUTPUT_STALE")
@@ -127,23 +152,40 @@ class VendorController:
         if len(targets) != 8 or not self.np.isfinite(targets).all():
             raise RuntimeError("Invalid original joint output")
         self.sequence += 1
-        with self.pulse_lock:
-            pulses, pulse_at = self.pulses, self.last_pulse_at
-        return {"session": self.session, "sequence": self.sequence,
+        sample = {"session": self.session, "sequence": self.sequence,
                 "snapshot_monotonic": time.monotonic(),
                 "timestamp_basis": "read_of_held_original_sdk_virtual_target_not_physical_feedback",
                 "sequence_basis": "snapshot_read_counter_not_sdk_internal_generation",
                 "positions": dict(zip(self.names, map(float, targets))),
-                "coords_cm": coords.tolist(), "virtual_servo_calls": pulses,
-                "last_virtual_servo_monotonic": pulse_at,
                 "command_count": self.command_count, "stop_count": self.stop_count,
+                "last_motion_stop": self.last_motion_stop,
                 "servo_policy": {k: pulse_record[k] for k in ("method", "pulse_sequence", "source_monotonic", "clamps", "rejections")},
                 "fault": self.fault}
+        if stopped_transition:
+            pulse_times = pulse_record["per_servo_monotonic"]
+            pulse_durations = pulse_record["per_servo_duration_s"]
+            sample["accepted_pulse_monotonic_by_joint"] = {
+                name: pulse_times[servo]
+                for name, (servo, _, _) in zip(self.names, self.servo_policy.mapping)
+            }
+            sample["accepted_pulse_duration_s_by_joint"] = {
+                name: pulse_durations[servo]
+                for name, (servo, _, _) in zip(self.names, self.servo_policy.mapping)
+            }
+        if diagnostics:
+            with self.pulse_lock:
+                sample.update(coords_cm=coords.tolist(), virtual_servo_calls=self.pulses,
+                              last_virtual_servo_monotonic=self.last_pulse_at)
+        return sample
 
-    def request(self, payload):
+    def request(self, payload, timing=None):
         with self.lock:
+            mark(timing, "request_lock_enter")
             if payload.get("version") != 3:
                 raise ValueError("Unsupported SDK protocol")
+            # A delayed request can reach this lock before the watchdog runs.
+            if self.heartbeat_expired():
+                self.halt()
             op = payload.get("op")
             if op == "metadata":
                 return {"protocol_version": 3, "sdk_sha256": self.sdk_hash, "driver_sha256": self.driver_hash,
@@ -168,8 +210,9 @@ class VendorController:
             if op != "sample" or self.fault:
                 raise RuntimeError(self.fault or "Unsupported SDK operation")
             deadline = payload.get("deadline_monotonic")
+            admitted_at = time.monotonic()
             if (type(deadline) not in (int, float) or not math.isfinite(deadline)
-                    or time.monotonic() > deadline):
+                    or admitted_at > deadline):
                 raise RuntimeError("SDK_REQUEST_EXPIRED_BEFORE_EXECUTION")
             active = payload.get("active")
             if type(active) is not bool:
@@ -177,6 +220,9 @@ class VendorController:
             force_halt = payload.get("force_halt")
             if type(force_halt) is not bool:
                 raise ValueError("Explicit halt-generation flag required")
+            diagnostics = payload.get("include_diagnostics", True)
+            if type(diagnostics) is not bool:
+                raise ValueError("Invalid diagnostics selection")
             if force_halt:
                 self.halt()
             command = payload.get("command")
@@ -191,22 +237,56 @@ class VendorController:
                     raise ValueError("Invalid command source identity")
                 if not active and any(values):
                     raise ValueError("Inactive request cannot carry nonzero intent")
-                if source != self.last_source:
+                # While the SDK is idle, browser neutral heartbeats only
+                # renew the lease. Calling the vendor zero callback again
+                # can restart its 100 ms stance request.
+                if source != self.last_source and (self.moving or any(values)):
+                    was_moving = self.moving
+                    started_ns = time.time_ns() if was_moving and not any(values) else None
+                    mark(timing, "velocity_enter")
                     self.velocity(self.holder, SimpleNamespace(x=values[0], y=0., yaw_rate=values[1]))
+                    mark(timing, "velocity_returned")
+                    returned = (time.time_ns(), time.monotonic()) if started_ns is not None else None
                     self.last_source = source
                     self.command_count += 1
-                    was_moving = self.moving
                     self.moving = bool(any(values))
                     if self.moving and not was_moving:
                         self.motion_started = time.monotonic()
                     if not self.moving:
-                        self.stop_count += 1
+                        self.record_zero_callback(started_ns, returned, "zero_command")
             if not active and self.moving:
                 self.halt()
             if active and not self.moving:
                 raise RuntimeError("Active motion lacks a newly admitted original command")
-            self.last_refresh = time.monotonic()
-            return self.snapshot()
+            # A paused vendor callback cannot grant a new heartbeat on return.
+            self.last_refresh = admitted_at
+            if self.heartbeat_expired():
+                self.halt()
+                raise RuntimeError(self.fault)
+            return self.snapshot(timing, diagnostics=diagnostics)
+
+
+def record_rpc_timing(timing, payload, error=None, result=None):
+    if timing is None:
+        return
+    end = time.monotonic()
+    deadline = payload.get("deadline_monotonic") if payload else None
+    first = timing.get("header_read", (end, None))[0]
+    event = {"event": "sdk_rpc_timing", "op": payload.get("op") if payload else None,
+             "active": payload.get("active") if payload else None,
+             "force_halt": bool(payload and payload.get("force_halt") is True),
+             "new_command": bool(payload.get("command")) if payload else False,
+             "deadline_monotonic": deadline,
+             "result_command_count": result.get("command_count") if isinstance(result, dict) else None,
+             "result_stop_count": result.get("stop_count") if isinstance(result, dict) else None,
+             "result_sequence": result.get("sequence") if isinstance(result, dict) else None,
+             "times": {**{k: v[0] for k, v in timing.items()}, "end": end},
+             "thread_cpu": {**{k: v[1] for k, v in timing.items()}, "end": time.thread_time()},
+             "error": repr(error) if error else None}
+    if (error is None and not event["force_halt"] and end - first < .02
+            and (not isinstance(deadline, (int, float)) or deadline - end > .01)):
+        return event
+    print(json.dumps(event), flush=True)
 
 
 def main():
@@ -222,7 +302,21 @@ def main():
     parser.add_argument("--board-source", type=Path, required=True)
     parser.add_argument("--expected-board", required=True)
     parser.add_argument("--active-output-max-age-s", type=float, required=True)
+    parser.add_argument("--python-switch-s", type=float,
+                        help="Explicit CPython thread-switch interval for the compatibility worker")
     args = parser.parse_args()
+    if args.python_switch_s is not None:
+        if not .0005 <= args.python_switch_s <= .005:
+            parser.error("Python thread-switch interval must be between 0.5 and 5 ms")
+        sys.setswitchinterval(args.python_switch_s)
+    with args.socket.with_suffix(".lock").open("a") as ownership:
+        fcntl.flock(ownership, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if args.socket.is_socket():
+            args.socket.unlink()
+        serve(args)
+
+
+def serve(args):
     done = threading.Event()
     signal.signal(signal.SIGTERM, lambda *_: done.set())
     signal.signal(signal.SIGINT, lambda *_: done.set())
@@ -236,8 +330,7 @@ def main():
     def watchdog():
         while not done.wait(.025):
             with control.lock:
-                if control.moving and time.monotonic() - control.last_refresh > .3:
-                    control.fault = "SDK_HEARTBEAT_EXPIRED"
+                if control.heartbeat_expired():
                     control.halt()
     worker = threading.Thread(target=watchdog, daemon=True)
     worker.start()
@@ -246,7 +339,8 @@ def main():
     args.socket.chmod(0o600)
     server.listen(1)
     server.settimeout(.2)
-    print(json.dumps({"event": "original_sdk_ready", **metadata}), flush=True)
+    trace_rpc = os.environ.get("PUPPYPI_SDK_RPC_TRACE") == "1"
+    print(json.dumps({"event": "original_sdk_ready", "python_switch_s": sys.getswitchinterval(), **metadata}), flush=True)
     try:
         while not done.is_set():
             try:
@@ -255,15 +349,29 @@ def main():
                 continue
             peer.settimeout(.2)
             with peer:
+                previous_response = None
                 while not done.is_set():
+                    timing, payload, result = ({} if trace_rpc else None), None, None
                     try:
-                        size = struct.unpack("!I", receive(peer, 4))[0]
-                        if not 0 < size <= 32768:
-                            raise ValueError("Invalid SDK request size")
-                        result = control.request(json.loads(receive(peer, size)))
-                        body = json.dumps({"ok": True, "value": result}, allow_nan=False).encode()
-                        peer.sendall(struct.pack("!I", len(body)) + body)
+                        observe_header = (lambda: mark(timing, "header_read")) if timing is not None else None
+                        frame = read_frame(peer, on_header=observe_header)
+                        mark(timing, "request_frame_read")
+                        payload = json.loads(frame)
+                        mark(timing, "payload_read")
+                        result = control.request(payload, timing)
+                        mark(timing, "request_done")
+                        body = json.dumps({"ok": True, "value": result}, allow_nan=False, separators=(",", ":")).encode()
+                        mark(timing, "response_encoded")
+                        reply = struct.pack("!I", len(body)) + body
+                        mark(timing, "response_send_started")
+                        peer.sendall(reply)
+                        mark(timing, "response_send_completed")
+                        previous_response = record_rpc_timing(timing, payload, result=result)
                     except (OSError, ValueError, KeyError, RuntimeError) as error:
+                        if previous_response is not None:
+                            previous_response["event"] = "sdk_rpc_previous_response"
+                            print(json.dumps(previous_response), flush=True)
+                        record_rpc_timing(timing, payload, error, result)
                         print(json.dumps({"event": "sdk_request_failed", "error": repr(error)}), flush=True)
                         control.halt()
                         break

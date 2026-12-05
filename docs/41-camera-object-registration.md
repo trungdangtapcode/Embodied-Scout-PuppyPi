@@ -108,13 +108,13 @@ from these host results; Pi camera/relay, ROS/Gazebo and phone remain separate.
 
 | Boundary | Actual implementation |
 | --- | --- |
-| App lifecycle / bounded HTTP | [useRegistration](../web/src/useRegistration.ts), [registration API records](../web/src/registrationApi.ts) |
-| Landscape task / native dialog | [EnrollmentConsole](../web/src/EnrollmentConsole.tsx), [frozen-source pointer/mask rendering](../web/src/RegistrationSelection.tsx), [styles](../web/src/enrollment.css) |
-| HTTP acquisition / motion exclusion | [enrollment router](../teach_and_find/mobile/enrollment_api.py), existing runtime Stop/ACK and camera adapter |
-| Durable drafts / references / cleanup | [EnrollmentService](../teach_and_find/enrollment.py), new appended storage migration, [ObjectLibrary](../teach_and_find/library.py) |
-| Original model adapter | [SamImageModel](../teach_and_find/sam_image.py) → original `SAM2ImagePredictor.set_image/predict` |
-| Model isolation / deadline | [worker](../teach_and_find/enrollment_worker.py), one supervised child process, explicit process lock |
-| Provisioning / deployment | [setup](../scripts/setup_enrollment.py), [managed Gazebo session](../scripts/gazebo_session.py), Make targets |
+| App lifecycle / bounded HTTP | [useRegistration](../web/src/features/registration/useRegistration.ts), [registration API records](../web/src/features/registration/registrationApi.ts) |
+| Landscape task / native dialog | [EnrollmentConsole](../web/src/features/registration/EnrollmentConsole.tsx), [frozen-source pointer/mask rendering](../web/src/features/registration/RegistrationSelection.tsx), [styles](../web/src/features/registration/enrollment.css) |
+| HTTP acquisition / motion exclusion | [enrollment router](../teach_and_find/mobile/routes/registration.py), existing runtime Stop/ACK and camera adapter |
+| Durable drafts / references / cleanup | [EnrollmentService](../teach_and_find/registration/service.py), new appended storage migration, [ObjectLibrary](../teach_and_find/library.py) |
+| Original model adapter | [SamImageModel](../teach_and_find/perception/sam_image.py) → original `SAM2ImagePredictor.set_image/predict` |
+| Model isolation / deadline | [worker](../teach_and_find/registration/worker.py), one supervised child process, explicit process lock |
+| Provisioning / deployment | [setup](../scripts/provisioning/setup_enrollment.py), [managed Gazebo session](../scripts/gazebo_session.py), Make targets |
 
 Source is pinned at SAM revision `2b90b9f5ceec907a1c18123530e92e794ad901a4`;
 checkpoint SHA-256 is

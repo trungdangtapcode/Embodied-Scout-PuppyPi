@@ -1,0 +1,11 @@
+services:
+  scout:
+    environment:
+      PYTHONPATH: /opt/scout/dispatch-probe:/app
+    volumes:
+      - type: bind
+        source: ${SCOUT_DISPATCH_PROBE_SOURCE:?Set the test-owned dispatch probe}
+        target: /opt/scout/dispatch-probe/sitecustomize.py
+        read_only: true
+        bind:
+          create_host_path: false

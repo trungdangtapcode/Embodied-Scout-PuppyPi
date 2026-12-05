@@ -1,4 +1,5 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Locator, type Page } from "@playwright/test";
+import { openWorkspaceTool } from "../../tests/acceptance/common/workspace-tools.mjs";
 
 async function enter(page: Page) {
   await page.goto("/");
@@ -6,7 +7,24 @@ async function enter(page: Page) {
   await page.getByRole("button", { name: "Open Field Console" }).click();
   await expect(page.getByAltText("Robot camera view")).toBeVisible();
   await page.getByRole("button", { name: "Missions", exact: true }).click();
-  await page.getByRole("button", { name: "Waypoints", exact: true }).click();
+  await openWorkspaceTool(page, "Waypoints");
+}
+
+async function cameraDimensions(image: Locator) {
+  let measured!: { height: number; width: number; containedWidth: number; containedHeight: number };
+  await expect.poll(async () => {
+    const frame = await image.evaluate((node: HTMLImageElement) => {
+      const { naturalWidth, naturalHeight } = node;
+      if (!node.complete || !naturalWidth || !naturalHeight) return null;
+      const { width, height } = node.getBoundingClientRect();
+      const scale = Math.min(width / naturalWidth, height / naturalHeight);
+      return { width, height, containedWidth: naturalWidth * scale, containedHeight: naturalHeight * scale };
+    });
+    if (!frame) return 0;
+    measured = frame;
+    return frame.containedHeight;
+  }).toBeGreaterThan(0);
+  return measured;
 }
 
 test("recorded startup capacity fault remains visible outside the query scroller", async ({
@@ -86,23 +104,15 @@ for (const viewport of [
       true,
     );
     const img = page.getByAltText("Robot camera view");
-    await expect
-      .poll(() => img.evaluate((node: HTMLImageElement) => node.naturalWidth))
-      .toBeGreaterThan(0);
-    const camera = await img.boundingBox();
-    expect(camera!.width).toBeGreaterThan(200);
-    expect(camera!.height).toBeGreaterThan(110);
-    const containedRegular = await img.evaluate((node: HTMLImageElement) => {
-      const r = node.getBoundingClientRect();
-      const scale = Math.min(r.width / node.naturalWidth, r.height / node.naturalHeight);
-      return { width: node.naturalWidth * scale, height: node.naturalHeight * scale };
-    });
+    const regular = await cameraDimensions(img);
+    expect(regular.width).toBeGreaterThan(200);
+    expect(regular.height).toBeGreaterThan(110);
     if (viewport.width === 900) {
-      expect(containedRegular.width).toBeGreaterThanOrEqual(460);
-      expect(containedRegular.height).toBeGreaterThanOrEqual(345);
+      expect(regular.containedWidth).toBeGreaterThanOrEqual(460);
+      expect(regular.containedHeight).toBeGreaterThanOrEqual(345);
     } else if (viewport.width === 667) {
-      expect(containedRegular.width).toBeGreaterThanOrEqual(350);
-      expect(containedRegular.height).toBeGreaterThanOrEqual(260);
+      expect(regular.containedWidth).toBeGreaterThanOrEqual(350);
+      expect(regular.containedHeight).toBeGreaterThanOrEqual(260);
     }
     const shutterRegular = await page.getByRole("button", { name: "Capture & run" }).boundingBox();
     expect(shutterRegular!.height).toBeGreaterThanOrEqual(44);
@@ -113,20 +123,15 @@ for (const viewport of [
     await expand.click();
     await expect(page.getByRole("button", { name: "Exit expanded camera" })).toBeInViewport();
     await expect(page.getByRole("button", { name: "STOP", exact: true })).toBeInViewport();
-    const expanded = await img.boundingBox();
-    expect(expanded!.height).toBeGreaterThan(camera!.height);
-    const containedExpanded = await img.evaluate((node: HTMLImageElement) => {
-      const r = node.getBoundingClientRect();
-      const scale = Math.min(r.width / node.naturalWidth, r.height / node.naturalHeight);
-      return { width: node.naturalWidth * scale, height: node.naturalHeight * scale };
-    });
-    expect(containedExpanded.height).toBeGreaterThan(containedRegular.height);
+    const expanded = await cameraDimensions(img);
+    expect(expanded.height).toBeGreaterThan(regular.height);
+    expect(expanded.containedHeight).toBeGreaterThan(regular.containedHeight);
     if (viewport.width === 900) {
-      expect(containedExpanded.width).toBeGreaterThanOrEqual(480);
-      expect(containedExpanded.height).toBeGreaterThanOrEqual(360);
+      expect(expanded.containedWidth).toBeGreaterThanOrEqual(480);
+      expect(expanded.containedHeight).toBeGreaterThanOrEqual(360);
     } else if (viewport.width === 667) {
-      expect(containedExpanded.width).toBeGreaterThanOrEqual(420);
-      expect(containedExpanded.height).toBeGreaterThanOrEqual(315);
+      expect(expanded.containedWidth).toBeGreaterThanOrEqual(420);
+      expect(expanded.containedHeight).toBeGreaterThanOrEqual(315);
     }
     const shutterExpanded = await page.getByRole("button", { name: "Capture & run" }).boundingBox();
     expect(shutterExpanded!.height).toBeGreaterThanOrEqual(44);

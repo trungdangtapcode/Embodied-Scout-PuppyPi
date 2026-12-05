@@ -215,6 +215,22 @@ export. Stop cancels the durable search and invalidates movement ownership.
 Manual arming is rejected while a queued/running search owns the workflow. A
 worker restart interrupts queued/running searches rather than resuming them.
 
+### Admin start and stop on the calibrated host
+
+Build the operator and Admin bundles once with `make app-build admin-build`.
+Start `search-sim` with `--admin-port 18084` and the same opt-in Search and
+Vision settings. The operator port remains 8080 by default. Admin is on
+loopback and uses a separate pairing code. In **Modules → Station search**,
+use **Start worker** to launch the original `.venv-vision` process. The
+worker uses the console's actual loopback endpoint and its own store.
+The browser reports it ready only for a matching current process and
+heartbeat.
+
+**Stop worker** revokes a running search's motion generation, requests
+zero, marks the active search interrupted and ends the worker. Restart
+requires a new explicit operator run. Station Search is managed here
+through the calibrated native simulator. [Hosted lifecycle charter](../tests/acceptance/search/admin-worker.md).
+
 **The identity acceptance gate is currently FAIL.** The host's default
 `SearchSettings.quality_qualified=False` blocks verified automatic-memory writes,
 even if an experimental readout returns confirmation. Do not enable it merely to
@@ -235,7 +251,7 @@ The opt-in reproducer owns disposable server/worker/browser processes and stops
 them in `finally`; it never actuates a physical kit or calls a paid API:
 
 ```bash
-PYTHONPATH=. .venv-dev/bin/python scripts/research_search_app.py \
+PYTHONPATH=. .venv-dev/bin/python scripts/experiments/search/app.py \
   --output runs/my-search-case --scenario target
 ```
 

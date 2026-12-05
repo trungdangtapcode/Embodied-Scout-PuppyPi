@@ -114,7 +114,7 @@ identity and IDs are local to each window.
 From the repository root with the existing raw acceptance directory:
 
 ```bash
-PYTHONPATH=. MPLBACKEND=Agg .venv-dev/bin/python scripts/render_vision_report.py \
+PYTHONPATH=. MPLBACKEND=Agg .venv-dev/bin/python scripts/experiments/vision/report.py \
   --directory runs/dual-vision-app-2026-11-01-final \
   --committed-compact docs/research/2026-11-01-dual-vision-app/compact-runs.json \
   --output runs/my-new-visual-report

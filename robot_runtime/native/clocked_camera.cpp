@@ -4,6 +4,7 @@
 #include <gazebo/sensors/Sensor.hh>
 #include <ros/ros.h>
 #include <std_msgs/String.h>
+#include <cstdint>
 #include <memory>
 #include <sstream>
 #include <stdexcept>
@@ -26,11 +27,13 @@ class ClockedCamera : public gazebo::GazeboRosCamera {
                   const std::string &format) override {
     const auto wall = ros::WallTime::now();
     const auto simulation = source_->LastMeasurementTime();
+    const auto capture_sequence = ++capture_sequence_;
     gazebo::GazeboRosCamera::OnNewFrame(image, width, height, depth, format);
     std::ostringstream json;
     json << "{\"schema_version\":1,\"sim_stamp_ns\":"
          << static_cast<uint64_t>(simulation.sec) * 1000000000ULL + simulation.nsec
          << ",\"capture_unix_ns\":" << wall.toNSec()
+         << ",\"capture_sequence\":" << capture_sequence
          << ",\"clock_basis\":\"gazebo_render_callback_wall_clock\"}";
     std_msgs::String message;
     message.data = json.str();
@@ -38,6 +41,7 @@ class ClockedCamera : public gazebo::GazeboRosCamera {
   }
 
  private:
+  std::uint64_t capture_sequence_ = 0;
   gazebo::sensors::SensorPtr source_;
   std::unique_ptr<ros::NodeHandle> node_;
   ros::Publisher clock_pub_;

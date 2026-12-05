@@ -1,0 +1,11 @@
+services:
+  scout:
+    environment:
+      PUPPYPI_FLEET_RELAY_DIR: /run/scout-relays
+    volumes:
+      - type: bind
+        source: ${SCOUT_FLEET_RELAYS:?Set the private host SSH relay socket directory}
+        target: /run/scout-relays
+        read_only: true
+        bind:
+          create_host_path: false

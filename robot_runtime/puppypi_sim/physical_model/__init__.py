@@ -26,18 +26,21 @@ def load_profile(name):
     return json.loads((Path(__file__).with_name(name + ".json")).read_text())
 
 
-def mesh_volume_m3(path):
-    """Signed-tetrahedron volume of a closed STL mesh (binary or ASCII)."""
+def stl_triangles(path):
+    """Read metric vertices from a vendor STL (binary or ASCII)."""
     data = Path(path).read_bytes()
     if data[:5] == b"solid" and b"facet" in data[:400]:
         values = [float(v) for line in data.decode().splitlines() if line.strip().startswith("vertex")
                   for v in line.split()[1:4]]
-        triangles = [values[i:i + 9] for i in range(0, len(values), 9)]
-    else:
-        count = struct.unpack("<I", data[80:84])[0]
-        triangles = [struct.unpack("<12f", data[84 + 50 * i:84 + 50 * i + 48])[3:] for i in range(count)]
+        return [values[i:i + 9] for i in range(0, len(values), 9)]
+    count = struct.unpack("<I", data[80:84])[0]
+    return [struct.unpack_from("<9f", data, 96 + 50 * i) for i in range(count)]
+
+
+def mesh_volume_m3(path):
+    """Signed-tetrahedron volume of a closed STL mesh."""
     volume = 0.0
-    for ax, ay, az, bx, by, bz, cx, cy, cz in triangles:
+    for ax, ay, az, bx, by, bz, cx, cy, cz in stl_triangles(path):
         volume += (ax * (by * cz - bz * cy) - ay * (bx * cz - bz * cx) + az * (bx * cy - by * cx)) / 6.0
     if not math.isfinite(volume) or abs(volume) <= 0:
         raise ValueError("Mesh volume is not usable: " + str(path))

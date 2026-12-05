@@ -105,7 +105,7 @@ below. Do not compare the historical script hash with a later modified script.
 The current user-selected Luna command and its separate manifest follow below.
 
 The reproducible entry point is
-[research_mind_palace_replay.py](../scripts/research_mind_palace_replay.py).
+[research_mind_palace_replay.py](../scripts/experiments/recorded_memory/replay.py).
 It is an explicitly invoked research experiment; default tests do not call it
 or paid APIs. Keep all checkouts, downloaded inputs and environments in ignored
 `runs/room-upstream-audit/`. Preserve `.venv/` and `.venv-dev/`.
@@ -129,7 +129,7 @@ with the saved evidence. This command was executed successfully:
 ```bash
 CUDA_VISIBLE_DEVICES=-1 MPLBACKEND=Agg timeout 300 \
   runs/room-upstream-audit/.venv-mind-palace/bin/python \
-  scripts/research_mind_palace_replay.py \
+  scripts/experiments/recorded_memory/replay.py \
   --upstream runs/room-upstream-audit/mind-palace \
   --revision b59be261f9508c3a355a8afa0d495eeba0417d68 \
   --image runs/room-upstream-audit/coco_sample.png \
@@ -177,7 +177,7 @@ This command was executed successfully:
 ```bash
 CUDA_VISIBLE_DEVICES=-1 MPLBACKEND=Agg timeout 300 \
   runs/room-upstream-audit/.venv-mind-palace/bin/python \
-  scripts/research_mind_palace_replay.py \
+  scripts/experiments/recorded_memory/replay.py \
   --upstream runs/room-upstream-audit/mind-palace \
   --revision b59be261f9508c3a355a8afa0d495eeba0417d68 \
   --image runs/room-upstream-audit/coco_sample.png \

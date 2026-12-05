@@ -172,7 +172,7 @@ make app-build
 make gazebo-setup
 make gazebo
 # In another terminal, use the printed session directory:
-node scripts/research_gazebo_browser.mjs runs/gazebo/SESSION
+node scripts/experiments/gazebo/browser.mjs runs/gazebo/SESSION
 # Optional real public tunnel run is experimental; its acceptance currently FAILS:
 make phone-gazebo
 ```
@@ -182,7 +182,7 @@ It saves independent timestamped outputs, actual page errors, phases and
 simulator truth exclusively for evaluation. To regenerate the motion figure:
 
 ```bash
-.venv-dev/bin/python scripts/research_gazebo_report.py \
+.venv-dev/bin/python scripts/experiments/gazebo/report.py \
   runs/gazebo/20261103-012655-8ce380d4/browser-1793636908113 \
   docs/research/2026-11-03-gazebo-app
 ```

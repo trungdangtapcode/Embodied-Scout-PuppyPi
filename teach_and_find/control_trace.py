@@ -58,6 +58,19 @@ class ControlTrace:
         record["heartbeat_count"] += 1
         return (owner, ident, payload["epoch"], payload["sequence"], now)
 
+    def observe_watchdog_expiry(self, token, deadline, observed):
+        if token is None:
+            return
+        owner, ident, epoch, sequence, _ = token
+        record = self.records.get((owner, epoch, ident))
+        if record is not None and record["last_sequence"] == sequence:
+            record["watchdog_expiry"] = {
+                "sequence": sequence,
+                "lease_deadline_monotonic": deadline,
+                "watchdog_observed_monotonic": observed,
+                "watchdog_observed_unix_ns": time.time_ns(),
+            }
+
     def acknowledge(self, token):
         if token is None:
             return

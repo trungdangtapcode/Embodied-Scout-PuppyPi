@@ -144,9 +144,18 @@ class EdgeRelaySettings:
         default_factory=lambda: int(os.getenv("PUPPYPI_RELAY_PORT", "18765"))
     )
     command_port: int | None = None
+    unix_socket: str | None = None
+    command_unix_socket: str | None = None
+    expected_robot_id: str | None = None
+    control_profile: str | None = None
     jpeg_quality: int = 85
     socket_timeout_s: float = 2.0
     watchdog_timeout_s: float = 0.30
+
+
+WONDERPI_NORMAL = "ros1_wonderpi_normal_v1"
+WONDERPI_FORWARD_CM_S = 16.0
+WONDERPI_YAW_RAD_S = 0.52
 
 
 @dataclass(frozen=True)
@@ -155,6 +164,9 @@ class AssistantSettings:
 
     data_dir: str = field(
         default_factory=lambda: os.getenv("TEACH_FIND_DATA_DIR", "data/assistant")
+    )
+    evidence_wal: bool = field(
+        default_factory=lambda: os.getenv("PUPPYPI_EVIDENCE_WAL", "0") == "1"
     )
     encoder_revision: str = field(
         default_factory=lambda: os.getenv("TEACH_FIND_ENCODER_REVISION", "")
@@ -199,6 +211,8 @@ class VendorSdkSettings:
     joystick_forward_default_cm_s: float = 15.0
     joystick_forward_max_cm_s: float = 25.0
     joystick_yaw_rad_s: float = math.radians(20.0)
+    # A runtime scheduling setting for the QEMU compatibility process.
+    joystick_python_switch_s: float = .001
     # Real board pulse limits: setThreshold calls in servo_controller.py and the
     # 500..2500 us default in pwm_servo_control.py (robot backup).
     servo_board_dir: str = ".upstream/puppypi-device-20261112/noetic/files/home/ubuntu/software/puppypi_control"
@@ -215,10 +229,13 @@ class MobileSettings:
     port: int = 8080
     robot_mode: str = "mock"
     allow_physical_motion: bool = False
+    continuous_drive: bool = False
     pairing_token: str = field(
         default_factory=lambda: os.getenv("PUPPYPI_OPERATOR_TOKEN", "")
     )
-    session_lifetime_s: float = 28800.0
+    session_lifetime_s: float = field(
+        default_factory=lambda: int(os.getenv("PUPPYPI_OPERATOR_SESSION_SECONDS", "28800"))
+    )
     command_lease_s: float = 0.45
     control_challenge_s: float = 0.45
     control_tick_s: float = 0.08
@@ -255,6 +272,13 @@ class MobileSettings:
     observer_expiry_s: float = 5.0
 
 
+def telemetry_archive_bytes() -> int:
+    size = int(os.getenv("PUPPYPI_TELEMETRY_ARCHIVE_BYTES") or 64 * 1024 * 1024)
+    if not 1024 * 1024 <= size <= 64 * 1024 * 1024:
+        raise ValueError("Telemetry archive quota must be between 1 and 64 MiB.")
+    return size
+
+
 @dataclass(frozen=True)
 class TelemetrySettings:
     enabled: bool = field(default_factory=lambda: os.getenv("PUPPYPI_TELEMETRY_ENABLED", "1") == "1")
@@ -269,7 +293,7 @@ class TelemetrySettings:
     batch_size: int = 64
     max_item_bytes: int = 256 * 1024
     max_image_bytes: int = 1024 * 1024
-    max_bytes: int = 64 * 1024 * 1024
+    max_bytes: int = field(default_factory=telemetry_archive_bytes)
     database_max_bytes: int = 96 * 1024 * 1024
     max_sessions: int = 32
     max_processes: int = 16
@@ -405,7 +429,15 @@ class TrackingSettings:
     device: str = field(
         default_factory=lambda: os.getenv("PUPPYPI_TRACKING_DEVICE", "cpu")
     )
-    threads: int = 8
+    threads: int = field(
+        default_factory=lambda: int(os.getenv("PUPPYPI_TRACKING_THREADS", "8"))
+    )
+    cpu_layout: str = field(
+        default_factory=lambda: os.getenv("PUPPYPI_TRACKING_CPU_LAYOUT", "recorded")
+    )
+    cpu_encoder: str = field(
+        default_factory=lambda: os.getenv("PUPPYPI_TRACKING_CPU_ENCODER", "eager")
+    )
     profile_version: int = field(
         default_factory=lambda: int(os.getenv("PUPPYPI_TRACKING_PROFILE", "2"))
     )
@@ -414,6 +446,11 @@ class TrackingSettings:
     )
     offer_hz: float = field(
         default_factory=lambda: float(os.getenv("PUPPYPI_TRACKING_OFFER_HZ", "5"))
+    )
+    admission_schedule: str = field(
+        default_factory=lambda: os.getenv(
+            "PUPPYPI_TRACKING_ADMISSION_SCHEDULE", "minimum_interval"
+        )
     )
     polling_s: float = 0.04
     ui_poll_s: float = 0.25
@@ -608,19 +645,21 @@ class GazeboSettings:
     vendor_sdk_servo_policy: str = "original_sdk_output_and_board_setPulse_v1"
     vendor_sdk_io_timeout_s: float = .05
     vendor_sdk_target_max_age_s: float = .08
+    vendor_sdk_recovery_settle_s: float = 3.0
     profile: str = "hiwonder_vm_gazebo_classic_v1"
     observation_experiments: bool = False
     registration_enabled: bool = False
     registration_data_dir: str = "data/gazebo-registration"
     scene: str = "furnished_room_v1"
     source_dir: str = "robot_runtime/vendor/puppy_description"
-    run_dir: str = "runs/gazebo"
-    image: str = "puppypi-gazebo-runtime:v1"
+    run_dir: str = field(default_factory=lambda: os.getenv("SCOUT_GAZEBO_RUN_DIR", "runs/gazebo"))
+    image: str = field(default_factory=lambda: os.getenv("SCOUT_GAZEBO_RUNTIME_IMAGE", "puppypi-gazebo-runtime:v1"))
     relay_port: int = 18767
     relay_max_clients: int = 8
     relay_client_timeout_s: float = 2.0
     app_port: int = 18081
     cpu_limit: float = 8.0
+    cpu_period_us: int | None = None
     software_render_threads: int = 2
     memory_limit: str = "4g"
     control_period_s: float = 0.02
@@ -648,7 +687,9 @@ class GazeboSettings:
     camera_width: int = 960
     camera_height: int = 720
     camera_horizontal_fov_rad: float = 1.20
-    camera_lens_offset_m: float = 0.012
+    # Place the virtual pinhole just outside the front face of the vendor camera mesh.
+    camera_lens_offset_m: float = 0.0005
+    camera_clip_near_m: float = 0.001
     camera_max_age_s: float = 0.50
     startup_timeout_s: float = 90.0
     startup_rpc_timeout_s: float = 5.0

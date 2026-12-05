@@ -13,7 +13,7 @@ LINK = re.compile(r"!?\[[^\]\n]*\]\(([^)\n]+)\)")
 
 def main() -> int:
     documents = sorted(ROOT.glob("*.md"))
-    for folder in ("docs", "assets", "outputs"):
+    for folder in ("docs", "assets", "outputs", "tests/acceptance"):
         documents.extend(sorted((ROOT / folder).rglob("*.md")))
     errors: list[str] = []
     count = 0

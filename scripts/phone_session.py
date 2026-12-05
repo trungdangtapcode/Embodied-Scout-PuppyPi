@@ -215,7 +215,7 @@ def serve(args, directory):
     }
     inventory = {}
     for relative in (
-        "web/src/useRobot.ts", "web/src/latestFrame.ts", "web/src/main.tsx",
+        "web/src/features/drive/useRobot.ts", "web/src/shared/latestFrame.ts", "web/src/app/App.tsx",
         "teach_and_find/config.py", "teach_and_find/mobile/runtime.py",
         "teach_and_find/mobile/api.py", "teach_and_find/sim/search_device.py",
         "teach_and_find/sim/world3d.py", "scripts/phone_app_server.py",

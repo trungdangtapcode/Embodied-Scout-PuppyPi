@@ -49,10 +49,10 @@ newly enrolled objects.
 
 The [material manifest](materials.json) records fetched paper, source revisions,
 licenses and hashes. Actual reuse is in
-[anomaly_model.py](../../../teach_and_find/anomaly_model.py),
-[anomaly_worker.py](../../../teach_and_find/anomaly_worker.py),
-[anomaly_adapter.py](../../../teach_and_find/anomaly_adapter.py) and
-[search_verification.py](../../../teach_and_find/search_verification.py).
+[anomaly_model.py](../../../teach_and_find/perception/appearance/model.py),
+[anomaly_worker.py](../../../teach_and_find/perception/appearance/worker.py),
+[anomaly_adapter.py](../../../teach_and_find/perception/appearance/adapter.py) and
+[station search verification](../../../teach_and_find/search/verification.py).
 AnomalyDINO source revision is `b9d1c2648e3a5247437d4d953d907a8f3d994457`;
 DINOv2 revision is `7764ea0f912e53c92e82eb78a2a1631e92725fc8`.
 This is reuse of the anomaly-scoring implementation, **not** a reproduced
@@ -167,15 +167,15 @@ Reproducers execute real optional models and take minutes. Always use a new
 output path; never overwrite preserved runs. Examples:
 
 ```bash
-PYTHONPATH=. .venv-dev/bin/python scripts/replay_identity_fix.py \
+PYTHONPATH=. .venv-dev/bin/python scripts/experiments/search/identity_replay.py \
   --run runs/search-qualification-v2-2026-11-02/unknown-hidden-808 \
   --output runs/identity-replay-new
 
-PYTHONPATH=. .venv-dev/bin/python scripts/research_search_app.py \
+PYTHONPATH=. .venv-dev/bin/python scripts/experiments/search/app.py \
   --scenario target --seed 20404 --appearance-seed 90003 --target-only \
   --readout-only --port 18850 --output runs/camera-regression-new
 
-PYTHONPATH=. .venv-dev/bin/python scripts/research_search_safety.py \
+PYTHONPATH=. .venv-dev/bin/python scripts/experiments/search/safety.py \
   --fault missing-source --port 18851 --output runs/identity-fault-new
 ```
 

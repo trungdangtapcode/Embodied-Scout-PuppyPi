@@ -8,16 +8,19 @@ import difflib
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
 from xml.dom import minidom
 
+import numpy as np
+
 from .calibration_candidate import apply_candidate, pid_override
 from .camera_model import BrownCamera, load_camera_profile
-from .physical_model import apply_physical_model
-from .world_assets import copy_world
+from .physical_model import BODY_LINK, apply_physical_model, stl_triangles
+from .world_assets import add_acceptance_contact_filter, copy_world
 
 
 def verify_vendor_sources(description, provenance):
@@ -66,6 +69,29 @@ def adapt_vendor_launch(source, output, sdk_joints=None, candidate=None):
     return "\n".join(line for line in formatted.splitlines() if line.strip()) + "\n"
 
 
+def apply_chassis_collision(model, mesh_dir):
+    """Use a solid Gazebo box with the original chassis mesh's exact local bounds."""
+    chassis = model.find(f"link[@name='{BODY_LINK}']/collision")
+    geometry = chassis.find("geometry")
+    mesh = geometry.find("mesh")
+    filename = mesh.get("filename")
+    if filename != "package://puppy_description/meshes/base_link.STL" or mesh.get("scale") is not None:
+        raise ValueError("Unexpected vendor chassis collision mesh")
+    vertices = np.asarray(stl_triangles(mesh_dir / "base_link.STL")).reshape(-1, 3)
+    lower, upper = vertices.min(axis=0), vertices.max(axis=0)
+    size = upper - lower
+    if not np.isfinite(size).all() or np.any(size <= 0):
+        raise ValueError("Vendor chassis collision mesh has invalid bounds")
+    center = (lower + upper) / 2
+    origin = chassis.find("origin")
+    if any(float(val) for key in ("xyz", "rpy") for val in origin.get(key, "0 0 0").split()):
+        raise ValueError("Vendor chassis collision mesh has an unexpected origin")
+    origin.set("xyz", " ".join(map(str, center)))
+    geometry.remove(mesh)
+    ET.SubElement(geometry, "box", size=" ".join(map(str, size)))
+    return {"shape": "cad_bounds_box", "source": filename, "size_m": size.tolist(), "center_m": center.tolist()}
+
+
 def prepare(config, output):
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
@@ -80,23 +106,27 @@ def prepare(config, output):
     ET.SubElement(joint, "child", link="virtual_camera_optical")
     lens = config["camera_lens_offset_m"]
     ET.SubElement(joint, "origin", xyz="0 {} 0".format(-lens), rpy="{} 0 {}".format(-math.pi / 2, math.pi))
+    # The original gazebo_ros_camera treats updateRate=0 as publishing at the
+    # sensor's update rate. An independent plugin throttle can discard a
+    # rendered frame that the capture-clock wrapper still reports.
     sensor = ET.fromstring('''<gazebo reference="camera_link">
       <sensor name="virtual_rgb" type="camera">
         <always_on>true</always_on><update_rate>{rate}</update_rate>
         <pose>0 {lens} 0 0 0 {yaw}</pose>
         <camera><horizontal_fov>{fov}</horizontal_fov>
           <image><width>{width}</width><height>{height}</height><format>R8G8B8</format></image>
-          <clip><near>0.015</near><far>20</far></clip>
+          <clip><near>{near}</near><far>20</far></clip>
         </camera>
         <plugin name="clocked_original_ros_camera" filename="libpuppypi_clocked_camera.so">
           <robotNamespace>/puppypi</robotNamespace><cameraName>rgb</cameraName>
           <imageTopicName>image_raw</imageTopicName><cameraInfoTopicName>camera_info</cameraInfoTopicName>
-          <frameName>virtual_camera_optical</frameName><updateRate>{rate}</updateRate>
+          <frameName>virtual_camera_optical</frameName><updateRate>0</updateRate>
           <metadataTopic>/puppypi/rgb/capture_clock</metadataTopic>
         </plugin>
       </sensor></gazebo>'''.format(
         rate=config["camera_hz"], lens=-lens, yaw=-math.pi / 2,
-        fov=config["camera_horizontal_fov_rad"], width=config["camera_width"], height=config["camera_height"]))
+        fov=config["camera_horizontal_fov_rad"], width=config["camera_width"],
+        height=config["camera_height"], near=config["camera_clip_near_m"]))
     camera = load_camera_profile(config["camera_model"])
     if camera is not None:
         cam = sensor.find("sensor/camera")
@@ -111,10 +141,13 @@ def prepare(config, output):
                            ("cx", render_K[2]), ("cy", render_K[5]), ("s", 0)):
             ET.SubElement(intrinsic, key).text = str(value)
     (output / "camera-model.json").write_text(json.dumps({"profile": config["camera_model"],
-                                                         "calibration": camera}, indent=2))
+                                                         "calibration": camera,
+                                                         "lens_offset_m": lens,
+                                                         "near_clip_m": config["camera_clip_near_m"]}, indent=2))
     model.append(sensor)
-    physical = apply_physical_model(model, config["physical_model"],
-                                    "/ws/src/puppy_description/meshes")
+    mesh_dir = Path("/ws/src/puppy_description/meshes")
+    physical = apply_physical_model(model, config["physical_model"], mesh_dir)
+    physical["chassis_collision"] = apply_chassis_collision(model, mesh_dir)
     candidate = config.get("calibration_candidate")
     if candidate is not None:
         apply_candidate(model, candidate)
@@ -126,6 +159,10 @@ def prepare(config, output):
     ET.ElementTree(model).write(str(output / "robot.urdf"), encoding="unicode")
     # World composition is declarative SDF; Gazebo owns rendering and contact.
     copy_world(config["scene"], output / "room.world")
+    if os.environ.get("PUPPYPI_GAZEBO_ACCEPTANCE_CONTACT_FILTER") == "1":
+        add_acceptance_contact_filter(output / "room.world", Path("/session"))
+    else:
+        (output / "contact-observer.json").unlink(missing_ok=True)
     joints = None
     if config["backend"] == "hiwonder_sdk_qemu_v1":
         initial = json.loads(Path("/session/vendor-sdk-initial.json").read_text())
@@ -153,7 +190,7 @@ def prepare(config, output):
     manifest = {"source_path": str(source_path), "source_sha256": hashlib.sha256(source_path.read_bytes()).hexdigest(),
                 "adapted_sha256": hashlib.sha256(adapted.encode()).hexdigest(),
                 "patch_sha256": hashlib.sha256(patch.encode()).hexdigest(),
-                "modifications": ["world", "headless GUI", "camera-bearing description"]
+                "modifications": ["world", "headless GUI", "camera-bearing description", "CAD-bounded chassis collider"]
                     + (["original SDK initial joints"] if joints else [])
                     + (["experimental calibration PID override"] if candidate is not None else [])}
     (output / "vendor-launch.json").write_text(json.dumps(manifest, indent=2))

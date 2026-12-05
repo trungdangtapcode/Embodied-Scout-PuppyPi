@@ -16,6 +16,18 @@ import numpy as np
 from teach_and_find.errors import AssistantError
 
 
+def require_fixed_wal_sqlite(version: tuple[int, ...]) -> None:
+    if version < (3, 51, 3) and version not in {(3, 44, 6), (3, 50, 7)}:
+        raise AssistantError(
+            "EVIDENCE_WAL_SQLITE_UNSUPPORTED",
+            f"The evidence WAL requires a SQLite build with the WAL-reset fix. Found {sqlite3.sqlite_version}.",
+        )
+
+
+def owner_key(owner: str) -> str:
+    return hashlib.sha256(owner.encode()).hexdigest()
+
+
 # Each tuple is one migration from user_version N to N+1. Never edit a shipped
 # migration; append a migration for subsequent schema changes.
 MIGRATIONS = (
@@ -212,6 +224,7 @@ MIGRATIONS = (
         "ALTER TABLE tracking_streams ADD COLUMN last_source_fingerprint TEXT",
         "ALTER TABLE tracking_streams ADD COLUMN duplicate_source_frames INTEGER NOT NULL DEFAULT 0",
     ),
+    ("ALTER TABLE search_worker ADD COLUMN pid INTEGER",),
 )
 
 
@@ -225,12 +238,15 @@ class EvidenceStore:
         self.db.row_factory = sqlite3.Row
         self.db.execute("PRAGMA foreign_keys = ON")
         try:
+            if self.db.execute("PRAGMA journal_mode").fetchone()[0] == "wal":
+                require_fixed_wal_sqlite(sqlite3.sqlite_version_info)
+                self.db.execute("PRAGMA synchronous=FULL")
+            version = self._schema_version()
+            if version == len(MIGRATIONS):
+                return
             self.db.execute("BEGIN IMMEDIATE")
-            version = self.db.execute("PRAGMA user_version").fetchone()[0]
-            if version > len(MIGRATIONS):
-                raise AssistantError(
-                    "SCHEMA_TOO_NEW", "Database needs a newer application version."
-                )
+            # Another process may have finished upgrading while this one waited.
+            version = self._schema_version()
             for index in range(version, len(MIGRATIONS)):
                 for statement in MIGRATIONS[index]:
                     self.db.execute(statement)
@@ -240,6 +256,23 @@ class EvidenceStore:
             self.db.rollback()
             self.db.close()
             raise
+
+    def _schema_version(self) -> int:
+        version = self.db.execute("PRAGMA user_version").fetchone()[0]
+        if version > len(MIGRATIONS):
+            raise AssistantError("SCHEMA_TOO_NEW", "Database needs a newer application version.")
+        return version
+
+    def enable_wal_for_local_store(self) -> None:
+        """Prepare one host-local store before its camera and worker open it."""
+        require_fixed_wal_sqlite(sqlite3.sqlite_version_info)
+        mode = self.db.execute("PRAGMA journal_mode=WAL").fetchone()[0]
+        if mode != "wal":
+            raise AssistantError(
+                "EVIDENCE_WAL_UNAVAILABLE",
+                f"SQLite kept {mode} journaling for the evidence store.",
+            )
+        self.db.execute("PRAGMA synchronous=FULL")
 
     def close(self) -> None:
         self.db.close()

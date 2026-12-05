@@ -2,22 +2,44 @@
 
 from __future__ import annotations
 
-from collections import OrderedDict, deque
-from dataclasses import asdict, replace
+from collections import deque
+from dataclasses import asdict, dataclass, field
 import logging
 import threading
 import time
 from uuid import uuid4
 
-import cv2
-
 from teach_and_find.camera import CameraFrame
 from teach_and_find.config import Settings
 from teach_and_find.control import ControlGate
+from teach_and_find.errors import (
+    AssistantError,
+    CommissioningBurstEnded,
+    MotionDispatchRevoked,
+    SearchOwnerSessionEnded,
+)
 from teach_and_find.library import utc_now
 from teach_and_find.mission import PuppyActionCommand
 from teach_and_find.mobile.devices import MockRobot, RelayRobot, RobotDevice
-from teach_and_find.storage import AssistantError
+from teach_and_find.mobile.media.camera_frames import CameraFrameBuffer
+
+
+@dataclass
+class StopReceipt:
+    request_id: str = field(default_factory=lambda: str(uuid4()))
+    completed: threading.Event = field(default_factory=threading.Event)
+    acknowledged_at: str | None = None
+
+
+@dataclass
+class MotionGrant:
+    """An accepted Arm with its own acknowledged stop, if completed."""
+
+    owner: str
+    stop_receipt: StopReceipt | None = None
+    session: str | None = field(default=None, repr=False)
+    delegated_by: str | None = field(default=None, repr=False)
+    delegation_deadline: float | None = None
 
 
 class OperatorRuntime:
@@ -44,12 +66,14 @@ class OperatorRuntime:
         self.motion_stopped = threading.Event()
         self.motion_stopped.set()
         self.zero_requested = threading.Event()
+        self.pending_stop: StopReceipt | None = None
+        self.last_motion_grant: MotionGrant | None = None
+        self.maintenance_hold = None
         self.recovery_requested = threading.Event()
         self.control_recovery = {"state": "idle", "at": None, "error": None}
         self.enrollment_active = threading.Event()
-        self.frames: OrderedDict[str, tuple[CameraFrame, bytes]] = OrderedDict()
+        self.camera_frames = CameraFrameBuffer(settings.mobile, self.lock)
         self.events: deque[dict] = deque(maxlen=settings.mobile.event_limit)
-        self.latest: CameraFrame | None = None
         self.connected = False
         self.error: str | None = None
         self.last_ack_at: str | None = None
@@ -62,9 +86,10 @@ class OperatorRuntime:
         from teach_and_find.control_trace import ControlTrace
         self.control_trace = ControlTrace(settings.mobile)
         self.current_control_trace = None
+        self.pending_release = None
         self.tracking_feed = None
         if settings.tracking.enabled:
-            from teach_and_find.tracking_service import TrackingFeed
+            from teach_and_find.tracking.feed import TrackingFeed
 
             self.tracking_feed = TrackingFeed(settings)
         self.event("console_ready", "Operator console initialized.")
@@ -76,32 +101,21 @@ class OperatorRuntime:
             or self.settings.mobile.allow_physical_motion
         )
 
+    @property
+    def latest(self) -> CameraFrame | None:
+        return self.camera_frames.latest
+
     def event(self, kind: str, message: str) -> None:
         with self.lock:
             record = {"id": str(uuid4()), "at": utc_now(), "kind": kind, "message": message}
             self.events.appendleft(record)
             if self.telemetry_sink:
                 frame_id = self.latest.frame_id if self.latest else None
-                jpeg = self.frames.get(frame_id, (None, None))[1]
+                jpeg = self.camera_frames.jpeg(frame_id)
                 self.telemetry_sink("event", {**record, "frame_relation": "latest_known_at_event_receipt_not_causal_proof"}, frame_id, jpeg)
 
     def frame_window(self, frame_id: str) -> list[CameraFrame]:
-        """Freeze a bounded same-session window ending at the displayed fresh frame."""
-        with self.lock:
-            end, _ = self.frame(frame_id, require_fresh=True)
-            candidates = []
-            for sample, _ in self.frames.values():
-                if (
-                    sample.provenance.get("camera_id"),
-                    sample.provenance.get("session_id"),
-                ) == (
-                    end.provenance.get("camera_id"),
-                    end.provenance.get("session_id"),
-                ):
-                    candidates.append(sample)
-                if sample.frame_id == frame_id:
-                    break
-            return candidates[-self.settings.vision.max_frames :]
+        return self.camera_frames.window(frame_id, self.settings.vision.max_frames)
 
     def start(self) -> None:
         if self.tracking_feed:
@@ -111,17 +125,19 @@ class OperatorRuntime:
             self.threads.append(thread)
             thread.start()
 
-    def _fresh(self, frame: CameraFrame | None) -> bool:
-        return bool(
-            frame
-            and frame.freshness_verified
-            and frame.age() <= self.settings.mobile.max_frame_age_s
-        )
+    def _maintenance_active(self) -> bool:
+        return self.maintenance_hold is not None and self.maintenance_hold.exists()
 
     def _ready(self) -> bool:
-        return (self.motion_enabled and self.connected and self._fresh(self.latest)
+        return (self.motion_enabled and self.pending_stop is None and self.connected
+                and self.camera_frames.is_fresh(self.latest)
+                and not self._maintenance_active()
+                and self._matching_control_profile()
                 and not getattr(self.device, "control_fault", None)
                 and self.control_recovery["state"] not in {"pending", "checking", "failed"})
+
+    def _matching_control_profile(self) -> bool:
+        return not isinstance(self.device, RelayRobot) or self.device.matches_control_profile(self.latest)
 
     def motion_observation(self):
         """Optional measured evidence; never used by authority or readiness."""
@@ -130,23 +146,7 @@ class OperatorRuntime:
     def frame(
         self, frame_id: str | None = None, *, require_fresh: bool = False
     ) -> tuple[CameraFrame, bytes]:
-        with self.lock:
-            frame_id = frame_id or (self.latest.frame_id if self.latest else "")
-            if frame_id not in self.frames:
-                raise AssistantError(
-                    "FRAME_UNAVAILABLE", "The camera frame is no longer available."
-                )
-            result = self.frames[frame_id]
-            if require_fresh and not self._fresh(result[0]):
-                logging.getLogger(__name__).warning(
-                    "frame_rejected code=STALE_FRAME frame_id=%s age_s=%.3f max_age_s=%.3f verified=%s",
-                    frame_id, result[0].age(), self.settings.mobile.max_frame_age_s,
-                    result[0].freshness_verified,
-                )
-                raise AssistantError(
-                    "STALE_FRAME", "A fresh, timestamped displayed frame is required."
-                )
-            return result
+        return self.camera_frames.frame(frame_id, require_fresh=require_fresh)
 
     def _camera_loop(self) -> None:
         while not self.stop_event.is_set():
@@ -155,21 +155,13 @@ class OperatorRuntime:
                 sample = self.device.read_frame()
                 if sample is None:
                     raise ValueError("No camera frame.")
-                ok, encoded = cv2.imencode(
-                    ".jpg",
-                    sample.image,
-                    [int(cv2.IMWRITE_JPEG_QUALITY), self.settings.mobile.jpeg_quality],
-                )
-                if not ok:
-                    raise ValueError("Cannot encode camera frame.")
-                sample = replace(sample, provenance={**sample.provenance,
-                    "operator_encoding": {"codec": "jpeg", "quality": self.settings.mobile.jpeg_quality,
-                                          "width": sample.image.shape[1], "height": sample.image.shape[0]}})
+                sample, jpeg = self.camera_frames.prepare(sample)
                 with self.lock:
-                    self.frames[sample.frame_id] = (sample, encoded.tobytes())
-                    while len(self.frames) > self.settings.mobile.frame_buffer_size:
-                        self.frames.popitem(last=False)
-                    self.latest = sample
+                    if self.gate.owner and self.latest and (
+                        sample.provenance.get("session_id") != self.latest.provenance.get("session_id")
+                    ):
+                        self.stop("camera_source_changed")
+                    self.camera_frames.publish(sample, jpeg)
                     if not self.connected:
                         self.event(
                             "camera_connected",
@@ -188,7 +180,7 @@ class OperatorRuntime:
                             "Camera unavailable; controls disarmed.",
                         )
                     self.connected = False
-                    self.error = type(error).__name__
+                    self.error = error.code if isinstance(error, AssistantError) else type(error).__name__
                     self.gate.stop("camera_disconnected")
                     self.motion_generation = str(uuid4())
                 self.wake_control.set()
@@ -204,6 +196,7 @@ class OperatorRuntime:
 
     def _control_loop(self) -> None:
         attempted = False
+        continuous = self.settings.mobile.continuous_drive
         try:
             while not self.stop_event.is_set():
                 if self.recovery_requested.is_set():
@@ -211,17 +204,35 @@ class OperatorRuntime:
                     attempted = False
                     continue
                 with self.lock:
+                    owner = self.gate.owner
+                    if owner is not None and self._delegation_expired(owner):
+                        self.stop(SearchOwnerSessionEnded.stop_reason)
                     previous = self.gate.owner
+                    lease_deadline = self.gate.expires_at
                     command = self.gate.tick(ready=self._ready())
+                    if previous and self.gate.reason == "command_expired":
+                        self.control_trace.observe_watchdog_expiry(
+                            self.current_control_trace, lease_deadline, self.gate.clock(),
+                        )
                     trace_token = self.current_control_trace if self.gate.owner else None
+                    release = self.pending_release
+                    stop = self.pending_stop
+                    zero_request = continuous and self.zero_requested.is_set()
+                    zero_generation = self.motion_generation
+                    if release is not None or zero_request:
+                        # Release is an ordered zero barrier, even if a subsequent
+                        # press has already replaced the current motion intent.
+                        command = PuppyActionCommand.clamped(
+                            self.settings.motion, pitch_rad=self.settings.mobile.manual_pitch_rad,
+                        )
+                        trace_token = release
                     if previous and not self.gate.owner:
                         self.motion_generation = str(uuid4())
                         self.event("control_stopped", self.gate.reason)
                     # Monitoring alone never opens a command socket.
+                    active = bool(self.gate.expires_at) if continuous else self.gate.owner is not None
                     should_send = self.motion_enabled and (
-                        self.gate.owner is not None
-                        or attempted
-                        or self.zero_requested.is_set()
+                        active or release is not None or attempted or self.zero_requested.is_set()
                     )
                 if should_send:
                     try:
@@ -230,36 +241,75 @@ class OperatorRuntime:
                             self.last_sent = command
                             self.last_ack_at = utc_now()
                             self.control_trace.acknowledge(trace_token)
-                            if not self.gate.owner and not any(
+                            if release is not None and self.pending_release is release:
+                                self.pending_release = None
+                            if zero_request and self.motion_generation == zero_generation:
+                                self.zero_requested.clear()
+                            idle = not self.gate.owner or (continuous and not self.gate.expires_at)
+                            if idle and self.pending_release is None and not any(
                                 (
                                     command.vx_cm_s,
                                     command.vy_cm_s,
                                     command.yaw_rate_rad_s,
                                 )
                             ):
-                                self.motion_stopped.set()
-                                self.zero_requested.clear()
+                                if self.pending_stop is stop:
+                                    self.motion_stopped.set()
+                                    self.zero_requested.clear()
+                                    if stop is not None:
+                                        stop.acknowledged_at = self.last_ack_at
+                                        self.pending_stop = None
+                                        # A pending Stop prevents any new Arm
+                                        # from replacing this lease before ACK.
+                                        if self.last_motion_grant is not None:
+                                            self.last_motion_grant.stop_receipt = stop
+                                        stop.completed.set()
                         # A stop can arrive while the transport is sending. Ensure
                         # the next iteration still transmits zero in that case.
                         attempted = bool(
                             command.vx_cm_s
                             or command.vy_cm_s
                             or command.yaw_rate_rad_s
-                            or self.gate.owner
+                            or (not continuous and self.gate.owner)
                         )
+                    except MotionDispatchRevoked:
+                        # The command never went to the transport. The next tick
+                        # still owes any pending zero and keeps the last real ACK.
+                        pass
+                    except CommissioningBurstEnded:
+                        with self.lock:
+                            self.gate.stop("commissioning_burst_ended")
+                            self.motion_generation = str(uuid4())
+                            self.last_sent = self.gate.command
+                            self.last_ack_at = utc_now()
+                            if not self.zero_requested.is_set():
+                                self.motion_stopped.set()
+                            self.event("control_stopped", self.gate.reason)
+                        attempted = False
                     except (OSError, ValueError, RuntimeError):
                         with self.lock:
                             self.gate.stop("command_connection_lost")
                             self.motion_stopped.clear()
                             self.motion_generation = str(uuid4())
-                            self.zero_requested.clear()
+                            self.pending_release = None
                             self.last_ack_at = None
+                            if self.pending_stop is stop:
+                                self.zero_requested.clear()
+                                if stop is not None:
+                                    self.pending_stop = None
+                                    stop.completed.set()
                             self.event(
                                 "control_stopped",
                                 "Command connection lost; no automatic resume.",
                             )
                         attempted = False
-                self.wake_control.wait(self.settings.mobile.control_tick_s)
+                wait_s = self.settings.mobile.control_tick_s
+                with self.lock:
+                    if self.gate.expires_at:
+                        lease_remaining_s = self.gate.expires_at - self.gate.clock()
+                        wait_s = min(wait_s, max(0.0, lease_remaining_s))
+                # An accepted update, release or Stop can still wake this wait.
+                self.wake_control.wait(wait_s)
                 self.wake_control.clear()
         finally:
             if attempted:
@@ -301,15 +351,19 @@ class OperatorRuntime:
             with self.lock:
                 self.last_sent = PuppyActionCommand.clamped(self.settings.motion)
                 self.last_ack_at = utc_now()
-                self.motion_stopped.set()
-                self.zero_requested.clear()
+                # A stop submitted during recovery still needs its own send.
+                if self.pending_stop is None:
+                    self.motion_stopped.set()
+                    self.zero_requested.clear()
                 self.control_recovery = {"state": "succeeded", "at": utc_now(), "error": None}
                 self.event("control_recovered", "Zero acknowledged on new connection. Explicit Arm required; physical stopping unmeasured.")
         finally:
             self.recovery_requested.clear()
 
     def arm(
-        self, owner: str, challenge: str, frame_id: str, motion_generation=None
+        self, owner: str, challenge: str, frame_id: str, motion_generation=None, *,
+        session: str | None = None, delegated_by: str | None = None,
+        delegation_deadline: float | None = None,
     ) -> dict:
         with self.lock:
             if self.enrollment_active.is_set():
@@ -322,9 +376,13 @@ class OperatorRuntime:
                     "SEARCH_AUTHORITY_REVOKED",
                     "Stop, restart or transport failure revoked this search; start a new task.",
                 )
+            if self.pending_stop is not None or (
+                self.settings.mobile.continuous_drive and not self.motion_stopped.is_set()
+            ):
+                raise AssistantError("STOP_UNCONFIRMED", "Wait for zero acknowledgement before arming.")
             if self.tracking_feed:
                 from teach_and_find.storage import EvidenceStore
-                from teach_and_find.tracking_service import ACTIVE
+                from teach_and_find.tracking.service import ACTIVE
 
                 with EvidenceStore(self.settings.assistant.data_dir) as store:
                     if store.db.execute(
@@ -336,15 +394,36 @@ class OperatorRuntime:
                             "Stop tracking before arming motion.",
                         )
             self.frame(frame_id, require_fresh=True)
+            if delegation_deadline is not None and time.monotonic() >= delegation_deadline:
+                raise SearchOwnerSessionEnded()
             epoch = self.gate.arm(owner, challenge, ready=self._ready())
+            self.last_motion_grant = MotionGrant(
+                owner, session=session, delegated_by=delegated_by,
+                delegation_deadline=delegation_deadline,
+            )
             self.current_control_trace = None
-            self.motion_stopped.clear()
+            if not self.settings.mobile.continuous_drive:
+                self.motion_stopped.clear()
             self.event("control_armed", "Manual control session acquired.")
             self.wake_control.set()
             return {"epoch": epoch, "lease_s": self.settings.mobile.command_lease_s}
 
+    def _delegation_expired(self, owner: str) -> bool:
+        grant = self.last_motion_grant
+        return (
+            grant is not None
+            and grant.owner == owner
+            and grant.delegation_deadline is not None
+            and time.monotonic() >= grant.delegation_deadline
+        )
+
     def drive(self, owner: str, payload: dict) -> None:
         with self.lock:
+            if self._delegation_expired(owner):
+                error = SearchOwnerSessionEnded()
+                self.stop_owned(owner, error.stop_reason)
+                self.control_trace.reject(owner, payload, error.code, str(error), self.gate.reason)
+                raise error
             previous_owner = self.gate.owner
             challenge_age = self.gate.challenge_age(payload["challenge"])
             frame_age = None
@@ -363,7 +442,7 @@ class OperatorRuntime:
             except AssistantError as error:
                 logging.getLogger(__name__).warning(
                     "drive_rejected code=%s challenge_age_s=%s challenge_limit_s=%.3f frame_age_s=%s",
-                    error.code, challenge_age, self.settings.mobile.control_challenge_s, frame_age,
+                    error.code, challenge_age, self.gate.drive_challenge_s, frame_age,
                 )
                 self.event("control_rejected", f"{error.code}: {error}")
                 if self.gate.owner == owner:
@@ -379,6 +458,7 @@ class OperatorRuntime:
             self.current_control_trace = self.control_trace.accept(
                 owner, payload, self.gate.command, self.motion_observation()
             )
+            self.motion_stopped.clear()
             if self.telemetry_sink:
                 self.telemetry_sink("command", self.control_trace.latest(owner), payload["frame_id"])
             if self.audit_sink:
@@ -389,8 +469,23 @@ class OperatorRuntime:
                 })
         self.wake_control.set()
 
-    def stop(self, reason: str = "operator_stop") -> None:
+    def release(self, owner: str, payload: dict) -> None:
+        if not self.settings.mobile.continuous_drive:
+            raise AssistantError("INVALID_MESSAGE", "This profile does not support continuous Drive release.")
         with self.lock:
+            self.gate.release(owner, payload["epoch"], payload["sequence"])
+            self.motion_stopped.clear()
+            self.pending_release = self.control_trace.accept(owner, payload, self.gate.command)
+            self.current_control_trace = None
+            if self.audit_sink:
+                self.audit_sink("drive_released", {"sequence": payload["sequence"]})
+        self.wake_control.set()
+
+    def stop(self, reason: str = "operator_stop") -> StopReceipt:
+        with self.lock:
+            if self.pending_stop is None:
+                self.pending_stop = StopReceipt()
+            receipt = self.pending_stop
             self.motion_stopped.clear()
             self.zero_requested.set()
             self.motion_generation = str(uuid4())
@@ -399,6 +494,7 @@ class OperatorRuntime:
             if self.audit_sink:
                 self.audit_sink("stop_requested", {"reason": reason})
         self.wake_control.set()
+        return receipt
 
     def disarm_search_segment(self, owner: str):
         """Planned segment completion; global Stop still revokes the task epoch."""
@@ -418,14 +514,32 @@ class OperatorRuntime:
         self.wake_control.set()
         return self.motion_stopped
 
-    def disconnect(self, owner: str) -> None:
+    def stop_owned(self, owner: str, reason: str = "operator_stop") -> bool:
         with self.lock:
-            if self.gate.owner == owner:
-                self.stop("operator_disconnected")
+            if self.gate.owner != owner:
+                return False
+            self.stop(reason)
+            return True
 
-    def status(self, owner: str | None = None) -> dict:
+    def stop_if_disarmed(self) -> StopReceipt:
+        with self.lock:
+            if self.gate.owner is not None:
+                raise AssistantError("CONTROL_BUSY", "Another view has Drive control. Wait for it to disarm.")
+            return self.stop()
+
+    def disconnect(self, owner: str) -> None:
+        self.stop_owned(owner, "operator_disconnected")
+
+    def stop_session(self, session: str) -> None:
+        with self.lock:
+            grant = self.last_motion_grant
+            if grant is not None and session in (grant.session, grant.delegated_by):
+                self.stop_owned(grant.owner, "operator_signed_out")
+
+    def status(self, owner: str | None = None, *, issue_challenge: bool = True) -> dict:
         with self.lock:
             frame = self.latest
+            maintenance = self._maintenance_active()
             return {
                 "schema_version": 1,
                 "server_time": utc_now(),
@@ -439,19 +553,22 @@ class OperatorRuntime:
                     "age_s": frame.age() if frame else None,
                     "max_age_s": self.settings.mobile.max_frame_age_s,
                     "freshness_verified": bool(frame and frame.freshness_verified),
-                    "fresh": self._fresh(frame),
+                    "fresh": self.camera_frames.is_fresh(frame),
                     "provenance": frame.provenance if frame else {},
                 },
                 "control": {
                     "enabled": self.motion_enabled,
+                    "profile": self.settings.edge_relay.control_profile if isinstance(self.device, RelayRobot) else None,
+                    "profile_mismatch": self.connected and frame is not None and not self._matching_control_profile(),
                     "fault": getattr(self.device, "control_fault", None),
                     "recovery": dict(self.control_recovery),
-                    "ready": self._ready() and not self.enrollment_active.is_set(),
+                    "ready": not maintenance and self._ready() and not self.enrollment_active.is_set(),
+                    "maintenance": maintenance,
                     "diagnostic_connection_id": owner,
                     "armed": self.gate.owner is not None,
                     "owned": self.gate.owner == owner and owner is not None,
                     "reason": self.gate.reason,
-                    "challenge": self.gate.challenge(),
+                    "challenge": self.gate.challenge() if issue_challenge else None,
                     "command": asdict(self.gate.command),
                     "last_ack_at": self.last_ack_at,
                     "stop_acknowledged": self.motion_stopped.is_set(),
@@ -459,6 +576,8 @@ class OperatorRuntime:
                     "ack_meaning": "accepted_by_adapter_not_measured_motion",
                     "lease_s": self.settings.mobile.command_lease_s,
                     "challenge_window_s": self.settings.mobile.control_challenge_s,
+                    "continuous_drive": self.settings.mobile.continuous_drive,
+                    "drive_challenge_window_s": self.gate.drive_challenge_s,
                     "max_forward_cm_s": self.settings.mobile.manual_speed_cm_s,
                     "max_yaw_rad_s": self.settings.mobile.manual_yaw_rate_rad_s,
                     "drive_mode": self.settings.mobile.drive_mode,

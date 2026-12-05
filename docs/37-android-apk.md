@@ -175,3 +175,228 @@ camera frames, explicit Arm/Stop, file uploads and real exports, screen lock,
 background/foreground, Back, reconnect and host failure. Measure latency there;
 APK assembly/browser tests cannot establish physical-phone FPS or stopping time.
 The original full acceptance contract stays OPEN while those gates are unrun.
+
+## December 3 build and Android runtime attempt
+
+The installed SDK built and verified a new debug APK, version 0.2.0/code 2,
+with SHA-256
+`f4e39a213be8b3a028b48c06d1c4513ee02aba0234e4bee0b655579f37ca37ce`.
+All five Java unit tests passed. A separate host served a fresh original
+Gazebo/Hiwonder SDK camera frame while disarmed. The host and APK trial
+used disposable state, with logs under `runs/android-native-acceptance/`.
+
+The Android probe prepared a fresh Google APIs Android 13/API 33 x86_64
+AVD using system image revision 17 and Android Emulator 37.3.10.0.
+KVM was inaccessible to the current user. The emulator ran in software
+CPU mode and used SwiftShader. Android became reachable through ADB and
+started the Package and Activity Manager services. The first standard
+ADB installation request timed out after 130 seconds while the guest
+was optimizing system packages. The Android watchdog then killed
+`system_server` during default permission initialization. Scout had
+not launched. See `guest-final-logcat.log` for the watchdog stack.
+
+Android automatically started a replacement `system_server`, which
+reached WebView initialization and then hit another watchdog shutdown.
+The connection walk never reached Android's boot-complete condition.
+This attempt verifies APK build and signing and leaves all installed
+runtime cases unverified. The test emulator, Gazebo processes, containers
+and four test ports were closed after preserving the logs.
+
+The separate [installed APK acceptance charter](../tests/acceptance/android/README.md)
+covers connection validation, pairing, Android Back, motion, lifecycle,
+evidence pickers and phone camera permissions.
+
+## December 4 AOSP 14 trial
+
+The debug APK from December 3 still matches all 49 recorded mobile source
+hashes. Android SDK tools verified the APK signature and version
+0.2.0/code 2 again. The
+[hosted Android charter](../tests/acceptance/android/README.md) now runs
+the disarmed connection and Back walk under the same isolated Compose
+launcher as the Chromium regression. It uses the ordinary Gazebo/Hiwonder
+SDK profile and the exact selected APK.
+
+The test prepared the official AOSP API 34 x86_64 default image, revision 2,
+under `runs/android-aosp-UCpSAMGT/`. The current account could not open KVM,
+so Emulator 37.3.10 ran with the documented software CPU mode and SwiftShader.
+The cold attempt reached ADB, a live system server and first-boot package
+optimization. The emulator process then exited before Android reported boot
+completion. Its logs are preserved as `cold-emulator.log` and
+`cold-boot-progress.log`.
+[Android Emulator CPU modes](https://developer.android.com/studio/run/emulator-commandline)
+
+A second attempt reused the AVD data disk. The guest repeatedly failed
+to start `/system/bin/netd` with `libnetd_resolv.so` missing from its linker
+environment. Android init repeatedly restarted Zygote. The exact linker
+and init messages are in `reused-boot-diagnostics.log`. Both attempts
+ended before any Scout installation or launch. The scoped emulator and
+ADB server were torn down. The supported Compose Chromium path passed
+separately. D01–D05 remain open on an Android device that can boot.
+
+## December 4 AOSP 11 trial
+
+The test used the official Android 11/API 30 x86_64 default image, revision
+10, on Emulator 37.3.10. It used a disposable AVD, a dedicated loopback ADB
+server, software CPU emulation and SwiftShader. The signed APK still matched
+its build manifest and published checksum.
+
+The guest reached Package Manager and initialized AOSP WebView
+83.0.4103.120. Android's watchdog then killed `system_server` while the main
+thread waited for an Activity Manager lock inside Job Scheduler. Zygote
+restarted, but Android did not report boot completion within the roughly
+13-minute run. The hosted Android walk never started. No Scout launch,
+pairing, Back behavior or WebView compatibility was verified.
+
+The test stopped the dedicated emulator and ADB server, and checked that its
+ports were closed. Boot polling, the watchdog stack and the listener check
+are in `runs/android-aosp30-JNBsPScV/` as `boot-progress.log`,
+`guest-system-restart.log` and `listeners-after.txt`.
+
+The warm repeat in `runs/android-aosp30-warm-PIY6VFtr/` reused that
+disposable data disk, keeping the same SDK image, emulator and APK.
+Android again killed `system_server` when its main handler blocked.
+Replacement system servers started, but `sys.boot_completed` never
+became 1 during the approximately 15-minute run. The hosted APK walk
+remained blocked before installation. `guest-system-restart.log`,
+`guest-second-restart.log` and `boot-progress.log` record the retry.
+The emulator, private ADB server and local test ports were closed.
+
+## December 5 Android 11 two-vCPU trial
+
+The original AOSP 11 image booted on the same official Android Emulator
+with two virtual CPU cores, 3072 MiB, software CPU emulation and
+SwiftShader. The emulator recorded 591,090 ms to boot completion. ADB
+confirmed Package Manager and WebView `com.android.webview` 83.0.4103.120.
+The signed APK artifact remained version 0.2.0, code 2.
+
+Compose then started the selected Gazebo simulator. The Scout container
+exited on an import of `deployment.simulation.bridge_services` before
+ADB installed the APK. Its `serve-compose` entry point had imported the
+host-only runtime builder. The entry point now selects the console
+serving path before importing host build and provisioning modules, and
+the Scout image copies just the console serving module from that package.
+The cold Android trial released its emulator, ADB server and Compose stack.
+
+The hosted Android launcher now queries the exact ADB serial and checks
+its boot state. A separate real ADB probe for an absent device returned
+`BLOCKED` before Compose. The partially booted emulator also produced
+the explicit readiness failure. A completed connection report records
+the installed APK hash, package version, Android build and native
+screenshots for the matrix to verify.
+
+[Cold boot progress](../runs/android-aosp30-two-cpu-fCPkHTrb/boot-progress.log)
+[WebView provider](../runs/android-aosp30-two-cpu-fCPkHTrb/webview.txt)
+[Scout container startup failure](../runs/acceptance-compose-a3be402f3977/console.log)
+[ADB readiness receipt](../runs/acceptance-matrix-s9joyria/matrix.json)
+
+The rebuilt single-robot Compose operator journey passed. Chromium paired,
+measured 11.44 cm of forward displacement in the original Gazebo/SDK
+profile, inspected the camera, recovered the simulator and SDK, and
+reopened the captured evidence. The runtime recorded clean teardown. This
+verifies the image repair through the normal console entry point. The
+Android runtime trial has separate device and shell evidence.
+
+[Rebuilt Compose operator matrix](../runs/acceptance-matrix-8j930fc2/matrix.json)
+[Rebuilt Compose operator browser trace](../runs/acceptance-compose-e003bcde4549/exploratory-result.json)
+
+The warm Android 11 repeat used a copy of the successful cold data disk.
+It opened the rebuilt Compose deployment, then `adb install` failed with
+`Can't find service: package`. ADB still reported `sys.boot_completed=1`
+while Package Manager was missing. The host had already passed its
+startup check. The Android readiness check now also requires Package
+Manager and Activity Manager at preflight and immediately before
+installation. The host, emulator and private ADB server closed cleanly.
+
+[Warm Android 11 matrix receipt](../runs/acceptance-matrix-wrvsq0sn/matrix.json)
+[Warm Android 11 install error](../runs/acceptance-matrix-wrvsq0sn/android-connection.log)
+[Warm Android 11 device trace](../runs/acceptance-compose-a7e58b31b435/android/result.json)
+
+The separate Android 14 repeat used a new AVD and the official default
+API 34 image revision 2, with two vCPUs and software rendering. It reached
+Package Manager, Activity Manager and the screen-enable milestone. The
+WebView service query returned `Can't find service: webviewupdate`.
+Android failed to report boot completion over 80 polls spanning about
+15 minutes. The emulator process reported a segmentation fault during
+teardown after the boot timeout. The hosted case never started. The
+owned emulator, private ADB and test listeners were gone after cleanup.
+
+[Android 14 boot polls](../runs/android-aosp34-two-cpu-YIIsfpcM/boot-progress.log)
+[Android 14 guest milestones](../runs/android-aosp34-two-cpu-YIIsfpcM/guest-current.log)
+[Android 14 WebView service query](../runs/android-aosp34-two-cpu-YIIsfpcM/preboot-webview.txt)
+[Android 14 listener check](../runs/android-aosp34-two-cpu-YIIsfpcM/listeners-after.txt)
+
+### Android 14 with explicit multi-threaded software emulation
+
+The follow-up booted a fresh copy of the same official AOSP 14 image with
+the original Emulator 37.3.10, two vCPUs and SwiftShader. The emulator
+passed `-accel tcg,thread=multi` to QEMU. QEMU accepted the option and
+warned that the guest was not yet converted to multi-threaded TCG. During
+an eight-second host sample, the two busiest threads used 84.4% and 82.3%
+of a core, with total process usage of 169.7%. This verifies that the
+experimental configuration used more host CPU. See the [QEMU accelerator
+options](https://www.qemu.org/docs/master/system/invocation.html).
+
+Android reported Package Manager ready at 331.9 s and Activity Manager
+ready at 594.1 s on its boot clock. The previous software trial reported
+316.5 s and 609.1 s for those same milestones. At the recorded WebView
+check, Android listed WebView 113.0.5672.136 as the preferred package
+while its current package was still null. The boot animation exited,
+but `sys.boot_completed` remained unset across all 80 polls. The trial
+timed out before starting the hosted APK journey. The emulator, private
+ADB server and test ports closed. The regular emulator profile remains
+unchanged.
+
+The Android acceptance entry point now also checks for an active WebView
+provider before launching the host and again before installing the APK.
+This preserves the distinction between a package listed by Android and
+the runtime a Scout WebView can actually use.
+
+[Engine arguments and warning](../runs/android-aosp34-tcg-14YiYroR/boot-emulator.log)
+[Host CPU sample](../runs/android-aosp34-tcg-14YiYroR/cpu-thread-samples.jsonl)
+[Android boot polls](../runs/android-aosp34-tcg-14YiYroR/boot-progress.log)
+[WebView readiness query](../runs/android-aosp34-tcg-14YiYroR/guest-webview-late.txt)
+[Listener check](../runs/android-aosp34-tcg-14YiYroR/listeners-after.txt)
+
+### LAN HTTP pairing and Drive repair
+
+A hosted Gazebo session reproduced a blank operator console after valid pairing
+on an HTTP origin outside loopback. Chromium reported
+`crypto.randomUUID is not a function`. Loopback HTTP opened Drive because
+Chromium classified it as a secure context. The affected IDs are client
+correlation and request IDs and use the pinned MIT-licensed `uuid` 14.0.3
+`v4` export (upstream revision `993ff7b64a289ef7f921ccafc8bb98ef9461d214`).
+It uses browser cryptographic randomness on both origins. The Android shell
+and APK were not changed for this repair.
+
+The original and repaired bundles were served from the same disposable
+Scout/Gazebo instance. After the repair Chromium paired, painted a camera
+frame and enabled Arm on both origins. The separate Playwright regression
+covers HTTP pairing and Drive startup. These are browser results. APK
+installation, exact-origin persistence and native Back use the Android
+acceptance case.
+
+[UUID source](https://github.com/uuidjs/uuid/tree/993ff7b64a289ef7f921ccafc8bb98ef9461d214)
+[Browser Crypto API](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues)
+[Original browser result](../runs/android-lan-origin-10TwZ1/before-drive.json)
+[Repaired browser result](../runs/android-lan-origin-10TwZ1/after-drive.json)
+
+The first repeat used a fresh Android 11 AVD and a private ADB server. The
+guest exposed Package Manager and selected WebView 83, then lost Package
+Manager before the diagnostic APK installation. The install returned
+`cmd: Can't find service: package`. The guest had started a new Zygote in
+the contemporaneous logs. The boot gate remained unset and the native
+journey never ran. The emulator, ADB server and their listeners were closed.
+
+[Guest boot polls](../runs/android-aosp30-hosted-Fn2ByR/boot-progress.log)
+[Install error](../runs/android-aosp30-hosted-Fn2ByR/preboot-install.log)
+
+The next fresh Android 11 AVD used explicit multithreaded TCG with the same
+signed APK and stock image. Android reported boot complete. The subsequent
+preflight found neither Package Manager nor the WebView service, and the
+canonical matrix reported the selected device did not respond to ADB.
+The Android connection case is **BLOCKED**. The stock emulator and private
+ADB listener closed, with no Compose test listeners left.
+
+[Multithreaded TCG boot](../runs/android-aosp30-mttcg-Bd1Q4l/boot-progress.log)
+[Android matrix receipt](../runs/acceptance-matrix-f_ahd86a/matrix.json)
+[Android teardown listeners](../runs/android-aosp30-mttcg-Bd1Q4l/listeners-after.txt)

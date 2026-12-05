@@ -37,6 +37,7 @@ class ServoPulsePolicy:
         self.raw = {}
         self.pulse_sequence = 0
         self.servo_timestamps = {}
+        self.servo_durations_s = {}
         self.source_monotonic = None
         self.lock = threading.RLock()
         self.clamps = {i: 0 for i in self.limits}
@@ -62,8 +63,15 @@ class ServoPulsePolicy:
             raise RuntimeError("Unsupported SDK pulse parameter mapping")
 
     def record(self, seconds, commands):
+        accepted_at = time.monotonic()
         for servo, pulse in commands:
-            self.accepted[int(servo)] = float(pulse)
+            servo = int(servo)
+            self.accepted[servo] = float(pulse)
+            self.servo_timestamps[servo] = accepted_at
+            self.servo_durations_s[servo] = float(seconds)
+            self.pulse_sequence += 1
+        if commands:
+            self.source_monotonic = accepted_at
 
     def receive(self, servo, pulse, use_time):
         with self.lock:
@@ -78,22 +86,32 @@ class ServoPulsePolicy:
                     raise RuntimeError("Original board rejected initial servo pulse")
             elif self.accepted[servo] != pulse:
                 self.clamps[servo] += 1
-            self.pulse_sequence += 1
-            self.source_monotonic = time.monotonic()
-            self.servo_timestamps[servo] = self.source_monotonic
 
-    def read(self):
+    def read(self, *, diagnostics=True, include_accepted_times=False):
         with self.lock:
             if set(self.accepted) != set(self.limits):
                 raise RuntimeError("Original SDK has not initialized all eight virtual servo targets")
             angles = [(self.accepted[s] - self.center) / (sign * self.scale)
                       for s, sign, _ in self.mapping]
-            return angles, self.status_unlocked()
+            if diagnostics:
+                return angles, self.status_unlocked()
+            record = {
+                "method": POLICY,
+                "pulse_sequence": self.pulse_sequence,
+                "source_monotonic": self.source_monotonic,
+                "clamps": dict(self.clamps),
+                "rejections": dict(self.rejections),
+            }
+            if include_accepted_times:
+                record["per_servo_monotonic"] = dict(self.servo_timestamps)
+                record["per_servo_duration_s"] = dict(self.servo_durations_s)
+            return angles, record
 
     def status_unlocked(self):
         return {"method": POLICY, "limits_us": self.limits,
                 "clamps": dict(self.clamps), "rejections": dict(self.rejections),
                 "raw_pulses_us": dict(self.raw), "accepted_pulses_us": dict(self.accepted),
                 "pulse_sequence": self.pulse_sequence, "per_servo_monotonic": dict(self.servo_timestamps), "source_monotonic": self.source_monotonic,
+                "per_servo_duration_s": dict(self.servo_durations_s),
                 "scope": "actual SDK latched per-servo targets; no atomic gait-frame claim; not physical feedback or servo dynamics",
                 "deviation_offsets": "not applied; assembly calibration requires physical measurement"}

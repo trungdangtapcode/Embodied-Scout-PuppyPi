@@ -113,9 +113,9 @@ make test
 make app-build
 make app-test
 make build
-UV_PROJECT_ENVIRONMENT=.venv-dev uv run --locked --extra dev python scripts/run_experiments.py \
+UV_PROJECT_ENVIRONMENT=.venv-dev uv run --locked --extra dev python scripts/experiments/heuristic/benchmark.py \
   --trials 2 --output-dir runs/my-heuristic-audit
-UV_PROJECT_ENVIRONMENT=.venv-dev uv run --locked --extra dev python scripts/render_mission_visuals.py \
+UV_PROJECT_ENVIRONMENT=.venv-dev uv run --locked --extra dev python scripts/experiments/heuristic/mission_storyboard.py \
   --output-dir runs/my-authored-storyboard
 ```
 
@@ -124,7 +124,7 @@ Optional fresh **offline control-flow** probe, requiring the already prepared
 
 ```bash
 PYTHONPATH=. CUDA_VISIBLE_DEVICES=-1 MPLBACKEND=Agg .venv-memory/bin/python \
-  scripts/audit_mind_palace_execution.py --offline-contract-probe \
+  scripts/experiments/recorded_memory/audit.py --offline-contract-probe \
   --output runs/my-upstream-control-flow.json
 ```
 
@@ -204,7 +204,7 @@ engine supplies physics and rendering. The existing
 integration, with loopback/software evidence and unverified live hardware. Its
 presence does not establish ROS execution in the phone session.
 
-The [separate MuJoCo renderer](../../scripts/render_3d_puppypi_sim.py) uses CAD
+The [separate MuJoCo renderer](../../scripts/experiments/heuristic/mujoco_storyboard.py) uses CAD
 meshes and authored poses/animation; it is neither this live camera backend nor
 proof of a dynamics-driven PuppyPi locomotion controller. Preserve its historical
 artifacts and the [asset provenance limitations](../../assets/README.md).

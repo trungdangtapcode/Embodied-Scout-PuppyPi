@@ -1,0 +1,44 @@
+services:
+  api:
+    image: python:3.13-alpine
+    init: true
+    mem_limit: 64m
+    cpus: 0.5
+    stop_grace_period: 1s
+    environment:
+      PROBE_UNHEALTHY: ${PROBE_UNHEALTHY:-0}
+    command:
+      - sh
+      - -ec
+      - |
+        if [ ! -f /data/index.html ]; then
+          printf 'initial' > /data/index.html
+        fi
+        exec python -u -m http.server --bind 0.0.0.0 --directory /data 8080
+    ports: ["127.0.0.1:${PROBE_PORT:-0}:8080"]
+    volumes: [state:/data]
+    healthcheck:
+      test: ["CMD-SHELL", "test \"$$PROBE_UNHEALTHY\" = 0 && wget -qO- http://127.0.0.1:8080/ >/dev/null"]
+      interval: 1s
+      timeout: 1s
+      retries: 3
+      start_period: 4s
+  worker:
+    image: alpine:3.20
+    init: true
+    mem_limit: 32m
+    cpus: 0.1
+    stop_grace_period: 1s
+    profiles: [optional]
+    depends_on:
+      api:
+        condition: service_healthy
+    command: ["sh", "-ec", "wget -qO- http://api:8080/ && exec sleep 3600"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://api:8080/ >/dev/null"]
+      interval: 1s
+      timeout: 1s
+      retries: 3
+      start_period: 4s
+volumes:
+  state:

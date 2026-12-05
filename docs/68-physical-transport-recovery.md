@@ -38,6 +38,35 @@ private screenshots remain ignored and preserved. Splitting command and camera
 SSH connections did not eliminate the failure. Earlier short successful Stop
 probes did not establish sustained phone operation.
 
+### November 19 actual Android recurrence
+
+In the November 19 physical session, the host received actual Pi camera frames
+and a zero preflight acknowledgement. During the Android trial a +1.2 cm/s
+intent reached the host. Six heartbeats were admitted without a matching adapter
+ACK. At 07:04:39.641 UTC the host latched `TimeoutError`; the next drive was
+rejected because authority had already been revoked. Timestamped phone status
+was still arriving. Later zero-only recovery got `ConnectionRefusedError`.
+At inspection, the Pi SSH entry port 2222 and both forwarded relay ports
+18769/18771 had no listeners. The host console on 18082 was still reachable.
+The advancing age of a previously rendered frame did not indicate a live Pi.
+
+These observations confirm the failure boundary between the host and Pi and
+subsequent loss of both forwards. They do not establish which remote event
+closed SSH, whether the unacknowledged command reached the Pi or whether the
+robot physically moved or stopped. The split masters have the same upstream
+SSH entry point. The operating phone-to-Pi path remains **FAIL**. A new APK
+does not restore the Pi's transport. Raw diagnostics remain in
+`runs/2026-11-19-physical-live/`.
+
+After the user restored SSH, the same Pi relay was reachable. Its log showed one
++1.2 cm/s publication and subsequent zero publications in the fault sequence.
+This adds native publication evidence, not an observed body displacement or a
+matching host acknowledgement for that earlier movement. Both forwards were
+restored and the current console's zero-only recovery succeeded. Host polling
+observed readiness after 1.036 s. The same public URL returned a fresh frame.
+No nonzero command was sent during restoration. A new sustained Android
+driving result is still pending.
+
 Actual zero-command measurements over the existing Pi relay:
 
 | Actual diagnostic sample | ACKs | Median | P95 | Maximum | Above 250 ms |

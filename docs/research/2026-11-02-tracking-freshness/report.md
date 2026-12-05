@@ -162,13 +162,13 @@ this performance correction does not fulfill that quality gate.
 
 ```bash
 make app-build
-.venv-dev/bin/python scripts/research_stream_app.py \
+.venv-dev/bin/python scripts/experiments/streaming/benchmark.py \
   --directory runs/NEW-latest-test --no-paid-api --scenario latest-overload
 PUPPYPI_TRACKING_SOURCES=runs/interactive-tracking-research-2026-11-02 \
   CUDA_VISIBLE_DEVICES=-1 PYTHONPATH=. .venv-tracking/bin/python \
-  scripts/research_tracking_sampling.py \
+  scripts/experiments/tracking/sampling.py \
   --inputs runs/dual-vision-app-2026-11-01-final --output runs/NEW-sampling-test
-.venv-dev/bin/python scripts/research_tracking_freshness_report.py \
+.venv-dev/bin/python scripts/experiments/tracking/freshness_report.py \
   --run runs/NEW-latest-test --sampling runs/NEW-sampling-test \
   --output runs/NEW-freshness-export
 ```

@@ -1,0 +1,37 @@
+services:
+  scout:
+    extends:
+      file: operator-runtime.yaml
+      service: operator
+    command:
+      - python
+      - scripts/gazebo_session.py
+      - serve-compose
+      - --compose-dir=/runtime/sim
+      - --data-dir=/data
+      - --credentials-dir=/run/scout
+      - --relay-host=${SCOUT_SIMULATOR_NAME:?Set the simulator DNS name}
+      - --app-port=8080
+      - --admin-port=8081
+      - --admin-static-dir=/opt/scout/ui/admin
+    ports:
+      - "127.0.0.1:${SCOUT_ADMIN_PORT:-18084}:8081"
+    volumes:
+      - type: bind
+        source: ${SCOUT_SIMULATOR_DIR:?Set the prepared simulator directory}
+        target: /runtime/sim
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${SCOUT_DATA_DIR:?Set the persistent evidence directory}
+        target: /data
+        bind:
+          create_host_path: false
+    stop_grace_period: 10s
+    networks: [simulation]
+
+networks:
+  simulation:
+    external: true
+    name: ${SCOUT_SIMULATION_NETWORK:?Set the shared simulation network name}

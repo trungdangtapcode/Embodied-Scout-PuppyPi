@@ -1,4 +1,4 @@
-"""Read-only projection of qualified model sightings into shared recorded history.
+"""Read-only access to recorded model sightings and their history projection.
 
 No numerical quality/visibility or current-room state is invented. These records
 remain distinct from operator assertions and retain their original model evidence.
@@ -7,6 +7,16 @@ remain distinct from operator assertions and retain their original model evidenc
 import json
 
 from teach_and_find.errors import AssistantError
+
+
+def recorded_sightings(store, object_id: str, *, limit: int) -> list[dict]:
+    """Return original model records for an object's evidence detail view."""
+    rows = store.db.execute(
+        "SELECT record_json FROM model_sightings "
+        "WHERE object_id=? ORDER BY captured_at DESC LIMIT ?",
+        (object_id, limit),
+    )
+    return [json.loads(row[0]) for row in rows]
 
 
 def model_observations(

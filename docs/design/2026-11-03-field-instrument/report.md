@@ -113,7 +113,7 @@ Natural camera dimensions are 960×720 throughout; `object-fit: contain` preserv
 the complete frame. These are Chromium measurements, not physical-phone tests.
 
 Reproduce with `make app-build app-test`, `make gazebo`, then
-`node scripts/research_gazebo_browser.mjs <printed-session-directory>`.
+`node scripts/experiments/gazebo/browser.mjs <printed-session-directory>`.
 The capture helper and logs are retained in
 `runs/field-instrument-2026-11-03/`. The session supervisor was stopped after
 capture and removed its owned container; the reusable simulator image was kept.

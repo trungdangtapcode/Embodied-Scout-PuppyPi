@@ -7,8 +7,10 @@ import struct
 import threading
 import time
 
+from teach_and_find.config import VENDOR_SDK_CALLBACKS, Settings, VendorSdkSettings
 from teach_and_find.control import ControlGate
 from teach_and_find.edge_client import _recv_exact
+from teach_and_find.errors import MotionDispatchRevoked
 from teach_and_find.mobile.devices import RelayRobot
 from teach_and_find.mobile.runtime import OperatorRuntime
 from teach_and_find.storage import AssistantError
@@ -56,8 +58,15 @@ class GazeboRobot(RelayRobot):
             )
             self.command_socket.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
         body = json.dumps({"profile": self.settings.gazebo.profile, **payload}, allow_nan=False).encode()
+        packet = b"C" + struct.pack("!I", len(body)) + body
+        if payload["op"] == "drive" and any(payload["velocity_fields"].values()):
+            # Commit the prepared write in order with revoke(). From this point
+            # it is in flight, even if the socket write has not finished.
+            with self.state_lock:
+                if self.wanted_epoch != payload["epoch"]:
+                    raise MotionDispatchRevoked("Gazebo motion authority ended before relay dispatch")
         try:
-            self.command_socket.sendall(b"C" + struct.pack("!I", len(body)) + body)
+            self.command_socket.sendall(packet)
             if _recv_exact(self.command_socket, 1) != b"O":
                 raise RuntimeError("Simulation command was not acknowledged")
         except (OSError, ValueError, RuntimeError):
@@ -95,6 +104,22 @@ class GazeboRobot(RelayRobot):
         # Local authority disappears immediately, even if a send is in flight.
         with self.state_lock:
             self.wanted_epoch = None
+
+    def _sdk_service(self, payload):
+        with self.io_lock:
+            try:
+                self._rpc(payload)
+            finally:
+                if self.command_socket:
+                    self.command_socket.close()
+                    self.command_socket = None
+
+    def request_sdk_recovery(self):
+        # The relay receipt is admission only. Read actual progress from bridge status.
+        self._sdk_service({"op": "recover_sdk"})
+
+    def request_sdk_halt(self, receipt_id):
+        self._sdk_service({"op": "maintenance_halt", "request_id": receipt_id})
 
     def send_command(self, command):
         with self.io_lock:
@@ -189,13 +214,16 @@ class GazeboRuntime(OperatorRuntime):
             received = self.device.diagnostic_received_monotonic
             if value is None or received is None:
                 return None
-            age = value["age_s"] + max(0, time.monotonic() - received)
+            now = time.monotonic()
+            age = value["age_s"] + max(0, now - received)
             # Camera RPC's duration conservatively bounds additional delivery
             # time; this is not the older image's capture age.
             if self.latest:
                 age += self.latest.provenance.get("transport_rtt_s", 0)
+            age_limit = self.settings.mobile.diagnostic_motion_stale_s
             return {**value, "age_s": age,
-                    "fresh": age <= self.settings.mobile.diagnostic_motion_stale_s,
+                    "max_age_s": age_limit, "fresh": age <= age_limit,
+                    "expires_host_monotonic_ms": (now + age_limit - age) * 1000,
                     "session_id": self.latest.provenance.get("session_id") if self.latest else None}
 
     def _ready(self):
@@ -204,16 +232,71 @@ class GazeboRuntime(OperatorRuntime):
             authority_valid = self.gate.owner is None or self.device.wanted_epoch == self.gate.epoch
             return super()._ready() and details.get("ready") is True and authority_valid
 
-    def status(self, owner=None):
+    def status(self, owner=None, *, issue_challenge=True):
         with self.lock:
-            result = super().status(owner)
+            result = super().status(owner, issue_challenge=issue_challenge)
             with self.device.state_lock:
                 result["simulation"] = dict(self.device.simulation)
             return result
 
-    def stop(self, reason="operator_stop"):
+    def request_control_recovery(self):
         with self.lock:
-            super().stop(reason)
-            self.motion_stopped.clear()
-            self.zero_requested.set()
-            self.wake_control.set()
+            with self.device.state_lock:
+                recovery = self.device.simulation.get("recovery", {})
+            if recovery.get("state") in {"pending", "checking"}:
+                return {"state": recovery["state"]}
+            if self.gate.owner or recovery.get("available") is not True:
+                raise AssistantError("RECOVERY_UNSUPPORTED", "This simulator fault requires a host restart.")
+            self.stop("simulation_controller_recovery")
+        try:
+            self.device.request_sdk_recovery()
+        except (OSError, RuntimeError, ValueError) as error:
+            raise AssistantError("SIMULATION_RECOVERY_NOT_ACCEPTED", "The simulator could not accept the recovery request.") from error
+        return {"state": "pending"}
+
+    def confirm_maintenance_halt(self, receipt_id, deadline):
+        if time.monotonic() >= deadline:
+            return None
+        try:
+            self.device.request_sdk_halt(receipt_id)
+        except (OSError, RuntimeError, ValueError):
+            return None
+        while (remaining := deadline - time.monotonic()) > 0:
+            with self.device.state_lock:
+                backend = self.device.simulation.get("backend_status") or {}
+                confirmed = backend.get("confirmed_halt")
+                if backend.get("ready") is True and confirmed and confirmed["request_id"] == receipt_id:
+                    return confirmed
+            time.sleep(min(0.05, remaining))
+        return None
+
+
+def gazebo_console_settings(profile, data_dir, relay_host, relay_port, app_port, control_window_s, frame_max_age_s):
+    cfg = Settings()
+    gazebo_profile = replace(cfg.gazebo, **profile)
+    # The callback identity always follows the recorded SDK profile.
+    gazebo_profile = replace(gazebo_profile, vendor_sdk_callback=VENDOR_SDK_CALLBACKS[gazebo_profile.vendor_sdk_profile])
+    joystick = (gazebo_profile.backend == "hiwonder_sdk_qemu_v1"
+                and gazebo_profile.vendor_sdk_profile == "joystick-autogait")
+    sdk = VendorSdkSettings()
+    if (isinstance(gazebo_profile.stream_jpeg_quality, bool) or
+            not isinstance(gazebo_profile.stream_jpeg_quality, int) or
+            not 1 <= gazebo_profile.stream_jpeg_quality <= 100):
+        raise ValueError("JPEG quality must be an integer between 1 and 100")
+    cfg = replace(cfg, gazebo=gazebo_profile,
+                  enrollment=replace(cfg.enrollment, enabled=cfg.enrollment.enabled or gazebo_profile.registration_enabled),
+                  edge_relay=replace(cfg.edge_relay, host=relay_host, port=relay_port),
+                  assistant=replace(cfg.assistant, data_dir=str(data_dir)),
+                  mobile=replace(cfg.mobile, port=app_port, jpeg_quality=gazebo_profile.stream_jpeg_quality,
+                                 control_challenge_s=control_window_s if control_window_s is not None else cfg.mobile.control_challenge_s,
+                                 max_frame_age_s=frame_max_age_s if frame_max_age_s is not None else cfg.mobile.max_frame_age_s,
+                                 manual_pitch_rad=gazebo_profile.neutral_pitch_rad,
+                                 frame_poll_s=1.0 / gazebo_profile.camera_hz, manual_speed_cm_s=profile["manual_speed_cm_s"],
+                                 manual_yaw_rate_rad_s=profile["manual_yaw_rad_s"],
+                                 drive_mode="vendor_joystick" if joystick else cfg.mobile.drive_mode,
+                                 manual_forward_min_cm_s=sdk.joystick_forward_min_cm_s if joystick else cfg.mobile.manual_forward_min_cm_s,
+                                 manual_forward_default_cm_s=sdk.joystick_forward_default_cm_s if joystick else cfg.mobile.manual_forward_default_cm_s))
+    if joystick:
+        cfg = replace(cfg, motion=replace(cfg.motion, max_vx_cm_s=max(cfg.motion.max_vx_cm_s, sdk.joystick_forward_max_cm_s),
+                                          max_yaw_rate_rad_s=max(cfg.motion.max_yaw_rate_rad_s, sdk.joystick_yaw_rad_s)))
+    return cfg

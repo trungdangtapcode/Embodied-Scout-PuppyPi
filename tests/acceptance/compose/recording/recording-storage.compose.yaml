@@ -1,0 +1,8 @@
+services:
+  scout:
+    volumes:
+      - type: tmpfs
+        target: /data
+        tmpfs:
+          size: 33554432
+          mode: 0700

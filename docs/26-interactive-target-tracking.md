@@ -57,9 +57,9 @@ Cross-camera identity transfer and continuous world memory are outside this gate
 
 ## 2. Current code and the concrete gaps
 
-At project revision `409e156`, [VisionConsole](../web/src/VisionConsole.tsx) selects
+At project revision `409e156`, [VisionConsole](../web/src/features/missions/VisionConsole.tsx) selects
 enrolled objects and submits `/api/vision/jobs`; its SVG detections have no target
-selection handler. [VisionService](../teach_and_find/vision_service.py) freezes
+selection handler. [VisionService](../teach_and_find/inference/vision/service.py) freezes
 references and at most 12 past frames. [OperatorRuntime](../teach_and_find/mobile/runtime.py)
 keeps 12 camera frames by default, and its camera/control loops are independent.
 [CameraFrame](../teach_and_find/camera.py) already supplies IDs, clocks, freshness

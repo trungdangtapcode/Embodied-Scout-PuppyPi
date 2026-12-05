@@ -45,13 +45,13 @@ bundle hashes. Their raw records and measurement-chain result remain separate.
 | MCAP export/import | Original pinned Writer/NonSeekingReader with explicit bounded unchunked profile | Native export → actual import, exact synthetic image preservation and real >6 MiB middleware regression |
 | Overload/failure | Count/byte-bounded admission, explicit gap records/status; separate collector/writer and control | Full queue, lock deadline, slow writer, injected full disk, required-framework removal and resource failure tests |
 
-Code entry points: [collector/lifecycle](../../../teach_and_find/telemetry.py),
-[durable archive/migrations](../../../teach_and_find/telemetry_store.py),
-[original MCAP adapter](../../../teach_and_find/telemetry_mcap.py),
-[authenticated API](../../../teach_and_find/mobile/telemetry_api.py),
-[bounded browser transport](../../../web/src/useTelemetrySession.ts),
-[workspace](../../../web/src/TelemetryConsole.tsx),
-[original uPlot lifecycle adapter](../../../web/src/TelemetryPlot.tsx).
+Code entry points: [collector/lifecycle](../../../teach_and_find/telemetry/service.py),
+[durable archive/migrations](../../../teach_and_find/telemetry/store.py),
+[original MCAP adapter](../../../teach_and_find/telemetry/mcap.py),
+[authenticated API](../../../teach_and_find/mobile/routes/telemetry.py),
+[bounded browser transport](../../../web/src/features/telemetry/useTelemetrySession.ts),
+[workspace](../../../web/src/features/telemetry/TelemetryConsole.tsx),
+[original uPlot lifecycle adapter](../../../web/src/features/telemetry/TelemetryPlot.tsx).
 
 The main app now opens this full viewport workspace from **Health**. Signals,
 Events, Processes, Sessions and the existing Connection diagnostics are reachable

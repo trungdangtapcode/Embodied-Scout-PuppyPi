@@ -28,10 +28,10 @@ phone-gazebo: app-build
 
 .PHONY: enrollment-setup enrollment-worker gazebo-register phone-gazebo-register
 enrollment-setup:
-	$(UV_RUN) python scripts/setup_enrollment.py
+	$(UV_RUN) python scripts/provisioning/setup_enrollment.py
 
 enrollment-worker:
-	PUPPYPI_ENROLLMENT_ENABLED=1 PYTHONPATH=. .venv-tracking/bin/python -m teach_and_find.enrollment_worker
+	PUPPYPI_ENROLLMENT_ENABLED=1 PYTHONPATH=. .venv-tracking/bin/python -m teach_and_find.registration.worker
 
 gazebo-register:
 	$(UV_RUN) --extra app python scripts/gazebo_session.py run --registration $(GAZEBO_ARGS)
@@ -40,7 +40,7 @@ phone-gazebo-register:
 	$(UV_RUN) --extra app python scripts/gazebo_session.py run --registration --tunnel $(GAZEBO_ARGS)
 
 check:
-	$(UV_RUN) ruff check teach_and_find scripts tests robot_runtime
+	$(UV_RUN) ruff check teach_and_find scripts tests robot_runtime deployment
 	$(UV_RUN) python scripts/check_docs.py
 	$(UV_RUN) python scripts/check_commit_message.py --history
 	git diff --check
@@ -53,10 +53,10 @@ build:
 	uv build
 
 benchmark:
-	$(UV_RUN) python scripts/run_experiments.py
+	$(UV_RUN) python scripts/experiments/heuristic/benchmark.py
 
 render-3d:
-	MUJOCO_GL=egl $(UV_RUN) --extra sim python scripts/render_3d_puppypi_sim.py
+	MUJOCO_GL=egl $(UV_RUN) --extra sim python scripts/experiments/heuristic/mujoco_storyboard.py
 
 tags:
 	$(UV_RUN) python scripts/print_apriltags.py
@@ -70,6 +70,10 @@ app-setup:
 
 app-build:
 	npm --prefix web run build $(if $(APP_BUILD_DIR),-- --outDir $(abspath $(APP_BUILD_DIR)),)
+
+.PHONY: admin-build
+admin-build:
+	npm --prefix web run build -- --config vite.admin.config.ts
 
 app:
 	$(UV_RUN) --extra app python -m teach_and_find.mobile $(APP_ARGS)
@@ -117,29 +121,29 @@ pi-ui:
 	$(MAKE) app-build APP_BUILD_DIR=runs/pi-control/static
 
 pi-console: pi-ui
-	CUDA_VISIBLE_DEVICES=-1 PUPPYPI_MEMORY_ENABLED=0 PUPPYPI_VISION_ENABLED=0 PUPPYPI_TRACKING_ENABLED=0 PUPPYPI_ENROLLMENT_ENABLED=0 PUPPYPI_SEARCH_ENABLED=0 PUPPYPI_WAYPOINT_ENABLED=0 PUPPYPI_APP_STATIC_DIR=$(abspath runs/pi-control/static) $(UV_RUN) --extra app python -m teach_and_find.mobile --robot relay --relay-host 127.0.0.1 --relay-port 18769 --relay-command-port 18771 --port 18082 --allow-motion --prepare-relay --manual-speed-cm-s 2 --manual-yaw-rad-s 0.1 --manual-pitch-deg 0 --control-window-s $(PI_CONTROL_WINDOW_S) --frame-max-age-s $(PI_CONTROL_WINDOW_S) --data-dir data/physical-pi
+	CUDA_VISIBLE_DEVICES=-1 PUPPYPI_MEMORY_ENABLED=0 PUPPYPI_VISION_ENABLED=0 PUPPYPI_TRACKING_ENABLED=0 PUPPYPI_ENROLLMENT_ENABLED=0 PUPPYPI_SEARCH_ENABLED=0 PUPPYPI_WAYPOINT_ENABLED=0 PUPPYPI_APP_STATIC_DIR=$(abspath runs/pi-control/static) $(UV_RUN) --extra app python -m teach_and_find.mobile --robot relay --relay-host 127.0.0.1 --relay-port 18769 --relay-command-port 18771 --port 18082 --allow-motion --prepare-relay --manual-speed-cm-s 2 --manual-yaw-rad-s 0.1 --manual-pitch-deg 0 --control-window-s $(PI_CONTROL_WINDOW_S) --frame-max-age-s $(PI_CONTROL_WINDOW_S) --data-dir data/physical-pi $(PI_CONSOLE_ARGS)
 
 .PHONY: memory-setup memory-worker
 memory-setup:
 	UV_PROJECT_ENVIRONMENT=.venv-memory uv sync --locked --extra memory
-	UV_PROJECT_ENVIRONMENT=.venv-memory uv run --locked --extra memory python scripts/setup_memory_upstream.py
+	UV_PROJECT_ENVIRONMENT=.venv-memory uv run --locked --extra memory python scripts/provisioning/setup_memory_upstream.py
 
 memory-worker:
-	PUPPYPI_MEMORY_ENABLED=1 UV_PROJECT_ENVIRONMENT=.venv-memory uv run --locked --extra memory python -m teach_and_find.memory_worker
+	PUPPYPI_MEMORY_ENABLED=1 UV_PROJECT_ENVIRONMENT=.venv-memory uv run --locked --extra memory python -m teach_and_find.inference.recorded_memory.worker
 
 .PHONY: vision-setup vision-worker
 vision-setup:
-	$(UV_RUN) python scripts/setup_vision.py
+	$(UV_RUN) python scripts/provisioning/setup_vision.py
 
 vision-worker:
-	PUPPYPI_VISION_ENABLED=1 CUDA_VISIBLE_DEVICES=-1 PYTHONPATH=. .venv-vision/bin/python -m teach_and_find.vision_worker
+	PUPPYPI_VISION_ENABLED=1 CUDA_VISIBLE_DEVICES=-1 PYTHONPATH=. .venv-vision/bin/python -m teach_and_find.inference.vision.worker
 
 .PHONY: tracking-setup tracking-worker
 tracking-setup:
-	$(UV_RUN) python scripts/setup_tracking.py
+	$(UV_RUN) python scripts/provisioning/setup_tracking.py
 
 tracking-worker:
-	PUPPYPI_TRACKING_ENABLED=1 PYTHONPATH=. .venv-tracking/bin/python -m teach_and_find.tracking_worker
+	PUPPYPI_TRACKING_ENABLED=1 PYTHONPATH=. .venv-tracking/bin/python -m teach_and_find.tracking.worker
 
 .PHONY: waypoint-setup waypoint-worker waypoint-doctor
 waypoint-setup:
@@ -163,10 +167,10 @@ phone-waypoint-dashboard: waypoint-ui
 
 .PHONY: search-setup search-worker
 search-setup:
-	$(UV_RUN) python scripts/setup_search.py
+	$(UV_RUN) python scripts/provisioning/setup_search.py
 
 search-worker:
-	PUPPYPI_SEARCH_ENABLED=1 PUPPYPI_VISION_ENABLED=1 CUDA_VISIBLE_DEVICES=-1 PYTHONPATH=. .venv-vision/bin/python -m teach_and_find.search_worker
+	PUPPYPI_SEARCH_ENABLED=1 PUPPYPI_VISION_ENABLED=1 CUDA_VISIBLE_DEVICES=-1 PYTHONPATH=. .venv-vision/bin/python -m teach_and_find.search.worker
 
 .PHONY: phone-setup phone phone-ai-setup phone-ai phone-status phone-stop phone-benchmark
 phone-setup:
@@ -179,8 +183,8 @@ phone-ai: phone-setup
 	.venv-dev/bin/python scripts/phone_session.py start --ai $(PHONE_ARGS)
 
 phone-ai-setup: phone-setup
-	$(UV_RUN) python scripts/setup_search.py
-	$(UV_RUN) python scripts/setup_tracking.py
+	$(UV_RUN) python scripts/provisioning/setup_search.py
+	$(UV_RUN) python scripts/provisioning/setup_tracking.py
 
 phone-status:
 	python3 scripts/phone_session.py status

@@ -79,7 +79,10 @@ async function fixture(page: Page, initial: any = frame(1), status = "running") 
   await page.route("**/api/tracking/**", (route) => {
     if (route.request().url().includes("/masks/"))
       return route.fulfill({ contentType: "image/svg+xml", body: svg("", true) });
-    if (route.request().url().endsWith("/stop")) session.status = "stopped";
+    if (route.request().url().endsWith("/stop") && session.status === "running") {
+      session.status = "stopped";
+      session.generation++;
+    }
     session.latest = latest;
     return route.fulfill({ json: session });
   });
@@ -234,6 +237,24 @@ test("Stop cancels an incomplete pair, retains historical evidence and releases 
   await expect
     .poll(() => page.evaluate(() => (window as any).presentationResources.svgLive))
     .toBe(0);
+});
+
+test("a backend failure keeps published evidence visible and permits read-only reopen", async ({ page }) => {
+  const f = await fixture(page);
+  await f.wait(1);
+  const original = await f.pixel();
+  f.session.status = "failed";
+  f.session.error_code = "TRACKING_FRAME_GAP";
+  f.session.generation++;
+  await expect(page.getByText("TRACKING_FRAME_GAP", { exact: true })).toBeVisible();
+  await expect(page.getByText("Historical evidence", { exact: true })).toBeVisible();
+  expect(await f.pixel()).toEqual(original);
+  await page.getByRole("button", { name: "Camera", exact: true }).click();
+  await expect(page.getByAltText("Robot camera view")).toBeVisible();
+  await page.getByRole("button", { name: "Track target", exact: true }).click();
+  await expect(page.getByText("Historical evidence", { exact: true })).toBeVisible();
+  await f.wait(1);
+  expect(await f.pixel()).toEqual(original);
 });
 
 for (const size of [

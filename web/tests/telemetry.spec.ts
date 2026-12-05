@@ -5,7 +5,7 @@ async function enter(page: Page) {
   await page.getByLabel("Pairing code").fill("synthetic-browser-test");
   await page.getByRole("button", { name: "Open Field Console" }).click();
   await expect(page.getByAltText("Robot camera view")).toBeVisible();
-  await page.getByRole("button", { name: "Health", exact: true }).click();
+  await page.getByRole("button", { name: "Telemetry", exact: true }).click();
   await expect(page.getByRole("dialog", { name: "Telemetry Console", exact: true })).toBeVisible();
   await expect(page.locator(".telemetry-state")).not.toContainText(/\b0 records\b/);
 }

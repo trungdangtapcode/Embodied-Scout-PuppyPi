@@ -40,6 +40,8 @@ board files rather than copied into another algorithm.
   angles are not supported by this profile and fail explicitly.
 - The SDK can omit unchanged servo writes. Per-servo values are latched with
   their original update times; they are not an atomic eight-servo gait frame.
+- The virtual board stamps the target and advances its pulse sequence at the
+  actual accepted-write callback. Rejections advance the rejection counter.
 - Startup requires all eight targets. Active output has an 80 ms deadline,
   including a bounded initial grace period. A new repeated command cannot
   indefinitely extend that grace. RPC/target/lease deadlines are not relaxed.
@@ -53,6 +55,40 @@ Worker metadata binds the board hash and policy identity. A guest without the
 required policy cannot qualify the new backend or spawn targets. API snapshots
 separate read time from original per-servo source times. No physical joint
 feedback is claimed.
+
+### Observe the original servo packet boundary
+
+Run the acquired joystick SDK with its existing virtual actuation sink.
+Read actual accepted eight-servo pulses and durations during Forward
+and after Stop. Pass the accepted values through the original Pi
+`Board.pwm_servo_set_position` and `buf_write` methods using an isolated
+pseudo-terminal for serial I/O. Archive the input records, wire bytes,
+source hashes and decoded durations. Check header, payload, checksum,
+servo and pulse correspond to the vendor encoder output.
+
+Compare the wire record with the Gazebo bridge's ROS command topic and
+the original effort controller. The byte capture can establish which
+requested duration reaches the serial boundary. It cannot establish
+the STM32 firmware's interpolation, PWM response or motor movement.
+Do not copy a timing law from another board or use a fitted profile
+as the manufacturer implementation.
+[Hiwonder PuppyPi materials](https://docs.hiwonder.com/projects/PuppyPi/en/latest/docs/resources_download.html)
+
+The isolated run `runs/servo-wire-boundary-Yr10TVux/` exercised the
+acquired ARM SDK at the hosted 16 cm/s setting, its acquired pulse
+policy, and the backed-up Pi board encoder. PySerial wrote 24 intact
+packets to an isolated pseudo-terminal. All eight latched Forward
+requests carried 0 ms. The snapshots immediately after zero and
+120 ms later each contained both 0 and 100 ms requests. These are
+retained write values, with no measurement of servo progress. The
+actual packet bytes, decoded values, execution script and exact
+source hashes are in the run artifacts. The Gazebo bridge publishes
+only position angles to the eight ROS `Float64` command topics.
+The acquired ROS 1/ROS 2 model configurations select an effort
+position controller for each joint. The missing mapping is how
+the physical actuator chain honors the timed command. Changing
+Gazebo gains or interpolating those requests would require a
+separate validated simulation profile.
 
 ## Camera profile
 

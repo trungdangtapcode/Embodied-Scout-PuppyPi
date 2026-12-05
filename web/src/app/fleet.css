@@ -1,0 +1,94 @@
+.fleet-selection {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.fleet-target {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fleet-target .select-control {
+  min-width: 8rem;
+}
+
+.fleet-mode {
+  color: var(--muted, #a5aba6);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.fleet-selection small {
+  max-width: 22rem;
+  font-size: 11px;
+}
+
+.fleet-selection small[role="alert"] {
+  color: var(--red);
+}
+
+.fleet-retry {
+  justify-self: start;
+}
+
+.fleet-feedback {
+  display: grid;
+  gap: 4px;
+}
+
+.topbar .fleet-selection {
+  position: relative;
+}
+
+.topbar .fleet-feedback {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: calc(100% + 4px);
+  inset-inline-start: 0;
+  inline-size: max-content;
+  max-inline-size: min(18rem, calc(100vw - 110px));
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+
+.fleet-landing {
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  padding: 16px;
+}
+
+.fleet-landing .pair-form {
+  width: min(100%, 26rem);
+}
+
+@media (max-width: 900px) {
+  .topbar .fleet-selection {
+    flex: 0 0 auto;
+  }
+
+  .topbar .fleet-target {
+    gap: 4px;
+  }
+
+  .topbar .fleet-target select {
+    max-width: 9rem;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 900px) and (orientation: landscape) {
+  .topbar:not(:has(.workspace-tabs-responsive)) .fleet-target select {
+    max-width: 13rem;
+  }
+}
+
+@media (max-width: 760px) and (orientation: landscape) {
+  .topbar .fleet-mode {
+    display: none;
+  }
+}

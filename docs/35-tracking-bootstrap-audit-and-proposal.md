@@ -50,11 +50,11 @@ the app shows each output on its actual processed image with bounded age and wor
 | Failure | `TrackingRunner._advance/_publish`: still in bootstrap beyond 10 s → `TRACKING_CATCHUP_EXCEEDED` |
 | User result | Historical paired masks and explicit terminal failure; no robot-following command or identity confirmation |
 
-Source files: [scheduler](../teach_and_find/tracking_schedule.py),
-[inbox](../teach_and_find/tracking_frames.py),
-[service/feed](../teach_and_find/tracking_service.py),
-[worker](../teach_and_find/tracking_worker.py),
-[original-model adapter](../teach_and_find/tracking_models.py).
+Source files: [scheduler](../teach_and_find/tracking/schedule.py),
+[inbox](../teach_and_find/tracking/frames.py),
+[service/feed](../teach_and_find/tracking/service.py),
+[worker](../teach_and_find/tracking/worker.py),
+[original-model adapter](../teach_and_find/tracking/models.py).
 See the [prior v2 contract](28-live-stream-scheduling.md) and
 [actual Mission Console run](research/2026-11-03-mission-console/report.md).
 
@@ -94,7 +94,7 @@ not isolated CPU capacity or the speed advertised by a paper.
 | Startup requires catching an advancing head without a demonstrated service-rate margin | Critical; actual repeated failure | A perfectly bounded live inbox is irrelevant while startup cannot reach it |
 | Anchor accumulates age during SAM, operator review and seed initialization | High; first published seed already 2.753 s old | “Just use latest” cannot preserve the current 0.6 s initial-gap contract |
 | Gap limit is custom, not an upstream temporal guarantee | High; config and original `InferenceCore.step` inspected | Neither 0.6 s nor a larger replacement value is a proven accuracy envelope |
-| Existing scheduling tests mostly establish bounds and individual selection decisions | High; `tests/test_tracking_schedule.py` | They do not establish sustained startup feasibility for real arrival/service distributions |
+| Existing scheduling tests mostly establish bounds and individual selection decisions | High; `tests/perception/test_tracking_schedule.py` | They do not establish sustained startup feasibility for real arrival/service distributions |
 | Live gap and output-age failures remain possible after startup | High; source audit | A slow single call or storage stall cannot be repaired by dropping waiting frames alone |
 | Catch-up deadline uses wall time | Medium; `time.time()` in worker | Host clock steps can alter elapsed deadline behavior; no clock-step failure was observed in this run |
 | Profile equality compares literal source-path strings | Medium; preserved first attempt | Equivalent relative/absolute paths caused explicit launch rejection; source/config identity needs canonical comparison without weakening hash validation |

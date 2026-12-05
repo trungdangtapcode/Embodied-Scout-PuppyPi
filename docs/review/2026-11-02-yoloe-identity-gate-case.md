@@ -43,7 +43,7 @@ The paired replay actually executed both profiles on the same saved app capture,
 gallery and released checkpoints. The raw proposal label and image region stay
 unchanged; the new profile changes the identity readout. It is a supported
 candidate at this stage, not a final sighting. Reproduce with
-`scripts/replay_search_role_case.py` and `scripts/figure_search_role_case.py`.
+`scripts/experiments/search/role_replay.py` and `scripts/figures/search_role_case.py`.
 
 ## Why the old decision was wrong
 
@@ -94,7 +94,7 @@ requires a concrete research/repository assessment and explicit design approval.
 Reproduce this figure from preserved actual outputs:
 
 ```bash
-PYTHONPATH=. .venv-dev/bin/python scripts/figure_search_false_positive.py \
+PYTHONPATH=. .venv-dev/bin/python scripts/figures/search_false_positive.py \
   runs/search-qualification-v2-2026-11-02/unknown-hidden-808 \
   docs/research/2026-11-02-complete-search/false-positive-hidden.png
 ```
@@ -132,7 +132,7 @@ or research-superiority claim follows from this correction.
 - Actual old app captures/results: `runs/search-app-dev3-2026-11-02/`.
 - Prompt-order countercheck: `runs/completion-research-2026-11-02/prompt-order-probe.json`.
 - Real local-feature diagnostic: `runs/completion-research-2026-11-02/raw-crop-correspondence-probe.json`.
-- Plot reproducer: `scripts/figure_search_matches.py`.
+- Plot reproducer: `scripts/figures/search_matches.py`.
 - Original inference and adapters: `teach_and_find/yoloe_adapter.py`,
   `teach_and_find/dinov2_adapter.py`, `teach_and_find/lightglue_adapter.py`.
 - Navigation/model workflow: `teach_and_find/search_worker.py`.
