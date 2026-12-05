@@ -36,11 +36,11 @@ def validate_profile(cfg):
     if cfg.admission_schedule not in ("minimum_interval", FIXED_ADMISSION_SLOTS):
         raise AssistantError("TRACKING_PROFILE_INVALID", "Unknown camera admission schedule.")
     if cfg.admission_schedule == FIXED_ADMISSION_SLOTS and (
-        cfg.profile_version != 3 or cfg.offer_hz != 5
+        cfg.profile_version != 3 or cfg.offer_hz not in (5, 6)
     ):
         raise AssistantError(
             "TRACKING_PROFILE_INVALID",
-            "The experimental fixed-slot schedule requires profile 3 and 5 Hz.",
+            "The experimental fixed-slot schedule requires profile 3 at 5 or 6 Hz.",
         )
     if cfg.profile_version == 3 and not (
         math.isfinite(cfg.experimental_initial_gap_s)

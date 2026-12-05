@@ -67,5 +67,7 @@ The focused repeat on the current application in
 host-restart case. Each used its existing native host and original CPU
 worker with the specified frozen Search case. The independently paired
 Admin stopped Search, and Vision reopened the saved source image after a
-host restart. The latest result for Tracking duration still fails its
-steady-state acceptance limits.
+host restart. The 5 Hz Tracking duration control still fails the throughput
+gate. The separate [6 Hz fixed-slot experiment](../../../docs/80-observation-acceptance.md#experimental-6-hz-camera-admission)
+passed the full native journey once and stopped early on a source-gap limit
+in another run. This is qualification for the successful Gazebo run.

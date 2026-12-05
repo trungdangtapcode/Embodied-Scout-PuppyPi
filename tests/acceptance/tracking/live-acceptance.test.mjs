@@ -13,6 +13,28 @@ function observation(sequence, captureMs, publicationMs, phase = "live") {
   };
 }
 
+test("the 6 Hz experiment verifies its scheduler and still requires 5 result FPS", () => {
+  const run = {
+    observations: [observation(1, 800, 1000, "handoff")],
+    paints: [],
+    samples: [{ server_unix_ms: 301000, status: "running", stream: { phase: "live" } }],
+    final: { temporal_contract: { max_result_age_s: 1 } },
+    duration_completed: true,
+    offer_hz: 6,
+    admission_schedule: "fixed_slots",
+  };
+  const report = measureLiveAcceptance(run, 6);
+  assert.equal(report.checks.configured_offer_fps, true);
+  assert.equal(report.thresholds.processed_fps_minimum, 5);
+  assert.equal(report.status, "fail");
+  assert.equal(measureLiveAcceptance(run).checks.configured_offer_fps, false);
+  assert.equal(
+    measureLiveAcceptance({ ...run, admission_schedule: "minimum_interval" }, 6)
+      .checks.configured_offer_fps,
+    false,
+  );
+});
+
 test("late commit retains the model attempt and matching historical paint without live credit", () => {
   const handoff = observation(1, 800, 1000, "handoff");
   const valid = observation(2, 1000, 1400);

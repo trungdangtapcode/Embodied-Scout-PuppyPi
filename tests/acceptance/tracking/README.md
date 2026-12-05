@@ -468,7 +468,8 @@ Run `tests/acceptance/matrix.py --suite native tracking-duration` once with
 `PUPPYPI_TRACKING_ADMISSION_SCHEDULE=minimum_interval` and once with
 `PUPPYPI_TRACKING_ADMISSION_SCHEDULE=fixed_slots`. Keep the camera, operators,
 model weights, CPU placement, storage configuration and acceptance gates the
-same. The second configuration requires profile 3 at 5 Hz and is opt-in.
+same. The second configuration requires profile 3 and is opt-in. Its 5 Hz
+configuration remains the control for the 6 Hz experiment.
 
 The feed consumes at most one newest pending capture at each monotonic
 200 ms boundary. An empty slot passes without a write. After a slow write,
@@ -482,6 +483,19 @@ Report admitted frames, skipped admissions, credited results and exact
 browser-painted pairs over the full 300 seconds. Compare inference service
 time with the 200 ms per-output budget. The browser's original 5 FPS gate
 still applies.
+
+### 6 Hz admission with the 5 FPS throughput gate
+
+Repeat the native duration journey with
+`PUPPYPI_TRACKING_ADMISSION_SCHEDULE=fixed_slots` and
+`PUPPYPI_TRACKING_OFFER_HZ=6`. Compare against fixed slots at 5 Hz under the
+same worker and simulator CPU placement. This changes the camera admission
+interval to approximately 167 ms. The original model, 600 ms source-gap
+limit, 1,000 ms result-age and display-age limits, 300-second window and
+5 FPS result requirement still apply. Report source-to-mask pairs,
+capture-to-display P95, skipped admissions, pending depth, displayed-pair
+cadence and recorded model CPU time. The experiment measures this simulated
+workflow and leaves independent tracking quality and phone testing open.
 
 ## SQLite contention during a hosted tracking session
 

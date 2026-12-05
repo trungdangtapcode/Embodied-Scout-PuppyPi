@@ -3,6 +3,13 @@
 Status date: 2026-12-05. This is the current entry point for interpreting the
 original prototype documents and the expanded R&D roadmap.
 
+**2026-12-05 Experimental 6 Hz CPU Tracking.** The native Gazebo journey
+credited 1,615 original Cutie results in 300 seconds at 5.383 FPS with
+595 ms display-age P95. Stop preserved the exact historical pair and the
+browser returned to Camera. The first 6 Hz attempt stopped at a source
+gap. The 5 Hz configuration stays the default.
+[Hosted 6 Hz evidence](80-observation-acceptance.md#experimental-6-hz-camera-admission)
+
 **2026-12-05 Hosted catalog evidence audit.** `matrix.py --audit` rechecks
 fingerprints, report bytes and lifecycle receipts for each latest recorded
 PASS. Both private Docker Engine outages and the normal missing-image

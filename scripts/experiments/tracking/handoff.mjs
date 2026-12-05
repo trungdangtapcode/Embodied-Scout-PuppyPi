@@ -9,6 +9,7 @@ const output = process.env.PUPPYPI_HANDOFF_RUN;
 const pairingFile = process.env.PUPPYPI_HANDOFF_PAIRING_FILE;
 const base = process.env.PUPPYPI_HANDOFF_URL;
 const expectedDevice = process.env.PUPPYPI_HANDOFF_EXPECT_DEVICE;
+const expectedOfferHz = Number(process.env.PUPPYPI_TRACKING_OFFER_HZ ?? 5);
 const recordVideo = process.env.PUPPYPI_HANDOFF_RECORD_VIDEO === "1";
 const acceptance = process.argv.includes("--live-acceptance");
 const duration = acceptance
@@ -104,6 +105,7 @@ try {
     throw Error("Original worker API readiness deadline");
   result.actual_device = overview.device;
   result.offer_hz = overview.offer_hz;
+  result.admission_schedule = overview.admission_schedule;
   if (expectedDevice && overview.device !== expectedDevice)
     throw Error(`Requested device ${expectedDevice}; actual app profile is ${overview.device}`);
   if (process.env.PUPPYPI_HANDOFF_CPU_RUN) {
@@ -222,15 +224,22 @@ try {
       result.stop = await api(`/tracking/sessions/${id}/stop`, {});
       await page.waitForTimeout(1500);
       result.after_stop = await api(`/tracking/sessions/${id}?after=${after}`);
+      // Results can commit during the last screenshots, before Stop closes the
+      // generation. Keep their records for the terminal view's evidence check.
+      result.observations.push(...result.after_stop.observations);
+      if (["running", "start_pending"].includes(result.final?.status) &&
+          (result.stop.status !== "stopped" || result.after_stop.status !== "stopped"))
+        throw Error("The tracking session did not acknowledge Stop.");
     } catch (e) {
       result.errors.push(String(e));
+      process.exitCode = 1;
     }
   }
   await page.setViewportSize({ width: 900, height: 420 });
   await page.screenshot({ path: output + "/phone-final.png", fullPage: true }).catch(() => {});
   result.paints = await page.evaluate(() => window.trackingPaints).catch(() => []);
   if (acceptance) {
-    result.live_acceptance = measureLiveAcceptance(result);
+    result.live_acceptance = measureLiveAcceptance(result, expectedOfferHz);
     if (result.live_acceptance.status !== "pass") process.exitCode = 1;
   }
   if (result.final?.error_code === "TRACKING_FRAME_GAP") {
@@ -254,15 +263,19 @@ try {
     try {
       await page.getByText("Historical evidence", { exact: true }).waitFor({ timeout: 3500 });
       const evidence = page.getByRole("region", { name: "Paired tracking evidence" });
-      const frameId = await evidence.getAttribute("data-frame-id");
-      const image = await evidence.getAttribute("data-image-sha");
-      const mask = await evidence.getAttribute("data-mask-sha");
+      const pair = await evidence.evaluate(({ dataset }) => ({
+        sequence: Number(dataset.sequence),
+        frame_id: dataset.frameId,
+        image_sha: dataset.imageSha,
+        mask_sha: dataset.maskSha,
+      }));
       if (!result.observations.some(observation =>
-        observation.frame_id === frameId && observation.image_sha === image && observation.mask_sha === mask
+        observation.sequence === pair.sequence && observation.frame_id === pair.frame_id &&
+        observation.image_sha === pair.image_sha && observation.mask_sha === pair.mask_sha
       )) throw Error("The terminal view did not retain a complete published tracking pair.");
       await page.getByRole("button", { name: "Camera", exact: true }).click();
       await page.getByAltText("Robot camera view").waitFor({ timeout: 5000 });
-      result.historical_preview = { frame_id: frameId, image_sha: image, mask_sha: mask, returned_to_camera: true };
+      result.historical_preview = { ...pair, returned_to_camera: true };
       await page.screenshot({ path: output + "/camera-after-tracking.png", fullPage: true });
     } catch (error) {
       result.presentation_failure = String(error);

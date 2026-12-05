@@ -2488,3 +2488,55 @@ remaining. The result applies to the measured shared-host placement.
 [Final fixed-slot matrix](../runs/acceptance-matrix-aylah5yi/matrix.json)
 [Final fixed-slot browser evidence](../runs/acceptance-tracking-5b05ce5edb5c/browser/result.json)
 [Final fixed-slot cleanup](../runs/acceptance-tracking-5b05ce5edb5c/teardown-status.json)
+
+### Experimental 6 Hz camera admission
+
+The native duration launcher accepts 6 Hz only for the opt-in fixed-slot
+profile. It checks the selected schedule and rate against the actual
+Tracking API response. The evaluated output target is still 5 results/s
+for 300 seconds. SAM 2.1 Tiny and Cutie Base Mega, CPU FP32 inference,
+source identity, the single pending slot, the 600 ms gap check, the 1 s
+age limits and the required Stop and return to Camera all apply.
+
+The first 6 Hz attempt failed after 6.04 live seconds. The rejected source
+gap was 737 ms against 600 ms. A preceding model call took 673 ms. The
+repeat passed the live measurement with 1,612 valid results and 1,611
+matched paints over 300 seconds. It failed the scenario's later historical
+evidence check. Two model results committed after the last live status
+read and before Stop. The last painted pair matched sequence 1643 in the
+post-Stop response. The check had searched only through sequence 1641.
+The repaired journey collects those terminal records, reads the displayed
+sequence and both digests atomically, verifies Stop, and returns to Camera.
+
+| Fixed-slot configuration | Live window | Results/s | Painted pairs/s | Capture-to-paint P95 | CPU seconds in model calls per live second |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 5 Hz control | 300 s | 4.977 | 4.973 | 574 ms | 22.93 |
+| 6 Hz repeat | 300 s | 5.373 | 5.370 | 601 ms | 25.28 |
+
+The full 6 Hz run admitted 1,631–1,634 sources and recorded 19 skipped
+admissions. The pending inbox peaked at one. Model calls consumed about
+10% more process CPU time per elapsed second in this comparison, with
+roughly 27 ms higher display-age P95. These are shared-host runs from
+different times. The comparison measures the Gazebo tracking workflow.
+It leaves held-out mask quality, physical-phone latency and run-to-run
+repeatability open. The default 5 Hz configuration stays in place.
+
+[First 6 Hz matrix](../runs/acceptance-matrix-wb6cxy2q/matrix.json)
+[Full 6 Hz measurement with the terminal-check failure](../runs/acceptance-matrix-9s7ph8rn/matrix.json)
+[Measurement comparison](../runs/tracking-six-hz-YUiAo2/comparison.json)
+
+The final rerun passed the complete native `tracking-duration` case at
+6 Hz. Over 300 seconds it credited 1,615 original Cutie results (5.383
+FPS) and painted 1,614 exact pairs (5.380 FPS). Display-age P95 was
+595 ms. Compared with the 5 Hz control, the measured P95 rose by 21 ms
+and model CPU time per live second rose by about 8%. It admitted
+1,626–1,629 distinct sources and skipped 13 between selected results.
+Pending depth peaked at one. Stop acknowledged, the correct historical
+pair remained visible, and the browser returned to Camera. An independent
+SQLite and asset check confirmed 1,371 unique PNG digests for the credited
+results and terminal pair. All owned test resources closed. The first
+6 Hz failure remains relevant when evaluating shared-host reliability.
+
+[Passing native matrix](../runs/acceptance-matrix-_x_9ck1t/matrix.json)
+[Passing browser journey](../runs/acceptance-tracking-3c3ab764d09c/browser/result.json)
+[Independent asset verification](../runs/tracking-six-hz-YUiAo2/verified-assets.json)

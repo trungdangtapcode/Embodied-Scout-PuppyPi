@@ -115,7 +115,7 @@ function admissionWindow(samples, generation, start, end) {
   };
 }
 
-export function measureLiveAcceptance(run) {
+export function measureLiveAcceptance(run, expectedOfferHz = requiredFps) {
   const transition = liveTransition(run.observations, run.final);
   const start = transition?.published_unix_ms ?? null;
   const end = start === null ? null : start + liveDurationS * 1000;
@@ -213,7 +213,8 @@ export function measureLiveAcceptance(run) {
     full_live_window:
       run.duration_completed && !run.failure && elapsedS === liveDurationS &&
       lastSample?.status === "running" && lastSample.stream?.phase === "live",
-    configured_offer_fps: run.offer_hz === requiredFps,
+    configured_offer_fps: run.offer_hz === expectedOfferHz &&
+      (expectedOfferHz === requiredFps || run.admission_schedule === "fixed_slots"),
     original_identified_observations: frames.length > 0 &&
       published.size === frames.length && originalObservations && resolutionOk,
     processed_fps: processedFps !== null && processedFps >= requiredFps,
@@ -226,7 +227,7 @@ export function measureLiveAcceptance(run) {
     checks,
     thresholds: {
       duration_s: liveDurationS,
-      offer_hz: requiredFps,
+      offer_hz: expectedOfferHz,
       processed_fps_minimum: requiredFps,
       paint_age_p95_ms_maximum: maximumPaintAgeMs,
       source_resolution: [sourceWidth, sourceHeight],
@@ -234,6 +235,7 @@ export function measureLiveAcceptance(run) {
     live_start_unix_ms: start,
     observed_live_s: elapsedS,
     configured_offer_hz: run.offer_hz ?? null,
+    configured_admission_schedule: run.admission_schedule ?? null,
     window_admissions: admissionWindow(run.samples, transition?.generation, start, observedUntil),
     startup_phase_times: startupPhaseTimes,
     model_attempts: attempts.length,

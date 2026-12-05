@@ -37,7 +37,18 @@ export SCOUT_GAZEBO_RUNTIME_IMAGE="puppypi-gazebo-runtime:${tag,,}"
 export SCOUT_GAZEBO_RUN_DIR="$artifacts/runtime"
 export PUPPYPI_APP_STATIC_DIR="$artifacts/web" TEACH_FIND_DATA_DIR="$artifacts/store"
 export CUDA_VISIBLE_DEVICES=-1 PUPPYPI_TRACKING_ENABLED=1 PUPPYPI_TRACKING_DEVICE=cpu
-export PUPPYPI_TRACKING_PROFILE=3 PUPPYPI_TRACKING_INITIAL_GAP_S=4 PUPPYPI_TRACKING_OFFER_HZ=5
+export PUPPYPI_TRACKING_PROFILE=3 PUPPYPI_TRACKING_INITIAL_GAP_S=4
+export PUPPYPI_TRACKING_OFFER_HZ="${PUPPYPI_TRACKING_OFFER_HZ:-5}"
+case "$PUPPYPI_TRACKING_OFFER_HZ" in
+    5) ;;
+    6)
+        if [[ "$mode" != duration || "${PUPPYPI_TRACKING_ADMISSION_SCHEDULE:-}" != fixed_slots ]]; then
+            printf 'The 6 Hz acceptance experiment requires fixed slots and the duration charter.\n' >&2
+            exit 2
+        fi
+        ;;
+    *) printf 'Unknown tracking acceptance rate.\n' >&2; exit 2 ;;
+esac
 export PUPPYPI_TRACKING_SOURCES="$PWD/.upstream/tracking" PUPPYPI_TRACKING_WEIGHTS="$PWD/data/models/tracking"
 export PUPPYPI_MEMORY_ENABLED=0 PUPPYPI_VISION_ENABLED=0 PUPPYPI_ENROLLMENT_ENABLED=0
 if [[ "$mode" == duration ]]; then
