@@ -7,7 +7,7 @@ try {
   for (const size of [180, 192, 512]) {
     const page = await browser.newPage({ viewport: { width: size, height: size } });
     await page.setContent(`<style>body{margin:0}svg{display:block;width:100%;height:100%}</style>${svg}`);
-    await page.screenshot({ path: new URL(`../public/icon-${size}.png`, import.meta.url).pathname });
+    await page.screenshot({ omitBackground: true, path: new URL(`../public/icon-${size}.png`, import.meta.url).pathname });
     await page.close();
   }
 } finally { await browser.close(); }
