@@ -1,0 +1,277 @@
+{
+  "date": "2026-12-07",
+  "repositories": {
+    "refertrack": {
+      "local_path": ".upstream/follow-refertrack",
+      "revision": "80f8529e182c6a5cb6984d8a6b7d3e8cb1f3a588",
+      "source": "https://github.com/MedlarTea/referTrack.git",
+      "code_license": "Apache-2.0",
+      "local_license": {
+        "local_path": ".upstream/follow-refertrack/LICENSE",
+        "sha256": "fe5302eefe1169cbf05e2261661cbe26d7f98d152d92d8bdbca4c0f432a850fd"
+      }
+    },
+    "dobottrack": {
+      "local_path": ".upstream/follow-dobottrack",
+      "revision": "9b5737b5ad578a68f0c0adc2f8f01ec746b35cc5",
+      "source": "https://github.com/Dobot-Team/dobot_track.git",
+      "code_license": null
+    },
+    "omnivla": {
+      "local_path": ".upstream/follow-omnivla",
+      "revision": "5182600cb4a9ee07684e17cdd2a6cbafc56b8a68",
+      "source": "https://github.com/NHirose/OmniVLA.git",
+      "code_license": "MIT",
+      "local_license": {
+        "local_path": ".upstream/follow-omnivla/LICENSE",
+        "sha256": "4d78c714911991cccfffb34a6f7cb4cf3bff613b95556771b064d63a5147bcfe"
+      }
+    },
+    "lelan": {
+      "local_path": ".upstream/follow-lelan",
+      "revision": "a41d478cb966eabce78af2b79e6cbfef3aebd589",
+      "source": "https://github.com/NHirose/learning-language-navigation.git",
+      "code_license": "MIT",
+      "local_license": {
+        "local_path": ".upstream/follow-lelan/LICENSE",
+        "sha256": "08f0851218d1f5080759499bc3cd9600c0262bd46e00ea0cdf459c4f4a81320e"
+      }
+    },
+    "vlx-go": {
+      "local_path": ".upstream/follow-vlx-go",
+      "revision": "1818ba22e2c8e472653b60fa57eaea9bd14743c5",
+      "source": "https://github.com/om-ai-lab/VLX-Go.git",
+      "code_license": "Apache-2.0",
+      "local_license": {
+        "local_path": ".upstream/follow-vlx-go/LICENSE",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    "openai-clip": {
+      "local_path": ".upstream/follow-openai-clip",
+      "revision": "d05afc436d78f1c48dc0dbf8e5980a9d471f35f6",
+      "source": "https://github.com/openai/CLIP.git",
+      "code_license": "MIT",
+      "local_license": {
+        "local_path": ".upstream/follow-openai-clip/LICENSE",
+        "sha256": "987e63b32f6c89ff5160e429458a872ff048e6860b590a3912e938f9da8f14db"
+      }
+    }
+  },
+  "papers": {
+    "vlx-go": {
+      "source": "https://arxiv.org/pdf/2610.19361v2",
+      "local_path": "runs/vlx-go-io-audit-Ybd2qL/materials/vlx-go.pdf",
+      "sha256": "8e72164ad4431ef2f0c25000418463fc87c794720170f3ff22baf06c3c848741"
+    },
+    "refertrack": {
+      "source": "https://arxiv.org/pdf/2607.20061",
+      "local_path": "runs/vlx-go-io-audit-Ybd2qL/materials/refertrack.pdf",
+      "sha256": "0f76310e6522b08d6c67ee659e3af1454defe879a24e0ca889e8487814de4150"
+    },
+    "dobottrack": {
+      "source": "https://arxiv.org/pdf/2611.09041",
+      "local_path": "runs/vlx-go-io-audit-Ybd2qL/materials/dobottrack.pdf",
+      "sha256": "815d0d919863a62e24f1639e251f807e29de26aa295b980a2cdf3a727de8e108"
+    },
+    "omnivla": {
+      "source": "https://arxiv.org/pdf/2509.19480",
+      "local_path": "runs/vlx-go-io-audit-Ybd2qL/materials/omnivla.pdf",
+      "sha256": "f6744c6c6b5ef1d23fc0db3345a287d91f0c1269c17b056236f760245a509ee9"
+    },
+    "lelan": {
+      "source": "https://raw.githubusercontent.com/mlresearch/v270/main/assets/hirose25b/hirose25b.pdf",
+      "local_path": "runs/vlx-go-io-audit-Ybd2qL/materials/lelan.pdf",
+      "sha256": "f05f0d5924a1ea7f790a017c775be439554b5173cd5ce7a29f0dee180dfbb943"
+    },
+    "vp-evt": {
+      "source": "https://arxiv.org/pdf/2610.21999",
+      "local_path": "runs/vlx-go-io-audit-Ybd2qL/materials/vp-evt.pdf",
+      "sha256": "da3cfcb3389faa5382425037075cac1eaf41390ddb34a0f154e2f31c880b97d2"
+    },
+    "trackwam": {
+      "source": "https://arxiv.org/pdf/2611.39292",
+      "local_path": "runs/vlx-go-io-audit-Ybd2qL/materials/trackwam.pdf",
+      "sha256": "aec3a20e782917a434e10a030c489962bc292dbc0d73067c15639a4fe098fe9e"
+    }
+  },
+  "checkpoint_manifests": {
+    "dobot": {
+      "model": "dddsky/dobottrack",
+      "revision": "be81744253469fd8a17c8f485c5cfd8394f796e5",
+      "card_license": null,
+      "weight_files": [
+        {
+          "filename": "model.ckpt",
+          "bytes": 1048620279,
+          "lfs_sha256": "f812ee83b6ff217f16c2ad0c29531ffe59cf88c9c98d8560205e1fdf2d0ce59f"
+        },
+        {
+          "filename": "zh/model.ckpt",
+          "bytes": 1048610359,
+          "lfs_sha256": "6225f5ceccf2c9014309a0389910ec3d74d97c02b4a54a3a867ff8f67ecd673f"
+        }
+      ],
+      "manifest": {
+        "local_path": "runs/vlx-go-io-audit-Ybd2qL/materials/hf-dobot.json",
+        "sha256": "3ee2b8890a1e3c7b2afba55245c456ebe116de71a279afce2ca08cd86b2faddd"
+      }
+    },
+    "internvl": {
+      "model": "OpenGVLab/InternVL3-1B-hf",
+      "revision": "014c0583a0d4bedf29fbe2dbff4f865eb998e171",
+      "card_license": "other",
+      "weight_files": [
+        {
+          "filename": "model.safetensors",
+          "bytes": 1876478048,
+          "lfs_sha256": "fdf8d51c7db5e31938300642b1bebce7f28592a2adefafc931cb8c21a8395517"
+        }
+      ],
+      "manifest": {
+        "local_path": "runs/vlx-go-io-audit-Ybd2qL/materials/hf-internvl.json",
+        "sha256": "d114c4cfa054b697735ad7fcedf29e66dddd82e87eff59c4b1cd03cf0b36e17e"
+      }
+    },
+    "sam21-base-plus": {
+      "model": "facebook/sam2.1-hiera-base-plus",
+      "revision": "b7320756a13354e7530a63935656d35b2f91a290",
+      "card_license": "apache-2.0",
+      "weight_files": [
+        {
+          "filename": "model.safetensors",
+          "bytes": 323476296,
+          "lfs_sha256": "2012733a0de5d03efd1bba550a2847c4551be9ef2e0d497c83074df66189f780"
+        },
+        {
+          "filename": "sam2.1_hiera_base_plus.pt",
+          "bytes": 323606802,
+          "lfs_sha256": "a2345aede8715ab1d5d31b4a509fb160c5a4af1970f199d9054ccfb746c004c5"
+        }
+      ],
+      "manifest": {
+        "local_path": "runs/vlx-go-io-audit-Ybd2qL/materials/hf-sam21-base-plus.json",
+        "sha256": "bb77748ef52609e4a211b07c4e648fcd40f93c25376d6b5979fe8932983de0d6"
+      }
+    },
+    "refertrack": {
+      "model": "hjyeee/ReferTrack-Qwen3-4B",
+      "revision": "998f50e032aab64083fadf51e1cefa2663012b75",
+      "card_license": "apache-2.0",
+      "weight_files": [
+        {
+          "filename": "refertrack_qwen3_4b.pt",
+          "bytes": 8183138030,
+          "lfs_sha256": "4e8436cca67c685d6d08e58451b517f927657107fab8ba66e4ffea483d642b94"
+        },
+        {
+          "filename": "refertrack_qwen3_4b_stage1.pt",
+          "bytes": 139348213,
+          "lfs_sha256": "f68911fdaf53e01640e26610fb9b9a56efe7caa144ea4307fa85add56d1bc866"
+        }
+      ],
+      "manifest": {
+        "local_path": "runs/vlx-go-io-audit-Ybd2qL/materials/hf-refertrack.json",
+        "sha256": "ef168dcc23cb56def705bb1273dfc00aa2e07e5fb43b15749621228aad590d75"
+      }
+    },
+    "qwen3": {
+      "model": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "card_license": "apache-2.0",
+      "weight_files": [
+        {
+          "filename": "model-00001-of-00003.safetensors",
+          "bytes": 3957900840,
+          "lfs_sha256": "328a91d3122359d5547f9d79521205bc0a46e1f79a792dfe650e99fc2d651223"
+        },
+        {
+          "filename": "model-00002-of-00003.safetensors",
+          "bytes": 3987450520,
+          "lfs_sha256": "6cd087b316306a68c562436b5492edbcf6e16c6dba3a1308279caa5a58e21ca5"
+        },
+        {
+          "filename": "model-00003-of-00003.safetensors",
+          "bytes": 99630640,
+          "lfs_sha256": "e4bf436957184f4eeb86a80e9db394503f1f56446b2e6b7edeac5b81470f4ca1"
+        }
+      ],
+      "manifest": {
+        "local_path": "runs/vlx-go-io-audit-Ybd2qL/materials/hf-qwen3.json",
+        "sha256": "c150ff927c3c9d98e3788f542abbede5139e6177c311806c0596a728b5c954cf"
+      }
+    },
+    "omnivla-edge": {
+      "model": "NHirose/omnivla-edge",
+      "revision": "b1361b7e24f101edea795a98b00a826b61a97394",
+      "card_license": "mit",
+      "weight_files": [
+        {
+          "filename": "omnivla-edge.pth",
+          "bytes": 434276465,
+          "lfs_sha256": "f93b056f124380899fce3e087a5c2b41ce4d8c07e211daad52b6ebf02e80d04d"
+        }
+      ],
+      "manifest": {
+        "local_path": "runs/vlx-go-io-audit-Ybd2qL/materials/hf-omnivla-edge.json",
+        "sha256": "7b05548abca664d35dcedd4fabb46811b3a1aa16b077e35213c086b424e9fe79"
+      }
+    },
+    "omnivla-original": {
+      "model": "NHirose/omnivla-original",
+      "revision": "e36a84d4923c041149d441f93f3bdb7092bb5f07",
+      "card_license": "mit",
+      "weight_files": [
+        {
+          "filename": "action_head--120000_checkpoint.pt",
+          "bytes": 201513842,
+          "lfs_sha256": "d22c198064c5c90202833162a5edb719dd0607070c549e31345785a2623281e7"
+        },
+        {
+          "filename": "dist_head--120000_checkpoint.pt",
+          "bytes": 201481034,
+          "lfs_sha256": "2b8ae8a313fb352690a47a5d32c40eba4717cb02f45fe195100c6ed0addd3b26"
+        },
+        {
+          "filename": "lora_adapter/adapter_model.safetensors",
+          "bytes": 443016792,
+          "lfs_sha256": "6df8964dd9a52c6bf4971367dd227d427fb15e025bebcc47b192b995fa2b9563"
+        },
+        {
+          "filename": "model-00001-of-00004.safetensors",
+          "bytes": 4925122448,
+          "lfs_sha256": "3bd0dd7d75924136ecf1a584bdaa8e8b994d4f5d80a7b8869814976f371c05d2"
+        },
+        {
+          "filename": "model-00002-of-00004.safetensors",
+          "bytes": 4947392496,
+          "lfs_sha256": "3c21dcdb5f797631a5e555f749e0ec83a34f4d7227265e7ce3a6c320f8b42994"
+        },
+        {
+          "filename": "model-00003-of-00004.safetensors",
+          "bytes": 4947417456,
+          "lfs_sha256": "5af986297dfbf994d5cf1343071d3fc30c5ba531662c9ac8c1a8364ce26fa1af"
+        },
+        {
+          "filename": "model-00004-of-00004.safetensors",
+          "bytes": 262668432,
+          "lfs_sha256": "a877e3fece1feafb80f59f91585ce04379ee39e2bf9a25cb7b4acf237e896e60"
+        },
+        {
+          "filename": "proprio_projector--120000_checkpoint.pt",
+          "bytes": 67209720,
+          "lfs_sha256": "1bd796dfeb4becda52baf09c9fbba6121818a57069750e925d5769f9a02feb04"
+        }
+      ],
+      "manifest": {
+        "local_path": "runs/vlx-go-io-audit-Ybd2qL/materials/hf-omnivla-original.json",
+        "sha256": "30356897f8871939925bf56dde4316addfea9595105358088920d81c1510aa08"
+      }
+    }
+  },
+  "dobottrack_config": {
+    "source": "https://huggingface.co/dddsky/dobottrack/resolve/be81744253469fd8a17c8f485c5cfd8394f796e5/config.yaml",
+    "local_path": "runs/vlx-go-io-audit-Ybd2qL/materials/dobottrack-checkpoint.yaml",
+    "sha256": "2b2bd99cc049c21bbc802ecd90b362d93056f8446439092e295f8c4aeb9539db"
+  }
+}

@@ -54,6 +54,12 @@ Python versus native code, and venv versus Docker/ROS before the research plans.
 | [2026-11-16 handoff](handoffs/2026-11-16-handoff.md) | Claude continuation, measured SDK/Gazebo results, failures and next physical-data requirements |
 | [2026-10-31 handoff](handoffs/2026-10-31-handoff.md) | Repository bootstrap, verification, and next implementation steps |
 
+## Navigation policy research
+
+- [VLX-Go input/output and Blackwell reproducibility audit](research/2026-12-07-vlx-go-io-audit/report.md)
+- [OmniVLA-edge offline CPU execution](research/2026-12-07-omnivla-edge-trial/report.md)
+- [Grounded navigation policy comparison and experiment plan](research/2026-12-07-navigation-policy-research/report.md)
+
 ## Historical baseline
 
 Documents 01–05 and the original handoff are preserved source material. Their
