@@ -27,3 +27,27 @@ The exact snapshot hashes, revisions, all 14 queries, token IDs, forward/lateral
 2. **Policy semantics.** With math-only SDPA, the three repeats of the Gazebo Stop text returned the same **+0.257934 m/s** each time, and the two repeats of the missing-person conditional returned **+0.237202 m/s** each time. Waypoint zero/negative motion was already missing in the model's raw tensor before HTTP or Scout. These observations establish failure on the tested prompts even after the numerical jitter is controlled. They do not establish why the checkpoint learned that behavior. The authors evaluate a referred-person waypoint policy on embodied tracking tasks. The API returns a trajectory and velocity without a separate presence, refusal, or emergency stop signal. [VLX-Go paper](https://arxiv.org/abs/2610.19361), [original runtime](https://github.com/om-ai-lab/VLX-Go/blob/1818ba22e2c8e472653b60fa57eaea9bd14743c5/vlxgo/runtime.py).
 
 The math-only setting was an isolated diagnostic. Its latency, GPU memory, long replay behavior, and effect on person-following quality were not qualified. No deployment setting or model method changed.
+
+## First-attention replay
+
+A further diagnostic captures the first SDPA call from the original SigLIP
+encoder after processing the same Gazebo JPEG. It holds the actual Q/K/V,
+tensor strides, attention mask, scale and dropout fixed while invoking the
+original PyTorch operation repeatedly. It records the selected ATen operator,
+output hashes, within-profile variation and difference from math-only SDPA.
+An unavailable forced backend is recorded as an error. This isolates the
+kernel from image decoding, checkpoint loading, temporal history and waypoint
+conversion. [Replay script](../../../scripts/experiments/navigation/siglip_attention_replay.py),
+[PyTorch 2.7 kernel selector](https://docs.pytorch.org/docs/2.7/generated/torch.nn.attention.sdpa_kernel.html).
+
+An executed CPU control used the same vision weight revisions and exact Gazebo
+JPEG with PyTorch 2.6.0+cu124, CUDA devices hidden, and runtime device `cpu`.
+The original processor and first attention produced Q/K/V of shape
+`[1, 16, 729, 72]` with float32 and stride `[839808, 72, 1152, 1]`.
+The call had no attention mask, causal masking, or dropout. The default
+ATen CPU flash-attention operator and the forced math operator returned
+identical hashes within their own eight repetitions. Across the profiles
+the maximum numeric difference was `2.623e-6`. This is the repeatable CPU
+control for the recorded input. The automatic Blackwell ATen operator and
+individual CUDA backend repeats remain unmeasured in this follow-up.
+[CPU replay receipt](cpu-attention-replay.json).

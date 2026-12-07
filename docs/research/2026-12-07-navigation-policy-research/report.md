@@ -23,7 +23,7 @@ The success rates below are authors' reported percentages. STT, DT and AT are si
 
 | Candidate | Input and output in inspected release | Published evidence | Release and Scout evidence |
 | --- | --- | --- | --- |
-| **ReferTrack** | Monocular video and language, YOLO11x/ByteTrack person candidates, selected slot or `NO_EXIST`, bbox history and a trajectory. | 89.4 / 73.3 / 74.1 STT / DT / AT, single view. | Apache-2.0 author code and policy card. Full policy file 8.18 GB decimal. Original runtime's author and vendor assets total about 19.94 GB in the prior measured inventory. Source and offline runner checked. Alternate inference remains unrun. |
+| **ReferTrack** | Monocular video and language, YOLO11x/ByteTrack person candidates, selected slot or `NO_EXIST`, bbox history and a trajectory. | 89.4 / 73.3 / 74.1 STT / DT / AT, single view. | Apache-2.0 author code and policy card. Full policy file 8.18 GB decimal. Original runtime's author and vendor assets total about 19.94 GB in the prior measured inventory. Original offline CPU example and paired diagnostics executed in November. The release loader reported one missing state key. Fresh Blackwell and closed-loop trials remain unrun. |
 | **DobotTrack** | One RGB camera and language, configured eight observation slots at 448². Outputs eight `x,y,yaw` waypoints, box, visibility logit and optional configured mask. | 90.2 / 72.5 / 70.9 STT / DT / AT, single view. 93.4 ms P95 on the authors' optimized Orin Nano deployment. | Current English 1.049 GB policy plus 1.876 GB InternVL3 and 0.324 GB SAM 2.1, about 3.25 GB of required weight files. Local source and released resolved configuration inspected. Weight and code terms were not explicit in checked Dobot release metadata. Original full run remains unrun. |
 | **VLX-Go 1.0** | RGB, text and per-stream history. Eight `x,y,yaw` waypoints and three-axis velocity. No explicit target presence/absence output. | Paper reports 58.22% DT for its final DAgger variant. Variant mapping to the tested export was not established here. | Verified real GPU runtime. Confirmed fused attention variability in tested configuration and incorrect forward proposals with math-only attention. |
 | **MiniCPM-RobotTrack** | RGB, text, internal history and eight robot-relative waypoints. The original runtime also maps the trajectory to velocity. | 84.1 / 53.2 / 58.0 as reproduced in the TrackWAM paper's comparison table. | Original checkpoint and code previously executed here. Absent-target snapshot probes generated forward motion. Same encoder families as VLX-Go, so independent repeatability should be characterized after GPU/runtime changes. |
@@ -41,6 +41,25 @@ Primary sources. [ReferTrack paper](https://arxiv.org/abs/2607.20061), [DobotTra
 **DobotTrack.** The checked release config uses the InternVL3 model plus SAM 2.1 Base+, Q-identity box-based history, and a trained grounding head. `grounding_visibility_logits` is converted to a sigmoid score and exposed next to the predicted box. The 0.5 checkpoint setting controls **history-box validity**. The original `TrackVLAHabitatAgent.predict` still returns the waypoint-derived command regardless of that score. This score is an observable signal to evaluate on unseen Scout cases, not an established reject threshold. First reproduce the original path and retain boxes, scores, masks and raw waypoints. Any Scout admission rule using this score needs its own design decision and held-out calibration. [Original evaluator](https://github.com/Dobot-Team/dobot_track/blob/9b5737b5ad578a68f0c0adc2f8f01ec746b35cc5/scripts/eval_trackvla_habitat.py), [published checkpoint and config](https://huggingface.co/dddsky/dobottrack/tree/be81744253469fd8a17c8f485c5cfd8394f796e5).
 
 **Object approach.** A click/mask is an explicit observation in Scout. Its binding needs to survive any lost-target transition. A separate language navigation policy that accepts goal images, like OmniVLA-edge, takes a goal-view image rather than an operator-approved instance mask. A crop used as a goal image changes image framing and semantics and is an experiment, with held-out view and identity checks required. For language-only LeLaN, the reference last-mile script assumes that the target is visible. An absent query on a room snapshot is a useful negative test, but passing visible-scene examples alone cannot certify search or safe target absence. [OmniVLA source](https://github.com/NHirose/OmniVLA/tree/5182600cb4a9ee07684e17cdd2a6cbafc56b8a68), [LeLaN source](https://github.com/NHirose/learning-language-navigation/tree/a41d478cb966eabce78af2b79e6cbfef3aebd589).
+
+## Retained ReferTrack evidence
+
+The November CPU run exercised the original video entry point and verified its
+first output against the direct adapter. The released policy loaded 433
+checkpoint-backed keys and disclosed the missing `null_bbox_emb`. On one
+positive frame and one empty-catalog frame, a diagnostic perturbation of that
+parameter left the trajectory and selected slot identical. This bounds the
+effect for those two inputs. It does not make the checkpoint complete.
+
+On the clean Penn–Fudan image with two people, changing the description from a
+striped shirt to a light blue shirt switched the selected slot. An absent blue
+jacket and yellow hat produced `NO_EXIST` while the original model proposed
++1.507 m/s. On a different, annotated single-person image, that same absent
+attribute combination still selected the visible person and proposed
++0.561 m/s. The original zero-on-`NO_EXIST` source-branch diagnostic zeroed
+the empty-catalog command while leaving the wrong person selection unchanged.
+This is evidence against using the no-match control rule alone as target
+identity verification. [Original execution and exact cases](../2026-11-12-follow-resolution/report.md#10-actual-refertrack-execution-positive-and-negative-cases).
 
 ## Next experiment, before modifying the app
 

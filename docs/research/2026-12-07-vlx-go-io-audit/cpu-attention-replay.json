@@ -1,0 +1,105 @@
+{
+  "torch": "2.6.0+cu124",
+  "cuda": "12.4",
+  "cudnn": 90100,
+  "device": "cpu",
+  "gpu": null,
+  "image_sha256": "4c89f2b74debb8acf10bd25568c85d8a8ba1970f12fe3bb1e51138231369d7ea",
+  "attention_implementation": "sdpa",
+  "args": [
+    {
+      "shape": [
+        1,
+        16,
+        729,
+        72
+      ],
+      "stride": [
+        839808,
+        72,
+        1152,
+        1
+      ],
+      "dtype": "torch.float32",
+      "sha256": "6301b5343392bf803659da773dd58368fbfcffa0c7b059d1033016e31dd29ff3"
+    },
+    {
+      "shape": [
+        1,
+        16,
+        729,
+        72
+      ],
+      "stride": [
+        839808,
+        72,
+        1152,
+        1
+      ],
+      "dtype": "torch.float32",
+      "sha256": "96a7e3c695fb6826218ce0cc36457efb657cb990b28f36c82797d98471e1f282"
+    },
+    {
+      "shape": [
+        1,
+        16,
+        729,
+        72
+      ],
+      "stride": [
+        839808,
+        72,
+        1152,
+        1
+      ],
+      "dtype": "torch.float32",
+      "sha256": "0184566fe10eb0f961a6f12d71a046b8e41fba5e2c9f673af7b28cfd2c3a911f"
+    }
+  ],
+  "kwargs": {
+    "attn_mask": null,
+    "dropout_p": 0.0,
+    "scale": 0.11785113019775792,
+    "is_causal": false
+  },
+  "profiles": {
+    "automatic": {
+      "aten_attention_operators": [
+        "aten::_scaled_dot_product_flash_attention_for_cpu",
+        "aten::scaled_dot_product_attention"
+      ],
+      "hashes": [
+        "ddf40639bd73b49ca4a745f4b45aef9d54b5fb01e2ec71bab73ee990d89b8edf",
+        "ddf40639bd73b49ca4a745f4b45aef9d54b5fb01e2ec71bab73ee990d89b8edf",
+        "ddf40639bd73b49ca4a745f4b45aef9d54b5fb01e2ec71bab73ee990d89b8edf",
+        "ddf40639bd73b49ca4a745f4b45aef9d54b5fb01e2ec71bab73ee990d89b8edf",
+        "ddf40639bd73b49ca4a745f4b45aef9d54b5fb01e2ec71bab73ee990d89b8edf",
+        "ddf40639bd73b49ca4a745f4b45aef9d54b5fb01e2ec71bab73ee990d89b8edf",
+        "ddf40639bd73b49ca4a745f4b45aef9d54b5fb01e2ec71bab73ee990d89b8edf",
+        "ddf40639bd73b49ca4a745f4b45aef9d54b5fb01e2ec71bab73ee990d89b8edf"
+      ],
+      "maximum_repeat_delta": 0.0,
+      "warnings": [],
+      "maximum_delta_from_math": 2.6226043701171875e-06
+    },
+    "math": {
+      "aten_attention_operators": [
+        "aten::_scaled_dot_product_attention_math",
+        "aten::scaled_dot_product_attention"
+      ],
+      "hashes": [
+        "0aeadbd385bd0a63d4ac342f149bcbd59ec01b01b267e2cb065c8636a6dab6db",
+        "0aeadbd385bd0a63d4ac342f149bcbd59ec01b01b267e2cb065c8636a6dab6db",
+        "0aeadbd385bd0a63d4ac342f149bcbd59ec01b01b267e2cb065c8636a6dab6db",
+        "0aeadbd385bd0a63d4ac342f149bcbd59ec01b01b267e2cb065c8636a6dab6db",
+        "0aeadbd385bd0a63d4ac342f149bcbd59ec01b01b267e2cb065c8636a6dab6db",
+        "0aeadbd385bd0a63d4ac342f149bcbd59ec01b01b267e2cb065c8636a6dab6db",
+        "0aeadbd385bd0a63d4ac342f149bcbd59ec01b01b267e2cb065c8636a6dab6db",
+        "0aeadbd385bd0a63d4ac342f149bcbd59ec01b01b267e2cb065c8636a6dab6db"
+      ],
+      "maximum_repeat_delta": 0.0,
+      "warnings": [],
+      "maximum_delta_from_math": 0.0
+    }
+  }
+}
