@@ -48,8 +48,7 @@ The call had no attention mask, causal masking, or dropout. The default
 ATen CPU flash-attention operator and the forced math operator returned
 identical hashes within their own eight repetitions. Across the profiles
 the maximum numeric difference was `2.623e-6`. This is the repeatable CPU
-control for the recorded input. The automatic Blackwell ATen operator and
-individual CUDA backend repeats remain unmeasured in this follow-up.
+control for the recorded input. The Blackwell comparison below uses the same replay harness.
 [CPU replay receipt](cpu-attention-replay.json).
 
 ## Exact query replay on CPU
@@ -97,3 +96,58 @@ nonempty Stop and absent-target failures passed verbatim to the planner.
 [Original runtime](https://github.com/om-ai-lab/VLX-Go/blob/1818ba22e2c8e472653b60fa57eaea9bd14743c5/vlxgo/runtime.py),
 [Scout manual query validation](../../../teach_and_find/waypoints.py),
 [all CPU replay inputs and outputs](cpu-query-replay.json).
+
+## Blackwell kernel identified on fixed Q/K/V
+
+The GPU host was reachable again through SSH port 2222. The two isolated
+Docker runs used the original container image, PyTorch 2.7.1+cu128,
+Transformers 4.57.3 and the RTX PRO 6000 Blackwell. Both matched all 33
+resource hashes recorded in the earlier audit before execution. CUDA profiling recorded the
+actual ATen operator. Neither run used a network listener, enabled Scout
+motion, or changed the running deployment. Each one-off container was
+removed after execution.
+
+On the same real first-layer SigLIP Q/K/V tensors, the default backend
+dispatch selected `aten::_scaled_dot_product_efficient_attention`. Explicitly
+forcing `EFFICIENT_ATTENTION` selected that same operation. The input was
+float32 with no dropout and no attention mask. Math-only produced one exact
+output in all twelve trials. Flash and cuDNN rejected the tested float32 call
+with no available kernel. The experiment identifies the repeatability failure
+at the efficient-attention operation on this stack. The exact defective
+CUDA implementation detail and the effect of upgrading it remain untested.
+
+| Forced backend | Distinct output hashes over 12 repeats | Largest within-profile output change |
+| --- | ---: | ---: |
+| Automatic dispatch | 12 | 0.196595 |
+| Efficient | 12 | 0.217826 |
+| Math | 1 | 0 |
+| Flash | Unavailable | — |
+| cuDNN | Unavailable | — |
+
+Values are maximum absolute differences in attention output elements across
+runs with the same tensors. They are not image distances or velocities.
+[Profiler, fixed tensor hashes and backend warnings](blackwell-attention-replay.json).
+
+## End-to-end test with math scoped to SigLIP
+
+A separate diagnostic used PyTorch's math kernel only during the upstream
+`encode_siglip` call. The original DINOv3, planner, waypoint conversion
+and model weights were retained. The comparison alternated order across
+eight repeats of three real frame/query pairs under each profile.
+Every scored call started a fresh session. It ran 48 scored inferences
+and six warmups.
+
+| Actual image and command | Distinct waypoint arrays, default | Distinct waypoint arrays, SigLIP math | SigLIP math forward proposal |
+| --- | ---: | ---: | ---: |
+| Gazebo, Stop | 8 of 8 | 1 of 8 | +0.248829 m/s |
+| Gazebo, stop if no person exists | 8 of 8 | 1 of 8 | +0.238529 m/s |
+| Upstream sample, follow person | 8 of 8 | 1 of 8 | +0.180905 m/s |
+
+Runtime-only median/P95 per warm call were 125.205/129.300 ms for automatic
+attention and 125.191/129.179 ms for math scoped to SigLIP, on this shared
+GPU during the short run. This comparison excludes capture, frame age,
+network transport, screen updates, and actual locomotion. It supports the
+scoped setting as a candidate to remove numerical jitter. The nonzero Stop
+and absent-target outputs remain a distinct policy failure. The scoped
+setting is diagnostic only. No production configuration was changed.
+[Per-call proposals, timings and artifact hashes](blackwell-siglip-only-math.json).

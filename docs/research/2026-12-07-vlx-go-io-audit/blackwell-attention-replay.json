@@ -1,0 +1,158 @@
+{
+  "torch": "2.7.1+cu128",
+  "cuda": "12.8",
+  "cudnn": 90701,
+  "device": "cuda:0",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "image_sha256": "4c89f2b74debb8acf10bd25568c85d8a8ba1970f12fe3bb1e51138231369d7ea",
+  "attention_implementation": "sdpa",
+  "args": [
+    {
+      "shape": [
+        1,
+        16,
+        729,
+        72
+      ],
+      "stride": [
+        839808,
+        72,
+        1152,
+        1
+      ],
+      "dtype": "torch.float32",
+      "sha256": "f5f96d1cee3626c18a9cde6e0b8a99a59cac269c493863e9ace413a01b16870f"
+    },
+    {
+      "shape": [
+        1,
+        16,
+        729,
+        72
+      ],
+      "stride": [
+        839808,
+        72,
+        1152,
+        1
+      ],
+      "dtype": "torch.float32",
+      "sha256": "c1c3bd7a779d194e73195e57f4c77e183ba637805aecb394342943b78dbfdb27"
+    },
+    {
+      "shape": [
+        1,
+        16,
+        729,
+        72
+      ],
+      "stride": [
+        839808,
+        72,
+        1152,
+        1
+      ],
+      "dtype": "torch.float32",
+      "sha256": "a71659740b1af731e8df380848ae6be1d8754cab4e5515242574d8cde421f49b"
+    }
+  ],
+  "kwargs": {
+    "attn_mask": null,
+    "dropout_p": 0.0,
+    "scale": 0.11785113019775792,
+    "is_causal": false
+  },
+  "profiles": {
+    "automatic": {
+      "aten_attention_operators": [
+        "aten::_scaled_dot_product_efficient_attention",
+        "aten::scaled_dot_product_attention"
+      ],
+      "hashes": [
+        "5450852dc6bae99bc3b03bc38d12cbaa7d1dab22ac799c99ebbb08e676ac8348",
+        "e30513786fc87d7e56e045c666ca29b323bb3fdd55b02984484a547e2d28d91c",
+        "2b06744b0d174b0bfde3ce3047599be5645849013728f74407433bd35b5de089",
+        "81f3e42ee20ce1f384fb5a45d30d5973a44ed99ac80ca396d01ac081b009e7c0",
+        "22b3555195d574983d810b6971214345711375f257a4462cd451add72db486a4",
+        "1b1587547fe85ed5e96a987e5e013d2deb86a7561d182d08a7474311651d425c",
+        "6f3a4c0b9a2d8561ae0de6cbc885b7531ba58e42076d581f3d2fde4a2cd8c440",
+        "a414f0de9cfca8492b46fb5c1c32dba7f6f0f1edfd9784bf9129261a8807877c",
+        "c07fd54e209b92f78ff647e9e3df8bfb9c5e9df7d03e82c75af293a7c8f58190",
+        "b8fbd40308e8172bbaaabf970190e68e409ab93b36e15348e6e975fb8ca98838",
+        "afcf34619fdf330f3fbe11520facab8b4e49a29b7cb3ed5b1420295100fbd2c4",
+        "e920e8345947face20141c5b1e5c8888635a68c97985fe70f61f1bf9c989a7a0"
+      ],
+      "maximum_repeat_delta": 0.1965951919555664,
+      "warnings": [],
+      "maximum_delta_from_math": 0.21939098834991455
+    },
+    "math": {
+      "aten_attention_operators": [
+        "aten::_scaled_dot_product_attention_math",
+        "aten::scaled_dot_product_attention"
+      ],
+      "hashes": [
+        "20ee0b8cab2b35ef0f6422c89ab150d878617836ff8cbab9e8f3f4c5614a07e8",
+        "20ee0b8cab2b35ef0f6422c89ab150d878617836ff8cbab9e8f3f4c5614a07e8",
+        "20ee0b8cab2b35ef0f6422c89ab150d878617836ff8cbab9e8f3f4c5614a07e8",
+        "20ee0b8cab2b35ef0f6422c89ab150d878617836ff8cbab9e8f3f4c5614a07e8",
+        "20ee0b8cab2b35ef0f6422c89ab150d878617836ff8cbab9e8f3f4c5614a07e8",
+        "20ee0b8cab2b35ef0f6422c89ab150d878617836ff8cbab9e8f3f4c5614a07e8",
+        "20ee0b8cab2b35ef0f6422c89ab150d878617836ff8cbab9e8f3f4c5614a07e8",
+        "20ee0b8cab2b35ef0f6422c89ab150d878617836ff8cbab9e8f3f4c5614a07e8",
+        "20ee0b8cab2b35ef0f6422c89ab150d878617836ff8cbab9e8f3f4c5614a07e8",
+        "20ee0b8cab2b35ef0f6422c89ab150d878617836ff8cbab9e8f3f4c5614a07e8",
+        "20ee0b8cab2b35ef0f6422c89ab150d878617836ff8cbab9e8f3f4c5614a07e8",
+        "20ee0b8cab2b35ef0f6422c89ab150d878617836ff8cbab9e8f3f4c5614a07e8"
+      ],
+      "maximum_repeat_delta": 0.0,
+      "warnings": [],
+      "maximum_delta_from_math": 0.0
+    },
+    "flash": {
+      "error": "No available kernel. Aborting execution.",
+      "warnings": [
+        "Memory efficient kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:838.)",
+        "Memory Efficient attention has been runtime disabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:548.)",
+        "Flash attention kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:840.)",
+        "Expected query, key and value to all be of dtype: {Half, BFloat16}. Got Query dtype: float, Key dtype: float, and Value dtype: float instead. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:90.)",
+        "CuDNN attention kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:842.)",
+        "CuDNN attention has been runtime disabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:578.)"
+      ]
+    },
+    "efficient": {
+      "aten_attention_operators": [
+        "aten::_scaled_dot_product_efficient_attention",
+        "aten::scaled_dot_product_attention"
+      ],
+      "hashes": [
+        "82c04b84e45c5b56680180d568d844d78226cd16915e788f32a8677832b653f7",
+        "ea03b6b2ace8595a9e343a11101c79dbff30efc41813088160d01c5e33a06291",
+        "a886b2e6b946ef3c9679c614c926116df5c87a5170d4b5eadccb7af268c64aed",
+        "93a232694cac0a25a1a649f8eb6ae111f14dba6d295e1fd4c6c0b5793d85b67f",
+        "e2667bd3d1a59c87a78045063343c6cfcbad435de608df789ddac5620b7d836a",
+        "72d1a2b8119773582a181005080337c54b7b65f379107c88382605df28b20c64",
+        "79d2e3138e53d3e19b518ce055291024c75f8929b80da36ede86220d916eea99",
+        "2915246441ff172da8d8f0f076a076b6c7218afc0754c2afdc9cb1406ca58915",
+        "ee19a2ec18ffab74dd4b676e5691587186b32eed3e05c391d16239f688ded8b3",
+        "5fe086a91c4f3d03ee04f15c5fce39085fac29987d0fc7bf07c9c8d8b04526da",
+        "41a8646f026ae8e8a1d4af43a6b560d8fab77fa94e716922423825a905cd95e5",
+        "fb4eb2c0fa9fa23249ae73f485121e7f07648fea1819ee121d6456b49b7f98c8"
+      ],
+      "maximum_repeat_delta": 0.2178255319595337,
+      "warnings": [],
+      "maximum_delta_from_math": 0.25241538882255554
+    },
+    "cudnn": {
+      "error": "No available kernel. Aborting execution.",
+      "warnings": [
+        "Memory efficient kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:838.)",
+        "Memory Efficient attention has been runtime disabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:548.)",
+        "Flash attention kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:840.)",
+        "Flash attention has been runtime disabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:536.)",
+        "CuDNN attention kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:842.)",
+        "Expected query, key and value to all be of dtype: {Half, BFloat16}. Got Query dtype: float, Key dtype: float, and Value dtype: float instead. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:90.)"
+      ]
+    }
+  }
+}
