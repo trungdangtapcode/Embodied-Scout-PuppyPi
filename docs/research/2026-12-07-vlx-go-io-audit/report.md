@@ -151,3 +151,34 @@ scoped setting as a candidate to remove numerical jitter. The nonzero Stop
 and absent-target outputs remain a distinct policy failure. The scoped
 setting is diagnostic only. No production configuration was changed.
 [Per-call proposals, timings and artifact hashes](blackwell-siglip-only-math.json).
+
+## Output convention and motion adapter check
+
+The original renderer places positive waypoint `x` ahead of the robot and
+positive `y` to the left. Its HTTP documentation defines `waypoints` as
+robot-local `[x, y, yaw]` in meters and radians, and `action` as waypoint 2
+divided by 0.1 s. In the scoped GPU run, the Stop case returned waypoint 2
+with `x = +0.024882929 m` and waypoint 8 with `x = +0.369617045 m`. The
+corresponding first action value was `+0.24882929`. These positive forward
+offsets were captured from the original runtime, prior to any Scout plot or
+motion adapter. [Original renderer](https://github.com/om-ai-lab/VLX-Go/blob/1818ba22e2c8e472653b60fa57eaea9bd14743c5/evaluation/agent.py#L307-L326),
+[HTTP output contract](https://github.com/om-ai-lab/VLX-Go/blob/1818ba22e2c8e472653b60fa57eaea9bd14743c5/deployment/README.md#L120-L125).
+
+The author's Habitat evaluator hands the original `action` to
+`agent_1_base_velocity`. Its vendored Habitat action interprets the first
+component as longitudinal velocity control, clips it to `[-1, 1]` and
+multiplies it by the selected linear speed. The original DT configuration
+enables lateral motion and supplies separate action scales. The reported
+0.249 m/s is the runtime's nominal waypoint-derived result; it is not a
+measurement of Habitat or PuppyPi speed. Habitat's configured scale preserves
+the forward sign. [Habitat action source](https://github.com/om-ai-lab/VLX-Go/blob/1818ba22e2c8e472653b60fa57eaea9bd14743c5/third_party/habitat-lab/habitat/tasks/rearrange/actions/actions.py#L688-L720),
+[DT configuration](https://github.com/om-ai-lab/VLX-Go/blob/1818ba22e2c8e472653b60fa57eaea9bd14743c5/third_party/habitat-lab/habitat/config/benchmark/nav/track/track_infer_dt.yaml#L71-L79).
+
+Scout's manual query screen uses the configured MiniCPM snapshot profile, and
+Scout's selected Gazebo Drive backend rejects nonzero lateral commands. The
+VLX-Go GPU audits ran original inference outside either Scout adapter.
+A future motion integration must explicitly qualify coordinate conventions,
+controller units and feasible motion. The raw nonzero Stop proposal is
+already present before any of those integration decisions.
+[Scout waypoint service](../../../teach_and_find/waypoints.py),
+[Scout simulation Drive adapter](../../../robot_runtime/puppypi_sim/ros_node.py).
