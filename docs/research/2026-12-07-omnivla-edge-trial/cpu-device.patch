@@ -1,0 +1,8 @@
+--- a/inference/model_omnivla_edge.py
++++ b/inference/model_omnivla_edge.py
+@@ -49 +49 @@
+-            dev_gpu = no_goal_mask.get_device()
++            dev_gpu = no_goal_mask.device
+@@ -241 +241 @@
+-        device = obs_img.get_device()
++        device = obs_img.device
