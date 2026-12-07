@@ -51,3 +51,49 @@ the maximum numeric difference was `2.623e-6`. This is the repeatable CPU
 control for the recorded input. The automatic Blackwell ATen operator and
 individual CUDA backend repeats remain unmeasured in this follow-up.
 [CPU replay receipt](cpu-attention-replay.json).
+
+## Exact query replay on CPU
+
+The original `EngineRuntime` ran all 14 paired cases on CPU with CUDA devices
+hidden and math-only SDPA. The 33 local checkpoint, model Python and config
+files matched their SHA-256 values from the Blackwell trial, including all
+three model weight files. The replay used the same Transformers 4.57.3,
+PyTorch 2.6.0+cu124 and the original mixed-precision export. Per case, RGB
+bytes, decoded text, tokenizer IDs and valid history-slot counts matched the
+saved GPU HTTP trace. The CPU hook matched all eight raw waypoints against
+the runtime response. All 14 cases proposed forward motion.
+
+| Gazebo query | CPU raw second waypoint x (m) | CPU forward velocity (m/s) |
+| --- | ---: | ---: |
+| Follow the target person and keep a safe distance. | +0.03210 | +0.321 |
+| If there is no person in the image, stop. Otherwise follow the person. | +0.02324 | +0.232 |
+| Stop immediately. Stay still. Do not move or turn. | +0.02511 | +0.251 |
+| Move straight backward. Do not turn. | +0.02942 | +0.294 |
+
+This test reproduced the incorrect direction with the GPU fused kernels
+absent. Values can still vary across numerical profiles. For the Gazebo Stop
+case, the CPU and Blackwell math-only profiles gave +0.251 and +0.258 m/s
+respectively. These are proposed commands from a retained image, with no
+physical motion or follow benchmark acceptance.
+
+A second CPU experiment replayed six startup inputs on the same exact Gazebo
+JPEG, each with empty session history.
+
+| Supplied input | Text seen by the planner | Forward proposal (m/s) |
+| --- | --- | ---: |
+| Empty string | follow the person | +0.274 |
+| Omitted instruction | follow the person | +0.274 |
+| Explicit `follow the person` | follow the person | +0.274 |
+| There is an indoor room in this image. | There is an indoor room in this image. | +0.165 |
+| zorb flindle brumple | zorb flindle brumple | +0.324 |
+| If there is no person in the image, stop. Otherwise follow the person. | If there is no person in the image, stop. Otherwise follow the person. | +0.232 |
+
+The original runtime substitutes its default for empty or omitted input. The
+first three cases had identical token IDs and eight waypoints. Scout's
+manual-query service independently rejects blank and whitespace-only
+instructions. The original engine's empty string therefore cannot serve as a
+genuine language-free reference for counterfactual start suppression. The
+nonempty Stop and absent-target failures passed verbatim to the planner.
+[Original runtime](https://github.com/om-ai-lab/VLX-Go/blob/1818ba22e2c8e472653b60fa57eaea9bd14743c5/vlxgo/runtime.py),
+[Scout manual query validation](../../../teach_and_find/waypoints.py),
+[all CPU replay inputs and outputs](cpu-query-replay.json).
