@@ -70,3 +70,56 @@ identity verification. [Original execution and exact cases](../2026-11-12-follow
 5. Only after offline performance is visible, exercise Scout's operator flow with Gazebo closed-loop motion and its actual stop path. Compare tracked world motion and visual outcome with what the model proposed. Prove the system never sends a forward command in a never-seen-target case and never resumes motion from an expired session. Model quality, UI lifecycle and physical hardware remain distinct acceptance gates. This document does not authorize or implement a new motion policy.
 
 The pinned materials and sizes are recorded in [source inventory](source-inventory.json). Prior background includes the [target absence research](../2026-11-12-target-absence-research/report.md) and [full resource audit](../2026-11-06-follow-resources/report.md).
+
+## What published start suppression studies establish
+
+**Movement, correct grounding, and task completion are distinct outcomes.**
+Jang et al. freeze the initial scene and compare original, empty, neutral,
+nonsense, different-task and infeasible requests. Their study measures
+starting motion separately from the task that the action eventually
+completes. This makes it an appropriate experimental comparison for the
+Scout symptom, even though the study evaluates manipulation in simulation.
+[Start suppression paper](https://arxiv.org/abs/2610.41609).
+
+The author repository was cloned at `a3d6591ae26eb9e952ea601ba63bafec4913a845`.
+I ran the original `libero_goal/table1.py` and `gr1/table2.py` directly
+against their released episode records. The LIBERO script recomputed 46
+cells and matched all seven rows for the computed cells. It fills another
+ten marked cells from paper constants, including infeasible-task values for
+five checkpoints. These ten cells are not independent reconstructions from
+the release data. The GR-1 script reproduced 80 of 80 cells. These are
+reproductions of authors' recorded-data summaries, with no checkpoint
+inference or new simulation rollout in these two commands.
+[Original analysis and episode records](https://github.com/zebehn/vla-start-suppression/tree/a3d6591ae26eb9e952ea601ba63bafec4913a845),
+[local materials and run receipts](start-suppression-sources.json).
+
+The GR-1 first-call gate holds all 120 empty-instruction scenes yet holds
+zero of 120 template-only scenes in the released summary. The implementation
+compares a requested action chunk to an empty-instruction action chunk with a
+noise-calibrated threshold. It tests whether the two predictions differ, not
+whether the target exists. Applying that mechanism directly to VLX-Go
+would be invalid without a new protocol. Its original engine maps empty text
+to `follow the person`, which produced the same waypoints as the explicit
+default in the exact Scout replay. A similarity threshold fitted to one scene
+could suppress a valid person-following request while admitting an unrelated,
+different-looking forward trajectory. [First-call gate source](https://github.com/zebehn/vla-start-suppression/blob/a3d6591ae26eb9e952ea601ba63bafec4913a845/libero_goal/wnta/gate.py),
+[VLX-Go replay](../2026-12-07-vlx-go-io-audit/report.md#exact-query-replay-on-cpu).
+
+**Instruction sensitivity is not target presence.** ICBench supplies matched
+correct/contradictory language for the same LIBERO scenes. The downloaded
+dataset has 120 records split evenly among spatial, object and goal suites.
+The authors report that several policies can perform the scene-supported task
+despite a contradictory prompt, and study attention recalibration for those
+architectures. This motivates an instruction-swap test on every Scout clip.
+It does not identify the learned cause inside VLX-Go, which was not evaluated in
+that study. The checked project page exposes the dataset. I did not verify a
+released executable IGAR path suitable for VLX-Go. No Scout attention algorithm
+changed. [IGAR paper](https://arxiv.org/abs/2603.06001),
+[ICBench dataset](https://huggingface.co/datasets/Raynh945/ICBench/tree/f3cddb0c66c60253064e04bcec8cbc96ae97fa8d).
+
+Keep the initial app decision explicit. The motion authority can remain stopped
+while a language-proposed waypoint is inspected. A target-grounding method must
+earn authorization through independent visible, never-seen, distractor and
+occlusion trials. A live stop control remains separate from either learned
+decision. This is a test and design finding. No interchangeable deployment
+profile is qualified by these results.

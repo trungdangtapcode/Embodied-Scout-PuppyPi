@@ -1,0 +1,44 @@
+{
+  "start_suppression": {
+    "repository": "https://github.com/zebehn/vla-start-suppression",
+    "revision": "a3d6591ae26eb9e952ea601ba63bafec4913a845",
+    "code_license": "MIT",
+    "local_checkout": ".upstream/vla-start-suppression",
+    "acquired_paper": {
+      "source": "https://arxiv.org/pdf/2610.41609",
+      "local_path": "runs/vlx-go-cpu-paired-xKxMip/materials/start-suppression.pdf",
+      "sha256": "15a15c4c04a0b7d23c0d17366b24f2555acb3ba3925dd56ed7192c9fdbf87275"
+    },
+    "executed_bundled_aggregate": {
+      "libero_goal/table1.py": {
+        "local_path": "runs/vlx-go-cpu-paired-xKxMip/materials/start-suppression-table1.log",
+        "sha256": "c8d65528624bd033611499638ced2a1095679ae26e3b45f2762876fd4a8432e6"
+      },
+      "gr1/table2.py": {
+        "local_path": "runs/vlx-go-cpu-paired-xKxMip/materials/start-suppression-table2.log",
+        "sha256": "e7ed3f80ff66f0ae94115295318b8e06d438b5965bebb6afd6044901f63c993c"
+      }
+    }
+  },
+  "igar": {
+    "paper": {
+      "source": "https://arxiv.org/pdf/2603.06001",
+      "local_path": "runs/vlx-go-cpu-paired-xKxMip/materials/igar.pdf",
+      "sha256": "2bb48edf18a3d18d4057e1b837873967856d000a3cb2ab7bc9277d7669014e3f"
+    },
+    "release_page": {
+      "source": "https://ray-nh.github.io/igar/",
+      "local_path": "runs/vlx-go-cpu-paired-xKxMip/materials/igar-project.html",
+      "sha256": "63caaf6d130d8fb59c5d76ca18658f2c33d10f34809c1f14f671210618a6da11"
+    },
+    "dataset": "Raynh945/ICBench",
+    "revision": "f3cddb0c66c60253064e04bcec8cbc96ae97fa8d",
+    "dataset_license": "CC-BY-4.0",
+    "records": 120,
+    "input_jsonl": {
+      "source": "https://huggingface.co/datasets/Raynh945/ICBench/resolve/f3cddb0c66c60253064e04bcec8cbc96ae97fa8d/icbench.jsonl",
+      "local_path": "runs/vlx-go-cpu-paired-xKxMip/materials/icbench.jsonl",
+      "sha256": "8c253ead5175f8652ad931f56d370a1727bccc6f8b69162c80ef2319dad08630"
+    }
+  }
+}
