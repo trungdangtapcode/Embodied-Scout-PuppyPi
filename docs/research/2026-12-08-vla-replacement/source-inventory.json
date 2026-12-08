@@ -1,0 +1,435 @@
+{
+  "date": "2026-12-08",
+  "code": {
+    "lightnav0": {
+      "local_path": ".upstream/follow-lightnav0",
+      "origin": "https://github.com/lightorigins/LightNav-0.git",
+      "revision": "3015508b70fb6e30bbd66701e94c9b916dcb8df8",
+      "license_file": {
+        "local_path": ".upstream/follow-lightnav0/LICENSE",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    "lightnav05": {
+      "local_path": ".upstream/follow-lightnav05",
+      "origin": "https://github.com/lightorigins/LightNav-0.5.git",
+      "revision": "56fceb8ee07b0cdbc46230719829bf0813a7fe33",
+      "license_file": {
+        "local_path": ".upstream/follow-lightnav05/LICENSE",
+        "sha256": "6c74d4556ae4bcff2b3c0aa4e29ed0f736dfdb8bdf58ebe482a66f4c14f0f1fb"
+      }
+    },
+    "dobottrack": {
+      "local_path": ".upstream/follow-dobottrack",
+      "origin": "https://github.com/Dobot-Team/dobot_track.git",
+      "revision": "9b5737b5ad578a68f0c0adc2f8f01ec746b35cc5"
+    },
+    "qwen-robotnav": {
+      "local_path": ".upstream/follow-qwen-robotnav",
+      "origin": "https://github.com/QwenLM/Qwen-RobotNav.git",
+      "revision": "f74cf1f6079300aee6e40e03858da2f98b1b7261"
+    },
+    "trackvla": {
+      "local_path": ".upstream/follow-trackvla",
+      "origin": "https://github.com/shaoanwang/TrackVLA.git",
+      "revision": "c69f9d98a73c8c9d16c7cf49351354c32d8bc0cd"
+    },
+    "stopwatch": {
+      "local_path": ".upstream/follow-stopwatch",
+      "origin": "https://github.com/amazon-far/stopwatch.git",
+      "revision": "bda73cbab833dcb72af23d24067bad2b56ca5ef1",
+      "license_file": {
+        "local_path": ".upstream/follow-stopwatch/LICENSE",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      }
+    },
+    "refertrack": {
+      "local_path": ".upstream/follow-refertrack",
+      "origin": "https://github.com/MedlarTea/referTrack.git",
+      "revision": "80f8529e182c6a5cb6984d8a6b7d3e8cb1f3a588",
+      "license_file": {
+        "local_path": ".upstream/follow-refertrack/LICENSE",
+        "sha256": "fe5302eefe1169cbf05e2261661cbe26d7f98d152d92d8bdbca4c0f432a850fd"
+      }
+    },
+    "vlx-go": {
+      "local_path": ".upstream/follow-vlx-go",
+      "origin": "https://github.com/om-ai-lab/VLX-Go.git",
+      "revision": "1818ba22e2c8e472653b60fa57eaea9bd14743c5",
+      "license_file": {
+        "local_path": ".upstream/follow-vlx-go/LICENSE",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    }
+  },
+  "github": {
+    "dobottrack": {
+      "full_name": "Dobot-Team/dobot_track",
+      "html_url": "https://github.com/Dobot-Team/dobot_track",
+      "stargazers_count": 22,
+      "forks_count": 1,
+      "created_at": "2026-10-30T08:12:16Z"
+    },
+    "lightnav0": {
+      "full_name": "lightorigins/LightNav-0",
+      "html_url": "https://github.com/lightorigins/LightNav-0",
+      "stargazers_count": 840,
+      "forks_count": 69,
+      "created_at": "2026-08-28T15:13:58Z"
+    },
+    "lightnav05": {
+      "full_name": "lightorigins/LightNav-0.5",
+      "html_url": "https://github.com/lightorigins/LightNav-0.5",
+      "stargazers_count": 143,
+      "forks_count": 5,
+      "created_at": "2026-11-28T09:25:05Z"
+    },
+    "qwen-robotnav": {
+      "full_name": "QwenLM/Qwen-RobotNav",
+      "html_url": "https://github.com/QwenLM/Qwen-RobotNav",
+      "stargazers_count": 213,
+      "forks_count": 15,
+      "created_at": "2026-06-29T19:06:24Z"
+    },
+    "refertrack": {
+      "full_name": "MedlarTea/referTrack",
+      "html_url": "https://github.com/MedlarTea/referTrack",
+      "stargazers_count": 53,
+      "forks_count": 2,
+      "created_at": "2026-07-22T11:01:15Z"
+    },
+    "simple-nav": {
+      "full_name": "OpenBMB/SimpleNav",
+      "html_url": "https://github.com/OpenBMB/SimpleNav",
+      "stargazers_count": 161,
+      "forks_count": 6,
+      "created_at": "2026-08-27T02:52:20Z"
+    },
+    "stopwatch": {
+      "full_name": "amazon-far/stopwatch",
+      "html_url": "https://github.com/amazon-far/stopwatch",
+      "stargazers_count": 5,
+      "forks_count": 0,
+      "created_at": "2026-10-05T15:52:16Z"
+    },
+    "trackvla": {
+      "full_name": "ShaoanWang/TrackVLA",
+      "html_url": "https://github.com/ShaoanWang/TrackVLA",
+      "stargazers_count": 443,
+      "forks_count": 29,
+      "created_at": "2025-05-10T12:47:26Z"
+    },
+    "vlx-go": {
+      "full_name": "om-ai-lab/VLX-Go",
+      "html_url": "https://github.com/om-ai-lab/VLX-Go",
+      "stargazers_count": 170,
+      "forks_count": 5,
+      "created_at": "2026-06-26T10:06:59Z"
+    }
+  },
+  "huggingface": {
+    "dobottrack": {
+      "id": "dddsky/dobottrack",
+      "revision": "be81744253469fd8a17c8f485c5cfd8394f796e5",
+      "downloads": 139,
+      "license": null,
+      "source_metadata": {
+        "local_path": "runs/2026-12-08-vla-replacement/hf-dobottrack.json",
+        "sha256": "9974e680b89b329ceeab6ebc144e89a52fd725604c529724d69435ce870779d7"
+      }
+    },
+    "lightnav0": {
+      "id": "LightOriginsHQ/LightNav-0",
+      "revision": "d3234288c2cdb5598e612f471950e9bc27d7495a",
+      "downloads": 2391,
+      "license": "apache-2.0",
+      "source_metadata": {
+        "local_path": "runs/2026-12-08-vla-replacement/hf-lightnav0.json",
+        "sha256": "de9594c7d97a9b9ebe4b22b995dcee49762f4f16a8551a63ac526879b2f6e697"
+      }
+    },
+    "lightnav05": {
+      "id": "LightOriginsHQ/LightNav-0.5",
+      "revision": "1e850805d8a4512e06a01a2492b477ab88ff942c",
+      "downloads": 431,
+      "license": "other",
+      "source_metadata": {
+        "local_path": "runs/2026-12-08-vla-replacement/hf-lightnav05.json",
+        "sha256": "de3133ce9a8dce70ad1252479e5981b404be69d3a51be83c0a7eb97c6951cc70"
+      }
+    },
+    "refertrack": {
+      "id": "hjyeee/ReferTrack-Qwen3-4B",
+      "revision": "998f50e032aab64083fadf51e1cefa2663012b75",
+      "downloads": 44,
+      "license": "apache-2.0",
+      "source_metadata": {
+        "local_path": "runs/2026-12-08-vla-replacement/hf-refertrack.json",
+        "sha256": "9e6ece094b25b76e9bee41560596ee8f9c1131d115e2a7efb1d1211caff070a4"
+      }
+    },
+    "stopwatch-perception": {
+      "id": "Amazon-FAR/stopwatch-perception-4b",
+      "revision": "64b59d386cd0bdd13ecf45c70694d7ad2cdae10f",
+      "downloads": 70,
+      "license": "apache-2.0",
+      "source_metadata": {
+        "local_path": "runs/2026-12-08-vla-replacement/hf-stopwatch-perception.json",
+        "sha256": "afc2704a72ebdf889ac4000e3346f1bb882ca57f435c5dc3f15978d62b574dab"
+      }
+    },
+    "stopwatch-policy": {
+      "id": "Amazon-FAR/stopwatch-policy-2b",
+      "revision": "8353f7257763bb36ed041413fc54c2b88bb4a3af",
+      "downloads": 43,
+      "license": "apache-2.0",
+      "source_metadata": {
+        "local_path": "runs/2026-12-08-vla-replacement/hf-stopwatch-policy.json",
+        "sha256": "15dc7157137d4c477e32266b4505ef392726089f41fcbdbe05f7298b305b84e8"
+      }
+    },
+    "vlx-go": {
+      "id": "omlab/VLX-Go-1.0",
+      "revision": "f89681cf6a633f84b54e030ec6cfe2ec33837cbe",
+      "downloads": 161,
+      "license": null,
+      "source_metadata": {
+        "local_path": "runs/2026-12-08-vla-replacement/hf-vlx-go.json",
+        "sha256": "f16b25c11d280423fbafa435dff7a5973c37b13a377cdc80c5cb62890ec0c032"
+      }
+    }
+  },
+  "openalex": {
+    "dobottrack": {
+      "id": "https://openalex.org/W7225645948",
+      "display_name": "DobotTrack: Target-Grounded Vision-Language-Action Learning for Embodied Person Tracking",
+      "cited_by_count": 0,
+      "publication_date": "2026-11-06",
+      "doi": "https://doi.org/10.48550/arxiv.2611.09041"
+    },
+    "lightnav0": {
+      "id": "https://openalex.org/W7204911830",
+      "display_name": "LightNav-0: Eliciting VLM Spatial Intelligence for Generalist Embodied Navigation",
+      "cited_by_count": 28,
+      "publication_date": "2026-08-31",
+      "doi": "https://doi.org/10.48550/arxiv.2608.30935"
+    },
+    "qwen-robotnav": {
+      "id": "https://openalex.org/W7165037828",
+      "display_name": "Qwen-RobotNav Technical Report: A Scalable Navigation Model Designed for an Agentic Navigation System",
+      "cited_by_count": 49,
+      "publication_date": "2026-06-16",
+      "doi": "https://doi.org/10.48550/arxiv.2606.18112"
+    },
+    "refertrack": {
+      "id": "https://openalex.org/W7170172133",
+      "display_name": "ReferTrack: Referring Then Tracking for Embodied Visual Tracking",
+      "cited_by_count": 6,
+      "publication_date": "2026-07-22",
+      "doi": "https://doi.org/10.48550/arxiv.2607.20061"
+    },
+    "stopwatch": {
+      "id": "https://openalex.org/W7222948300",
+      "display_name": "StopWatch: Goal Grounding for Object-goal Navigation",
+      "cited_by_count": 1,
+      "publication_date": "2026-10-16",
+      "doi": "https://doi.org/10.48550/arxiv.2610.23841"
+    },
+    "trackvla-plus": {
+      "id": "https://openalex.org/W4415318156",
+      "display_name": "TrackVLA++: Unleashing Reasoning and Memory Capabilities in VLA Models for Embodied Visual Tracking",
+      "cited_by_count": 32,
+      "publication_date": "2026-06-01",
+      "doi": "https://doi.org/10.1109/icra57385.2026.11695801"
+    },
+    "trackvla": {
+      "id": "https://openalex.org/W4416610182",
+      "display_name": "TrackVLA: Embodied Visual Tracking in the Wild",
+      "cited_by_count": 91,
+      "publication_date": "2025-10-07",
+      "doi": "https://doi.org/10.48550/arxiv.2505.23189"
+    },
+    "trackwam": {
+      "id": "https://openalex.org/W7241962553",
+      "display_name": "TrackWAM: Learning Predictive Dynamics for Embodied Visual Tracking",
+      "cited_by_count": 0,
+      "publication_date": "2026-11-29",
+      "doi": "https://doi.org/10.48550/arxiv.2611.39292"
+    },
+    "vlx-go": {
+      "id": "https://openalex.org/W7221878480",
+      "display_name": "VLX-Go: Robust Embodied Tracking through Multi-Stage Learning and On-Policy Refinement",
+      "cited_by_count": 1,
+      "publication_date": "2026-10-14",
+      "doi": "https://doi.org/10.48550/arxiv.2610.19361"
+    }
+  },
+  "papers": {
+    "lightnav0": {
+      "source": "https://arxiv.org/pdf/2608.30935v2",
+      "local_path": "runs/2026-12-08-vla-replacement/lightnav0.pdf",
+      "sha256": "c660cf6bb748fae6dc4aa73cecbefe72f94f88601cdbf53075d3467869750674"
+    },
+    "stopwatch": {
+      "source": "https://arxiv.org/pdf/2610.23841",
+      "local_path": "runs/2026-12-08-vla-replacement/stopwatch.pdf",
+      "sha256": "c87f55fd7e9661e593c41a19ac4436fc740661016e1d64c16982c14ac64068d0"
+    },
+    "trackvla-plus": {
+      "source": "https://arxiv.org/pdf/2510.07134",
+      "local_path": "runs/2026-12-08-vla-replacement/trackvla-plus.pdf",
+      "sha256": "7f7de4b53d6d75033edf7cda575e01914cfcae6464f4715d2a7b34c1c934b365"
+    },
+    "trackwam": {
+      "source": "https://arxiv.org/pdf/2611.39292",
+      "local_path": "runs/vlx-go-io-audit-Ybd2qL/materials/trackwam.pdf",
+      "sha256": "aec3a20e782917a434e10a030c489962bc292dbc0d73067c15639a4fe098fe9e"
+    }
+  },
+  "download_byte_ranges": {
+    "observed_utc": "2026-12-08T07:18:44.875415+00:00",
+    "files": [
+      {
+        "label": "lightnav0",
+        "model": "LightOriginsHQ/LightNav-0",
+        "revision": "d3234288c2cdb5598e612f471950e9bc27d7495a",
+        "filename": "model-00001-of-00001.safetensors",
+        "model_bytes": 9695744034,
+        "lfs_sha256": "ffc4a925378a881afa761865048eb8d07c55cacf5eaf66548b6641c39f67af18",
+        "http_status": 206,
+        "content_range": "bytes 0-63/9695744034",
+        "prefix_sha256": "70e0d231586c9d4e5db49072779ec6060e905f18d93a4ca26c586e380a7e6300",
+        "prefix_bytes": 64
+      },
+      {
+        "label": "lightnav05",
+        "model": "LightOriginsHQ/LightNav-0.5",
+        "revision": "1e850805d8a4512e06a01a2492b477ab88ff942c",
+        "filename": "model-00001-of-00001.safetensors",
+        "model_bytes": 9099796856,
+        "lfs_sha256": "4541b19ef10233a29d8ea48a38ec2761b64ef877c5bd0eff7aa480ee343bd988",
+        "http_status": 206,
+        "content_range": "bytes 0-63/9099796856",
+        "prefix_sha256": "0a86a4510bb69e3b86308fa58c350353515f532d1904dd5d9ee7ac60bcc7672e",
+        "prefix_bytes": 64
+      },
+      {
+        "label": "refertrack",
+        "model": "hjyeee/ReferTrack-Qwen3-4B",
+        "revision": "998f50e032aab64083fadf51e1cefa2663012b75",
+        "filename": "refertrack_qwen3_4b.pt",
+        "model_bytes": 8183138030,
+        "lfs_sha256": "4e8436cca67c685d6d08e58451b517f927657107fab8ba66e4ffea483d642b94",
+        "http_status": 206,
+        "content_range": "bytes 0-63/8183138030",
+        "prefix_sha256": "dd6a77e41b76d12b1a2b7f1b1bae364177d4dc941f84d517816302374338f5fb",
+        "prefix_bytes": 64
+      },
+      {
+        "label": "dobottrack",
+        "model": "dddsky/dobottrack",
+        "revision": "be81744253469fd8a17c8f485c5cfd8394f796e5",
+        "filename": "model.ckpt",
+        "model_bytes": 1048620279,
+        "lfs_sha256": "f812ee83b6ff217f16c2ad0c29531ffe59cf88c9c98d8560205e1fdf2d0ce59f",
+        "http_status": 206,
+        "content_range": "bytes 0-63/1048620279",
+        "prefix_sha256": "bdceee7d2401379f08d51a7c7e98a1d14419b96b7b176b686d61fb43ed86a962",
+        "prefix_bytes": 64
+      },
+      {
+        "label": "stopwatch-policy",
+        "model": "Amazon-FAR/stopwatch-policy-2b",
+        "revision": "8353f7257763bb36ed041413fc54c2b88bb4a3af",
+        "filename": "model.safetensors",
+        "model_bytes": 4255140312,
+        "lfs_sha256": "d15d68cb17bef976b645d1686cd57f83b50956db8bcc882f7c05412971764223",
+        "http_status": 206,
+        "content_range": "bytes 0-63/4255140312",
+        "prefix_sha256": "a7fbfb567c5dd1380ffb1272ebccc5686085a67450fa0add74a4526a0d2f59bd",
+        "prefix_bytes": 64
+      },
+      {
+        "label": "stopwatch-perception",
+        "model": "Amazon-FAR/stopwatch-perception-4b",
+        "revision": "64b59d386cd0bdd13ecf45c70694d7ad2cdae10f",
+        "filename": "model-00001-of-00002.safetensors",
+        "model_bytes": 4990497880,
+        "lfs_sha256": "ac86fba53004f042cc15823d046c85aef51bf9c09351be5a9a2a7030e039cb17",
+        "http_status": 206,
+        "content_range": "bytes 0-63/4990497880",
+        "prefix_sha256": "0298fc50ef61221539599f2e244e085518f53f01fded61cdbdd86c26e52acb36",
+        "prefix_bytes": 64
+      },
+      {
+        "label": "stopwatch-perception",
+        "model": "Amazon-FAR/stopwatch-perception-4b",
+        "revision": "64b59d386cd0bdd13ecf45c70694d7ad2cdae10f",
+        "filename": "model-00002-of-00002.safetensors",
+        "model_bytes": 3885221448,
+        "lfs_sha256": "972c79fea28175e1f72ec9f69b407fb614c7e44717a22f7ad41a673b7eb50547",
+        "http_status": 206,
+        "content_range": "bytes 0-63/3885221448",
+        "prefix_sha256": "07a0096f694b9bb977ad3b80d95ecb729fbee7355f77e2632cd5bbfc5a9dab82",
+        "prefix_bytes": 64
+      }
+    ]
+  },
+  "lightnav05_tracking_decoder_assets": {
+    "LICENSE": {
+      "local_path": "runs/2026-12-08-vla-replacement/lightnav05/LICENSE",
+      "sha256": "6c74d4556ae4bcff2b3c0aa4e29ed0f736dfdb8bdf58ebe482a66f4c14f0f1fb"
+    },
+    "config.json": {
+      "local_path": "runs/2026-12-08-vla-replacement/lightnav05/config.json",
+      "sha256": "cf6a7678a17ae79978c51d209da7dec166dadd90dcc4cd0e5e703dfa3b1a4abc"
+    },
+    "eval_config.json": {
+      "local_path": "runs/2026-12-08-vla-replacement/lightnav05/eval_config.json",
+      "sha256": "ce514cd216cd3ceb5ad41ddd1d9fe81ade2da1a5549cdc97fdc4c1598a3dd540"
+    },
+    "model.safetensors.index.json": {
+      "local_path": "runs/2026-12-08-vla-replacement/lightnav05/model.safetensors.index.json",
+      "sha256": "168f5119c553fe4ba174af26c1267d5159ac82e36957b98999b258d4c870f2c0"
+    },
+    "trackvla/codebook_l0.npy": {
+      "local_path": "runs/2026-12-08-vla-replacement/lightnav05/trackvla/codebook_l0.npy",
+      "sha256": "00af69455f2a178c82fe202a1706066cb97b9f5d543533ec9eea1bd21b15c039"
+    },
+    "trackvla/codebook_l1.npy": {
+      "local_path": "runs/2026-12-08-vla-replacement/lightnav05/trackvla/codebook_l1.npy",
+      "sha256": "750a59ba6de04686b1e49d74c4410ae86a5909f9cd4d073df9f2defbec44cfdb"
+    },
+    "trackvla/codebook_l2.npy": {
+      "local_path": "runs/2026-12-08-vla-replacement/lightnav05/trackvla/codebook_l2.npy",
+      "sha256": "3ec4028a098c9f817586a8a10213a85f612c82da3c07ebc59d3f027fd2c03772"
+    },
+    "trackvla/jacobian_weights.npy": {
+      "local_path": "runs/2026-12-08-vla-replacement/lightnav05/trackvla/jacobian_weights.npy",
+      "sha256": "dc26150aa0b5db974fc633adc01299945f6a692699b2a19d996baf440ee17db7"
+    },
+    "trackvla/manifest.json": {
+      "local_path": "runs/2026-12-08-vla-replacement/lightnav05/trackvla/manifest.json",
+      "sha256": "0d97e03d7ff50184080a6e578821c8e1664810f6203dd3b6a1732bfa74e687ac"
+    }
+  },
+  "current_vlx_export_compared_with_audit": {
+    "latest_model_revision": "f89681cf6a633f84b54e030ec6cfe2ec33837cbe",
+    "audited_model_revision": "c4a5b311200a0ceafb7b2061e8ae33705ab0bce7",
+    "same_model_weights_sha256": "8fc927cae90ee8d2b02fed5fccdd0df663d30319d0308d4e1c7df8f82abb214f",
+    "identical_files": [
+      {
+        "local_path": "runs/2026-12-08-vla-replacement/vlx-current/config.json",
+        "sha256": "ea695e7a9ec0e2c08d637fbcfb1720d26754763c70398ee50c694a176d68dc74"
+      },
+      {
+        "local_path": "runs/2026-12-08-vla-replacement/vlx-current/modeling_vlxgo.py",
+        "sha256": "dbf1d7212dcaf4d6cf11abe0d996890d263c5dab9c2314cb2692c321b9d0a66d"
+      },
+      {
+        "local_path": "runs/2026-12-08-vla-replacement/vlx-current/multimodal_inputs.py",
+        "sha256": "92598b08287c3a9cb731cbafb3dc56bbf19771f794a457a8fe24e8f729281db8"
+      }
+    ]
+  }
+}

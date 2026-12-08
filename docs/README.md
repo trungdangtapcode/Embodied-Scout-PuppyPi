@@ -56,6 +56,7 @@ Python versus native code, and venv versus Docker/ROS before the research plans.
 
 ## Navigation policy research
 
+- [Released alternatives to VLX-Go for Scout](research/2026-12-08-vla-replacement/report.md)
 - [VLX-Go input/output and Blackwell reproducibility audit](research/2026-12-07-vlx-go-io-audit/report.md)
 - [OmniVLA-edge offline CPU execution](research/2026-12-07-omnivla-edge-trial/report.md)
 - [Grounded navigation policy comparison and experiment plan](research/2026-12-07-navigation-policy-research/report.md)
