@@ -1,0 +1,1783 @@
+{
+  "upstream_revision": "56fceb8ee07b0cdbc46230719829bf0813a7fe33",
+  "checkpoint_revision": "1e850805d8a4512e06a01a2492b477ab88ff942c",
+  "checkpoint_model_sha256": "4541b19ef10233a29d8ea48a38ec2761b64ef877c5bd0eff7aa480ee343bd988",
+  "runtime": {
+    "torch": "2.10.0+cpu",
+    "transformers": "5.9.0",
+    "device": "cpu",
+    "dtype": "torch.bfloat16",
+    "threads": 8,
+    "task": "vlnce",
+    "embodiment": {
+      "base_type": "point_turn",
+      "radius_m": 0.18,
+      "height_m": 0.88,
+      "max_lin_vel_mps": 1.52,
+      "max_ang_vel_radps": 3.142
+    }
+  },
+  "inputs": {
+    "anchor": {
+      "type": "Prior exact-input replay on CPU",
+      "path": "runs/lightnav05-context-audit/gazebo-10hz-attempt/gazebo-frames/0063.png"
+    },
+    "gazebo-boxes": {
+      "type": "Archived native Gazebo RGB",
+      "path": "docs/research/2026-11-03-gazebo-app/source-proof/ros-frame-q85.jpg"
+    },
+    "gazebo-offset": {
+      "type": "Archived Gazebo camera view from the motion/calibration run",
+      "path": "docs/research/2026-11-16-claude-continuation/camera-settled.jpg"
+    },
+    "nyu": {
+      "type": "Real indoor RGB, restated losslessly from the original PPM to PNG",
+      "upstream_archive": "https://github.com/isl-org/open3d_downloads/releases/download/20220201-data/SampleNYURGBDImage.zip",
+      "archive_file": "SampleNYURGBDImage.zip",
+      "member": "NYU_color.ppm",
+      "archive_sha256": "93f32dc6a83234b1c85f51a75970adb35c08035174a77fb16d540e9599ce799f"
+    },
+    "sun": {
+      "type": "Real indoor RGB, original JPEG bytes",
+      "upstream_archive": "https://github.com/isl-org/open3d_downloads/releases/download/20220201-data/SampleSUNRGBDImage.zip",
+      "archive_file": "SampleSUNRGBDImage.zip",
+      "member": "SUN_color.jpg",
+      "archive_sha256": "f6fa1024f803278af7cdf64dcad11a7d31690adf49e6b37316c20fc6ee5bbd5d"
+    }
+  },
+  "previous_gpu_anchor_response": "docs/research/2026-12-08-lightnav05-wire-audit/evidence.json",
+  "anchor_cpu_gpu_parity": {
+    "reverse": {
+      "actions": true,
+      "stop": true,
+      "raw_text": true
+    },
+    "forward": {
+      "actions": true,
+      "stop": true,
+      "raw_text": true
+    }
+  },
+  "predictions": [
+    {
+      "source": "anchor",
+      "filename": "anchor.png",
+      "wire_input_sha256": "70d46d101a4e78e9786db298da7523c2c7f1b6a73a733e599b65abd60ce1f46d",
+      "rgb_sha256": "aaee89ba1e919ab297514a412a1acead36e5b4ea7cc860ecd9d57a135df1ca44",
+      "shape": [
+        684,
+        912,
+        3
+      ],
+      "case": "reverse",
+      "query": "Move straight backward. Do not turn.",
+      "trace": {
+        "prompt_count": 250,
+        "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<0.0 seconds>. Your assigned task is: Move straight backward. Do not turn.. You may be at the beginning, middle, or end of the task. Your body: a point_turn robot, radius 0.18 m, height 0.88 m, max speed 1.52 m/s, max yaw rate 3.14 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+        "video_grid_thw": [
+          [
+            1,
+            18,
+            24
+          ]
+        ],
+        "generated_tokens": [
+          252451,
+          252454,
+          248087,
+          248350,
+          248599,
+          248046
+        ]
+      },
+      "output": {
+        "rc": 0,
+        "seq": 1,
+        "actions": {
+          "step": 1,
+          "actions": [
+            [
+              0.0,
+              0.0,
+              -0.3198118507862091
+            ],
+            [
+              0.0,
+              0.0,
+              -0.6349254846572876
+            ],
+            [
+              0.0,
+              0.0,
+              -0.9505437612533569
+            ],
+            [
+              0.0,
+              0.0,
+              -1.2675094604492188
+            ],
+            [
+              0.0,
+              0.0,
+              -1.580876111984253
+            ],
+            [
+              0.0,
+              0.0,
+              -1.8933683633804321
+            ],
+            [
+              0.0,
+              0.0,
+              -2.1499483585357666
+            ],
+            [
+              0.0,
+              0.0,
+              -2.286696195602417
+            ],
+            [
+              0.0,
+              0.0,
+              -2.5372507572174072
+            ],
+            [
+              0.0,
+              0.0,
+              -2.603168487548828
+            ]
+          ]
+        },
+        "waypoint_dt_s": 0.1,
+        "stop": false,
+        "visible": false,
+        "latency_ms": 3998.033571988344,
+        "timings_ms": {
+          "data_prep_ms": 0.33265608362853527,
+          "prepare_inputs_ms": 0.33265608362853527,
+          "llm_ms": 3998.033571988344,
+          "decode_ms": 0.13866694644093513
+        },
+        "raw_text": "<rotr><novis><act_l0_4><act_l1_11><act_l2_4><|im_end|>",
+        "pointing": {
+          "mode": "posxy",
+          "frame_size": [
+            912,
+            684
+          ],
+          "apos_id": null,
+          "opos_id": null,
+          "apos_px": null,
+          "opos_px": null,
+          "apos_clamped": false,
+          "opos_clamped": false,
+          "apos_state": "rot_right",
+          "opos_state": "not_visible"
+        }
+      },
+      "local_step_deltas": [
+        [
+          0.0,
+          0.0,
+          -0.3198118507862091
+        ],
+        [
+          0.0,
+          0.0,
+          -0.3151136338710785
+        ],
+        [
+          0.0,
+          0.0,
+          -0.31561827659606934
+        ],
+        [
+          0.0,
+          0.0,
+          -0.3169656991958618
+        ],
+        [
+          0.0,
+          0.0,
+          -0.3133666515350342
+        ],
+        [
+          -0.0,
+          0.0,
+          -0.3124922513961792
+        ],
+        [
+          -0.0,
+          0.0,
+          -0.2565799951553345
+        ],
+        [
+          -0.0,
+          0.0,
+          -0.1367478370666504
+        ],
+        [
+          -0.0,
+          0.0,
+          -0.25055456161499023
+        ],
+        [
+          -0.0,
+          0.0,
+          -0.0659177303314209
+        ]
+      ]
+    },
+    {
+      "source": "anchor",
+      "filename": "anchor.png",
+      "wire_input_sha256": "70d46d101a4e78e9786db298da7523c2c7f1b6a73a733e599b65abd60ce1f46d",
+      "rgb_sha256": "aaee89ba1e919ab297514a412a1acead36e5b4ea7cc860ecd9d57a135df1ca44",
+      "shape": [
+        684,
+        912,
+        3
+      ],
+      "case": "forward",
+      "query": "Move straight forward. Do not turn.",
+      "trace": {
+        "prompt_count": 250,
+        "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<0.0 seconds>. Your assigned task is: Move straight forward. Do not turn.. You may be at the beginning, middle, or end of the task. Your body: a point_turn robot, radius 0.18 m, height 0.88 m, max speed 1.52 m/s, max yaw rate 3.14 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+        "video_grid_thw": [
+          [
+            1,
+            18,
+            24
+          ]
+        ],
+        "generated_tokens": [
+          251483,
+          251502,
+          252454,
+          248193,
+          248451,
+          248636,
+          248046
+        ]
+      },
+      "output": {
+        "rc": 0,
+        "seq": 1,
+        "actions": {
+          "step": 1,
+          "actions": [
+            [
+              0.0019754013046622276,
+              0.0030968214850872755,
+              0.31522059440612793
+            ],
+            [
+              0.1276453137397766,
+              0.05739717558026314,
+              0.3823658227920532
+            ],
+            [
+              0.19194474816322327,
+              0.08898961544036865,
+              0.3820478320121765
+            ],
+            [
+              0.3205765187740326,
+              0.1383448839187622,
+              0.3745613098144531
+            ],
+            [
+              0.44333699345588684,
+              0.18682819604873657,
+              0.3783290982246399
+            ],
+            [
+              0.5659286379814148,
+              0.23409594595432281,
+              0.3610435426235199
+            ],
+            [
+              0.6930896639823914,
+              0.2794741690158844,
+              0.335549533367157
+            ],
+            [
+              0.8241373300552368,
+              0.3222939670085907,
+              0.3082495927810669
+            ],
+            [
+              0.9553563594818115,
+              0.36167097091674805,
+              0.2813076972961426
+            ],
+            [
+              1.0873445272445679,
+              0.3977671265602112,
+              0.25629758834838867
+            ]
+          ]
+        },
+        "waypoint_dt_s": 0.1,
+        "stop": false,
+        "visible": false,
+        "latency_ms": 3589.757066918537,
+        "timings_ms": {
+          "data_prep_ms": 0.19591907039284706,
+          "prepare_inputs_ms": 0.19591907039284706,
+          "llm_ms": 3589.757066918537,
+          "decode_ms": 0.1943870447576046
+        },
+        "raw_text": "<pos_35><pos_54><novis><act_l0_110><act_l1_112><act_l2_41><|im_end|>",
+        "pointing": {
+          "mode": "posxy",
+          "frame_size": [
+            912,
+            684
+          ],
+          "apos_id": null,
+          "opos_id": null,
+          "apos_px": [
+            324.22,
+            373.12
+          ],
+          "opos_px": null,
+          "apos_clamped": false,
+          "opos_clamped": false,
+          "apos_state": "point",
+          "opos_state": "not_visible"
+        }
+      },
+      "local_step_deltas": [
+        [
+          0.0019754013046622276,
+          0.0030968214850872755,
+          0.31522059440612793
+        ],
+        [
+          0.13631244003772736,
+          0.012663901783525944,
+          0.06714522838592529
+        ],
+        [
+          0.07144367694854736,
+          0.005319797433912754,
+          -0.000317990779876709
+        ],
+        [
+          0.1377585232257843,
+          -0.0021597750019282103,
+          -0.007486522197723389
+        ],
+        [
+          0.1319875866174698,
+          0.0002082036080537364,
+          0.0037677884101867676
+        ],
+        [
+          0.131381556391716,
+          -0.0013563389657065272,
+          -0.017285555601119995
+        ],
+        [
+          0.13499267399311066,
+          -0.002467090031132102,
+          -0.025494009256362915
+        ],
+        [
+          0.13783912360668182,
+          -0.002720721298828721,
+          -0.027299940586090088
+        ],
+        [
+          0.136980801820755,
+          -0.0022896870505064726,
+          -0.026941895484924316
+        ],
+        [
+          0.13682086765766144,
+          -0.001964190974831581,
+          -0.025010108947753906
+        ]
+      ]
+    },
+    {
+      "source": "gazebo-boxes",
+      "filename": "gazebo-boxes.jpg",
+      "wire_input_sha256": "330392170e5efc155f30bce117e95a2ba58bac2feff01817d63fa1be859f2b05",
+      "rgb_sha256": "9c4b8802aa14f668aaf7da6430175cafe21469d5320c89d9b0f82063ec60e194",
+      "shape": [
+        480,
+        640,
+        3
+      ],
+      "case": "reverse",
+      "query": "Move straight backward. Do not turn.",
+      "trace": {
+        "prompt_count": 250,
+        "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<0.0 seconds>. Your assigned task is: Move straight backward. Do not turn.. You may be at the beginning, middle, or end of the task. Your body: a point_turn robot, radius 0.18 m, height 0.88 m, max speed 1.52 m/s, max yaw rate 3.14 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+        "video_grid_thw": [
+          [
+            1,
+            18,
+            24
+          ]
+        ],
+        "generated_tokens": [
+          252450,
+          252454,
+          248085,
+          248346,
+          248600,
+          248046
+        ]
+      },
+      "output": {
+        "rc": 0,
+        "seq": 1,
+        "actions": {
+          "step": 1,
+          "actions": [
+            [
+              0.0,
+              0.0,
+              0.31408676505088806
+            ],
+            [
+              0.0,
+              0.0,
+              0.6248648762702942
+            ],
+            [
+              0.0,
+              0.0,
+              0.9392802715301514
+            ],
+            [
+              0.0,
+              0.0,
+              1.2526506185531616
+            ],
+            [
+              0.0,
+              0.0,
+              1.5670307874679565
+            ],
+            [
+              0.0,
+              0.0,
+              1.8809740543365479
+            ],
+            [
+              0.0,
+              0.0,
+              2.1934492588043213
+            ],
+            [
+              0.0,
+              0.0,
+              2.500551700592041
+            ],
+            [
+              0.0,
+              0.0,
+              2.7763068675994873
+            ],
+            [
+              0.0,
+              0.0,
+              2.8846726417541504
+            ]
+          ]
+        },
+        "waypoint_dt_s": 0.1,
+        "stop": false,
+        "visible": false,
+        "latency_ms": 3150.647245114669,
+        "timings_ms": {
+          "data_prep_ms": 0.27425005100667477,
+          "prepare_inputs_ms": 0.27425005100667477,
+          "llm_ms": 3150.647245114669,
+          "decode_ms": 0.1263059675693512
+        },
+        "raw_text": "<rotl><novis><act_l0_2><act_l1_7><act_l2_5><|im_end|>",
+        "pointing": {
+          "mode": "posxy",
+          "frame_size": [
+            640,
+            480
+          ],
+          "apos_id": null,
+          "opos_id": null,
+          "apos_px": null,
+          "opos_px": null,
+          "apos_clamped": false,
+          "opos_clamped": false,
+          "apos_state": "rot_left",
+          "opos_state": "not_visible"
+        }
+      },
+      "local_step_deltas": [
+        [
+          0.0,
+          0.0,
+          0.31408676505088806
+        ],
+        [
+          0.0,
+          0.0,
+          0.31077811121940613
+        ],
+        [
+          0.0,
+          0.0,
+          0.3144153952598572
+        ],
+        [
+          0.0,
+          0.0,
+          0.31337034702301025
+        ],
+        [
+          0.0,
+          0.0,
+          0.3143801689147949
+        ],
+        [
+          0.0,
+          0.0,
+          0.3139432668685913
+        ],
+        [
+          0.0,
+          -0.0,
+          0.31247520446777344
+        ],
+        [
+          0.0,
+          -0.0,
+          0.3071024417877197
+        ],
+        [
+          0.0,
+          -0.0,
+          0.2757551670074463
+        ],
+        [
+          0.0,
+          -0.0,
+          0.10836577415466309
+        ]
+      ]
+    },
+    {
+      "source": "gazebo-boxes",
+      "filename": "gazebo-boxes.jpg",
+      "wire_input_sha256": "330392170e5efc155f30bce117e95a2ba58bac2feff01817d63fa1be859f2b05",
+      "rgb_sha256": "9c4b8802aa14f668aaf7da6430175cafe21469d5320c89d9b0f82063ec60e194",
+      "shape": [
+        480,
+        640,
+        3
+      ],
+      "case": "forward",
+      "query": "Move straight forward. Do not turn.",
+      "trace": {
+        "prompt_count": 250,
+        "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<0.0 seconds>. Your assigned task is: Move straight forward. Do not turn.. You may be at the beginning, middle, or end of the task. Your body: a point_turn robot, radius 0.18 m, height 0.88 m, max speed 1.52 m/s, max yaw rate 3.14 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+        "video_grid_thw": [
+          [
+            1,
+            18,
+            24
+          ]
+        ],
+        "generated_tokens": [
+          252451,
+          252454,
+          248087,
+          248350,
+          248712,
+          248046
+        ]
+      },
+      "output": {
+        "rc": 0,
+        "seq": 1,
+        "actions": {
+          "step": 1,
+          "actions": [
+            [
+              0.0008028518059290946,
+              -0.00018011197971645743,
+              -0.31593555212020874
+            ],
+            [
+              0.0015308535657823086,
+              -0.00039354630280286074,
+              -0.6300970911979675
+            ],
+            [
+              0.002045116387307644,
+              -0.000885216286405921,
+              -0.9450832605361938
+            ],
+            [
+              0.00245597749017179,
+              -0.0015861719148233533,
+              -1.2607325315475464
+            ],
+            [
+              0.0023666718043386936,
+              -0.0019788569770753384,
+              -1.579514741897583
+            ],
+            [
+              0.0018055120017379522,
+              -0.002953209914267063,
+              -1.8994890451431274
+            ],
+            [
+              0.0015363013371825218,
+              -0.004165486432611942,
+              -2.1494052410125732
+            ],
+            [
+              0.0030048007611185312,
+              -0.006727277301251888,
+              -2.227720022201538
+            ],
+            [
+              0.007642256561666727,
+              -0.011048004031181335,
+              -2.350196123123169
+            ],
+            [
+              0.012925326824188232,
+              -0.016360541805624962,
+              -2.5149526596069336
+            ]
+          ]
+        },
+        "waypoint_dt_s": 0.1,
+        "stop": false,
+        "visible": false,
+        "latency_ms": 3548.8065290264785,
+        "timings_ms": {
+          "data_prep_ms": 0.1759838778525591,
+          "prepare_inputs_ms": 0.1759838778525591,
+          "llm_ms": 3548.8065290264785,
+          "decode_ms": 0.15079998411238194
+        },
+        "raw_text": "<rotr><novis><act_l0_4><act_l1_11><act_l2_117><|im_end|>",
+        "pointing": {
+          "mode": "posxy",
+          "frame_size": [
+            640,
+            480
+          ],
+          "apos_id": null,
+          "opos_id": null,
+          "apos_px": null,
+          "opos_px": null,
+          "apos_clamped": false,
+          "opos_clamped": false,
+          "apos_state": "rot_right",
+          "opos_state": "not_visible"
+        }
+      },
+      "local_step_deltas": [
+        [
+          0.0008028518059290946,
+          -0.00018011197971645743,
+          -0.31593555212020874
+        ],
+        [
+          0.0007582854013890028,
+          2.3323780624195933e-05,
+          -0.3141615390777588
+        ],
+        [
+          0.000705212471075356,
+          -9.423915616935119e-05,
+          -0.3149861693382263
+        ],
+        [
+          0.00080878782318905,
+          -7.751076191198081e-05,
+          -0.31564927101135254
+        ],
+        [
+          0.00034671061439439654,
+          -0.00020486289577092975,
+          -0.3187822103500366
+        ],
+        [
+          0.0009792082710191607,
+          -0.0005526437889784575,
+          -0.31997430324554443
+        ],
+        [
+          0.00123428029473871,
+          0.00013653162750415504,
+          -0.2499161958694458
+        ],
+        [
+          0.0013417300069704652,
+          0.002630403731018305,
+          -0.07831478118896484
+        ],
+        [
+          0.0005894551868550479,
+          0.006310881115496159,
+          -0.12247610092163086
+        ],
+        [
+          6.577715976163745e-05,
+          0.007491966709494591,
+          -0.16475653648376465
+        ]
+      ]
+    },
+    {
+      "source": "gazebo-offset",
+      "filename": "gazebo-offset.jpg",
+      "wire_input_sha256": "3a44f3f91258524d78e57372a2cc3ef5321b84b067ade79325b80e2131d50818",
+      "rgb_sha256": "a114cec5ed9bd72efa00a6cbc67275dbee426fbe7541d3fec2e84263cc7dc614",
+      "shape": [
+        480,
+        640,
+        3
+      ],
+      "case": "reverse",
+      "query": "Move straight backward. Do not turn.",
+      "trace": {
+        "prompt_count": 250,
+        "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<0.0 seconds>. Your assigned task is: Move straight backward. Do not turn.. You may be at the beginning, middle, or end of the task. Your body: a point_turn robot, radius 0.18 m, height 0.88 m, max speed 1.52 m/s, max yaw rate 3.14 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+        "video_grid_thw": [
+          [
+            1,
+            18,
+            24
+          ]
+        ],
+        "generated_tokens": [
+          252451,
+          252454,
+          248087,
+          248344,
+          248595,
+          248046
+        ]
+      },
+      "output": {
+        "rc": 0,
+        "seq": 1,
+        "actions": {
+          "step": 1,
+          "actions": [
+            [
+              0.0,
+              0.0,
+              -0.3152216672897339
+            ],
+            [
+              0.0,
+              0.0,
+              -0.6257699131965637
+            ],
+            [
+              0.0,
+              0.0,
+              -0.9399011135101318
+            ],
+            [
+              0.0,
+              0.0,
+              -1.2563755512237549
+            ],
+            [
+              0.0,
+              0.0,
+              -1.571018099784851
+            ],
+            [
+              0.0,
+              0.0,
+              -1.8834017515182495
+            ],
+            [
+              0.0,
+              0.0,
+              -2.1962831020355225
+            ],
+            [
+              0.0,
+              0.0,
+              -2.4766507148742676
+            ],
+            [
+              0.0,
+              0.0,
+              -2.566711187362671
+            ],
+            [
+              0.0,
+              0.0,
+              -2.593327045440674
+            ]
+          ]
+        },
+        "waypoint_dt_s": 0.1,
+        "stop": false,
+        "visible": false,
+        "latency_ms": 3988.450322067365,
+        "timings_ms": {
+          "data_prep_ms": 0.17037708312273026,
+          "prepare_inputs_ms": 0.17037708312273026,
+          "llm_ms": 3988.450322067365,
+          "decode_ms": 0.10253908112645149
+        },
+        "raw_text": "<rotr><novis><act_l0_4><act_l1_5><act_l2_0><|im_end|>",
+        "pointing": {
+          "mode": "posxy",
+          "frame_size": [
+            640,
+            480
+          ],
+          "apos_id": null,
+          "opos_id": null,
+          "apos_px": null,
+          "opos_px": null,
+          "apos_clamped": false,
+          "opos_clamped": false,
+          "apos_state": "rot_right",
+          "opos_state": "not_visible"
+        }
+      },
+      "local_step_deltas": [
+        [
+          0.0,
+          0.0,
+          -0.3152216672897339
+        ],
+        [
+          0.0,
+          0.0,
+          -0.31054824590682983
+        ],
+        [
+          0.0,
+          0.0,
+          -0.3141312003135681
+        ],
+        [
+          0.0,
+          0.0,
+          -0.31647443771362305
+        ],
+        [
+          0.0,
+          0.0,
+          -0.3146425485610962
+        ],
+        [
+          -0.0,
+          0.0,
+          -0.31238365173339844
+        ],
+        [
+          -0.0,
+          0.0,
+          -0.31288135051727295
+        ],
+        [
+          -0.0,
+          0.0,
+          -0.2803676128387451
+        ],
+        [
+          -0.0,
+          0.0,
+          -0.09006047248840332
+        ],
+        [
+          -0.0,
+          0.0,
+          -0.02661585807800293
+        ]
+      ]
+    },
+    {
+      "source": "gazebo-offset",
+      "filename": "gazebo-offset.jpg",
+      "wire_input_sha256": "3a44f3f91258524d78e57372a2cc3ef5321b84b067ade79325b80e2131d50818",
+      "rgb_sha256": "a114cec5ed9bd72efa00a6cbc67275dbee426fbe7541d3fec2e84263cc7dc614",
+      "shape": [
+        480,
+        640,
+        3
+      ],
+      "case": "forward",
+      "query": "Move straight forward. Do not turn.",
+      "trace": {
+        "prompt_count": 250,
+        "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<0.0 seconds>. Your assigned task is: Move straight forward. Do not turn.. You may be at the beginning, middle, or end of the task. Your body: a point_turn robot, radius 0.18 m, height 0.88 m, max speed 1.52 m/s, max yaw rate 3.14 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+        "video_grid_thw": [
+          [
+            1,
+            18,
+            24
+          ]
+        ],
+        "generated_tokens": [
+          251495,
+          251507,
+          251495,
+          251503,
+          248107,
+          248552,
+          248697,
+          248046
+        ]
+      },
+      "output": {
+        "rc": 0,
+        "seq": 1,
+        "actions": {
+          "step": 1,
+          "actions": [
+            [
+              0.12373725324869156,
+              0.005902016535401344,
+              0.06397301703691483
+            ],
+            [
+              0.2590171694755554,
+              0.01501670852303505,
+              0.07825445383787155
+            ],
+            [
+              0.4061006009578705,
+              0.026424355804920197,
+              0.07740011066198349
+            ],
+            [
+              0.5629215240478516,
+              0.03791176900267601,
+              0.06825709342956543
+            ],
+            [
+              0.7177713513374329,
+              0.04772526025772095,
+              0.05906802415847778
+            ],
+            [
+              0.8693076968193054,
+              0.056363049894571304,
+              0.05790465325117111
+            ],
+            [
+              1.0197278261184692,
+              0.0652119591832161,
+              0.05655781924724579
+            ],
+            [
+              1.1694629192352295,
+              0.07396232336759567,
+              0.05479469895362854
+            ],
+            [
+              1.318137764930725,
+              0.08228694647550583,
+              0.05070275068283081
+            ],
+            [
+              1.4652212858200073,
+              0.08970283716917038,
+              0.04434950277209282
+            ]
+          ]
+        },
+        "waypoint_dt_s": 0.1,
+        "stop": false,
+        "visible": true,
+        "latency_ms": 4179.146470036358,
+        "timings_ms": {
+          "data_prep_ms": 0.18991599790751934,
+          "prepare_inputs_ms": 0.18991599790751934,
+          "llm_ms": 4179.146470036358,
+          "decode_ms": 0.19862991757690907
+        },
+        "raw_text": "<pos_47><pos_59><pos_47><pos_55><act_l0_24><act_l1_213><act_l2_102><|im_end|>",
+        "pointing": {
+          "mode": "posxy",
+          "frame_size": [
+            640,
+            480
+          ],
+          "apos_id": null,
+          "opos_id": null,
+          "apos_px": [
+            304.32,
+            285.84
+          ],
+          "opos_px": [
+            304.32,
+            266.64
+          ],
+          "apos_clamped": false,
+          "opos_clamped": false,
+          "apos_state": "point",
+          "opos_state": "point"
+        }
+      },
+      "local_step_deltas": [
+        [
+          0.12373725324869156,
+          0.005902016535401344,
+          0.06397301703691483
+        ],
+        [
+          0.13558588922023773,
+          0.0004476846079342067,
+          0.014281436800956726
+        ],
+        [
+          0.1475251019001007,
+          -0.0001254535891348496,
+          -0.0008543431758880615
+        ],
+        [
+          0.1572396606206894,
+          -0.0006728200241923332,
+          -0.00914301723241806
+        ],
+        [
+          0.15515856444835663,
+          -0.0007707542390562594,
+          -0.009189069271087646
+        ],
+        [
+          0.15178199112415314,
+          -0.00032302315230481327,
+          -0.0011633709073066711
+        ],
+        [
+          0.15068012475967407,
+          0.00012891959340777248,
+          -0.0013468340039253235
+        ],
+        [
+          0.14999030530452728,
+          0.0002721965138334781,
+          -0.0017631202936172485
+        ],
+        [
+          0.1489076167345047,
+          0.00016961168148554862,
+          -0.0040919482707977295
+        ],
+        [
+          0.1472703516483307,
+          -4.7983765398385e-05,
+          -0.006353247910737991
+        ]
+      ]
+    },
+    {
+      "source": "nyu",
+      "filename": "nyu.png",
+      "wire_input_sha256": "357cff315ebb92f5b762e96a67a4d2c22c850213a6696e93105b02caae47cac2",
+      "rgb_sha256": "6522280848ec03e7bd3c3a341ce1802482071f78ce11649a8d4b0fe093618ac8",
+      "shape": [
+        480,
+        640,
+        3
+      ],
+      "case": "reverse",
+      "query": "Move straight backward. Do not turn.",
+      "trace": {
+        "prompt_count": 250,
+        "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<0.0 seconds>. Your assigned task is: Move straight backward. Do not turn.. You may be at the beginning, middle, or end of the task. Your body: a point_turn robot, radius 0.18 m, height 0.88 m, max speed 1.52 m/s, max yaw rate 3.14 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+        "video_grid_thw": [
+          [
+            1,
+            18,
+            24
+          ]
+        ],
+        "generated_tokens": [
+          252450,
+          252454,
+          248085,
+          248346,
+          248598,
+          248046
+        ]
+      },
+      "output": {
+        "rc": 0,
+        "seq": 1,
+        "actions": {
+          "step": 1,
+          "actions": [
+            [
+              0.0,
+              0.0,
+              0.3167375326156616
+            ],
+            [
+              0.0,
+              0.0,
+              0.6313393115997314
+            ],
+            [
+              0.0,
+              0.0,
+              0.945959746837616
+            ],
+            [
+              0.0,
+              0.0,
+              1.2609162330627441
+            ],
+            [
+              0.0,
+              0.0,
+              1.5742467641830444
+            ],
+            [
+              0.0,
+              0.0,
+              1.8885194063186646
+            ],
+            [
+              0.0,
+              0.0,
+              2.20331072807312
+            ],
+            [
+              0.0,
+              0.0,
+              2.5141313076019287
+            ],
+            [
+              0.0,
+              0.0,
+              2.796699285507202
+            ],
+            [
+              0.0,
+              0.0,
+              2.9031405448913574
+            ]
+          ]
+        },
+        "waypoint_dt_s": 0.1,
+        "stop": false,
+        "visible": false,
+        "latency_ms": 2989.0907029621303,
+        "timings_ms": {
+          "data_prep_ms": 0.18737511709332466,
+          "prepare_inputs_ms": 0.18737511709332466,
+          "llm_ms": 2989.0907029621303,
+          "decode_ms": 0.12466218322515488
+        },
+        "raw_text": "<rotl><novis><act_l0_2><act_l1_7><act_l2_3><|im_end|>",
+        "pointing": {
+          "mode": "posxy",
+          "frame_size": [
+            640,
+            480
+          ],
+          "apos_id": null,
+          "opos_id": null,
+          "apos_px": null,
+          "opos_px": null,
+          "apos_clamped": false,
+          "opos_clamped": false,
+          "apos_state": "rot_left",
+          "opos_state": "not_visible"
+        }
+      },
+      "local_step_deltas": [
+        [
+          0.0,
+          0.0,
+          0.3167375326156616
+        ],
+        [
+          0.0,
+          0.0,
+          0.3146017789840698
+        ],
+        [
+          0.0,
+          0.0,
+          0.3146204352378845
+        ],
+        [
+          0.0,
+          0.0,
+          0.3149564862251282
+        ],
+        [
+          0.0,
+          0.0,
+          0.3133305311203003
+        ],
+        [
+          0.0,
+          -0.0,
+          0.3142726421356201
+        ],
+        [
+          0.0,
+          -0.0,
+          0.31479132175445557
+        ],
+        [
+          0.0,
+          -0.0,
+          0.3108205795288086
+        ],
+        [
+          0.0,
+          -0.0,
+          0.28256797790527344
+        ],
+        [
+          0.0,
+          -0.0,
+          0.10644125938415527
+        ]
+      ]
+    },
+    {
+      "source": "nyu",
+      "filename": "nyu.png",
+      "wire_input_sha256": "357cff315ebb92f5b762e96a67a4d2c22c850213a6696e93105b02caae47cac2",
+      "rgb_sha256": "6522280848ec03e7bd3c3a341ce1802482071f78ce11649a8d4b0fe093618ac8",
+      "shape": [
+        480,
+        640,
+        3
+      ],
+      "case": "forward",
+      "query": "Move straight forward. Do not turn.",
+      "trace": {
+        "prompt_count": 250,
+        "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<0.0 seconds>. Your assigned task is: Move straight forward. Do not turn.. You may be at the beginning, middle, or end of the task. Your body: a point_turn robot, radius 0.18 m, height 0.88 m, max speed 1.52 m/s, max yaw rate 3.14 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+        "video_grid_thw": [
+          [
+            1,
+            18,
+            24
+          ]
+        ],
+        "generated_tokens": [
+          252450,
+          252454,
+          248125,
+          248482,
+          248741,
+          248046
+        ]
+      },
+      "output": {
+        "rc": 0,
+        "seq": 1,
+        "actions": {
+          "step": 1,
+          "actions": [
+            [
+              -0.000409035652410239,
+              0.0026020132936537266,
+              0.31456437706947327
+            ],
+            [
+              -8.71358861331828e-05,
+              0.002774098189547658,
+              0.6286675930023193
+            ],
+            [
+              0.00025042955530807376,
+              0.003142116591334343,
+              0.9418948888778687
+            ],
+            [
+              0.0005474263452924788,
+              0.003718917490914464,
+              1.2521318197250366
+            ],
+            [
+              0.0014086149167269468,
+              0.004257702734321356,
+              1.561754584312439
+            ],
+            [
+              -0.03083416447043419,
+              0.14898793399333954,
+              1.834054708480835
+            ],
+            [
+              -0.07024452090263367,
+              0.2930748462677002,
+              1.843322515487671
+            ],
+            [
+              -0.11106684803962708,
+              0.4381847679615021,
+              1.8468011617660522
+            ],
+            [
+              -0.15294238924980164,
+              0.5866668820381165,
+              1.8488026857376099
+            ],
+            [
+              -0.19357752799987793,
+              0.7300560474395752,
+              1.8514403104782104
+            ]
+          ]
+        },
+        "waypoint_dt_s": 0.1,
+        "stop": false,
+        "visible": false,
+        "latency_ms": 3108.9155229274184,
+        "timings_ms": {
+          "data_prep_ms": 0.1824679784476757,
+          "prepare_inputs_ms": 0.1824679784476757,
+          "llm_ms": 3108.9155229274184,
+          "decode_ms": 0.22866693325340748
+        },
+        "raw_text": "<rotl><novis><act_l0_42><act_l1_143><act_l2_146><|im_end|>",
+        "pointing": {
+          "mode": "posxy",
+          "frame_size": [
+            640,
+            480
+          ],
+          "apos_id": null,
+          "opos_id": null,
+          "apos_px": null,
+          "opos_px": null,
+          "apos_clamped": false,
+          "opos_clamped": false,
+          "apos_state": "rot_left",
+          "opos_state": "not_visible"
+        }
+      },
+      "local_step_deltas": [
+        [
+          -0.000409035652410239,
+          0.0026020132936537266,
+          0.31456437706947327
+        ],
+        [
+          0.0003593479923438281,
+          6.404439045581967e-05,
+          0.31410321593284607
+        ],
+        [
+          0.0004894466255791485,
+          9.914630936691537e-05,
+          0.3132272958755493
+        ],
+        [
+          0.000641154358163476,
+          9.913336543831974e-05,
+          0.31023693084716797
+        ],
+        [
+          0.0007814691052772105,
+          -0.0006490310770459473,
+          0.30962276458740234
+        ],
+        [
+          0.14443278312683105,
+          0.03355005756020546,
+          0.272300124168396
+        ],
+        [
+          0.14937838912010193,
+          0.00055710255401209,
+          0.009267807006835938
+        ],
+        [
+          0.15074244141578674,
+          0.00025719028781168163,
+          0.0034786462783813477
+        ],
+        [
+          0.15427400171756744,
+          -0.00017280722386203706,
+          0.002001523971557617
+        ],
+        [
+          0.1490355283021927,
+          -0.00027666211826726794,
+          0.002637624740600586
+        ]
+      ]
+    },
+    {
+      "source": "sun",
+      "filename": "sun.jpg",
+      "wire_input_sha256": "c9e33818fdac30f2a1227e92b4f0c7677dbb2ded3aa4e117793a0d133495efc9",
+      "rgb_sha256": "5d97d146bad6919640301a503ba78efd6abd5f714424e93ab298359ecea3baae",
+      "shape": [
+        480,
+        640,
+        3
+      ],
+      "case": "reverse",
+      "query": "Move straight backward. Do not turn.",
+      "trace": {
+        "prompt_count": 250,
+        "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<0.0 seconds>. Your assigned task is: Move straight backward. Do not turn.. You may be at the beginning, middle, or end of the task. Your body: a point_turn robot, radius 0.18 m, height 0.88 m, max speed 1.52 m/s, max yaw rate 3.14 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+        "video_grid_thw": [
+          [
+            1,
+            18,
+            24
+          ]
+        ],
+        "generated_tokens": [
+          252450,
+          252454,
+          248085,
+          248346,
+          248598,
+          248046
+        ]
+      },
+      "output": {
+        "rc": 0,
+        "seq": 1,
+        "actions": {
+          "step": 1,
+          "actions": [
+            [
+              0.0,
+              0.0,
+              0.3167375326156616
+            ],
+            [
+              0.0,
+              0.0,
+              0.6313393115997314
+            ],
+            [
+              0.0,
+              0.0,
+              0.945959746837616
+            ],
+            [
+              0.0,
+              0.0,
+              1.2609162330627441
+            ],
+            [
+              0.0,
+              0.0,
+              1.5742467641830444
+            ],
+            [
+              0.0,
+              0.0,
+              1.8885194063186646
+            ],
+            [
+              0.0,
+              0.0,
+              2.20331072807312
+            ],
+            [
+              0.0,
+              0.0,
+              2.5141313076019287
+            ],
+            [
+              0.0,
+              0.0,
+              2.796699285507202
+            ],
+            [
+              0.0,
+              0.0,
+              2.9031405448913574
+            ]
+          ]
+        },
+        "waypoint_dt_s": 0.1,
+        "stop": false,
+        "visible": false,
+        "latency_ms": 3146.4277440682054,
+        "timings_ms": {
+          "data_prep_ms": 0.16636308282613754,
+          "prepare_inputs_ms": 0.16636308282613754,
+          "llm_ms": 3146.4277440682054,
+          "decode_ms": 0.10149716399610043
+        },
+        "raw_text": "<rotl><novis><act_l0_2><act_l1_7><act_l2_3><|im_end|>",
+        "pointing": {
+          "mode": "posxy",
+          "frame_size": [
+            640,
+            480
+          ],
+          "apos_id": null,
+          "opos_id": null,
+          "apos_px": null,
+          "opos_px": null,
+          "apos_clamped": false,
+          "opos_clamped": false,
+          "apos_state": "rot_left",
+          "opos_state": "not_visible"
+        }
+      },
+      "local_step_deltas": [
+        [
+          0.0,
+          0.0,
+          0.3167375326156616
+        ],
+        [
+          0.0,
+          0.0,
+          0.3146017789840698
+        ],
+        [
+          0.0,
+          0.0,
+          0.3146204352378845
+        ],
+        [
+          0.0,
+          0.0,
+          0.3149564862251282
+        ],
+        [
+          0.0,
+          0.0,
+          0.3133305311203003
+        ],
+        [
+          0.0,
+          -0.0,
+          0.3142726421356201
+        ],
+        [
+          0.0,
+          -0.0,
+          0.31479132175445557
+        ],
+        [
+          0.0,
+          -0.0,
+          0.3108205795288086
+        ],
+        [
+          0.0,
+          -0.0,
+          0.28256797790527344
+        ],
+        [
+          0.0,
+          -0.0,
+          0.10644125938415527
+        ]
+      ]
+    },
+    {
+      "source": "sun",
+      "filename": "sun.jpg",
+      "wire_input_sha256": "c9e33818fdac30f2a1227e92b4f0c7677dbb2ded3aa4e117793a0d133495efc9",
+      "rgb_sha256": "5d97d146bad6919640301a503ba78efd6abd5f714424e93ab298359ecea3baae",
+      "shape": [
+        480,
+        640,
+        3
+      ],
+      "case": "forward",
+      "query": "Move straight forward. Do not turn.",
+      "trace": {
+        "prompt_count": 250,
+        "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<0.0 seconds>. Your assigned task is: Move straight forward. Do not turn.. You may be at the beginning, middle, or end of the task. Your body: a point_turn robot, radius 0.18 m, height 0.88 m, max speed 1.52 m/s, max yaw rate 3.14 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+        "video_grid_thw": [
+          [
+            1,
+            18,
+            24
+          ]
+        ],
+        "generated_tokens": [
+          251491,
+          251508,
+          251491,
+          251504,
+          248104,
+          248415,
+          248836,
+          248046
+        ]
+      },
+      "output": {
+        "rc": 0,
+        "seq": 1,
+        "actions": {
+          "step": 1,
+          "actions": [
+            [
+              0.001413307269103825,
+              -0.00042521781870163977,
+              0.3152407109737396
+            ],
+            [
+              0.14121568202972412,
+              0.0472557470202446,
+              0.2855880856513977
+            ],
+            [
+              0.2855483889579773,
+              0.08758341521024704,
+              0.22628115117549896
+            ],
+            [
+              0.43290266394615173,
+              0.11582032591104507,
+              0.1436775028705597
+            ],
+            [
+              0.5828381180763245,
+              0.13168831169605255,
+              0.07686168700456619
+            ],
+            [
+              0.7339125871658325,
+              0.14024314284324646,
+              0.039575621485710144
+            ],
+            [
+              0.8855514526367188,
+              0.1446516364812851,
+              0.017936207354068756
+            ],
+            [
+              1.035603642463684,
+              0.14618483185768127,
+              0.0005112929502502084
+            ],
+            [
+              1.184874176979065,
+              0.14511841535568237,
+              -0.01859821192920208
+            ],
+            [
+              1.3338310718536377,
+              0.14111317694187164,
+              -0.03908291086554527
+            ]
+          ]
+        },
+        "waypoint_dt_s": 0.1,
+        "stop": false,
+        "visible": true,
+        "latency_ms": 3372.144629014656,
+        "timings_ms": {
+          "data_prep_ms": 0.2026159781962633,
+          "prepare_inputs_ms": 0.2026159781962633,
+          "llm_ms": 3372.144629014656,
+          "decode_ms": 0.12654089368879795
+        },
+        "raw_text": "<pos_43><pos_60><pos_43><pos_56><act_l0_21><act_l1_76><act_l2_241><|im_end|>",
+        "pointing": {
+          "mode": "posxy",
+          "frame_size": [
+            640,
+            480
+          ],
+          "apos_id": null,
+          "opos_id": null,
+          "apos_px": [
+            278.72,
+            290.64
+          ],
+          "opos_px": [
+            278.72,
+            271.44
+          ],
+          "apos_clamped": false,
+          "opos_clamped": false,
+          "apos_state": "point",
+          "opos_state": "point"
+        }
+      },
+      "local_step_deltas": [
+        [
+          0.001413307269103825,
+          -0.00042521781870163977,
+          0.3152407109737396
+        ],
+        [
+          0.14769642055034637,
+          0.0019862581975758076,
+          -0.02965262532234192
+        ],
+        [
+          0.1498478502035141,
+          -0.001967423129826784,
+          -0.05930693447589874
+        ],
+        [
+          0.14993293583393097,
+          -0.005542593542486429,
+          -0.08260364830493927
+        ],
+        [
+          0.15066257119178772,
+          -0.0057638268917799,
+          -0.0668158158659935
+        ],
+        [
+          0.151285320520401,
+          -0.00307083479128778,
+          -0.03728606551885605
+        ],
+        [
+          0.15169455111026764,
+          -0.0015945942141115665,
+          -0.021639414131641388
+        ],
+        [
+          0.15005555748939514,
+          -0.0011582741281017661,
+          -0.017424914985895157
+        ],
+        [
+          0.1492699682712555,
+          -0.0011427373392507434,
+          -0.01910950429737568
+        ],
+        [
+          0.14900562167167664,
+          -0.0012343735434114933,
+          -0.020484698936343193
+        ]
+      ]
+    }
+  ],
+  "artifact_directory": "runs/lightnav05-image-generalization",
+  "artifact_sha256": {
+    "cpu.log": "99377e304689b5127f792f526ee3a624aa150a60a6c021ef3e3b2a685d3f9d8a",
+    "model-download.log": "784a4a65d929f98c6483690acc53a5303e14a8191f43f55ed30e478ed1a783c9",
+    "image_audit.py": "5e7bd2270fea2499ebe796b9d9aa2f0e949c3db40000d9c42b4550c1079de9da",
+    "run_cpu.sh": "a868762992fc1a405a73ff4102d76303766374d9803646d48e9a45636a1b3715",
+    "cpu-timing.patch": "53231ebbcad6fc2ca51f14d728d9d092b4124d8260864c1abbbaf8149c77dd21",
+    "render_results.py": "335caec222a92a3062b41e41aac11e1827017e60716096747d0f7cbefd123260",
+    "record_results.py": "b0964309d0a28c5a5b2641d16b707625017a12670b93db68f13b34a432f23f6f"
+  }
+}

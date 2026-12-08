@@ -1,0 +1,10 @@
+--- a/src/lightnav/inference/engine.py
++++ b/src/lightnav/inference/engine.py
+@@ -409 +409,2 @@
+-        torch.cuda.synchronize()
++        if self.bundle.device.type == "cuda":
++            torch.cuda.synchronize()
+@@ -445 +446,2 @@
+-        torch.cuda.synchronize()
++        if self.bundle.device.type == "cuda":
++            torch.cuda.synchronize()
