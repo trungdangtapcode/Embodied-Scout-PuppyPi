@@ -27,6 +27,16 @@ turn and stop controls. The original demo client parsed all waypoint
 arrays without changing their values. Upstream `diff_from_abs` detected
 zero backward body-frame steps in all 12 reverse-related predictions.
 
+![Original Gazebo input, ten waypoint positions and headings for forward and reverse commands](gazebo-waypoints.png)
+
+The plots use the response's `data.actions.actions` directly. Each row
+is `[forward_m, lateral_m, yaw_rad]` relative to the pose at capture.
+The first row is at 0.1 s, and the tenth is at 1.0 s. The top-down panels
+show overlapping positions at the origin for both reverse probes. The
+one-frame probe changes the heading at each of those poses. The
+[three full waypoint arrays](gazebo-waypoints.json) retain the wire units
+and values. The figure converts metres to centimetres and radians to degrees.
+
 | Native navigation query and input | Waypoint result |
 | --- | --- |
 | Move straight backward. Do not turn. (one Gazebo frame) | Pure right turn, end yaw −149.2°, zero translation |
