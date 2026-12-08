@@ -27,15 +27,45 @@ turn and stop controls. The original demo client parsed all waypoint
 arrays without changing their values. Upstream `diff_from_abs` detected
 zero backward body-frame steps in all 12 reverse-related predictions.
 
+## Exact VLA inputs and outputs shown in the Gazebo figure
+
+LightNav-0.5 is a vision-language-action model for navigation. RGB camera
+frames supply vision, `data.instruction` supplies the language command,
+and the model generates action tokens for the planned motion. The
+checkpoint's residual vector quantization (RVQ) decoder turns those tokens
+into future robot poses. The upstream demo passes the poses to its MPC
+for velocity control. [Author model interface](https://github.com/lightorigins/LightNav-0.5/blob/56fceb8ee07b0cdbc46230719829bf0813a7fe33/docs/GETTING_STARTED.md).
+
+| Figure series | Exact `data.instruction` | RGB observations in the server session | Predicted tenth waypoint |
+| --- | --- | --- | --- |
+| Blue | `Move straight forward. Do not turn.` | Final Gazebo frame only | 108.73 cm forward, 39.78 cm left, yaw +14.68° |
+| Orange | `Move straight backward. Do not turn.` | Same final frame only | x/y both zero, yaw −149.15° |
+| Green | `Move straight backward. Do not turn.` | 64 successive Gazebo frames, including the identical final frame | x/y/yaw all zero, `stop=true` |
+
+All three calls used `--task vlnce` with `camera=pinhole`. They inherited the
+checkpoint's `point_turn` body prior with radius 0.18 m, height 0.88 m,
+maximum linear speed 1.52 m/s, and maximum yaw rate 3.142 rad/s. These are
+the model's configured body values. The test supplied no PuppyPi-specific
+calibration, depth, IMU, map, box, or mask.
+
+The first two calls sent one `next` request after `reset`. The green call
+sent 63 `next` requests with an empty instruction to buffer earlier frames,
+then sent the query on the 64th request. The frames came from the 10 Hz
+Gazebo recording. The PNG bytes of the final input were identical in all
+three calls. `data.actions.step` in the response was 1, 1, and 64.
+
 ![Original Gazebo input, ten waypoint positions and headings for forward and reverse commands](gazebo-waypoints.png)
 
-The plots use the response's `data.actions.actions` directly. Each row
-is `[forward_m, lateral_m, yaw_rad]` relative to the pose at capture.
-The first row is at 0.1 s, and the tenth is at 1.0 s. The top-down panels
-show overlapping positions at the origin for both reverse probes. The
-one-frame probe changes the heading at each of those poses. The
-[three full waypoint arrays](gazebo-waypoints.json) retain the wire units
-and values. The figure converts metres to centimetres and radians to degrees.
+The plots use `data.actions.actions` from the WebSocket response. Its ten
+rows are cumulative `[forward_m, lateral_m, yaw_rad]` poses in the robot
+frame at the final image. Positive lateral means left and positive yaw
+means counterclockwise. With `data.waypoint_dt_s = 0.1`, row 0 is the pose
+at 0.1 s and row 9 is the pose at 1.0 s. For the orange query the first
+row is `[0.0, 0.0, -0.3198118507862091]`. The position stays at the
+origin across all ten rows while the heading changes. The figure converts
+metres to centimetres and radians to degrees. [All three raw waypoint arrays](gazebo-waypoints.json).
+
+## Additional reverse probes
 
 | Native navigation query and input | Waypoint result |
 | --- | --- |
