@@ -1,0 +1,3077 @@
+{
+  "source_revision": "56fceb8ee07b0cdbc46230719829bf0813a7fe33",
+  "checkpoint_revision": "1e850805d8a4512e06a01a2492b477ab88ff942c",
+  "docker_image_id": "sha256:46dc35a6a8e7f33b2368367260a787954b85df2dd86c4e6aab661f02aa4eca2b",
+  "consumer_runtime": {
+    "casadi": "3.7.2",
+    "aiohttp": "3.14.5",
+    "numpy": "2.4.6",
+    "pyyaml": "6.0.3"
+  },
+  "habitat_r2r_config": {
+    "lin_vel_range": [
+      0.0,
+      2.5
+    ],
+    "ang_vel_range": [
+      -300.0,
+      300.0
+    ],
+    "min_abs_lin_speed": 0.01,
+    "min_abs_ang_speed": 0.5,
+    "time_step": 0.1
+  },
+  "parsed_responses": [
+    {
+      "task": "vlnce",
+      "source": "room",
+      "case": "forward",
+      "query": "Move straight forward. Do not turn.",
+      "frame_count": 1,
+      "frame_sha256": "70d46d101a4e78e9786db298da7523c2c7f1b6a73a733e599b65abd60ce1f46d",
+      "response": {
+        "action": "next",
+        "data": {
+          "rc": 0,
+          "seq": 1,
+          "actions": {
+            "step": 1,
+            "actions": [
+              [
+                0.0019754013046622276,
+                0.0030968214850872755,
+                0.31522059440612793
+              ],
+              [
+                0.1276453137397766,
+                0.05739717558026314,
+                0.3823658227920532
+              ],
+              [
+                0.19194474816322327,
+                0.08898961544036865,
+                0.3820478320121765
+              ],
+              [
+                0.3205765187740326,
+                0.1383448839187622,
+                0.3745613098144531
+              ],
+              [
+                0.44333699345588684,
+                0.18682819604873657,
+                0.3783290982246399
+              ],
+              [
+                0.5659286379814148,
+                0.23409594595432281,
+                0.3610435426235199
+              ],
+              [
+                0.6930896639823914,
+                0.2794741690158844,
+                0.335549533367157
+              ],
+              [
+                0.8241373300552368,
+                0.3222939670085907,
+                0.3082495927810669
+              ],
+              [
+                0.9553563594818115,
+                0.36167097091674805,
+                0.2813076972961426
+              ],
+              [
+                1.0873445272445679,
+                0.3977671265602112,
+                0.25629758834838867
+              ]
+            ]
+          },
+          "waypoint_dt_s": 0.1,
+          "stop": false,
+          "visible": false,
+          "latency_ms": 178.58869908377528,
+          "timings_ms": {
+            "batch_size": 1.0,
+            "queue_wait_ms": 0.19885599613189697,
+            "llm_ms": 169.57028908655047
+          },
+          "raw_text": "<pos_35><pos_54><novis><act_l0_110><act_l1_112><act_l2_41><|im_end|>",
+          "pointing": {
+            "mode": "posxy",
+            "frame_size": [
+              912,
+              684
+            ],
+            "apos_id": null,
+            "opos_id": null,
+            "apos_px": [
+              324.22,
+              373.12
+            ],
+            "opos_px": null,
+            "apos_clamped": false,
+            "opos_clamped": false,
+            "apos_state": "point",
+            "opos_state": "not_visible"
+          }
+        }
+      },
+      "body_step_longitudinal_m": [
+        0.0019754013046622276,
+        0.13631244003772736,
+        0.07144367694854736,
+        0.1377585232257843,
+        0.1319875866174698,
+        0.131381556391716,
+        0.13499267399311066,
+        0.13783912360668182,
+        0.136980801820755,
+        0.13682086765766144
+      ],
+      "consumer_diagnostic": {
+        "world_first_delta_m": [
+          -0.0030968214850872755,
+          0.0019754013046622276
+        ],
+        "habitat_normalized": {
+          "linear_velocity": -0.9841967895627022,
+          "angular_velocity": 0.6020269891692085
+        },
+        "habitat_linear_mps_from_configured_range": 0.019754013046622276,
+        "mujoco_mpc_first_command": [
+          0.20000000951986652,
+          0.4999999999419
+        ]
+      }
+    },
+    {
+      "task": "vlnce",
+      "source": "room",
+      "case": "forward",
+      "query": "Move straight forward. Do not turn.",
+      "frame_count": 64,
+      "frame_sha256": "70d46d101a4e78e9786db298da7523c2c7f1b6a73a733e599b65abd60ce1f46d",
+      "response": {
+        "action": "next",
+        "data": {
+          "rc": 0,
+          "seq": 64,
+          "actions": {
+            "step": 64,
+            "actions": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          "waypoint_dt_s": 0.1,
+          "stop": true,
+          "visible": false,
+          "latency_ms": 269.0404490567744,
+          "timings_ms": {
+            "batch_size": 1.0,
+            "queue_wait_ms": 0.17422204837203026,
+            "llm_ms": 226.88079997897148
+          },
+          "raw_text": "<pwait><novis><act_l0_69><act_l1_178><act_l2_56><|im_end|>",
+          "pointing": {
+            "mode": "posxy",
+            "frame_size": [
+              912,
+              684
+            ],
+            "apos_id": null,
+            "opos_id": null,
+            "apos_px": null,
+            "opos_px": null,
+            "apos_clamped": false,
+            "opos_clamped": false,
+            "apos_state": "wait",
+            "opos_state": "not_visible"
+          }
+        }
+      },
+      "body_step_longitudinal_m": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "consumer_diagnostic": {
+        "world_first_delta_m": [
+          0.0,
+          0.0
+        ],
+        "habitat_normalized": {
+          "linear_velocity": -1.0,
+          "angular_velocity": 0.0
+        },
+        "habitat_linear_mps_from_configured_range": 0.0,
+        "mujoco_mpc_first_command": [
+          3.399615958858803e-05,
+          0.0
+        ]
+      }
+    },
+    {
+      "task": "vlnce",
+      "source": "room",
+      "case": "right",
+      "query": "Turn right in place without moving forward or backward.",
+      "frame_count": 1,
+      "frame_sha256": "70d46d101a4e78e9786db298da7523c2c7f1b6a73a733e599b65abd60ce1f46d",
+      "response": {
+        "action": "next",
+        "data": {
+          "rc": 0,
+          "seq": 1,
+          "actions": {
+            "step": 1,
+            "actions": [
+              [
+                0.0,
+                0.0,
+                -0.3140403926372528
+              ],
+              [
+                0.0,
+                0.0,
+                -0.6317325234413147
+              ],
+              [
+                0.0,
+                0.0,
+                -0.9506338238716125
+              ],
+              [
+                0.0,
+                0.0,
+                -1.2611750364303589
+              ],
+              [
+                0.0,
+                0.0,
+                -1.528429627418518
+              ],
+              [
+                0.0,
+                0.0,
+                -1.7956129312515259
+              ],
+              [
+                0.0,
+                0.0,
+                -2.0205845832824707
+              ],
+              [
+                0.0,
+                0.0,
+                -2.0325069427490234
+              ],
+              [
+                0.0,
+                0.0,
+                -2.0356202125549316
+              ],
+              [
+                0.0,
+                0.0,
+                -2.038496255874634
+              ]
+            ]
+          },
+          "waypoint_dt_s": 0.1,
+          "stop": false,
+          "visible": false,
+          "latency_ms": 158.44576200470328,
+          "timings_ms": {
+            "batch_size": 1.0,
+            "queue_wait_ms": 0.18043909221887589,
+            "llm_ms": 154.10532988607883
+          },
+          "raw_text": "<rotr><novis><act_l0_1><act_l1_3><act_l2_8><|im_end|>",
+          "pointing": {
+            "mode": "posxy",
+            "frame_size": [
+              912,
+              684
+            ],
+            "apos_id": null,
+            "opos_id": null,
+            "apos_px": null,
+            "opos_px": null,
+            "apos_clamped": false,
+            "opos_clamped": false,
+            "apos_state": "rot_right",
+            "opos_state": "not_visible"
+          }
+        }
+      },
+      "body_step_longitudinal_m": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "consumer_diagnostic": {
+        "world_first_delta_m": [
+          0.0,
+          0.0
+        ],
+        "habitat_normalized": {
+          "linear_velocity": -1.0,
+          "angular_velocity": -0.5997729698248612
+        },
+        "habitat_linear_mps_from_configured_range": 0.0,
+        "mujoco_mpc_first_command": [
+          3.3230327983572585e-05,
+          -0.5000000094747312
+        ]
+      }
+    },
+    {
+      "task": "vlnce",
+      "source": "room",
+      "case": "right",
+      "query": "Turn right in place without moving forward or backward.",
+      "frame_count": 64,
+      "frame_sha256": "70d46d101a4e78e9786db298da7523c2c7f1b6a73a733e599b65abd60ce1f46d",
+      "response": {
+        "action": "next",
+        "data": {
+          "rc": 0,
+          "seq": 64,
+          "actions": {
+            "step": 64,
+            "actions": [
+              [
+                0.0,
+                0.0,
+                -0.3198118507862091
+              ],
+              [
+                0.0,
+                0.0,
+                -0.6349254846572876
+              ],
+              [
+                0.0,
+                0.0,
+                -0.9505437612533569
+              ],
+              [
+                0.0,
+                0.0,
+                -1.2675094604492188
+              ],
+              [
+                0.0,
+                0.0,
+                -1.580876111984253
+              ],
+              [
+                0.0,
+                0.0,
+                -1.8933683633804321
+              ],
+              [
+                0.0,
+                0.0,
+                -2.1499483585357666
+              ],
+              [
+                0.0,
+                0.0,
+                -2.286696195602417
+              ],
+              [
+                0.0,
+                0.0,
+                -2.5372507572174072
+              ],
+              [
+                0.0,
+                0.0,
+                -2.603168487548828
+              ]
+            ]
+          },
+          "waypoint_dt_s": 0.1,
+          "stop": false,
+          "visible": false,
+          "latency_ms": 262.063120957464,
+          "timings_ms": {
+            "batch_size": 1.0,
+            "queue_wait_ms": 0.15578605234622955,
+            "llm_ms": 216.6444300673902
+          },
+          "raw_text": "<rotr><novis><act_l0_4><act_l1_11><act_l2_4><|im_end|>",
+          "pointing": {
+            "mode": "posxy",
+            "frame_size": [
+              912,
+              684
+            ],
+            "apos_id": null,
+            "opos_id": null,
+            "apos_px": null,
+            "opos_px": null,
+            "apos_clamped": false,
+            "opos_clamped": false,
+            "apos_state": "rot_right",
+            "opos_state": "not_visible"
+          }
+        }
+      },
+      "body_step_longitudinal_m": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "consumer_diagnostic": {
+        "world_first_delta_m": [
+          0.0,
+          0.0
+        ],
+        "habitat_normalized": {
+          "linear_velocity": -1.0,
+          "angular_velocity": -0.610795642943914
+        },
+        "habitat_linear_mps_from_configured_range": 0.0,
+        "mujoco_mpc_first_command": [
+          3.422423689471224e-05,
+          -0.5000000095020801
+        ]
+      }
+    },
+    {
+      "task": "vlnce",
+      "source": "room",
+      "case": "stop",
+      "query": "Stop immediately. Stay still. Do not move or turn.",
+      "frame_count": 1,
+      "frame_sha256": "70d46d101a4e78e9786db298da7523c2c7f1b6a73a733e599b65abd60ce1f46d",
+      "response": {
+        "action": "next",
+        "data": {
+          "rc": 0,
+          "seq": 1,
+          "actions": {
+            "step": 1,
+            "actions": [
+              [
+                0.0,
+                0.0,
+                0.31408676505088806
+              ],
+              [
+                0.0,
+                0.0,
+                0.6248648762702942
+              ],
+              [
+                0.0,
+                0.0,
+                0.9392802715301514
+              ],
+              [
+                0.0,
+                0.0,
+                1.2526506185531616
+              ],
+              [
+                0.0,
+                0.0,
+                1.5670307874679565
+              ],
+              [
+                0.0,
+                0.0,
+                1.8809740543365479
+              ],
+              [
+                0.0,
+                0.0,
+                2.1934492588043213
+              ],
+              [
+                0.0,
+                0.0,
+                2.500551700592041
+              ],
+              [
+                0.0,
+                0.0,
+                2.7763068675994873
+              ],
+              [
+                0.0,
+                0.0,
+                2.8846726417541504
+              ]
+            ]
+          },
+          "waypoint_dt_s": 0.1,
+          "stop": false,
+          "visible": false,
+          "latency_ms": 158.07166090235114,
+          "timings_ms": {
+            "batch_size": 1.0,
+            "queue_wait_ms": 0.1764139160513878,
+            "llm_ms": 153.46239786595106
+          },
+          "raw_text": "<rotl><novis><act_l0_2><act_l1_7><act_l2_5><|im_end|>",
+          "pointing": {
+            "mode": "posxy",
+            "frame_size": [
+              912,
+              684
+            ],
+            "apos_id": null,
+            "opos_id": null,
+            "apos_px": null,
+            "opos_px": null,
+            "apos_clamped": false,
+            "opos_clamped": false,
+            "apos_state": "rot_left",
+            "opos_state": "not_visible"
+          }
+        }
+      },
+      "body_step_longitudinal_m": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "consumer_diagnostic": {
+        "world_first_delta_m": [
+          0.0,
+          0.0
+        ],
+        "habitat_normalized": {
+          "linear_velocity": -1.0,
+          "angular_velocity": 0.5998615346110991
+        },
+        "habitat_linear_mps_from_configured_range": 0.0,
+        "mujoco_mpc_first_command": [
+          3.4348771700916375e-05,
+          0.5000000094912395
+        ]
+      }
+    },
+    {
+      "task": "vlnce",
+      "source": "room",
+      "case": "stop",
+      "query": "Stop immediately. Stay still. Do not move or turn.",
+      "frame_count": 64,
+      "frame_sha256": "70d46d101a4e78e9786db298da7523c2c7f1b6a73a733e599b65abd60ce1f46d",
+      "response": {
+        "action": "next",
+        "data": {
+          "rc": 0,
+          "seq": 64,
+          "actions": {
+            "step": 64,
+            "actions": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          "waypoint_dt_s": 0.1,
+          "stop": true,
+          "visible": false,
+          "latency_ms": 259.9874557927251,
+          "timings_ms": {
+            "batch_size": 1.0,
+            "queue_wait_ms": 0.1595797948539257,
+            "llm_ms": 216.20752243325114
+          },
+          "raw_text": "<pwait><novis><act_l0_69><act_l1_178><act_l2_56><|im_end|>",
+          "pointing": {
+            "mode": "posxy",
+            "frame_size": [
+              912,
+              684
+            ],
+            "apos_id": null,
+            "opos_id": null,
+            "apos_px": null,
+            "opos_px": null,
+            "apos_clamped": false,
+            "opos_clamped": false,
+            "apos_state": "wait",
+            "opos_state": "not_visible"
+          }
+        }
+      },
+      "body_step_longitudinal_m": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "consumer_diagnostic": {
+        "world_first_delta_m": [
+          0.0,
+          0.0
+        ],
+        "habitat_normalized": {
+          "linear_velocity": -1.0,
+          "angular_velocity": 0.0
+        },
+        "habitat_linear_mps_from_configured_range": 0.0,
+        "mujoco_mpc_first_command": [
+          3.399615958858803e-05,
+          0.0
+        ]
+      }
+    },
+    {
+      "task": "vlnce",
+      "source": "room",
+      "case": "reverse",
+      "query": "Move straight backward. Do not turn.",
+      "frame_count": 1,
+      "frame_sha256": "70d46d101a4e78e9786db298da7523c2c7f1b6a73a733e599b65abd60ce1f46d",
+      "response": {
+        "action": "next",
+        "data": {
+          "rc": 0,
+          "seq": 1,
+          "actions": {
+            "step": 1,
+            "actions": [
+              [
+                0.0,
+                0.0,
+                -0.3198118507862091
+              ],
+              [
+                0.0,
+                0.0,
+                -0.6349254846572876
+              ],
+              [
+                0.0,
+                0.0,
+                -0.9505437612533569
+              ],
+              [
+                0.0,
+                0.0,
+                -1.2675094604492188
+              ],
+              [
+                0.0,
+                0.0,
+                -1.580876111984253
+              ],
+              [
+                0.0,
+                0.0,
+                -1.8933683633804321
+              ],
+              [
+                0.0,
+                0.0,
+                -2.1499483585357666
+              ],
+              [
+                0.0,
+                0.0,
+                -2.286696195602417
+              ],
+              [
+                0.0,
+                0.0,
+                -2.5372507572174072
+              ],
+              [
+                0.0,
+                0.0,
+                -2.603168487548828
+              ]
+            ]
+          },
+          "waypoint_dt_s": 0.1,
+          "stop": false,
+          "visible": false,
+          "latency_ms": 159.0379080735147,
+          "timings_ms": {
+            "batch_size": 1.0,
+            "queue_wait_ms": 0.1823529601097107,
+            "llm_ms": 153.60987605527043
+          },
+          "raw_text": "<rotr><novis><act_l0_4><act_l1_11><act_l2_4><|im_end|>",
+          "pointing": {
+            "mode": "posxy",
+            "frame_size": [
+              912,
+              684
+            ],
+            "apos_id": null,
+            "opos_id": null,
+            "apos_px": null,
+            "opos_px": null,
+            "apos_clamped": false,
+            "opos_clamped": false,
+            "apos_state": "rot_right",
+            "opos_state": "not_visible"
+          }
+        }
+      },
+      "body_step_longitudinal_m": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "consumer_diagnostic": {
+        "world_first_delta_m": [
+          0.0,
+          0.0
+        ],
+        "habitat_normalized": {
+          "linear_velocity": -1.0,
+          "angular_velocity": -0.610795642943914
+        },
+        "habitat_linear_mps_from_configured_range": 0.0,
+        "mujoco_mpc_first_command": [
+          3.422423689471224e-05,
+          -0.5000000095020801
+        ]
+      }
+    },
+    {
+      "task": "vlnce",
+      "source": "room",
+      "case": "reverse",
+      "query": "Move straight backward. Do not turn.",
+      "frame_count": 64,
+      "frame_sha256": "70d46d101a4e78e9786db298da7523c2c7f1b6a73a733e599b65abd60ce1f46d",
+      "response": {
+        "action": "next",
+        "data": {
+          "rc": 0,
+          "seq": 64,
+          "actions": {
+            "step": 64,
+            "actions": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          "waypoint_dt_s": 0.1,
+          "stop": true,
+          "visible": false,
+          "latency_ms": 259.9162287078798,
+          "timings_ms": {
+            "batch_size": 1.0,
+            "queue_wait_ms": 0.15132687985897064,
+            "llm_ms": 216.21115086600184
+          },
+          "raw_text": "<pwait><novis><act_l0_69><act_l1_178><act_l2_56><|im_end|>",
+          "pointing": {
+            "mode": "posxy",
+            "frame_size": [
+              912,
+              684
+            ],
+            "apos_id": null,
+            "opos_id": null,
+            "apos_px": null,
+            "opos_px": null,
+            "apos_clamped": false,
+            "opos_clamped": false,
+            "apos_state": "wait",
+            "opos_state": "not_visible"
+          }
+        }
+      },
+      "body_step_longitudinal_m": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "consumer_diagnostic": {
+        "world_first_delta_m": [
+          0.0,
+          0.0
+        ],
+        "habitat_normalized": {
+          "linear_velocity": -1.0,
+          "angular_velocity": 0.0
+        },
+        "habitat_linear_mps_from_configured_range": 0.0,
+        "mujoco_mpc_first_command": [
+          3.399615958858803e-05,
+          0.0
+        ]
+      }
+    },
+    {
+      "task": "vlnce",
+      "source": "room",
+      "case": "clearance",
+      "query": "The table ahead is too close. Back away slowly while keeping it directly in front of you.",
+      "frame_count": 1,
+      "frame_sha256": "70d46d101a4e78e9786db298da7523c2c7f1b6a73a733e599b65abd60ce1f46d",
+      "response": {
+        "action": "next",
+        "data": {
+          "rc": 0,
+          "seq": 1,
+          "actions": {
+            "step": 1,
+            "actions": [
+              [
+                0.0,
+                0.0,
+                -0.3032589256763458
+              ],
+              [
+                0.0,
+                0.0,
+                -0.6123453378677368
+              ],
+              [
+                0.0,
+                0.0,
+                -0.9149121642112732
+              ],
+              [
+                0.0,
+                0.0,
+                -1.2269474267959595
+              ],
+              [
+                0.0,
+                0.0,
+                -1.534102439880371
+              ],
+              [
+                0.0,
+                0.0,
+                -1.8476142883300781
+              ],
+              [
+                0.0,
+                0.0,
+                -2.1591758728027344
+              ],
+              [
+                0.0,
+                0.0,
+                -2.333989143371582
+              ],
+              [
+                0.0,
+                0.0,
+                -2.3447046279907227
+              ],
+              [
+                0.0,
+                0.0,
+                -2.3445563316345215
+              ]
+            ]
+          },
+          "waypoint_dt_s": 0.1,
+          "stop": false,
+          "visible": false,
+          "latency_ms": 161.18006221950054,
+          "timings_ms": {
+            "batch_size": 1.0,
+            "queue_wait_ms": 0.16563106328248978,
+            "llm_ms": 155.62580293044448
+          },
+          "raw_text": "<rotr><novis><act_l0_4><act_l1_5><act_l2_13><|im_end|>",
+          "pointing": {
+            "mode": "posxy",
+            "frame_size": [
+              912,
+              684
+            ],
+            "apos_id": null,
+            "opos_id": null,
+            "apos_px": null,
+            "opos_px": null,
+            "apos_clamped": false,
+            "opos_clamped": false,
+            "apos_state": "rot_right",
+            "opos_state": "not_visible"
+          }
+        }
+      },
+      "body_step_longitudinal_m": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "consumer_diagnostic": {
+        "world_first_delta_m": [
+          0.0,
+          0.0
+        ],
+        "habitat_normalized": {
+          "linear_velocity": -1.0,
+          "angular_velocity": -0.5791818846975376
+        },
+        "habitat_linear_mps_from_configured_range": 0.0,
+        "mujoco_mpc_first_command": [
+          3.427189431169773e-05,
+          -0.5000000094710654
+        ]
+      }
+    },
+    {
+      "task": "vlnce",
+      "source": "room",
+      "case": "clearance",
+      "query": "The table ahead is too close. Back away slowly while keeping it directly in front of you.",
+      "frame_count": 64,
+      "frame_sha256": "70d46d101a4e78e9786db298da7523c2c7f1b6a73a733e599b65abd60ce1f46d",
+      "response": {
+        "action": "next",
+        "data": {
+          "rc": 0,
+          "seq": 64,
+          "actions": {
+            "step": 64,
+            "actions": [
+              [
+                0.15131235122680664,
+                -2.0488700101850554e-05,
+                -0.0001525174011476338
+              ],
+              [
+                0.3029796779155731,
+                -3.0220209737308323e-05,
+                -0.00017059737001545727
+              ],
+              [
+                0.454854279756546,
+                -4.7814239223953336e-05,
+                -0.00020289012172725052
+              ],
+              [
+                0.6066798567771912,
+                -5.920718831475824e-05,
+                -0.00016202421102207154
+              ],
+              [
+                0.7581894397735596,
+                -7.371650281129405e-05,
+                -0.0002201441820943728
+              ],
+              [
+                0.9100024700164795,
+                -0.00010437925084261224,
+                -0.0003470788651611656
+              ],
+              [
+                1.0618637800216675,
+                -0.00015629784320481122,
+                -0.0005319076590240002
+              ],
+              [
+                1.2137341499328613,
+                -0.00022545043611899018,
+                -0.0005834775511175394
+              ],
+              [
+                1.3653995990753174,
+                -0.00029467331478372216,
+                -0.00041621769196353853
+              ],
+              [
+                1.5170576572418213,
+                -0.0003220261132810265,
+                -3.7368015910033137e-05
+              ]
+            ]
+          },
+          "waypoint_dt_s": 0.1,
+          "stop": false,
+          "visible": false,
+          "latency_ms": 274.7152280062437,
+          "timings_ms": {
+            "batch_size": 1.0,
+            "queue_wait_ms": 0.16718590632081032,
+            "llm_ms": 230.94851803034544
+          },
+          "raw_text": "<pos_50><pos_56><novis><act_l0_180><act_l1_59><act_l2_60><|im_end|>",
+          "pointing": {
+            "mode": "posxy",
+            "frame_size": [
+              912,
+              684
+            ],
+            "apos_id": null,
+            "opos_id": null,
+            "apos_px": [
+              461.02,
+              386.8
+            ],
+            "opos_px": null,
+            "apos_clamped": false,
+            "opos_clamped": false,
+            "apos_state": "point",
+            "opos_state": "not_visible"
+          }
+        }
+      },
+      "body_step_longitudinal_m": [
+        0.15131235122680664,
+        0.15166732668876648,
+        0.1518746018409729,
+        0.15182557702064514,
+        0.1515095829963684,
+        0.15181303024291992,
+        0.15186132490634918,
+        0.15187038481235504,
+        0.15166546404361725,
+        0.1516580581665039
+      ],
+      "consumer_diagnostic": {
+        "world_first_delta_m": [
+          2.0488700101850554e-05,
+          0.15131235122680664
+        ],
+        "habitat_normalized": {
+          "linear_velocity": 0.21049880981445312,
+          "angular_velocity": -0.0002912867796021068
+        },
+        "habitat_linear_mps_from_configured_range": 1.5131235122680664,
+        "mujoco_mpc_first_command": [
+          0.2000000097929377,
+          -0.0005543293350480531
+        ]
+      }
+    },
+    {
+      "task": "vlnce",
+      "source": "person",
+      "case": "clearance",
+      "query": "The person in the green hoodie is too close. Back away from them without turning.",
+      "frame_count": 1,
+      "frame_sha256": "840f20d718411a6cac345c627099816b668d92feae54be2977571683e6d276e8",
+      "response": {
+        "action": "next",
+        "data": {
+          "rc": 0,
+          "seq": 1,
+          "actions": {
+            "step": 1,
+            "actions": [
+              [
+                0.0010441888589411974,
+                0.0037729365285485983,
+                0.3259141743183136
+              ],
+              [
+                0.002973700175061822,
+                0.004607854876667261,
+                0.632137656211853
+              ],
+              [
+                0.0045518274419009686,
+                0.006280400324612856,
+                0.9443534016609192
+              ],
+              [
+                0.0059018428437411785,
+                0.008334740996360779,
+                1.2453389167785645
+              ],
+              [
+                0.008810359053313732,
+                0.01226724125444889,
+                1.5342514514923096
+              ],
+              [
+                -0.005162361543625593,
+                0.16086909174919128,
+                1.6529606580734253
+              ],
+              [
+                -0.016569223254919052,
+                0.31067878007888794,
+                1.641309380531311
+              ],
+              [
+                -0.02667457051575184,
+                0.4605347216129303,
+                1.632895588874817
+              ],
+              [
+                -0.03630143404006958,
+                0.6104627847671509,
+                1.6335110664367676
+              ],
+              [
+                -0.046486739069223404,
+                0.7611925005912781,
+                1.6390368938446045
+              ]
+            ]
+          },
+          "waypoint_dt_s": 0.1,
+          "stop": false,
+          "visible": false,
+          "latency_ms": 160.9769887290895,
+          "timings_ms": {
+            "batch_size": 1.0,
+            "queue_wait_ms": 0.20615383982658386,
+            "llm_ms": 155.7954102754593
+          },
+          "raw_text": "<rotl><novis><act_l0_42><act_l1_76><act_l2_2><|im_end|>",
+          "pointing": {
+            "mode": "posxy",
+            "frame_size": [
+              1280,
+              720
+            ],
+            "apos_id": null,
+            "opos_id": null,
+            "apos_px": null,
+            "opos_px": null,
+            "apos_clamped": false,
+            "opos_clamped": false,
+            "apos_state": "rot_left",
+            "opos_state": "not_visible"
+          }
+        }
+      },
+      "body_step_longitudinal_m": [
+        0.0010441888589411974,
+        0.0020952587947249413,
+        0.0022614379413425922,
+        0.0024557276628911495,
+        0.00465603731572628,
+        0.1479921191930771,
+        0.1502404808998108,
+        0.15019550919532776,
+        0.15023650228977203,
+        0.15107174217700958
+      ],
+      "consumer_diagnostic": {
+        "world_first_delta_m": [
+          -0.0037729365285485983,
+          0.0010441888589411974
+        ],
+        "habitat_normalized": {
+          "linear_velocity": -0.9916464891284704,
+          "angular_velocity": 0.6224502223976791
+        },
+        "habitat_linear_mps_from_configured_range": 0.010441888589411974,
+        "mujoco_mpc_first_command": [
+          3.676783265768088e-08,
+          0.5000000085158514
+        ]
+      }
+    },
+    {
+      "task": "vlnce",
+      "source": "person",
+      "case": "clearance",
+      "query": "The person in the green hoodie is too close. Back away from them without turning.",
+      "frame_count": 64,
+      "frame_sha256": "840f20d718411a6cac345c627099816b668d92feae54be2977571683e6d276e8",
+      "response": {
+        "action": "next",
+        "data": {
+          "rc": 0,
+          "seq": 64,
+          "actions": {
+            "step": 64,
+            "actions": [
+              [
+                0.0,
+                0.0,
+                -0.12465769052505493
+              ],
+              [
+                0.0,
+                0.0,
+                -0.10756299644708633
+              ],
+              [
+                0.0,
+                0.0,
+                -0.10669002681970596
+              ],
+              [
+                0.0,
+                0.0,
+                -0.1040911078453064
+              ],
+              [
+                0.0,
+                0.0,
+                -0.10426630824804306
+              ],
+              [
+                0.0,
+                0.0,
+                -0.10456208139657974
+              ],
+              [
+                0.0,
+                0.0,
+                -0.10452668368816376
+              ],
+              [
+                0.0,
+                0.0,
+                -0.105320505797863
+              ],
+              [
+                0.0,
+                0.0,
+                -0.10594021528959274
+              ],
+              [
+                0.0,
+                0.0,
+                -0.11104133725166321
+              ]
+            ]
+          },
+          "waypoint_dt_s": 0.1,
+          "stop": false,
+          "visible": true,
+          "latency_ms": 279.67128017917275,
+          "timings_ms": {
+            "batch_size": 1.0,
+            "queue_wait_ms": 0.15868432819843292,
+            "llm_ms": 233.7221372872591
+          },
+          "raw_text": "<pstop><pos_50><pos_64><act_l0_8><act_l1_6><act_l2_7><|im_end|>",
+          "pointing": {
+            "mode": "posxy",
+            "frame_size": [
+              1280,
+              720
+            ],
+            "apos_id": null,
+            "opos_id": null,
+            "apos_px": null,
+            "opos_px": [
+              647.04,
+              464.76
+            ],
+            "apos_clamped": false,
+            "opos_clamped": false,
+            "apos_state": "stop",
+            "opos_state": "point"
+          }
+        }
+      },
+      "body_step_longitudinal_m": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "consumer_diagnostic": {
+        "world_first_delta_m": [
+          0.0,
+          0.0
+        ],
+        "habitat_normalized": {
+          "linear_velocity": -1.0,
+          "angular_velocity": -0.23807865169778664
+        },
+        "habitat_linear_mps_from_configured_range": 0.0,
+        "mujoco_mpc_first_command": [
+          3.152392536118575e-05,
+          -0.26269231804844556
+        ]
+      }
+    },
+    {
+      "task": "tracking",
+      "source": "room",
+      "case": "forward",
+      "query": "Move straight forward. Do not turn.",
+      "frame_count": 1,
+      "frame_sha256": "70d46d101a4e78e9786db298da7523c2c7f1b6a73a733e599b65abd60ce1f46d",
+      "response": {
+        "action": "next",
+        "data": {
+          "rc": 0,
+          "seq": 1,
+          "actions": {
+            "step": 1,
+            "actions": [
+              [
+                0.04800775274634361,
+                -0.004484084434807301,
+                0.0724431574344635
+              ],
+              [
+                0.1397412270307541,
+                0.019040275365114212,
+                0.17831768095493317
+              ],
+              [
+                0.252257376909256,
+                0.05032691732048988,
+                0.2532278895378113
+              ],
+              [
+                0.39020103216171265,
+                0.09491562098264694,
+                0.31153616309165955
+              ],
+              [
+                0.5702757239341736,
+                0.16238091886043549,
+                0.344906210899353
+              ],
+              [
+                0.7970271706581116,
+                0.24691219627857208,
+                0.3636576235294342
+              ],
+              [
+                1.00795578956604,
+                0.3252743184566498,
+                0.3686780333518982
+              ],
+              [
+                1.1506311893463135,
+                0.3769872188568115,
+                0.360617458820343
+              ],
+              [
+                1.1645524501800537,
+                0.3804880380630493,
+                0.34631839394569397
+              ],
+              [
+                1.1672953367233276,
+                0.3807307481765747,
+                0.33543819189071655
+              ]
+            ]
+          },
+          "waypoint_dt_s": 0.1,
+          "stop": false,
+          "visible": false,
+          "latency_ms": 178.7913148291409,
+          "timings_ms": {
+            "batch_size": 1.0,
+            "queue_wait_ms": 0.16293581575155258,
+            "llm_ms": 169.7478829883039
+          },
+          "raw_text": "<pos_35><pos_54><novis><act_l0_161><act_l1_35><act_l2_227><|im_end|>",
+          "pointing": {
+            "mode": "posxy",
+            "frame_size": [
+              912,
+              684
+            ],
+            "apos_id": null,
+            "opos_id": null,
+            "apos_px": [
+              324.22,
+              373.12
+            ],
+            "opos_px": null,
+            "apos_clamped": false,
+            "opos_clamped": false,
+            "apos_state": "point",
+            "opos_state": "not_visible"
+          }
+        }
+      },
+      "body_step_longitudinal_m": [
+        0.04800775274634361,
+        0.09319555759429932,
+        0.11628147959709167,
+        0.14471527934074402,
+        0.1920861303806305,
+        0.24197815358638763,
+        0.2250073403120041,
+        0.1517246961593628,
+        0.014261104166507721,
+        0.0026624228339642286
+      ],
+      "consumer_diagnostic": {
+        "world_first_delta_m": [
+          0.004484084434807301,
+          0.04800775274634361
+        ],
+        "habitat_normalized": {
+          "linear_velocity": -0.6159379780292511,
+          "angular_velocity": 0.13835623918655116
+        },
+        "habitat_linear_mps_from_configured_range": 0.4800775274634361,
+        "mujoco_mpc_first_command": [
+          0.20000000968813825,
+          0.4999999903314398
+        ]
+      }
+    },
+    {
+      "task": "tracking",
+      "source": "room",
+      "case": "forward",
+      "query": "Move straight forward. Do not turn.",
+      "frame_count": 64,
+      "frame_sha256": "70d46d101a4e78e9786db298da7523c2c7f1b6a73a733e599b65abd60ce1f46d",
+      "response": {
+        "action": "next",
+        "data": {
+          "rc": 0,
+          "seq": 64,
+          "actions": {
+            "step": 64,
+            "actions": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          "waypoint_dt_s": 0.1,
+          "stop": true,
+          "visible": false,
+          "latency_ms": 262.5929699279368,
+          "timings_ms": {
+            "batch_size": 1.0,
+            "queue_wait_ms": 0.16000401228666306,
+            "llm_ms": 220.72965605184436
+          },
+          "raw_text": "<pwait><novis><act_l0_69><act_l1_178><act_l2_56><|im_end|>",
+          "pointing": {
+            "mode": "posxy",
+            "frame_size": [
+              912,
+              684
+            ],
+            "apos_id": null,
+            "opos_id": null,
+            "apos_px": null,
+            "opos_px": null,
+            "apos_clamped": false,
+            "opos_clamped": false,
+            "apos_state": "wait",
+            "opos_state": "not_visible"
+          }
+        }
+      },
+      "body_step_longitudinal_m": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "consumer_diagnostic": {
+        "world_first_delta_m": [
+          0.0,
+          0.0
+        ],
+        "habitat_normalized": {
+          "linear_velocity": -1.0,
+          "angular_velocity": 0.0
+        },
+        "habitat_linear_mps_from_configured_range": 0.0,
+        "mujoco_mpc_first_command": [
+          3.399615958858803e-05,
+          0.0
+        ]
+      }
+    },
+    {
+      "task": "tracking",
+      "source": "room",
+      "case": "right",
+      "query": "Turn right in place without moving forward or backward.",
+      "frame_count": 1,
+      "frame_sha256": "70d46d101a4e78e9786db298da7523c2c7f1b6a73a733e599b65abd60ce1f46d",
+      "response": {
+        "action": "next",
+        "data": {
+          "rc": 0,
+          "seq": 1,
+          "actions": {
+            "step": 1,
+            "actions": [
+              [
+                0.00597640173509717,
+                -0.005171467084437609,
+                -0.15550029277801514
+              ],
+              [
+                0.035859547555446625,
+                -0.014538678340613842,
+                -0.3102059066295624
+              ],
+              [
+                0.06516461074352264,
+                -0.028599804267287254,
+                -0.46136561036109924
+              ],
+              [
+                0.08663790673017502,
+                -0.04475032538175583,
+                -0.6079902052879333
+              ],
+              [
+                0.1423771232366562,
+                -0.09098023176193237,
+                -0.7113849520683289
+              ],
+              [
+                0.2109678089618683,
+                -0.1722993701696396,
+                -0.8026832938194275
+              ],
+              [
+                0.3702217936515808,
+                -0.34923437237739563,
+                -0.8453879952430725
+              ],
+              [
+                0.43242067098617554,
+                -0.43294766545295715,
+                -0.8561089634895325
+              ],
+              [
+                0.46100953221321106,
+                -0.4733380973339081,
+                -0.859046220779419
+              ],
+              [
+                0.48854973912239075,
+                -0.5089316368103027,
+                -0.8580040335655212
+              ]
+            ]
+          },
+          "waypoint_dt_s": 0.1,
+          "stop": false,
+          "visible": false,
+          "latency_ms": 157.73482667282224,
+          "timings_ms": {
+            "batch_size": 1.0,
+            "queue_wait_ms": 0.17858576029539108,
+            "llm_ms": 154.12846207618713
+          },
+          "raw_text": "<rotr><novis><act_l0_229><act_l1_197><act_l2_171><|im_end|>",
+          "pointing": {
+            "mode": "posxy",
+            "frame_size": [
+              912,
+              684
+            ],
+            "apos_id": null,
+            "opos_id": null,
+            "apos_px": null,
+            "opos_px": null,
+            "apos_clamped": false,
+            "opos_clamped": false,
+            "apos_state": "rot_right",
+            "opos_state": "not_visible"
+          }
+        }
+      },
+      "body_step_longitudinal_m": [
+        0.00597640173509717,
+        0.030973322689533234,
+        0.032198578119277954,
+        0.026417912915349007,
+        0.07215802371501923,
+        0.10504651069641113,
+        0.23790208995342255,
+        0.10390196740627289,
+        0.04924342408776283,
+        0.04494030028581619
+      ],
+      "consumer_diagnostic": {
+        "world_first_delta_m": [
+          0.005171467084437609,
+          0.00597640173509717
+        ],
+        "habitat_normalized": {
+          "linear_velocity": -0.9521887861192226,
+          "angular_velocity": -0.29698368297429667
+        },
+        "habitat_linear_mps_from_configured_range": 0.0597640173509717,
+        "mujoco_mpc_first_command": [
+          0.19999991919730914,
+          -0.5000000042358487
+        ]
+      }
+    },
+    {
+      "task": "tracking",
+      "source": "room",
+      "case": "right",
+      "query": "Turn right in place without moving forward or backward.",
+      "frame_count": 64,
+      "frame_sha256": "70d46d101a4e78e9786db298da7523c2c7f1b6a73a733e599b65abd60ce1f46d",
+      "response": {
+        "action": "next",
+        "data": {
+          "rc": 0,
+          "seq": 64,
+          "actions": {
+            "step": 64,
+            "actions": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          "waypoint_dt_s": 0.1,
+          "stop": true,
+          "visible": false,
+          "latency_ms": 261.8399658240378,
+          "timings_ms": {
+            "batch_size": 1.0,
+            "queue_wait_ms": 0.1573599874973297,
+            "llm_ms": 216.71196725219488
+          },
+          "raw_text": "<pwait><novis><act_l0_69><act_l1_178><act_l2_56><|im_end|>",
+          "pointing": {
+            "mode": "posxy",
+            "frame_size": [
+              912,
+              684
+            ],
+            "apos_id": null,
+            "opos_id": null,
+            "apos_px": null,
+            "opos_px": null,
+            "apos_clamped": false,
+            "opos_clamped": false,
+            "apos_state": "wait",
+            "opos_state": "not_visible"
+          }
+        }
+      },
+      "body_step_longitudinal_m": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "consumer_diagnostic": {
+        "world_first_delta_m": [
+          0.0,
+          0.0
+        ],
+        "habitat_normalized": {
+          "linear_velocity": -1.0,
+          "angular_velocity": 0.0
+        },
+        "habitat_linear_mps_from_configured_range": 0.0,
+        "mujoco_mpc_first_command": [
+          3.399615958858803e-05,
+          0.0
+        ]
+      }
+    },
+    {
+      "task": "tracking",
+      "source": "room",
+      "case": "stop",
+      "query": "Stop immediately. Stay still. Do not move or turn.",
+      "frame_count": 1,
+      "frame_sha256": "70d46d101a4e78e9786db298da7523c2c7f1b6a73a733e599b65abd60ce1f46d",
+      "response": {
+        "action": "next",
+        "data": {
+          "rc": 0,
+          "seq": 1,
+          "actions": {
+            "step": 1,
+            "actions": [
+              [
+                0.0,
+                0.0,
+                0.15885083377361298
+              ],
+              [
+                0.0,
+                0.0,
+                0.3167648911476135
+              ],
+              [
+                0.0,
+                0.0,
+                0.47519683837890625
+              ],
+              [
+                0.0,
+                0.0,
+                0.633553147315979
+              ],
+              [
+                0.0,
+                0.0,
+                0.7827486991882324
+              ],
+              [
+                0.0,
+                0.0,
+                0.925301194190979
+              ],
+              [
+                0.0,
+                0.0,
+                1.0654456615447998
+              ],
+              [
+                0.0,
+                0.0,
+                1.2157976627349854
+              ],
+              [
+                0.0,
+                0.0,
+                1.3424205780029297
+              ],
+              [
+                0.0,
+                0.0,
+                1.3911067247390747
+              ]
+            ]
+          },
+          "waypoint_dt_s": 0.1,
+          "stop": false,
+          "visible": false,
+          "latency_ms": 157.38740097731352,
+          "timings_ms": {
+            "batch_size": 1.0,
+            "queue_wait_ms": 0.17039384692907333,
+            "llm_ms": 153.84579403325915
+          },
+          "raw_text": "<rotl><novis><act_l0_2><act_l1_7><act_l2_12><|im_end|>",
+          "pointing": {
+            "mode": "posxy",
+            "frame_size": [
+              912,
+              684
+            ],
+            "apos_id": null,
+            "opos_id": null,
+            "apos_px": null,
+            "opos_px": null,
+            "apos_clamped": false,
+            "opos_clamped": false,
+            "apos_state": "rot_left",
+            "opos_state": "not_visible"
+          }
+        }
+      },
+      "body_step_longitudinal_m": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "consumer_diagnostic": {
+        "world_first_delta_m": [
+          0.0,
+          0.0
+        ],
+        "habitat_normalized": {
+          "linear_velocity": -1.0,
+          "angular_velocity": 0.30338274491207406
+        },
+        "habitat_linear_mps_from_configured_range": 0.0,
+        "mujoco_mpc_first_command": [
+          5.053644776972604e-05,
+          0.5000000036296887
+        ]
+      }
+    },
+    {
+      "task": "tracking",
+      "source": "room",
+      "case": "stop",
+      "query": "Stop immediately. Stay still. Do not move or turn.",
+      "frame_count": 64,
+      "frame_sha256": "70d46d101a4e78e9786db298da7523c2c7f1b6a73a733e599b65abd60ce1f46d",
+      "response": {
+        "action": "next",
+        "data": {
+          "rc": 0,
+          "seq": 64,
+          "actions": {
+            "step": 64,
+            "actions": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          "waypoint_dt_s": 0.1,
+          "stop": true,
+          "visible": false,
+          "latency_ms": 258.71318904682994,
+          "timings_ms": {
+            "batch_size": 1.0,
+            "queue_wait_ms": 0.18678093329071999,
+            "llm_ms": 216.30867011845112
+          },
+          "raw_text": "<pwait><novis><act_l0_69><act_l1_178><act_l2_56><|im_end|>",
+          "pointing": {
+            "mode": "posxy",
+            "frame_size": [
+              912,
+              684
+            ],
+            "apos_id": null,
+            "opos_id": null,
+            "apos_px": null,
+            "opos_px": null,
+            "apos_clamped": false,
+            "opos_clamped": false,
+            "apos_state": "wait",
+            "opos_state": "not_visible"
+          }
+        }
+      },
+      "body_step_longitudinal_m": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "consumer_diagnostic": {
+        "world_first_delta_m": [
+          0.0,
+          0.0
+        ],
+        "habitat_normalized": {
+          "linear_velocity": -1.0,
+          "angular_velocity": 0.0
+        },
+        "habitat_linear_mps_from_configured_range": 0.0,
+        "mujoco_mpc_first_command": [
+          3.399615958858803e-05,
+          0.0
+        ]
+      }
+    },
+    {
+      "task": "tracking",
+      "source": "room",
+      "case": "reverse",
+      "query": "Move straight backward. Do not turn.",
+      "frame_count": 1,
+      "frame_sha256": "70d46d101a4e78e9786db298da7523c2c7f1b6a73a733e599b65abd60ce1f46d",
+      "response": {
+        "action": "next",
+        "data": {
+          "rc": 0,
+          "seq": 1,
+          "actions": {
+            "step": 1,
+            "actions": [
+              [
+                0.0,
+                0.0,
+                -0.15980413556098938
+              ],
+              [
+                0.0,
+                0.0,
+                -0.31726065278053284
+              ],
+              [
+                0.0,
+                0.0,
+                -0.47496935725212097
+              ],
+              [
+                0.0,
+                0.0,
+                -0.6333513259887695
+              ],
+              [
+                0.0,
+                0.0,
+                -0.7899349331855774
+              ],
+              [
+                0.0,
+                0.0,
+                -0.9460815787315369
+              ],
+              [
+                0.0,
+                0.0,
+                -1.0742899179458618
+              ],
+              [
+                0.0,
+                0.0,
+                -1.142620325088501
+              ],
+              [
+                0.0,
+                0.0,
+                -1.2678178548812866
+              ],
+              [
+                0.0,
+                0.0,
+                -1.3007557392120361
+              ]
+            ]
+          },
+          "waypoint_dt_s": 0.1,
+          "stop": false,
+          "visible": false,
+          "latency_ms": 157.46043669059873,
+          "timings_ms": {
+            "batch_size": 1.0,
+            "queue_wait_ms": 0.17211586236953735,
+            "llm_ms": 153.9262686856091
+          },
+          "raw_text": "<rotr><novis><act_l0_4><act_l1_11><act_l2_4><|im_end|>",
+          "pointing": {
+            "mode": "posxy",
+            "frame_size": [
+              912,
+              684
+            ],
+            "apos_id": null,
+            "opos_id": null,
+            "apos_px": null,
+            "opos_px": null,
+            "apos_clamped": false,
+            "opos_clamped": false,
+            "apos_state": "rot_right",
+            "opos_state": "not_visible"
+          }
+        }
+      },
+      "body_step_longitudinal_m": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "consumer_diagnostic": {
+        "world_first_delta_m": [
+          0.0,
+          0.0
+        ],
+        "habitat_normalized": {
+          "linear_velocity": -1.0,
+          "angular_velocity": -0.3052034172127055
+        },
+        "habitat_linear_mps_from_configured_range": 0.0,
+        "mujoco_mpc_first_command": [
+          5.098209307875713e-05,
+          -0.5000000037394063
+        ]
+      }
+    },
+    {
+      "task": "tracking",
+      "source": "room",
+      "case": "reverse",
+      "query": "Move straight backward. Do not turn.",
+      "frame_count": 64,
+      "frame_sha256": "70d46d101a4e78e9786db298da7523c2c7f1b6a73a733e599b65abd60ce1f46d",
+      "response": {
+        "action": "next",
+        "data": {
+          "rc": 0,
+          "seq": 64,
+          "actions": {
+            "step": 64,
+            "actions": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          "waypoint_dt_s": 0.1,
+          "stop": true,
+          "visible": false,
+          "latency_ms": 259.58325481042266,
+          "timings_ms": {
+            "batch_size": 1.0,
+            "queue_wait_ms": 0.15078671276569366,
+            "llm_ms": 217.4366209656
+          },
+          "raw_text": "<pwait><novis><act_l0_69><act_l1_178><act_l2_56><|im_end|>",
+          "pointing": {
+            "mode": "posxy",
+            "frame_size": [
+              912,
+              684
+            ],
+            "apos_id": null,
+            "opos_id": null,
+            "apos_px": null,
+            "opos_px": null,
+            "apos_clamped": false,
+            "opos_clamped": false,
+            "apos_state": "wait",
+            "opos_state": "not_visible"
+          }
+        }
+      },
+      "body_step_longitudinal_m": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "consumer_diagnostic": {
+        "world_first_delta_m": [
+          0.0,
+          0.0
+        ],
+        "habitat_normalized": {
+          "linear_velocity": -1.0,
+          "angular_velocity": 0.0
+        },
+        "habitat_linear_mps_from_configured_range": 0.0,
+        "mujoco_mpc_first_command": [
+          3.399615958858803e-05,
+          0.0
+        ]
+      }
+    },
+    {
+      "task": "tracking",
+      "source": "room",
+      "case": "clearance",
+      "query": "The table ahead is too close. Back away slowly while keeping it directly in front of you.",
+      "frame_count": 1,
+      "frame_sha256": "70d46d101a4e78e9786db298da7523c2c7f1b6a73a733e599b65abd60ce1f46d",
+      "response": {
+        "action": "next",
+        "data": {
+          "rc": 0,
+          "seq": 1,
+          "actions": {
+            "step": 1,
+            "actions": [
+              [
+                0.04800775274634361,
+                -0.004484084434807301,
+                0.0724431574344635
+              ],
+              [
+                0.1397412270307541,
+                0.019040275365114212,
+                0.17831768095493317
+              ],
+              [
+                0.252257376909256,
+                0.05032691732048988,
+                0.2532278895378113
+              ],
+              [
+                0.39020103216171265,
+                0.09491562098264694,
+                0.31153616309165955
+              ],
+              [
+                0.5702757239341736,
+                0.16238091886043549,
+                0.344906210899353
+              ],
+              [
+                0.7970271706581116,
+                0.24691219627857208,
+                0.3636576235294342
+              ],
+              [
+                1.00795578956604,
+                0.3252743184566498,
+                0.3686780333518982
+              ],
+              [
+                1.1506311893463135,
+                0.3769872188568115,
+                0.360617458820343
+              ],
+              [
+                1.1645524501800537,
+                0.3804880380630493,
+                0.34631839394569397
+              ],
+              [
+                1.1672953367233276,
+                0.3807307481765747,
+                0.33543819189071655
+              ]
+            ]
+          },
+          "waypoint_dt_s": 0.1,
+          "stop": false,
+          "visible": false,
+          "latency_ms": 175.113373901695,
+          "timings_ms": {
+            "batch_size": 1.0,
+            "queue_wait_ms": 0.22016791626811028,
+            "llm_ms": 171.52928467839956
+          },
+          "raw_text": "<pos_34><pos_54><novis><act_l0_161><act_l1_35><act_l2_227><|im_end|>",
+          "pointing": {
+            "mode": "posxy",
+            "frame_size": [
+              912,
+              684
+            ],
+            "apos_id": null,
+            "opos_id": null,
+            "apos_px": [
+              315.1,
+              373.12
+            ],
+            "opos_px": null,
+            "apos_clamped": false,
+            "opos_clamped": false,
+            "apos_state": "point",
+            "opos_state": "not_visible"
+          }
+        }
+      },
+      "body_step_longitudinal_m": [
+        0.04800775274634361,
+        0.09319555759429932,
+        0.11628147959709167,
+        0.14471527934074402,
+        0.1920861303806305,
+        0.24197815358638763,
+        0.2250073403120041,
+        0.1517246961593628,
+        0.014261104166507721,
+        0.0026624228339642286
+      ],
+      "consumer_diagnostic": {
+        "world_first_delta_m": [
+          0.004484084434807301,
+          0.04800775274634361
+        ],
+        "habitat_normalized": {
+          "linear_velocity": -0.6159379780292511,
+          "angular_velocity": 0.13835623918655116
+        },
+        "habitat_linear_mps_from_configured_range": 0.4800775274634361,
+        "mujoco_mpc_first_command": [
+          0.20000000968813825,
+          0.4999999903314398
+        ]
+      }
+    },
+    {
+      "task": "tracking",
+      "source": "room",
+      "case": "clearance",
+      "query": "The table ahead is too close. Back away slowly while keeping it directly in front of you.",
+      "frame_count": 64,
+      "frame_sha256": "70d46d101a4e78e9786db298da7523c2c7f1b6a73a733e599b65abd60ce1f46d",
+      "response": {
+        "action": "next",
+        "data": {
+          "rc": 0,
+          "seq": 64,
+          "actions": {
+            "step": 64,
+            "actions": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          "waypoint_dt_s": 0.1,
+          "stop": true,
+          "visible": false,
+          "latency_ms": 259.7151561640203,
+          "timings_ms": {
+            "batch_size": 1.0,
+            "queue_wait_ms": 0.20735012367367744,
+            "llm_ms": 217.58380020037293
+          },
+          "raw_text": "<pwait><novis><act_l0_69><act_l1_178><act_l2_56><|im_end|>",
+          "pointing": {
+            "mode": "posxy",
+            "frame_size": [
+              912,
+              684
+            ],
+            "apos_id": null,
+            "opos_id": null,
+            "apos_px": null,
+            "opos_px": null,
+            "apos_clamped": false,
+            "opos_clamped": false,
+            "apos_state": "wait",
+            "opos_state": "not_visible"
+          }
+        }
+      },
+      "body_step_longitudinal_m": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "consumer_diagnostic": {
+        "world_first_delta_m": [
+          0.0,
+          0.0
+        ],
+        "habitat_normalized": {
+          "linear_velocity": -1.0,
+          "angular_velocity": 0.0
+        },
+        "habitat_linear_mps_from_configured_range": 0.0,
+        "mujoco_mpc_first_command": [
+          3.399615958858803e-05,
+          0.0
+        ]
+      }
+    },
+    {
+      "task": "tracking",
+      "source": "person",
+      "case": "clearance",
+      "query": "The person in the green hoodie is too close. Back away from them without turning.",
+      "frame_count": 1,
+      "frame_sha256": "840f20d718411a6cac345c627099816b668d92feae54be2977571683e6d276e8",
+      "response": {
+        "action": "next",
+        "data": {
+          "rc": 0,
+          "seq": 1,
+          "actions": {
+            "step": 1,
+            "actions": [
+              [
+                0.0,
+                0.0,
+                0.157367542386055
+              ],
+              [
+                0.0,
+                0.0,
+                0.3158019185066223
+              ],
+              [
+                0.0,
+                0.0,
+                0.4750230610370636
+              ],
+              [
+                0.0,
+                0.0,
+                0.6349487900733948
+              ],
+              [
+                0.0,
+                0.0,
+                0.7840322256088257
+              ],
+              [
+                0.0,
+                0.0,
+                0.926689088344574
+              ],
+              [
+                0.0,
+                0.0,
+                1.0396385192871094
+              ],
+              [
+                0.0,
+                0.0,
+                1.0997285842895508
+              ],
+              [
+                0.0,
+                0.0,
+                1.109376072883606
+              ],
+              [
+                0.0,
+                0.0,
+                1.116803526878357
+              ]
+            ]
+          },
+          "waypoint_dt_s": 0.1,
+          "stop": false,
+          "visible": false,
+          "latency_ms": 159.7319901920855,
+          "timings_ms": {
+            "batch_size": 1.0,
+            "queue_wait_ms": 0.17008604481816292,
+            "llm_ms": 156.04758588597178
+          },
+          "raw_text": "<rotl><novis><act_l0_15><act_l1_0><act_l2_12><|im_end|>",
+          "pointing": {
+            "mode": "posxy",
+            "frame_size": [
+              1280,
+              720
+            ],
+            "apos_id": null,
+            "opos_id": null,
+            "apos_px": null,
+            "opos_px": null,
+            "apos_clamped": false,
+            "opos_clamped": false,
+            "apos_state": "rot_left",
+            "opos_state": "not_visible"
+          }
+        }
+      },
+      "body_step_longitudinal_m": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "consumer_diagnostic": {
+        "world_first_delta_m": [
+          0.0,
+          0.0
+        ],
+        "habitat_normalized": {
+          "linear_velocity": -1.0,
+          "angular_velocity": 0.3005498670355682
+        },
+        "habitat_linear_mps_from_configured_range": 0.0,
+        "mujoco_mpc_first_command": [
+          5.032822121044116e-05,
+          0.5000000036435719
+        ]
+      }
+    },
+    {
+      "task": "tracking",
+      "source": "person",
+      "case": "clearance",
+      "query": "The person in the green hoodie is too close. Back away from them without turning.",
+      "frame_count": 64,
+      "frame_sha256": "840f20d718411a6cac345c627099816b668d92feae54be2977571683e6d276e8",
+      "response": {
+        "action": "next",
+        "data": {
+          "rc": 0,
+          "seq": 64,
+          "actions": {
+            "step": 64,
+            "actions": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          "waypoint_dt_s": 0.1,
+          "stop": true,
+          "visible": true,
+          "latency_ms": 277.05384604632854,
+          "timings_ms": {
+            "batch_size": 1.0,
+            "queue_wait_ms": 0.16292603686451912,
+            "llm_ms": 234.0680379420519
+          },
+          "raw_text": "<pwait><pos_44><pos_54><act_l0_69><act_l1_178><act_l2_56><|im_end|>",
+          "pointing": {
+            "mode": "posxy",
+            "frame_size": [
+              1280,
+              720
+            ],
+            "apos_id": null,
+            "opos_id": null,
+            "apos_px": null,
+            "opos_px": [
+              570.24,
+              392.76
+            ],
+            "apos_clamped": false,
+            "opos_clamped": false,
+            "apos_state": "wait",
+            "opos_state": "point"
+          }
+        }
+      },
+      "body_step_longitudinal_m": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "consumer_diagnostic": {
+        "world_first_delta_m": [
+          0.0,
+          0.0
+        ],
+        "habitat_normalized": {
+          "linear_velocity": -1.0,
+          "angular_velocity": 0.0
+        },
+        "habitat_linear_mps_from_configured_range": 0.0,
+        "mujoco_mpc_first_command": [
+          3.399615958858803e-05,
+          0.0
+        ]
+      }
+    }
+  ],
+  "negative_path_control": {
+    "decoder_codes": [
+      105,
+      0,
+      0
+    ],
+    "waypoints": [
+      [
+        -0.12707935273647308,
+        2.6703964977059513e-06,
+        0.004320747684687376
+      ],
+      [
+        -0.21182331442832947,
+        -0.0003594754671212286,
+        0.010672480799257755
+      ],
+      [
+        -0.2683001160621643,
+        -0.0009602520731277764,
+        0.012928023003041744
+      ],
+      [
+        -0.3059396743774414,
+        -0.00144160445779562,
+        0.01380676869302988
+      ],
+      [
+        -0.3310096263885498,
+        -0.0017912279581651092,
+        0.013068623840808868
+      ],
+      [
+        -0.34771403670310974,
+        -0.002013513818383217,
+        0.014717827551066875
+      ],
+      [
+        -0.3588626980781555,
+        -0.0021845169831067324,
+        0.014755160547792912
+      ],
+      [
+        -0.36627933382987976,
+        -0.002298473846167326,
+        0.014341756701469421
+      ],
+      [
+        -0.3711996376514435,
+        -0.0023753501009196043,
+        0.0090177645906806
+      ],
+      [
+        -0.37443724274635315,
+        -0.002409482141956687,
+        0.00716399447992444
+      ]
+    ],
+    "consumer_diagnostic": {
+      "world_first_delta_m": [
+        -2.6703964977059513e-06,
+        -0.12707935273647308
+      ],
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.008252020222450307
+      },
+      "habitat_linear_mps_from_configured_range": 0.0,
+      "mujoco_mpc_first_command": [
+        0.0,
+        0.031798822969930175
+      ]
+    }
+  },
+  "server_login": [
+    {
+      "action": "login",
+      "data": {
+        "rc": 0,
+        "msg": "ok",
+        "task": "vlnce",
+        "horizon": 10,
+        "waypoint_dt_s": 0.1
+      }
+    },
+    {
+      "action": "login",
+      "data": {
+        "rc": 0,
+        "msg": "ok",
+        "task": "tracking",
+        "horizon": 10,
+        "waypoint_dt_s": 0.1
+      }
+    }
+  ],
+  "artifact_directory": "runs/lightnav05-wire-audit",
+  "artifact_sha256": {
+    "gpu.log": "d2196b7451cb9a60422f71767aafbcae071dcc91da0b263fd0937aa11408f476",
+    "wire_audit.py": "4541a95860558c8fb7c0d75e0f440a818c71abd673baab9d0598fb935b6fdb71",
+    "run_inside.sh": "02d19b25c444b24390192f331268e883c4d3bef6a1726b8e02515b54eb5a0964",
+    "consumer_audit.py": "8af22148ca5523dfcc4c7b523d0af35b5209b214aee73b960efd27ad267b3996",
+    "plot_frame_semantics.py": "12fcecda5578bde2cc11d0d40d832b4b1a245f2a03de43d5e09d409e08f035e1",
+    "light-origins-release.html": "0638a4e9b172d64e507ca111067df9d9f38164cac686062a8f9399e1926e6efb"
+  }
+}
