@@ -15,10 +15,12 @@ both stop queries in the empty Gazebo scene. Straight reverse remained
   its original history selection. At generation, the single-image inputs had
   one visual grid entry and 250–266 prompt tokens. The 64-observation inputs
   had four visual grid entries and 1,032–1,074 prompt tokens.
-- The generic quadruped prompt specified radius 0.30 m, height 0.80 m,
-  maximum speed 3.75 m/s, and maximum yaw rate 1.57 rad/s. These are the
-  checkpoint's normalization priors. The experiment used RGB and language,
-  with no PuppyPi calibration, depth, IMU, or world model.
+- The tracking profile prompted for a generic quadruped with radius 0.30 m,
+  height 0.80 m, maximum speed 3.75 m/s, and maximum yaw rate 1.57 rad/s.
+  The navigation profile prompted for a point-turn robot with radius 0.18 m,
+  height 0.88 m, maximum speed 1.52 m/s, and maximum yaw rate 3.142 rad/s.
+  These are task-specific checkpoint priors. The experiment used RGB and
+  language, with no PuppyPi calibration, depth, IMU, or world model.
 - The official BF16 checkpoint ran on a remote RTX PRO 6000 Blackwell.
   The harness invoked the author's `build_agent`, `reset`, `observe`,
   `predict` and `prediction_payload`. It captured the actual inputs to
@@ -50,6 +52,7 @@ returned zero in the paired case. The earlier one-frame reverse
 failure used a different source image and proposed a small positive
 longitudinal displacement. Its plot is included for comparison.
 [Earlier reverse probe plot](backward-single-frame.png).
+[Five reverse phrasings and independent decoder audit](../2026-12-08-lightnav05-reverse-audit/report.md).
 
 ## Video with a moving person
 
