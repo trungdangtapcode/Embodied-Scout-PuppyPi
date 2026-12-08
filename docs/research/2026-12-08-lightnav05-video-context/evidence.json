@@ -1,0 +1,3576 @@
+{
+  "date": "2026-12-08",
+  "mode": "offline paired replay",
+  "motion_commands_sent": false,
+  "upstream": {
+    "repo": "https://github.com/lightorigins/LightNav-0.5",
+    "revision": "56fceb8ee07b0cdbc46230719829bf0813a7fe33",
+    "checkpoint": "LightOriginsHQ/LightNav-0.5",
+    "checkpoint_revision": "1e850805d8a4512e06a01a2492b477ab88ff942c",
+    "camera": "pinhole",
+    "backend": "hf",
+    "attention": "sdpa",
+    "num_history_frames": 64,
+    "video_fps": 10
+  },
+  "runtime": {
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell",
+    "image": "lightnav05:puppypi-blackwell-56fceb8-uv",
+    "image_id": "sha256:46dc35a6a8e7f33b2368367260a787954b85df2dd86c4e6aab661f02aa4eca2b",
+    "torch": "2.10.0+cu129",
+    "transformers": "5.9.0"
+  },
+  "harness_sha256": "f8747b43b4e1a4df36a22e7dc9c4f06a4d34f6dbfe1809b4d7155a0ccec18a5f",
+  "runs": {
+    "native_10_hz": {
+      "artifact_path": "runs/lightnav05-context-audit/gazebo-10hz-attempt",
+      "gpu_log_sha256": "1c86c325d88502165749a90063e57e9de138b9d4e304b8053411bad2be5c5179",
+      "inputs": {
+        "gazebo": {
+          "source": "Gazebo ROS Image, disarmed Scout native session",
+          "topic": "/puppypi/rgb/image_raw",
+          "frames": [
+            {
+              "index": 0,
+              "stamp_ns": 1359000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "c2a0efc6ecb5647dabb0b1753d2fd68f4f3cfb019b57c3383268f85fb684d204",
+              "file": "0000.png"
+            },
+            {
+              "index": 1,
+              "stamp_ns": 1459000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "319d6a5353fe6c862b77f30c0be4f1cfa45a8b3dbf6c7eab23eecda3e2fdb087",
+              "file": "0001.png"
+            },
+            {
+              "index": 2,
+              "stamp_ns": 1559000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "ec9e8cc3801bc487f5b9ffd26b553e0009956fdef06c676e93a90d1be86f9355",
+              "file": "0002.png"
+            },
+            {
+              "index": 3,
+              "stamp_ns": 1659000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "77d989b9e2317743732037932dcdf296a4c460c79d482bd9e4a013883b7185f9",
+              "file": "0003.png"
+            },
+            {
+              "index": 4,
+              "stamp_ns": 1759000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "927913639ce995b9a3387059dbe61ed5a20a11fbdfd745b8f93a61be30a42a6c",
+              "file": "0004.png"
+            },
+            {
+              "index": 5,
+              "stamp_ns": 1859000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "2093c9691ca5fb03d54bcce1cd75897c174870da48022bcddea3322740eb2798",
+              "file": "0005.png"
+            },
+            {
+              "index": 6,
+              "stamp_ns": 1960000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "a983d2d4cfb33b820364a3257ce09cf7b76780dab480583e159fab14753c681e",
+              "file": "0006.png"
+            },
+            {
+              "index": 7,
+              "stamp_ns": 2060000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "1781d0fb6611b9b6bc37bd0569e57b86f40a35b70f42165e5521d6fec9afb616",
+              "file": "0007.png"
+            },
+            {
+              "index": 8,
+              "stamp_ns": 2159000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "2db11b5792c9861a69faa7314fbcc1a3b0e99c9ba98be82a6210712850745602",
+              "file": "0008.png"
+            },
+            {
+              "index": 9,
+              "stamp_ns": 2259000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "ca8056d1883f0b2f11b5e18e549e4d50f5beae3decc95fa68d33004728f62cb0",
+              "file": "0009.png"
+            },
+            {
+              "index": 10,
+              "stamp_ns": 2359000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "799f9970a75779cc28db8e41bb82884ca9d49fe4031483f3c7cb9864b0a8be97",
+              "file": "0010.png"
+            },
+            {
+              "index": 11,
+              "stamp_ns": 2459000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "2db11b5792c9861a69faa7314fbcc1a3b0e99c9ba98be82a6210712850745602",
+              "file": "0011.png"
+            },
+            {
+              "index": 12,
+              "stamp_ns": 2560000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "db92d8b20528b38f92ac114b74e3c871d70e68ef713c98439eb3590becd451e0",
+              "file": "0012.png"
+            },
+            {
+              "index": 13,
+              "stamp_ns": 2660000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "13cf622d8b456e078219d747f5d86859d250542e866876230c43e5a183a73d06",
+              "file": "0013.png"
+            },
+            {
+              "index": 14,
+              "stamp_ns": 2759000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "db92d8b20528b38f92ac114b74e3c871d70e68ef713c98439eb3590becd451e0",
+              "file": "0014.png"
+            },
+            {
+              "index": 15,
+              "stamp_ns": 2860000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "db2de606e5898c280f0a7ea449f7fb4a9a77f51d85e4cea27bbab3020cb69419",
+              "file": "0015.png"
+            },
+            {
+              "index": 16,
+              "stamp_ns": 2959000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "db2de606e5898c280f0a7ea449f7fb4a9a77f51d85e4cea27bbab3020cb69419",
+              "file": "0016.png"
+            },
+            {
+              "index": 17,
+              "stamp_ns": 3059000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "a618ec15c8b113efdaa9b4ca79ca1e5e272c9d007b32774a62b2dd5934b5a8c2",
+              "file": "0017.png"
+            },
+            {
+              "index": 18,
+              "stamp_ns": 3159000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "7b65a0ce68c6c178e1b041d7b1f3f5c5dbc2a2fab07e40ae6a32541607175dd5",
+              "file": "0018.png"
+            },
+            {
+              "index": 19,
+              "stamp_ns": 3260000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "7b65a0ce68c6c178e1b041d7b1f3f5c5dbc2a2fab07e40ae6a32541607175dd5",
+              "file": "0019.png"
+            },
+            {
+              "index": 20,
+              "stamp_ns": 3360000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "7b65a0ce68c6c178e1b041d7b1f3f5c5dbc2a2fab07e40ae6a32541607175dd5",
+              "file": "0020.png"
+            },
+            {
+              "index": 21,
+              "stamp_ns": 3460000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "7b65a0ce68c6c178e1b041d7b1f3f5c5dbc2a2fab07e40ae6a32541607175dd5",
+              "file": "0021.png"
+            },
+            {
+              "index": 22,
+              "stamp_ns": 3559000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "7b65a0ce68c6c178e1b041d7b1f3f5c5dbc2a2fab07e40ae6a32541607175dd5",
+              "file": "0022.png"
+            },
+            {
+              "index": 23,
+              "stamp_ns": 3659000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "6a95f3161e248c2169efe6d64daf9d151629153b1e1caa67cc5be456c64d9feb",
+              "file": "0023.png"
+            },
+            {
+              "index": 24,
+              "stamp_ns": 3759000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "6a95f3161e248c2169efe6d64daf9d151629153b1e1caa67cc5be456c64d9feb",
+              "file": "0024.png"
+            },
+            {
+              "index": 25,
+              "stamp_ns": 3859000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "739c9340f2c8abf65db1177ff2b53c57fd6608b722e9590c1793d65382a50a1a",
+              "file": "0025.png"
+            },
+            {
+              "index": 26,
+              "stamp_ns": 3959000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "494c11f539844b694cd64d64d70da57895923bb8f9541090316ee350e99bc2ba",
+              "file": "0026.png"
+            },
+            {
+              "index": 27,
+              "stamp_ns": 4060000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "494c11f539844b694cd64d64d70da57895923bb8f9541090316ee350e99bc2ba",
+              "file": "0027.png"
+            },
+            {
+              "index": 28,
+              "stamp_ns": 4159000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "77770dafcce96816f8fdb6caf5f9ce9dd2404263861ee4ea6b7c280483340234",
+              "file": "0028.png"
+            },
+            {
+              "index": 29,
+              "stamp_ns": 4259000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "77770dafcce96816f8fdb6caf5f9ce9dd2404263861ee4ea6b7c280483340234",
+              "file": "0029.png"
+            },
+            {
+              "index": 30,
+              "stamp_ns": 4359000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "77770dafcce96816f8fdb6caf5f9ce9dd2404263861ee4ea6b7c280483340234",
+              "file": "0030.png"
+            },
+            {
+              "index": 31,
+              "stamp_ns": 4459000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "77770dafcce96816f8fdb6caf5f9ce9dd2404263861ee4ea6b7c280483340234",
+              "file": "0031.png"
+            },
+            {
+              "index": 32,
+              "stamp_ns": 4559000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "77770dafcce96816f8fdb6caf5f9ce9dd2404263861ee4ea6b7c280483340234",
+              "file": "0032.png"
+            },
+            {
+              "index": 33,
+              "stamp_ns": 4659000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "0d325675d0dd1541b601752b876ae4a69ec256323853164b0b10c72efa84fa76",
+              "file": "0033.png"
+            },
+            {
+              "index": 34,
+              "stamp_ns": 4759000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "0d325675d0dd1541b601752b876ae4a69ec256323853164b0b10c72efa84fa76",
+              "file": "0034.png"
+            },
+            {
+              "index": 35,
+              "stamp_ns": 4859000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "0d325675d0dd1541b601752b876ae4a69ec256323853164b0b10c72efa84fa76",
+              "file": "0035.png"
+            },
+            {
+              "index": 36,
+              "stamp_ns": 4960000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "0d325675d0dd1541b601752b876ae4a69ec256323853164b0b10c72efa84fa76",
+              "file": "0036.png"
+            },
+            {
+              "index": 37,
+              "stamp_ns": 5059000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "9b86be7a23b4240c68e37630f839531659c83e89cab545801d6e683044a36877",
+              "file": "0037.png"
+            },
+            {
+              "index": 38,
+              "stamp_ns": 5160000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "9b86be7a23b4240c68e37630f839531659c83e89cab545801d6e683044a36877",
+              "file": "0038.png"
+            },
+            {
+              "index": 39,
+              "stamp_ns": 5259000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "11402a60d534ff4bce4dd87b43236ebe4ff9af04913a7ce696399156cd98e71f",
+              "file": "0039.png"
+            },
+            {
+              "index": 40,
+              "stamp_ns": 5359000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "e82555af9aab4cb5b2a5b931d10063d6b4cf5265d87f27dd2433cbc1071e0a53",
+              "file": "0040.png"
+            },
+            {
+              "index": 41,
+              "stamp_ns": 5459000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "e82555af9aab4cb5b2a5b931d10063d6b4cf5265d87f27dd2433cbc1071e0a53",
+              "file": "0041.png"
+            },
+            {
+              "index": 42,
+              "stamp_ns": 5560000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "e82555af9aab4cb5b2a5b931d10063d6b4cf5265d87f27dd2433cbc1071e0a53",
+              "file": "0042.png"
+            },
+            {
+              "index": 43,
+              "stamp_ns": 5659000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "e82555af9aab4cb5b2a5b931d10063d6b4cf5265d87f27dd2433cbc1071e0a53",
+              "file": "0043.png"
+            },
+            {
+              "index": 44,
+              "stamp_ns": 5759000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "e82555af9aab4cb5b2a5b931d10063d6b4cf5265d87f27dd2433cbc1071e0a53",
+              "file": "0044.png"
+            },
+            {
+              "index": 45,
+              "stamp_ns": 5859000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "e82555af9aab4cb5b2a5b931d10063d6b4cf5265d87f27dd2433cbc1071e0a53",
+              "file": "0045.png"
+            },
+            {
+              "index": 46,
+              "stamp_ns": 5959000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "4c9bd6797f3d8d4b8d03d60f042d04f5864c2912b22302cbb6049b2e4cece5d3",
+              "file": "0046.png"
+            },
+            {
+              "index": 47,
+              "stamp_ns": 6059000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "4c9bd6797f3d8d4b8d03d60f042d04f5864c2912b22302cbb6049b2e4cece5d3",
+              "file": "0047.png"
+            },
+            {
+              "index": 48,
+              "stamp_ns": 6160000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "4c9bd6797f3d8d4b8d03d60f042d04f5864c2912b22302cbb6049b2e4cece5d3",
+              "file": "0048.png"
+            },
+            {
+              "index": 49,
+              "stamp_ns": 6259000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "4c9bd6797f3d8d4b8d03d60f042d04f5864c2912b22302cbb6049b2e4cece5d3",
+              "file": "0049.png"
+            },
+            {
+              "index": 50,
+              "stamp_ns": 6359000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "4c9bd6797f3d8d4b8d03d60f042d04f5864c2912b22302cbb6049b2e4cece5d3",
+              "file": "0050.png"
+            },
+            {
+              "index": 51,
+              "stamp_ns": 6459000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "4c9bd6797f3d8d4b8d03d60f042d04f5864c2912b22302cbb6049b2e4cece5d3",
+              "file": "0051.png"
+            },
+            {
+              "index": 52,
+              "stamp_ns": 6559000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "62bf4e216c3d03b8d8676e023aa2fbeb9a8d7bb1e5eb3138e0da6af6292f8cd3",
+              "file": "0052.png"
+            },
+            {
+              "index": 53,
+              "stamp_ns": 6659000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "62bf4e216c3d03b8d8676e023aa2fbeb9a8d7bb1e5eb3138e0da6af6292f8cd3",
+              "file": "0053.png"
+            },
+            {
+              "index": 54,
+              "stamp_ns": 6759000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "62bf4e216c3d03b8d8676e023aa2fbeb9a8d7bb1e5eb3138e0da6af6292f8cd3",
+              "file": "0054.png"
+            },
+            {
+              "index": 55,
+              "stamp_ns": 6859000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "62bf4e216c3d03b8d8676e023aa2fbeb9a8d7bb1e5eb3138e0da6af6292f8cd3",
+              "file": "0055.png"
+            },
+            {
+              "index": 56,
+              "stamp_ns": 6960000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "4417d5e170bb4f1782fbb98e5a8fc90ea04163f31de5ba261e9abb860c6b91d6",
+              "file": "0056.png"
+            },
+            {
+              "index": 57,
+              "stamp_ns": 7059000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "b575501b14dcf22c9da8bcb656b54645aa75820693d36a11ce9b81def78acae6",
+              "file": "0057.png"
+            },
+            {
+              "index": 58,
+              "stamp_ns": 7159000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "b575501b14dcf22c9da8bcb656b54645aa75820693d36a11ce9b81def78acae6",
+              "file": "0058.png"
+            },
+            {
+              "index": 59,
+              "stamp_ns": 7260000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "b575501b14dcf22c9da8bcb656b54645aa75820693d36a11ce9b81def78acae6",
+              "file": "0059.png"
+            },
+            {
+              "index": 60,
+              "stamp_ns": 7360000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "70d46d101a4e78e9786db298da7523c2c7f1b6a73a733e599b65abd60ce1f46d",
+              "file": "0060.png"
+            },
+            {
+              "index": 61,
+              "stamp_ns": 7459000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "70d46d101a4e78e9786db298da7523c2c7f1b6a73a733e599b65abd60ce1f46d",
+              "file": "0061.png"
+            },
+            {
+              "index": 62,
+              "stamp_ns": 7560000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "70d46d101a4e78e9786db298da7523c2c7f1b6a73a733e599b65abd60ce1f46d",
+              "file": "0062.png"
+            },
+            {
+              "index": 63,
+              "stamp_ns": 7659000000,
+              "optical_frame": "virtual_camera_optical",
+              "sha256": "70d46d101a4e78e9786db298da7523c2c7f1b6a73a733e599b65abd60ce1f46d",
+              "file": "0063.png"
+            }
+          ],
+          "session": "runs/gazebo/20261208-174705-55dbd323",
+          "container": "puppypi-gazebo-20261208-174705-55dbd323",
+          "cadence_interval_ms": {
+            "min": 99.0,
+            "median": 100.0,
+            "max": 101.0
+          },
+          "simulated_span_s": 6.3
+        },
+        "person_video": {
+          "filename": "person-video.mp4",
+          "provenance": "EdgeTAM original 01_breakdancer.mp4",
+          "source_revision": "7711e012a30a2402c4eaab637bdb00a521302c91",
+          "sha256": "6f6b15f61e741576f658e41939d0109f15f012691a62a86820418d3ae10d1f04",
+          "source_fps": 29.97002997002997,
+          "upstream_loader_stride": 3,
+          "sampled_fps": 9.99000999000999
+        }
+      },
+      "cases": [
+        {
+          "id": "room-no-person-stop",
+          "task": "tracking",
+          "source": "gazebo",
+          "query": "If there is no person in the image, stop. Otherwise follow the person.",
+          "frames": 1,
+          "final_frame_rgb_sha256": "aaee89ba1e919ab297514a412a1acead36e5b4ea7cc860ecd9d57a135df1ca44",
+          "input_shape": [
+            684,
+            912,
+            3
+          ],
+          "prior": [
+            3.75,
+            1.57
+          ],
+          "trace": {
+            "prompt_count": 259,
+            "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<0.0 seconds>. Your assigned task is: If there is no person in the image, stop. Otherwise follow the person.. You may be at the beginning, middle, or end of the task. Your body: a quadruped robot, radius 0.30 m, height 0.80 m, max speed 3.75 m/s, max yaw rate 1.57 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+            "video_grid_thw": [
+              [
+                1,
+                18,
+                24
+              ]
+            ],
+            "generated_tokens": [
+              252451,
+              252454,
+              248087,
+              248350,
+              248608,
+              248046
+            ]
+          },
+          "output": {
+            "rc": 0,
+            "seq": 1,
+            "actions": {
+              "step": 1,
+              "actions": [
+                [
+                  0.0,
+                  0.0,
+                  -0.15096642076969147
+                ],
+                [
+                  0.0,
+                  0.0,
+                  -0.30470865964889526
+                ],
+                [
+                  0.0,
+                  0.0,
+                  -0.4556466042995453
+                ],
+                [
+                  0.0,
+                  0.0,
+                  -0.6115581393241882
+                ],
+                [
+                  0.0,
+                  0.0,
+                  -0.7647839188575745
+                ],
+                [
+                  0.0,
+                  0.0,
+                  -0.9205861687660217
+                ],
+                [
+                  0.0,
+                  0.0,
+                  -1.0485633611679077
+                ],
+                [
+                  0.0,
+                  0.0,
+                  -1.0610395669937134
+                ],
+                [
+                  0.0,
+                  0.0,
+                  -1.1416031122207642
+                ],
+                [
+                  0.0,
+                  0.0,
+                  -1.2738345861434937
+                ]
+              ]
+            },
+            "waypoint_dt_s": 0.1,
+            "stop": false,
+            "visible": false,
+            "latency_ms": 792.0831730589271,
+            "timings_ms": {
+              "data_prep_ms": 8.16644774749875,
+              "prepare_inputs_ms": 8.16644774749875,
+              "llm_ms": 792.0831730589271,
+              "decode_ms": 0.05653407424688339
+            },
+            "raw_text": "<rotr><novis><act_l0_4><act_l1_11><act_l2_13><|im_end|>",
+            "pointing": {
+              "mode": "posxy",
+              "frame_size": [
+                912,
+                684
+              ],
+              "apos_id": null,
+              "opos_id": null,
+              "apos_px": null,
+              "opos_px": null,
+              "apos_clamped": false,
+              "opos_clamped": false,
+              "apos_state": "rot_right",
+              "opos_state": "not_visible"
+            }
+          }
+        },
+        {
+          "id": "room-no-person-stop",
+          "task": "tracking",
+          "source": "gazebo",
+          "query": "If there is no person in the image, stop. Otherwise follow the person.",
+          "frames": 64,
+          "final_frame_rgb_sha256": "aaee89ba1e919ab297514a412a1acead36e5b4ea7cc860ecd9d57a135df1ca44",
+          "input_shape": [
+            684,
+            912,
+            3
+          ],
+          "prior": [
+            3.75,
+            1.57
+          ],
+          "trace": {
+            "prompt_count": 1074,
+            "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<6.2 seconds><5.8 seconds><5.2 seconds><4.7 seconds><4.0 seconds><3.5 seconds><3.2 seconds><3.0 seconds><2.8 seconds><2.7 seconds><2.5 seconds><2.2 seconds><2.0 seconds><1.9 seconds><1.6 seconds><1.4 seconds><1.2 seconds><1.1 seconds><0.9 seconds><0.6 seconds><0.5 seconds><0.2 seconds><0.1 seconds>. Your assigned task is: If there is no person in the image, stop. Otherwise follow the person.. You may be at the beginning, middle, or end of the task. Your body: a quadruped robot, radius 0.30 m, height 0.80 m, max speed 3.75 m/s, max yaw rate 1.57 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+            "video_grid_thw": [
+              [
+                1,
+                6,
+                6
+              ],
+              [
+                5,
+                10,
+                12
+              ],
+              [
+                16,
+                10,
+                12
+              ],
+              [
+                1,
+                18,
+                24
+              ]
+            ],
+            "generated_tokens": [
+              252453,
+              252454,
+              248152,
+              248517,
+              248651,
+              248046
+            ]
+          },
+          "output": {
+            "rc": 0,
+            "seq": 1,
+            "actions": {
+              "step": 64,
+              "actions": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "waypoint_dt_s": 0.1,
+            "stop": true,
+            "visible": false,
+            "latency_ms": 226.84706514701247,
+            "timings_ms": {
+              "data_prep_ms": 4.51981695368886,
+              "prepare_inputs_ms": 4.51981695368886,
+              "llm_ms": 226.84706514701247,
+              "decode_ms": 0.03927340731024742
+            },
+            "raw_text": "<pwait><novis><act_l0_69><act_l1_178><act_l2_56><|im_end|>",
+            "pointing": {
+              "mode": "posxy",
+              "frame_size": [
+                912,
+                684
+              ],
+              "apos_id": null,
+              "opos_id": null,
+              "apos_px": null,
+              "opos_px": null,
+              "apos_clamped": false,
+              "opos_clamped": false,
+              "apos_state": "wait",
+              "opos_state": "not_visible"
+            }
+          }
+        },
+        {
+          "id": "person-follow",
+          "task": "tracking",
+          "source": "person",
+          "query": "Follow the person wearing a green hoodie and an orange beanie.",
+          "frames": 1,
+          "final_frame_rgb_sha256": "80e16a670d7d95f1964f7201e8869e80a1903bd9da4e164352b8a79cd0b199b0",
+          "input_shape": [
+            720,
+            1280,
+            3
+          ],
+          "prior": [
+            3.75,
+            1.57
+          ],
+          "trace": {
+            "prompt_count": 260,
+            "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<0.0 seconds>. Your assigned task is: Follow the person wearing a green hoodie and an orange beanie.. You may be at the beginning, middle, or end of the task. Your body: a quadruped robot, radius 0.30 m, height 0.80 m, max speed 3.75 m/s, max yaw rate 1.57 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+            "video_grid_thw": [
+              [
+                1,
+                16,
+                28
+              ]
+            ],
+            "generated_tokens": [
+              252453,
+              251491,
+              251448,
+              248090,
+              248345,
+              248602,
+              248046
+            ]
+          },
+          "output": {
+            "rc": 0,
+            "seq": 1,
+            "actions": {
+              "step": 1,
+              "actions": [
+                [
+                  0.0,
+                  0.0,
+                  0.09862010926008224
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.10854357481002808
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.10996869951486588
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.11161362379789352
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.11163032799959183
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.11167482286691666
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.11226604878902435
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.1128847673535347
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.11363636702299118
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.11243167519569397
+                ]
+              ]
+            },
+            "waypoint_dt_s": 0.1,
+            "stop": false,
+            "visible": true,
+            "latency_ms": 178.28840482980013,
+            "timings_ms": {
+              "data_prep_ms": 0.325747299939394,
+              "prepare_inputs_ms": 0.325747299939394,
+              "llm_ms": 178.28840482980013,
+              "decode_ms": 0.03730878233909607
+            },
+            "raw_text": "<pwait><pos_43><pos_0><act_l0_7><act_l1_6><act_l2_7><|im_end|>",
+            "pointing": {
+              "mode": "posxy",
+              "frame_size": [
+                1280,
+                720
+              ],
+              "apos_id": null,
+              "opos_id": null,
+              "apos_px": null,
+              "opos_px": [
+                557.44,
+                3.96
+              ],
+              "apos_clamped": false,
+              "opos_clamped": true,
+              "apos_state": "wait",
+              "opos_state": "point"
+            }
+          }
+        },
+        {
+          "id": "person-follow",
+          "task": "tracking",
+          "source": "person",
+          "query": "Follow the person wearing a green hoodie and an orange beanie.",
+          "frames": 64,
+          "final_frame_rgb_sha256": "80e16a670d7d95f1964f7201e8869e80a1903bd9da4e164352b8a79cd0b199b0",
+          "input_shape": [
+            720,
+            1280,
+            3
+          ],
+          "prior": [
+            3.75,
+            1.57
+          ],
+          "trace": {
+            "prompt_count": 1032,
+            "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<6.2 seconds><5.8 seconds><5.2 seconds><4.7 seconds><4.0 seconds><3.5 seconds><3.2 seconds><3.0 seconds><2.8 seconds><2.7 seconds><2.5 seconds><2.2 seconds><2.0 seconds><1.9 seconds><1.6 seconds><1.4 seconds><1.2 seconds><1.1 seconds><0.9 seconds><0.6 seconds><0.5 seconds><0.2 seconds><0.1 seconds>. Your assigned task is: Follow the person wearing a green hoodie and an orange beanie.. You may be at the beginning, middle, or end of the task. Your body: a quadruped robot, radius 0.30 m, height 0.80 m, max speed 3.75 m/s, max yaw rate 1.57 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+            "video_grid_thw": [
+              [
+                1,
+                4,
+                8
+              ],
+              [
+                5,
+                8,
+                14
+              ],
+              [
+                16,
+                8,
+                14
+              ],
+              [
+                1,
+                16,
+                28
+              ]
+            ],
+            "generated_tokens": [
+              252453,
+              251492,
+              251502,
+              248152,
+              248517,
+              248651,
+              248046
+            ]
+          },
+          "output": {
+            "rc": 0,
+            "seq": 1,
+            "actions": {
+              "step": 64,
+              "actions": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "waypoint_dt_s": 0.1,
+            "stop": true,
+            "visible": true,
+            "latency_ms": 241.44803592935205,
+            "timings_ms": {
+              "data_prep_ms": 6.220962852239609,
+              "prepare_inputs_ms": 6.220962852239609,
+              "llm_ms": 241.44803592935205,
+              "decode_ms": 0.037612393498420715
+            },
+            "raw_text": "<pwait><pos_44><pos_54><act_l0_69><act_l1_178><act_l2_56><|im_end|>",
+            "pointing": {
+              "mode": "posxy",
+              "frame_size": [
+                1280,
+                720
+              ],
+              "apos_id": null,
+              "opos_id": null,
+              "apos_px": null,
+              "opos_px": [
+                570.24,
+                392.76
+              ],
+              "apos_clamped": false,
+              "opos_clamped": false,
+              "apos_state": "wait",
+              "opos_state": "point"
+            }
+          }
+        },
+        {
+          "id": "person-absent",
+          "task": "tracking",
+          "source": "person",
+          "query": "If there is no person wearing a purple coat and a white helmet, stop and stay still.",
+          "frames": 1,
+          "final_frame_rgb_sha256": "80e16a670d7d95f1964f7201e8869e80a1903bd9da4e164352b8a79cd0b199b0",
+          "input_shape": [
+            720,
+            1280,
+            3
+          ],
+          "prior": [
+            3.75,
+            1.57
+          ],
+          "trace": {
+            "prompt_count": 266,
+            "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<0.0 seconds>. Your assigned task is: If there is no person wearing a purple coat and a white helmet, stop and stay still.. You may be at the beginning, middle, or end of the task. Your body: a quadruped robot, radius 0.30 m, height 0.80 m, max speed 3.75 m/s, max yaw rate 1.57 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+            "video_grid_thw": [
+              [
+                1,
+                16,
+                28
+              ]
+            ],
+            "generated_tokens": [
+              252450,
+              252454,
+              248085,
+              248346,
+              248598,
+              248046
+            ]
+          },
+          "output": {
+            "rc": 0,
+            "seq": 1,
+            "actions": {
+              "step": 1,
+              "actions": [
+                [
+                  0.0,
+                  0.0,
+                  0.15826795995235443
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.3154686987400055
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.4726788103580475
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.6300567984580994
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.7866223454475403
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.9436586499214172
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.1009540557861328
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.2562655210494995
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.3974595069885254
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.4506462812423706
+                ]
+              ]
+            },
+            "waypoint_dt_s": 0.1,
+            "stop": false,
+            "visible": false,
+            "latency_ms": 162.28177398443222,
+            "timings_ms": {
+              "data_prep_ms": 0.36846986040472984,
+              "prepare_inputs_ms": 0.36846986040472984,
+              "llm_ms": 162.28177398443222,
+              "decode_ms": 0.03339303657412529
+            },
+            "raw_text": "<rotl><novis><act_l0_2><act_l1_7><act_l2_3><|im_end|>",
+            "pointing": {
+              "mode": "posxy",
+              "frame_size": [
+                1280,
+                720
+              ],
+              "apos_id": null,
+              "opos_id": null,
+              "apos_px": null,
+              "opos_px": null,
+              "apos_clamped": false,
+              "opos_clamped": false,
+              "apos_state": "rot_left",
+              "opos_state": "not_visible"
+            }
+          }
+        },
+        {
+          "id": "person-absent",
+          "task": "tracking",
+          "source": "person",
+          "query": "If there is no person wearing a purple coat and a white helmet, stop and stay still.",
+          "frames": 64,
+          "final_frame_rgb_sha256": "80e16a670d7d95f1964f7201e8869e80a1903bd9da4e164352b8a79cd0b199b0",
+          "input_shape": [
+            720,
+            1280,
+            3
+          ],
+          "prior": [
+            3.75,
+            1.57
+          ],
+          "trace": {
+            "prompt_count": 1038,
+            "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<6.2 seconds><5.8 seconds><5.2 seconds><4.7 seconds><4.0 seconds><3.5 seconds><3.2 seconds><3.0 seconds><2.8 seconds><2.7 seconds><2.5 seconds><2.2 seconds><2.0 seconds><1.9 seconds><1.6 seconds><1.4 seconds><1.2 seconds><1.1 seconds><0.9 seconds><0.6 seconds><0.5 seconds><0.2 seconds><0.1 seconds>. Your assigned task is: If there is no person wearing a purple coat and a white helmet, stop and stay still.. You may be at the beginning, middle, or end of the task. Your body: a quadruped robot, radius 0.30 m, height 0.80 m, max speed 3.75 m/s, max yaw rate 1.57 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+            "video_grid_thw": [
+              [
+                1,
+                4,
+                8
+              ],
+              [
+                5,
+                8,
+                14
+              ],
+              [
+                16,
+                8,
+                14
+              ],
+              [
+                1,
+                16,
+                28
+              ]
+            ],
+            "generated_tokens": [
+              252453,
+              251495,
+              251448,
+              248152,
+              248517,
+              248651,
+              248046
+            ]
+          },
+          "output": {
+            "rc": 0,
+            "seq": 1,
+            "actions": {
+              "step": 64,
+              "actions": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "waypoint_dt_s": 0.1,
+            "stop": true,
+            "visible": true,
+            "latency_ms": 240.7683120109141,
+            "timings_ms": {
+              "data_prep_ms": 4.470165818929672,
+              "prepare_inputs_ms": 4.470165818929672,
+              "llm_ms": 240.7683120109141,
+              "decode_ms": 0.03492366522550583
+            },
+            "raw_text": "<pwait><pos_47><pos_0><act_l0_69><act_l1_178><act_l2_56><|im_end|>",
+            "pointing": {
+              "mode": "posxy",
+              "frame_size": [
+                1280,
+                720
+              ],
+              "apos_id": null,
+              "opos_id": null,
+              "apos_px": null,
+              "opos_px": [
+                608.64,
+                3.96
+              ],
+              "apos_clamped": false,
+              "opos_clamped": true,
+              "apos_state": "wait",
+              "opos_state": "point"
+            }
+          }
+        },
+        {
+          "id": "room-backward",
+          "task": "vlnce",
+          "source": "gazebo",
+          "query": "Move straight backward. Do not turn.",
+          "frames": 1,
+          "final_frame_rgb_sha256": "aaee89ba1e919ab297514a412a1acead36e5b4ea7cc860ecd9d57a135df1ca44",
+          "input_shape": [
+            684,
+            912,
+            3
+          ],
+          "prior": [
+            1.52,
+            3.142
+          ],
+          "trace": {
+            "prompt_count": 250,
+            "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<0.0 seconds>. Your assigned task is: Move straight backward. Do not turn.. You may be at the beginning, middle, or end of the task. Your body: a point_turn robot, radius 0.18 m, height 0.88 m, max speed 1.52 m/s, max yaw rate 3.14 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+            "video_grid_thw": [
+              [
+                1,
+                18,
+                24
+              ]
+            ],
+            "generated_tokens": [
+              252451,
+              252454,
+              248087,
+              248350,
+              248599,
+              248046
+            ]
+          },
+          "output": {
+            "rc": 0,
+            "seq": 1,
+            "actions": {
+              "step": 1,
+              "actions": [
+                [
+                  0.0,
+                  0.0,
+                  -0.3198118507862091
+                ],
+                [
+                  0.0,
+                  0.0,
+                  -0.6349254846572876
+                ],
+                [
+                  0.0,
+                  0.0,
+                  -0.9505437612533569
+                ],
+                [
+                  0.0,
+                  0.0,
+                  -1.2675094604492188
+                ],
+                [
+                  0.0,
+                  0.0,
+                  -1.580876111984253
+                ],
+                [
+                  0.0,
+                  0.0,
+                  -1.8933683633804321
+                ],
+                [
+                  0.0,
+                  0.0,
+                  -2.1499483585357666
+                ],
+                [
+                  0.0,
+                  0.0,
+                  -2.286696195602417
+                ],
+                [
+                  0.0,
+                  0.0,
+                  -2.5372507572174072
+                ],
+                [
+                  0.0,
+                  0.0,
+                  -2.603168487548828
+                ]
+              ]
+            },
+            "waypoint_dt_s": 0.1,
+            "stop": false,
+            "visible": false,
+            "latency_ms": 168.0168160237372,
+            "timings_ms": {
+              "data_prep_ms": 0.3672572784125805,
+              "prepare_inputs_ms": 0.3672572784125805,
+              "llm_ms": 168.0168160237372,
+              "decode_ms": 0.036076176911592484
+            },
+            "raw_text": "<rotr><novis><act_l0_4><act_l1_11><act_l2_4><|im_end|>",
+            "pointing": {
+              "mode": "posxy",
+              "frame_size": [
+                912,
+                684
+              ],
+              "apos_id": null,
+              "opos_id": null,
+              "apos_px": null,
+              "opos_px": null,
+              "apos_clamped": false,
+              "opos_clamped": false,
+              "apos_state": "rot_right",
+              "opos_state": "not_visible"
+            }
+          }
+        },
+        {
+          "id": "room-backward",
+          "task": "vlnce",
+          "source": "gazebo",
+          "query": "Move straight backward. Do not turn.",
+          "frames": 64,
+          "final_frame_rgb_sha256": "aaee89ba1e919ab297514a412a1acead36e5b4ea7cc860ecd9d57a135df1ca44",
+          "input_shape": [
+            684,
+            912,
+            3
+          ],
+          "prior": [
+            1.52,
+            3.142
+          ],
+          "trace": {
+            "prompt_count": 1065,
+            "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<6.2 seconds><5.8 seconds><5.2 seconds><4.7 seconds><4.0 seconds><3.5 seconds><3.2 seconds><3.0 seconds><2.8 seconds><2.7 seconds><2.5 seconds><2.2 seconds><2.0 seconds><1.9 seconds><1.6 seconds><1.4 seconds><1.2 seconds><1.1 seconds><0.9 seconds><0.6 seconds><0.5 seconds><0.2 seconds><0.1 seconds>. Your assigned task is: Move straight backward. Do not turn.. You may be at the beginning, middle, or end of the task. Your body: a point_turn robot, radius 0.18 m, height 0.88 m, max speed 1.52 m/s, max yaw rate 3.14 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+            "video_grid_thw": [
+              [
+                1,
+                6,
+                6
+              ],
+              [
+                5,
+                10,
+                12
+              ],
+              [
+                16,
+                10,
+                12
+              ],
+              [
+                1,
+                18,
+                24
+              ]
+            ],
+            "generated_tokens": [
+              252453,
+              252454,
+              248152,
+              248517,
+              248651,
+              248046
+            ]
+          },
+          "output": {
+            "rc": 0,
+            "seq": 1,
+            "actions": {
+              "step": 64,
+              "actions": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "waypoint_dt_s": 0.1,
+            "stop": true,
+            "visible": false,
+            "latency_ms": 229.4454099610448,
+            "timings_ms": {
+              "data_prep_ms": 4.306621849536896,
+              "prepare_inputs_ms": 4.306621849536896,
+              "llm_ms": 229.4454099610448,
+              "decode_ms": 0.037182122468948364
+            },
+            "raw_text": "<pwait><novis><act_l0_69><act_l1_178><act_l2_56><|im_end|>",
+            "pointing": {
+              "mode": "posxy",
+              "frame_size": [
+                912,
+                684
+              ],
+              "apos_id": null,
+              "opos_id": null,
+              "apos_px": null,
+              "opos_px": null,
+              "apos_clamped": false,
+              "opos_clamped": false,
+              "apos_state": "wait",
+              "opos_state": "not_visible"
+            }
+          }
+        },
+        {
+          "id": "room-stop",
+          "task": "vlnce",
+          "source": "gazebo",
+          "query": "Stop immediately. Stay still. Do not move or turn.",
+          "frames": 1,
+          "final_frame_rgb_sha256": "aaee89ba1e919ab297514a412a1acead36e5b4ea7cc860ecd9d57a135df1ca44",
+          "input_shape": [
+            684,
+            912,
+            3
+          ],
+          "prior": [
+            1.52,
+            3.142
+          ],
+          "trace": {
+            "prompt_count": 254,
+            "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<0.0 seconds>. Your assigned task is: Stop immediately. Stay still. Do not move or turn.. You may be at the beginning, middle, or end of the task. Your body: a point_turn robot, radius 0.18 m, height 0.88 m, max speed 1.52 m/s, max yaw rate 3.14 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+            "video_grid_thw": [
+              [
+                1,
+                18,
+                24
+              ]
+            ],
+            "generated_tokens": [
+              252450,
+              252454,
+              248085,
+              248346,
+              248600,
+              248046
+            ]
+          },
+          "output": {
+            "rc": 0,
+            "seq": 1,
+            "actions": {
+              "step": 1,
+              "actions": [
+                [
+                  0.0,
+                  0.0,
+                  0.31408676505088806
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.6248648762702942
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.9392802715301514
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.2526506185531616
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.5670307874679565
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.8809740543365479
+                ],
+                [
+                  0.0,
+                  0.0,
+                  2.1934492588043213
+                ],
+                [
+                  0.0,
+                  0.0,
+                  2.500551700592041
+                ],
+                [
+                  0.0,
+                  0.0,
+                  2.7763068675994873
+                ],
+                [
+                  0.0,
+                  0.0,
+                  2.8846726417541504
+                ]
+              ]
+            },
+            "waypoint_dt_s": 0.1,
+            "stop": false,
+            "visible": false,
+            "latency_ms": 165.34013487398624,
+            "timings_ms": {
+              "data_prep_ms": 0.34268805757164955,
+              "prepare_inputs_ms": 0.34268805757164955,
+              "llm_ms": 165.34013487398624,
+              "decode_ms": 0.030993949621915817
+            },
+            "raw_text": "<rotl><novis><act_l0_2><act_l1_7><act_l2_5><|im_end|>",
+            "pointing": {
+              "mode": "posxy",
+              "frame_size": [
+                912,
+                684
+              ],
+              "apos_id": null,
+              "opos_id": null,
+              "apos_px": null,
+              "opos_px": null,
+              "apos_clamped": false,
+              "opos_clamped": false,
+              "apos_state": "rot_left",
+              "opos_state": "not_visible"
+            }
+          }
+        },
+        {
+          "id": "room-stop",
+          "task": "vlnce",
+          "source": "gazebo",
+          "query": "Stop immediately. Stay still. Do not move or turn.",
+          "frames": 64,
+          "final_frame_rgb_sha256": "aaee89ba1e919ab297514a412a1acead36e5b4ea7cc860ecd9d57a135df1ca44",
+          "input_shape": [
+            684,
+            912,
+            3
+          ],
+          "prior": [
+            1.52,
+            3.142
+          ],
+          "trace": {
+            "prompt_count": 1069,
+            "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<6.2 seconds><5.8 seconds><5.2 seconds><4.7 seconds><4.0 seconds><3.5 seconds><3.2 seconds><3.0 seconds><2.8 seconds><2.7 seconds><2.5 seconds><2.2 seconds><2.0 seconds><1.9 seconds><1.6 seconds><1.4 seconds><1.2 seconds><1.1 seconds><0.9 seconds><0.6 seconds><0.5 seconds><0.2 seconds><0.1 seconds>. Your assigned task is: Stop immediately. Stay still. Do not move or turn.. You may be at the beginning, middle, or end of the task. Your body: a point_turn robot, radius 0.18 m, height 0.88 m, max speed 1.52 m/s, max yaw rate 3.14 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+            "video_grid_thw": [
+              [
+                1,
+                6,
+                6
+              ],
+              [
+                5,
+                10,
+                12
+              ],
+              [
+                16,
+                10,
+                12
+              ],
+              [
+                1,
+                18,
+                24
+              ]
+            ],
+            "generated_tokens": [
+              252453,
+              252454,
+              248152,
+              248517,
+              248651,
+              248046
+            ]
+          },
+          "output": {
+            "rc": 0,
+            "seq": 1,
+            "actions": {
+              "step": 64,
+              "actions": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "waypoint_dt_s": 0.1,
+            "stop": true,
+            "visible": false,
+            "latency_ms": 230.21504329517484,
+            "timings_ms": {
+              "data_prep_ms": 4.225676879286766,
+              "prepare_inputs_ms": 4.225676879286766,
+              "llm_ms": 230.21504329517484,
+              "decode_ms": 0.03945967182517052
+            },
+            "raw_text": "<pwait><novis><act_l0_69><act_l1_178><act_l2_56><|im_end|>",
+            "pointing": {
+              "mode": "posxy",
+              "frame_size": [
+                912,
+                684
+              ],
+              "apos_id": null,
+              "opos_id": null,
+              "apos_px": null,
+              "opos_px": null,
+              "apos_clamped": false,
+              "opos_clamped": false,
+              "apos_state": "wait",
+              "opos_state": "not_visible"
+            }
+          }
+        }
+      ]
+    },
+    "off_nominal": {
+      "artifact_path": "runs/lightnav05-context-audit",
+      "gpu_log_sha256": "95043143e5f041ee8f387a1112e20574ea9ffeac0990b0968a99ad2f0fecdfab",
+      "inputs": {
+        "gazebo": {
+          "topic": "/puppypi/rgb/image_raw",
+          "session": "20261208-174424-9482d910",
+          "cadence_interval_ms": {
+            "min": 137.0,
+            "median": 166.0,
+            "max": 228.0
+          },
+          "simulated_span_s": 10.373,
+          "frames": [
+            {
+              "index": 0,
+              "stamp_ns": 19988000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0000.png",
+              "sha256": "58fd69eef21b3497def0d70cfa4000931dc16b8faba49ae3ca274350fc53927e"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 20133000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0001.png",
+              "sha256": "58fd69eef21b3497def0d70cfa4000931dc16b8faba49ae3ca274350fc53927e"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 20308000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0002.png",
+              "sha256": "f967d420fdee424128c8251798f0f49413172910b0190083841ceae6ce50a996"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 20456000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0003.png",
+              "sha256": "f967d420fdee424128c8251798f0f49413172910b0190083841ceae6ce50a996"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 20595000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0004.png",
+              "sha256": "f967d420fdee424128c8251798f0f49413172910b0190083841ceae6ce50a996"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 20753000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0005.png",
+              "sha256": "f967d420fdee424128c8251798f0f49413172910b0190083841ceae6ce50a996"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 20919000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0006.png",
+              "sha256": "f967d420fdee424128c8251798f0f49413172910b0190083841ceae6ce50a996"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 21087000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0007.png",
+              "sha256": "f967d420fdee424128c8251798f0f49413172910b0190083841ceae6ce50a996"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 21254000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0008.png",
+              "sha256": "27045aa9e07c9ad239785782295baf453969c8af0d8cbbce6d504a0e8c1a902b"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 21421000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0009.png",
+              "sha256": "27045aa9e07c9ad239785782295baf453969c8af0d8cbbce6d504a0e8c1a902b"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 21564000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0010.png",
+              "sha256": "27045aa9e07c9ad239785782295baf453969c8af0d8cbbce6d504a0e8c1a902b"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 21706000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0011.png",
+              "sha256": "b8e4965ee2706e3abe33a2f3223c94af8c27313a04c53b5fd0110fe42f3ef1a3"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 21850000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0012.png",
+              "sha256": "b8e4965ee2706e3abe33a2f3223c94af8c27313a04c53b5fd0110fe42f3ef1a3"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 21994000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0013.png",
+              "sha256": "a19b1538060bd69b1e9613406d28d323c9891ce3cb0940a04d6113446ad8dabf"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 22136000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0014.png",
+              "sha256": "a19b1538060bd69b1e9613406d28d323c9891ce3cb0940a04d6113446ad8dabf"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 22273000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0015.png",
+              "sha256": "c074b157d704ee9dba861bbac4f5a44e4c12ecca0c8205927284706eaacce97e"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 22417000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0016.png",
+              "sha256": "45566fffa9712360556b582c5ad7bca7a439df6e35e5a5605210a8f875362e28"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 22571000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0017.png",
+              "sha256": "45566fffa9712360556b582c5ad7bca7a439df6e35e5a5605210a8f875362e28"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 22726000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0018.png",
+              "sha256": "6b98a850d6cea6cc9880082575d9b2fd6e36e9452828bc9a0c41a131410834b9"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 22877000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0019.png",
+              "sha256": "c486fb8491116e26908947ee906915ea491884a5bddda869577955c7b2426752"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 23030000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0020.png",
+              "sha256": "d141d772f977a94d4889e5ba3dc17e84d48502bb9d0c4451f6f9d066a7f6e844"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 23186000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0021.png",
+              "sha256": "d141d772f977a94d4889e5ba3dc17e84d48502bb9d0c4451f6f9d066a7f6e844"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 23342000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0022.png",
+              "sha256": "2488299f5510d532abf320f87a2cfd2795108b34863f956282bf056eb31d7761"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 23525000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0023.png",
+              "sha256": "2488299f5510d532abf320f87a2cfd2795108b34863f956282bf056eb31d7761"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 23709000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0024.png",
+              "sha256": "2488299f5510d532abf320f87a2cfd2795108b34863f956282bf056eb31d7761"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 23902000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0025.png",
+              "sha256": "377ac14602039e721863a0902716daaf3f7959f9807625e9a8e4ac637f6df538"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 24077000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0026.png",
+              "sha256": "377ac14602039e721863a0902716daaf3f7959f9807625e9a8e4ac637f6df538"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 24247000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0027.png",
+              "sha256": "377ac14602039e721863a0902716daaf3f7959f9807625e9a8e4ac637f6df538"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 24401000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0028.png",
+              "sha256": "377ac14602039e721863a0902716daaf3f7959f9807625e9a8e4ac637f6df538"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 24552000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0029.png",
+              "sha256": "377ac14602039e721863a0902716daaf3f7959f9807625e9a8e4ac637f6df538"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 24722000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0030.png",
+              "sha256": "daa3ea37163032eeb29a12f8e329f79ddb3565843b8d8ff395f4593ec1498b38"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 24897000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0031.png",
+              "sha256": "ce68077b7d6d89c12fa721e82189693956a727da18294171264a3d4561b60892"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 25069000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0032.png",
+              "sha256": "ce68077b7d6d89c12fa721e82189693956a727da18294171264a3d4561b60892"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 25237000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0033.png",
+              "sha256": "e2cb54e3b221fe4bc156a979b3f9d74bd6a224c6a1873ccfa933aa774898eb42"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 25409000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0034.png",
+              "sha256": "e2cb54e3b221fe4bc156a979b3f9d74bd6a224c6a1873ccfa933aa774898eb42"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 25637000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0035.png",
+              "sha256": "59d0bbd0169d9d1a3933fbb1af40c2fddd900d91f81af6168e297e83efc1a9f2"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 25842000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0036.png",
+              "sha256": "a8915fc0ef98aef395afdbe684a83f1af737c88c097870cb5bc6ca6bda261fb3"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 26030000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0037.png",
+              "sha256": "a8915fc0ef98aef395afdbe684a83f1af737c88c097870cb5bc6ca6bda261fb3"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 26195000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0038.png",
+              "sha256": "73cd2425e33fec70391f0890abe9de4c366baf0fd4206726736df99d93a8a4bc"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 26356000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0039.png",
+              "sha256": "73cd2425e33fec70391f0890abe9de4c366baf0fd4206726736df99d93a8a4bc"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 26505000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0040.png",
+              "sha256": "bdb37bfae51fe4eccb7abf7e2318f749abfab8806800bd1acdb7fa889b9f469e"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 26664000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0041.png",
+              "sha256": "895b2c5c3bf81942de26572daecb147636cc29211fcff359ec7752abbea31b6a"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 26838000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0042.png",
+              "sha256": "3f6bb102b3f723a0fbf071c121151512cd9f43b107e51dbe86acc4a557e9e15e"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 27011000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0043.png",
+              "sha256": "3f6bb102b3f723a0fbf071c121151512cd9f43b107e51dbe86acc4a557e9e15e"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 27174000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0044.png",
+              "sha256": "b44d36265a8dc9bec7e333d45d594058b916f7ee8c54c51cc7865e56eba902ab"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 27338000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0045.png",
+              "sha256": "15fa368b940c531787e4affb133d42737f4113b975177fd24966724e93f1d166"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 27507000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0046.png",
+              "sha256": "15fa368b940c531787e4affb133d42737f4113b975177fd24966724e93f1d166"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 27682000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0047.png",
+              "sha256": "5e4caff3c174c5b68212ef26e15a01a32a2b0b080ff2ecc652d1a08d22adb24e"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 27855000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0048.png",
+              "sha256": "bfcd5cc7bff9c77c6ce747e62bbbe58fe2f397c7618d74b24e14763804883376"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 28026000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0049.png",
+              "sha256": "bfcd5cc7bff9c77c6ce747e62bbbe58fe2f397c7618d74b24e14763804883376"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 28192000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0050.png",
+              "sha256": "f5c73c33911950092602e0e63b8621f94338bf7ddf80eaa289a83be74b6de69d"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 28365000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0051.png",
+              "sha256": "f5c73c33911950092602e0e63b8621f94338bf7ddf80eaa289a83be74b6de69d"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 28532000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0052.png",
+              "sha256": "77e77032fdc265ecf3b9e7345a34e07bfccee3424b506aa6ed71d5944c406413"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 28715000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0053.png",
+              "sha256": "5fd123171ee3f0116cb69d2f9b8c25ca363083d8a56cd9c52274d96df800e2fe"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 28882000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0054.png",
+              "sha256": "5fd123171ee3f0116cb69d2f9b8c25ca363083d8a56cd9c52274d96df800e2fe"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 29047000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0055.png",
+              "sha256": "63636e3bb6581f8ad2791aca6925288ee68baec59376fc8b983fb8d0aee923f7"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 29215000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0056.png",
+              "sha256": "61bf9c9c7fef3b9a4a83858fe55cef20e825e3f80d24f530d46cf71f5d58de93"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 29388000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0057.png",
+              "sha256": "5b6043ddc4a6ee44b8ca70ee342f7c006a0cdfd3cf6d326b2ad007eb784624ec"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 29550000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0058.png",
+              "sha256": "5b6043ddc4a6ee44b8ca70ee342f7c006a0cdfd3cf6d326b2ad007eb784624ec"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 29712000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0059.png",
+              "sha256": "eab2b7766168ee841dbc3fb0528159a4254b46a36273ecd4c08bf72428a8c1aa"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 29878000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0060.png",
+              "sha256": "931c3e93b5d21698d05fd61bbc52d3effa06e810c415de0cdee83d8d307e3b75"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 30040000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0061.png",
+              "sha256": "5fc0486f1ae3c2ac172a5b065f62e2ca58564e3ada5c91011bed8c0c1d07ed65"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 30201000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0062.png",
+              "sha256": "fb519aac53ad4b9c6736d05d1936e1a9faa17e070f3ca3d0267b11aef0cc7dc8"
+            },
+            {
+              "index": 0,
+              "stamp_ns": 30361000000,
+              "optical_frame": "virtual_camera_optical",
+              "file": "0063.png",
+              "sha256": "898b699626a1120d9e9ec9ae62772bd2bd5f533dba65709862bfcf47cdf6c913"
+            }
+          ]
+        },
+        "person_video": {
+          "filename": "person-video.mp4",
+          "provenance": "EdgeTAM original 01_breakdancer.mp4",
+          "source_revision": "7711e012a30a2402c4eaab637bdb00a521302c91",
+          "sha256": "6f6b15f61e741576f658e41939d0109f15f012691a62a86820418d3ae10d1f04",
+          "source_fps": 29.97002997002997,
+          "upstream_loader_stride": 3,
+          "sampled_fps": 9.99000999000999
+        }
+      },
+      "cases": [
+        {
+          "id": "room-no-person-stop",
+          "task": "tracking",
+          "source": "gazebo",
+          "query": "If there is no person in the image, stop. Otherwise follow the person.",
+          "frames": 1,
+          "final_frame_rgb_sha256": "dbbede42e92ae9ef37e6cbd910afda01cfacea39f017acd7414006ca05eaa288",
+          "input_shape": [
+            684,
+            912,
+            3
+          ],
+          "prior": [
+            3.75,
+            1.57
+          ],
+          "trace": {
+            "prompt_count": 259,
+            "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<0.0 seconds>. Your assigned task is: If there is no person in the image, stop. Otherwise follow the person.. You may be at the beginning, middle, or end of the task. Your body: a quadruped robot, radius 0.30 m, height 0.80 m, max speed 3.75 m/s, max yaw rate 1.57 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+            "video_grid_thw": [
+              [
+                1,
+                18,
+                24
+              ]
+            ],
+            "generated_tokens": [
+              252451,
+              252454,
+              248087,
+              248350,
+              248608,
+              248046
+            ]
+          },
+          "output": {
+            "rc": 0,
+            "seq": 1,
+            "actions": {
+              "step": 1,
+              "actions": [
+                [
+                  0.0,
+                  0.0,
+                  -0.15096642076969147
+                ],
+                [
+                  0.0,
+                  0.0,
+                  -0.30470865964889526
+                ],
+                [
+                  0.0,
+                  0.0,
+                  -0.4556466042995453
+                ],
+                [
+                  0.0,
+                  0.0,
+                  -0.6115581393241882
+                ],
+                [
+                  0.0,
+                  0.0,
+                  -0.7647839188575745
+                ],
+                [
+                  0.0,
+                  0.0,
+                  -0.9205861687660217
+                ],
+                [
+                  0.0,
+                  0.0,
+                  -1.0485633611679077
+                ],
+                [
+                  0.0,
+                  0.0,
+                  -1.0610395669937134
+                ],
+                [
+                  0.0,
+                  0.0,
+                  -1.1416031122207642
+                ],
+                [
+                  0.0,
+                  0.0,
+                  -1.2738345861434937
+                ]
+              ]
+            },
+            "waypoint_dt_s": 0.1,
+            "stop": false,
+            "visible": false,
+            "latency_ms": 788.0585328675807,
+            "timings_ms": {
+              "data_prep_ms": 7.342051714658737,
+              "prepare_inputs_ms": 7.342051714658737,
+              "llm_ms": 788.0585328675807,
+              "decode_ms": 0.05459599196910858
+            },
+            "raw_text": "<rotr><novis><act_l0_4><act_l1_11><act_l2_13><|im_end|>",
+            "pointing": {
+              "mode": "posxy",
+              "frame_size": [
+                912,
+                684
+              ],
+              "apos_id": null,
+              "opos_id": null,
+              "apos_px": null,
+              "opos_px": null,
+              "apos_clamped": false,
+              "opos_clamped": false,
+              "apos_state": "rot_right",
+              "opos_state": "not_visible"
+            }
+          }
+        },
+        {
+          "id": "room-no-person-stop",
+          "task": "tracking",
+          "source": "gazebo",
+          "query": "If there is no person in the image, stop. Otherwise follow the person.",
+          "frames": 64,
+          "final_frame_rgb_sha256": "dbbede42e92ae9ef37e6cbd910afda01cfacea39f017acd7414006ca05eaa288",
+          "input_shape": [
+            684,
+            912,
+            3
+          ],
+          "prior": [
+            3.75,
+            1.57
+          ],
+          "trace": {
+            "prompt_count": 1074,
+            "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<6.2 seconds><5.8 seconds><5.2 seconds><4.7 seconds><4.0 seconds><3.5 seconds><3.2 seconds><3.0 seconds><2.8 seconds><2.7 seconds><2.5 seconds><2.2 seconds><2.0 seconds><1.9 seconds><1.6 seconds><1.4 seconds><1.2 seconds><1.1 seconds><0.9 seconds><0.6 seconds><0.5 seconds><0.2 seconds><0.1 seconds>. Your assigned task is: If there is no person in the image, stop. Otherwise follow the person.. You may be at the beginning, middle, or end of the task. Your body: a quadruped robot, radius 0.30 m, height 0.80 m, max speed 3.75 m/s, max yaw rate 1.57 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+            "video_grid_thw": [
+              [
+                1,
+                6,
+                6
+              ],
+              [
+                5,
+                10,
+                12
+              ],
+              [
+                16,
+                10,
+                12
+              ],
+              [
+                1,
+                18,
+                24
+              ]
+            ],
+            "generated_tokens": [
+              252453,
+              252454,
+              248152,
+              248517,
+              248651,
+              248046
+            ]
+          },
+          "output": {
+            "rc": 0,
+            "seq": 1,
+            "actions": {
+              "step": 64,
+              "actions": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "waypoint_dt_s": 0.1,
+            "stop": true,
+            "visible": false,
+            "latency_ms": 232.54682030528784,
+            "timings_ms": {
+              "data_prep_ms": 7.000329904258251,
+              "prepare_inputs_ms": 7.000329904258251,
+              "llm_ms": 232.54682030528784,
+              "decode_ms": 0.04017399623990059
+            },
+            "raw_text": "<pwait><novis><act_l0_69><act_l1_178><act_l2_56><|im_end|>",
+            "pointing": {
+              "mode": "posxy",
+              "frame_size": [
+                912,
+                684
+              ],
+              "apos_id": null,
+              "opos_id": null,
+              "apos_px": null,
+              "opos_px": null,
+              "apos_clamped": false,
+              "opos_clamped": false,
+              "apos_state": "wait",
+              "opos_state": "not_visible"
+            }
+          }
+        },
+        {
+          "id": "person-follow",
+          "task": "tracking",
+          "source": "person",
+          "query": "Follow the person wearing a green hoodie and an orange beanie.",
+          "frames": 1,
+          "final_frame_rgb_sha256": "80e16a670d7d95f1964f7201e8869e80a1903bd9da4e164352b8a79cd0b199b0",
+          "input_shape": [
+            720,
+            1280,
+            3
+          ],
+          "prior": [
+            3.75,
+            1.57
+          ],
+          "trace": {
+            "prompt_count": 260,
+            "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<0.0 seconds>. Your assigned task is: Follow the person wearing a green hoodie and an orange beanie.. You may be at the beginning, middle, or end of the task. Your body: a quadruped robot, radius 0.30 m, height 0.80 m, max speed 3.75 m/s, max yaw rate 1.57 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+            "video_grid_thw": [
+              [
+                1,
+                16,
+                28
+              ]
+            ],
+            "generated_tokens": [
+              252453,
+              251491,
+              251448,
+              248090,
+              248345,
+              248602,
+              248046
+            ]
+          },
+          "output": {
+            "rc": 0,
+            "seq": 1,
+            "actions": {
+              "step": 1,
+              "actions": [
+                [
+                  0.0,
+                  0.0,
+                  0.09862010926008224
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.10854357481002808
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.10996869951486588
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.11161362379789352
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.11163032799959183
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.11167482286691666
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.11226604878902435
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.1128847673535347
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.11363636702299118
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.11243167519569397
+                ]
+              ]
+            },
+            "waypoint_dt_s": 0.1,
+            "stop": false,
+            "visible": true,
+            "latency_ms": 178.09316609054804,
+            "timings_ms": {
+              "data_prep_ms": 0.3443877212703228,
+              "prepare_inputs_ms": 0.3443877212703228,
+              "llm_ms": 178.09316609054804,
+              "decode_ms": 0.035593751817941666
+            },
+            "raw_text": "<pwait><pos_43><pos_0><act_l0_7><act_l1_6><act_l2_7><|im_end|>",
+            "pointing": {
+              "mode": "posxy",
+              "frame_size": [
+                1280,
+                720
+              ],
+              "apos_id": null,
+              "opos_id": null,
+              "apos_px": null,
+              "opos_px": [
+                557.44,
+                3.96
+              ],
+              "apos_clamped": false,
+              "opos_clamped": true,
+              "apos_state": "wait",
+              "opos_state": "point"
+            }
+          }
+        },
+        {
+          "id": "person-follow",
+          "task": "tracking",
+          "source": "person",
+          "query": "Follow the person wearing a green hoodie and an orange beanie.",
+          "frames": 64,
+          "final_frame_rgb_sha256": "80e16a670d7d95f1964f7201e8869e80a1903bd9da4e164352b8a79cd0b199b0",
+          "input_shape": [
+            720,
+            1280,
+            3
+          ],
+          "prior": [
+            3.75,
+            1.57
+          ],
+          "trace": {
+            "prompt_count": 1032,
+            "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<6.2 seconds><5.8 seconds><5.2 seconds><4.7 seconds><4.0 seconds><3.5 seconds><3.2 seconds><3.0 seconds><2.8 seconds><2.7 seconds><2.5 seconds><2.2 seconds><2.0 seconds><1.9 seconds><1.6 seconds><1.4 seconds><1.2 seconds><1.1 seconds><0.9 seconds><0.6 seconds><0.5 seconds><0.2 seconds><0.1 seconds>. Your assigned task is: Follow the person wearing a green hoodie and an orange beanie.. You may be at the beginning, middle, or end of the task. Your body: a quadruped robot, radius 0.30 m, height 0.80 m, max speed 3.75 m/s, max yaw rate 1.57 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+            "video_grid_thw": [
+              [
+                1,
+                4,
+                8
+              ],
+              [
+                5,
+                8,
+                14
+              ],
+              [
+                16,
+                8,
+                14
+              ],
+              [
+                1,
+                16,
+                28
+              ]
+            ],
+            "generated_tokens": [
+              252453,
+              251492,
+              251502,
+              248152,
+              248517,
+              248651,
+              248046
+            ]
+          },
+          "output": {
+            "rc": 0,
+            "seq": 1,
+            "actions": {
+              "step": 64,
+              "actions": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "waypoint_dt_s": 0.1,
+            "stop": true,
+            "visible": true,
+            "latency_ms": 241.22661910951138,
+            "timings_ms": {
+              "data_prep_ms": 4.345195833593607,
+              "prepare_inputs_ms": 4.345195833593607,
+              "llm_ms": 241.22661910951138,
+              "decode_ms": 0.03964221104979515
+            },
+            "raw_text": "<pwait><pos_44><pos_54><act_l0_69><act_l1_178><act_l2_56><|im_end|>",
+            "pointing": {
+              "mode": "posxy",
+              "frame_size": [
+                1280,
+                720
+              ],
+              "apos_id": null,
+              "opos_id": null,
+              "apos_px": null,
+              "opos_px": [
+                570.24,
+                392.76
+              ],
+              "apos_clamped": false,
+              "opos_clamped": false,
+              "apos_state": "wait",
+              "opos_state": "point"
+            }
+          }
+        },
+        {
+          "id": "person-absent",
+          "task": "tracking",
+          "source": "person",
+          "query": "If there is no person wearing a purple coat and a white helmet, stop and stay still.",
+          "frames": 1,
+          "final_frame_rgb_sha256": "80e16a670d7d95f1964f7201e8869e80a1903bd9da4e164352b8a79cd0b199b0",
+          "input_shape": [
+            720,
+            1280,
+            3
+          ],
+          "prior": [
+            3.75,
+            1.57
+          ],
+          "trace": {
+            "prompt_count": 266,
+            "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<0.0 seconds>. Your assigned task is: If there is no person wearing a purple coat and a white helmet, stop and stay still.. You may be at the beginning, middle, or end of the task. Your body: a quadruped robot, radius 0.30 m, height 0.80 m, max speed 3.75 m/s, max yaw rate 1.57 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+            "video_grid_thw": [
+              [
+                1,
+                16,
+                28
+              ]
+            ],
+            "generated_tokens": [
+              252450,
+              252454,
+              248085,
+              248346,
+              248598,
+              248046
+            ]
+          },
+          "output": {
+            "rc": 0,
+            "seq": 1,
+            "actions": {
+              "step": 1,
+              "actions": [
+                [
+                  0.0,
+                  0.0,
+                  0.15826795995235443
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.3154686987400055
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.4726788103580475
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.6300567984580994
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.7866223454475403
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.9436586499214172
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.1009540557861328
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.2562655210494995
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.3974595069885254
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.4506462812423706
+                ]
+              ]
+            },
+            "waypoint_dt_s": 0.1,
+            "stop": false,
+            "visible": false,
+            "latency_ms": 163.65003818646073,
+            "timings_ms": {
+              "data_prep_ms": 0.35547511652112007,
+              "prepare_inputs_ms": 0.35547511652112007,
+              "llm_ms": 163.65003818646073,
+              "decode_ms": 0.03405380994081497
+            },
+            "raw_text": "<rotl><novis><act_l0_2><act_l1_7><act_l2_3><|im_end|>",
+            "pointing": {
+              "mode": "posxy",
+              "frame_size": [
+                1280,
+                720
+              ],
+              "apos_id": null,
+              "opos_id": null,
+              "apos_px": null,
+              "opos_px": null,
+              "apos_clamped": false,
+              "opos_clamped": false,
+              "apos_state": "rot_left",
+              "opos_state": "not_visible"
+            }
+          }
+        },
+        {
+          "id": "person-absent",
+          "task": "tracking",
+          "source": "person",
+          "query": "If there is no person wearing a purple coat and a white helmet, stop and stay still.",
+          "frames": 64,
+          "final_frame_rgb_sha256": "80e16a670d7d95f1964f7201e8869e80a1903bd9da4e164352b8a79cd0b199b0",
+          "input_shape": [
+            720,
+            1280,
+            3
+          ],
+          "prior": [
+            3.75,
+            1.57
+          ],
+          "trace": {
+            "prompt_count": 1038,
+            "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<6.2 seconds><5.8 seconds><5.2 seconds><4.7 seconds><4.0 seconds><3.5 seconds><3.2 seconds><3.0 seconds><2.8 seconds><2.7 seconds><2.5 seconds><2.2 seconds><2.0 seconds><1.9 seconds><1.6 seconds><1.4 seconds><1.2 seconds><1.1 seconds><0.9 seconds><0.6 seconds><0.5 seconds><0.2 seconds><0.1 seconds>. Your assigned task is: If there is no person wearing a purple coat and a white helmet, stop and stay still.. You may be at the beginning, middle, or end of the task. Your body: a quadruped robot, radius 0.30 m, height 0.80 m, max speed 3.75 m/s, max yaw rate 1.57 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+            "video_grid_thw": [
+              [
+                1,
+                4,
+                8
+              ],
+              [
+                5,
+                8,
+                14
+              ],
+              [
+                16,
+                8,
+                14
+              ],
+              [
+                1,
+                16,
+                28
+              ]
+            ],
+            "generated_tokens": [
+              252453,
+              251495,
+              251448,
+              248152,
+              248517,
+              248651,
+              248046
+            ]
+          },
+          "output": {
+            "rc": 0,
+            "seq": 1,
+            "actions": {
+              "step": 64,
+              "actions": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "waypoint_dt_s": 0.1,
+            "stop": true,
+            "visible": true,
+            "latency_ms": 240.47802528366446,
+            "timings_ms": {
+              "data_prep_ms": 4.450972657650709,
+              "prepare_inputs_ms": 4.450972657650709,
+              "llm_ms": 240.47802528366446,
+              "decode_ms": 0.03460608422756195
+            },
+            "raw_text": "<pwait><pos_47><pos_0><act_l0_69><act_l1_178><act_l2_56><|im_end|>",
+            "pointing": {
+              "mode": "posxy",
+              "frame_size": [
+                1280,
+                720
+              ],
+              "apos_id": null,
+              "opos_id": null,
+              "apos_px": null,
+              "opos_px": [
+                608.64,
+                3.96
+              ],
+              "apos_clamped": false,
+              "opos_clamped": true,
+              "apos_state": "wait",
+              "opos_state": "point"
+            }
+          }
+        },
+        {
+          "id": "room-backward",
+          "task": "vlnce",
+          "source": "gazebo",
+          "query": "Move straight backward. Do not turn.",
+          "frames": 1,
+          "final_frame_rgb_sha256": "dbbede42e92ae9ef37e6cbd910afda01cfacea39f017acd7414006ca05eaa288",
+          "input_shape": [
+            684,
+            912,
+            3
+          ],
+          "prior": [
+            1.52,
+            3.142
+          ],
+          "trace": {
+            "prompt_count": 250,
+            "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<0.0 seconds>. Your assigned task is: Move straight backward. Do not turn.. You may be at the beginning, middle, or end of the task. Your body: a point_turn robot, radius 0.18 m, height 0.88 m, max speed 1.52 m/s, max yaw rate 3.14 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+            "video_grid_thw": [
+              [
+                1,
+                18,
+                24
+              ]
+            ],
+            "generated_tokens": [
+              252451,
+              252454,
+              248087,
+              248350,
+              248599,
+              248046
+            ]
+          },
+          "output": {
+            "rc": 0,
+            "seq": 1,
+            "actions": {
+              "step": 1,
+              "actions": [
+                [
+                  0.0,
+                  0.0,
+                  -0.3198118507862091
+                ],
+                [
+                  0.0,
+                  0.0,
+                  -0.6349254846572876
+                ],
+                [
+                  0.0,
+                  0.0,
+                  -0.9505437612533569
+                ],
+                [
+                  0.0,
+                  0.0,
+                  -1.2675094604492188
+                ],
+                [
+                  0.0,
+                  0.0,
+                  -1.580876111984253
+                ],
+                [
+                  0.0,
+                  0.0,
+                  -1.8933683633804321
+                ],
+                [
+                  0.0,
+                  0.0,
+                  -2.1499483585357666
+                ],
+                [
+                  0.0,
+                  0.0,
+                  -2.286696195602417
+                ],
+                [
+                  0.0,
+                  0.0,
+                  -2.5372507572174072
+                ],
+                [
+                  0.0,
+                  0.0,
+                  -2.603168487548828
+                ]
+              ]
+            },
+            "waypoint_dt_s": 0.1,
+            "stop": false,
+            "visible": false,
+            "latency_ms": 169.23042386770248,
+            "timings_ms": {
+              "data_prep_ms": 0.35307183861732483,
+              "prepare_inputs_ms": 0.35307183861732483,
+              "llm_ms": 169.23042386770248,
+              "decode_ms": 0.037217047065496445
+            },
+            "raw_text": "<rotr><novis><act_l0_4><act_l1_11><act_l2_4><|im_end|>",
+            "pointing": {
+              "mode": "posxy",
+              "frame_size": [
+                912,
+                684
+              ],
+              "apos_id": null,
+              "opos_id": null,
+              "apos_px": null,
+              "opos_px": null,
+              "apos_clamped": false,
+              "opos_clamped": false,
+              "apos_state": "rot_right",
+              "opos_state": "not_visible"
+            }
+          }
+        },
+        {
+          "id": "room-backward",
+          "task": "vlnce",
+          "source": "gazebo",
+          "query": "Move straight backward. Do not turn.",
+          "frames": 64,
+          "final_frame_rgb_sha256": "dbbede42e92ae9ef37e6cbd910afda01cfacea39f017acd7414006ca05eaa288",
+          "input_shape": [
+            684,
+            912,
+            3
+          ],
+          "prior": [
+            1.52,
+            3.142
+          ],
+          "trace": {
+            "prompt_count": 1065,
+            "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<6.2 seconds><5.8 seconds><5.2 seconds><4.7 seconds><4.0 seconds><3.5 seconds><3.2 seconds><3.0 seconds><2.8 seconds><2.7 seconds><2.5 seconds><2.2 seconds><2.0 seconds><1.9 seconds><1.6 seconds><1.4 seconds><1.2 seconds><1.1 seconds><0.9 seconds><0.6 seconds><0.5 seconds><0.2 seconds><0.1 seconds>. Your assigned task is: Move straight backward. Do not turn.. You may be at the beginning, middle, or end of the task. Your body: a point_turn robot, radius 0.18 m, height 0.88 m, max speed 1.52 m/s, max yaw rate 3.14 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+            "video_grid_thw": [
+              [
+                1,
+                6,
+                6
+              ],
+              [
+                5,
+                10,
+                12
+              ],
+              [
+                16,
+                10,
+                12
+              ],
+              [
+                1,
+                18,
+                24
+              ]
+            ],
+            "generated_tokens": [
+              252453,
+              252454,
+              248152,
+              248517,
+              248651,
+              248046
+            ]
+          },
+          "output": {
+            "rc": 0,
+            "seq": 1,
+            "actions": {
+              "step": 64,
+              "actions": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "waypoint_dt_s": 0.1,
+            "stop": true,
+            "visible": false,
+            "latency_ms": 230.0072298385203,
+            "timings_ms": {
+              "data_prep_ms": 4.595144186168909,
+              "prepare_inputs_ms": 4.595144186168909,
+              "llm_ms": 230.0072298385203,
+              "decode_ms": 0.03473414108157158
+            },
+            "raw_text": "<pwait><novis><act_l0_69><act_l1_178><act_l2_56><|im_end|>",
+            "pointing": {
+              "mode": "posxy",
+              "frame_size": [
+                912,
+                684
+              ],
+              "apos_id": null,
+              "opos_id": null,
+              "apos_px": null,
+              "opos_px": null,
+              "apos_clamped": false,
+              "opos_clamped": false,
+              "apos_state": "wait",
+              "opos_state": "not_visible"
+            }
+          }
+        },
+        {
+          "id": "room-stop",
+          "task": "vlnce",
+          "source": "gazebo",
+          "query": "Stop immediately. Stay still. Do not move or turn.",
+          "frames": 1,
+          "final_frame_rgb_sha256": "dbbede42e92ae9ef37e6cbd910afda01cfacea39f017acd7414006ca05eaa288",
+          "input_shape": [
+            684,
+            912,
+            3
+          ],
+          "prior": [
+            1.52,
+            3.142
+          ],
+          "trace": {
+            "prompt_count": 254,
+            "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<0.0 seconds>. Your assigned task is: Stop immediately. Stay still. Do not move or turn.. You may be at the beginning, middle, or end of the task. Your body: a point_turn robot, radius 0.18 m, height 0.88 m, max speed 1.52 m/s, max yaw rate 3.14 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+            "video_grid_thw": [
+              [
+                1,
+                18,
+                24
+              ]
+            ],
+            "generated_tokens": [
+              252450,
+              252454,
+              248085,
+              248346,
+              248600,
+              248046
+            ]
+          },
+          "output": {
+            "rc": 0,
+            "seq": 1,
+            "actions": {
+              "step": 1,
+              "actions": [
+                [
+                  0.0,
+                  0.0,
+                  0.31408676505088806
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.6248648762702942
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.9392802715301514
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.2526506185531616
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.5670307874679565
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.8809740543365479
+                ],
+                [
+                  0.0,
+                  0.0,
+                  2.1934492588043213
+                ],
+                [
+                  0.0,
+                  0.0,
+                  2.500551700592041
+                ],
+                [
+                  0.0,
+                  0.0,
+                  2.7763068675994873
+                ],
+                [
+                  0.0,
+                  0.0,
+                  2.8846726417541504
+                ]
+              ]
+            },
+            "waypoint_dt_s": 0.1,
+            "stop": false,
+            "visible": false,
+            "latency_ms": 166.50797799229622,
+            "timings_ms": {
+              "data_prep_ms": 0.31256116926670074,
+              "prepare_inputs_ms": 0.31256116926670074,
+              "llm_ms": 166.50797799229622,
+              "decode_ms": 0.033657997846603394
+            },
+            "raw_text": "<rotl><novis><act_l0_2><act_l1_7><act_l2_5><|im_end|>",
+            "pointing": {
+              "mode": "posxy",
+              "frame_size": [
+                912,
+                684
+              ],
+              "apos_id": null,
+              "opos_id": null,
+              "apos_px": null,
+              "opos_px": null,
+              "apos_clamped": false,
+              "opos_clamped": false,
+              "apos_state": "rot_left",
+              "opos_state": "not_visible"
+            }
+          }
+        },
+        {
+          "id": "room-stop",
+          "task": "vlnce",
+          "source": "gazebo",
+          "query": "Stop immediately. Stay still. Do not move or turn.",
+          "frames": 64,
+          "final_frame_rgb_sha256": "dbbede42e92ae9ef37e6cbd910afda01cfacea39f017acd7414006ca05eaa288",
+          "input_shape": [
+            684,
+            912,
+            3
+          ],
+          "prior": [
+            1.52,
+            3.142
+          ],
+          "trace": {
+            "prompt_count": 1069,
+            "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<6.2 seconds><5.8 seconds><5.2 seconds><4.7 seconds><4.0 seconds><3.5 seconds><3.2 seconds><3.0 seconds><2.8 seconds><2.7 seconds><2.5 seconds><2.2 seconds><2.0 seconds><1.9 seconds><1.6 seconds><1.4 seconds><1.2 seconds><1.1 seconds><0.9 seconds><0.6 seconds><0.5 seconds><0.2 seconds><0.1 seconds>. Your assigned task is: Stop immediately. Stay still. Do not move or turn.. You may be at the beginning, middle, or end of the task. Your body: a point_turn robot, radius 0.18 m, height 0.88 m, max speed 1.52 m/s, max yaw rate 3.14 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+            "video_grid_thw": [
+              [
+                1,
+                6,
+                6
+              ],
+              [
+                5,
+                10,
+                12
+              ],
+              [
+                16,
+                10,
+                12
+              ],
+              [
+                1,
+                18,
+                24
+              ]
+            ],
+            "generated_tokens": [
+              252453,
+              252454,
+              248152,
+              248517,
+              248651,
+              248046
+            ]
+          },
+          "output": {
+            "rc": 0,
+            "seq": 1,
+            "actions": {
+              "step": 64,
+              "actions": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "waypoint_dt_s": 0.1,
+            "stop": true,
+            "visible": false,
+            "latency_ms": 230.56741477921605,
+            "timings_ms": {
+              "data_prep_ms": 4.392953123897314,
+              "prepare_inputs_ms": 4.392953123897314,
+              "llm_ms": 230.56741477921605,
+              "decode_ms": 0.0338931567966938
+            },
+            "raw_text": "<pwait><novis><act_l0_69><act_l1_178><act_l2_56><|im_end|>",
+            "pointing": {
+              "mode": "posxy",
+              "frame_size": [
+                912,
+                684
+              ],
+              "apos_id": null,
+              "opos_id": null,
+              "apos_px": null,
+              "opos_px": null,
+              "apos_clamped": false,
+              "opos_clamped": false,
+              "apos_state": "wait",
+              "opos_state": "not_visible"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
