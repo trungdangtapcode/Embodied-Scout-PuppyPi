@@ -17,6 +17,31 @@ translation and the output's yaw relative to the start.
 
 ![Exact RGB inputs and the model's signed predicted steps and yaw](other-image-waypoints.png)
 
+### Spatial trajectory and model action
+
+![Top-down plans for both queries on each image](top-down-trajectories.png)
+
+Each blue point is one future pose from the forward query. The orange
+positions from the reverse query all overlap at the origin. The arrows
+show the final body heading for each predicted trajectory.
+
+![Slow replay of the eleven displayed poses, including the origin](sun-corridor-trajectory.gif)
+
+The [corridor replay](sun-corridor-trajectory.gif) uses the capture pose as
+the origin and then displays each of the ten decoded poses. It slows the
+one-second prediction for inspection. The still input photo and the
+robot-frame diagram are separate views.
+
+The language model produces discrete RVQ action tokens. The decoder
+converts each token tuple into a continuous trajectory of positions and
+headings. The protocol publishes that trajectory in
+`data.actions.actions`. The author's MuJoCo demo uses those poses as an
+MPC reference and computes velocity commands separately.
+[Waypoint format](https://github.com/lightorigins/LightNav-0.5/blob/56fceb8ee07b0cdbc46230719829bf0813a7fe33/docs/PROTOCOL.md#waypoints)
+· [Demo controller input](https://github.com/lightorigins/LightNav-0.5/blob/56fceb8ee07b0cdbc46230719829bf0813a7fe33/mujoco_demo/vln_mujoco/server.py#L473-L505).
+
+### Results by input
+
 | Image | Predicted reverse query | Predicted forward query |
 | --- | --- | --- |
 | Gazebo two-box view | Zero translation, 165.28° left | Mainly rotates 144.10° right, with 0.76 cm summed longitudinal steps |
