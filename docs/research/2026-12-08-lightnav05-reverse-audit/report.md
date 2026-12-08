@@ -50,6 +50,36 @@ This confirms that the action space can represent reverse. The observed
 failure is upstream model action selection under these inputs. One room
 and five phrasings cannot establish performance on all scenes or prompts.
 
+## Independent sign and scale check
+
+Downloaded and verified 11 decoder files from the pinned checkpoint.
+Locally on CPU, the original `decode_prediction` and `prediction_payload`
+reproduced the recorded waypoint arrays, Stop flag, pointing fields, and
+visibility for all 32 archived generation results. This replay starts
+from the recorded text tokens and uses no model weights or GPU inference.
+
+In the released `prior_se2_diff` representation, a token index selects a
+codeword. The sum of the three vectors is divided by the Jacobian weights
+to recover signed normalized step values. The decoder multiplies both
+translation components by `v_max × dt` and yaw by `w_max × dt` before
+composing the poses. The scale factors are positive and the transform
+preserves zero. There is no offset, min-max remapping, or clamp in the
+trajectory conversion. The image-point bins are a separate field.
+[Upstream scale implementation](https://github.com/lightorigins/LightNav-0.5/blob/56fceb8ee07b0cdbc46230719829bf0813a7fe33/src/lightnav/traj_vocab.py#L131-L153).
+
+| Navigation case | Normalized first forward step | First forward step after decoding |
+| --- | ---: | ---: |
+| Original reverse query, one frame, codes `[4, 11, 4]` | 0 | 0 cm |
+| Original reverse query, 64 frames, explicit Stop tuple | −0.0002463 before Stop handling | 0 cm |
+| Decoder-only reverse tuple `[105, 0, 0]` | −0.8360484 | −12.7079 cm |
+
+Navigation uses `v_max × dt = 1.52 × 0.1 = 0.152 m` for a unit step.
+Tracking uses `0.375 m`. The tiny residual in the explicit Stop tuple
+is expected because its learned codeword sum is only approximately zero.
+The upstream agent recognizes the tuple and emits an exactly stationary
+trajectory. The [scale-check evidence](scale-check.json) retains the
+checkpoint file hashes, step values, and replay result.
+
 The [evidence](evidence.json) includes the 32 inference results, task
 embodiment priors, token strings, codebook output before Stop handling,
 serialized waypoints, local deltas, and decoder-only results. The isolated
