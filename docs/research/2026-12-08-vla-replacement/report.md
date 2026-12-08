@@ -1,5 +1,7 @@
 # Released alternatives to VLX-Go for Scout
 
+[Follow-up GPU execution and query counterexamples](../2026-12-08-lightnav05-gpu-trial/report.md).
+
 Assessment date: 2026-12-08. **First candidate for language-described person
 following: LightNav-0. First generalist challenger: LightNav-0.5.** Keep
 ReferTrack as the transparent target-selection comparison. Retain VLX-Go as
