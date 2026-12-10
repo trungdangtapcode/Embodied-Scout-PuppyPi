@@ -21,7 +21,12 @@ import "./waypoints.css";
 
 type Prediction = {
   waypoints: [number, number, number][];
-  base_velocity: [number, number, number];
+  base_velocity?: [number, number, number];
+  waypoint_dt_s?: number;
+  stop?: boolean;
+  visible?: boolean | null;
+  raw_text?: string;
+  server_latency_ms?: number;
   e2e_ms?: number;
   vision_encode_ms?: number;
   policy_forward_ms?: number;
@@ -56,6 +61,7 @@ function ageBound(job: Probe, now: number): number {
   );
 }
 type Overview = {
+  profile?: string;
   enabled: boolean;
   busy: boolean;
   latest: Probe | null;
@@ -64,6 +70,7 @@ type Overview = {
 type Backend = {
   ready: boolean;
   device?: string;
+  model?: string;
   code?: string;
   message?: string;
   recorded_startup_attempt?: { utc: string; code: string; message?: string };
@@ -95,7 +102,9 @@ function useProbePair(job: Probe | null) {
     }, 10000);
     void (async () => {
       try {
-        const response = await fetch(apiPath(`/waypoints/${id}/image`), { signal: controller.signal });
+        const response = await fetch(apiPath(`/waypoints/${id}/image`), {
+          signal: controller.signal,
+        });
         if (!response.ok) throw new Error(t("Input image is unavailable."));
         pending = URL.createObjectURL(await response.blob());
         const image = new Image();
@@ -144,7 +153,8 @@ function useProbePair(job: Probe | null) {
 }
 
 function Trajectory({ job, now }: { job: Probe; now: number }) {
-  const points = job.result!.waypoints;
+  const result = job.result!;
+  const points = result.waypoints;
   const range = Math.max(0.1, ...points.flatMap(([x, y]) => [Math.abs(x), Math.abs(y)]));
   const xy = ([x, y]: number[]) => [132 - (y / range) * 48, 68 - (x / range) * 48];
   return (
@@ -156,7 +166,7 @@ function Trajectory({ job, now }: { job: Probe; now: number }) {
       <svg
         viewBox="0 0 264 136"
         role="img"
-        aria-label={t("Eight predicted waypoints; forward is up and left is left")}
+        aria-label={t("Predicted waypoints; forward is up and left is left")}
       >
         {[-1, -0.5, 0, 0.5, 1].map((n) => (
           <g key={n} class={n === 0 ? "path-axis" : "path-grid"}>
@@ -231,7 +241,8 @@ function Trajectory({ job, now }: { job: Probe; now: number }) {
           <div class="waypoint-overlay-sheet">
             <div class="waypoint-timing">
               <span>
-                {t("Model step")} <strong>{job.result!.e2e_ms?.toFixed(0) ?? "—"} ms</strong>
+                {result.server_latency_ms === undefined ? t("Model step") : t("Server latency")}{" "}
+                <strong>{(result.server_latency_ms ?? result.e2e_ms)?.toFixed(0) ?? "—"} ms</strong>
               </span>
               <span>
                 {t("Host round trip")} <strong>{job.roundtrip_ms?.toFixed(0) ?? "—"} ms</strong>
@@ -243,10 +254,23 @@ function Trajectory({ job, now }: { job: Probe; now: number }) {
             <p class="hint">
               {t("Source")}: {job.frame_id}
             </p>
-            <p class="hint">
-              {t("Proposed velocity, never executed")}:{" "}
-              {job.result!.base_velocity.map((n) => n.toFixed(2)).join(" / ")} m/s, m/s, rad/s
-            </p>
+            {result.base_velocity && (
+              <p class="hint">
+                {t("Proposed velocity, never executed")}:{" "}
+                {result.base_velocity.map((n) => n.toFixed(2)).join(" / ")} m/s, m/s, rad/s
+              </p>
+            )}
+            {result.waypoint_dt_s !== undefined && (
+              <p class="hint">
+                {t("Waypoint interval")}: {result.waypoint_dt_s} s · {t("Model stop")}:{" "}
+                {result.stop ? t("Yes") : t("No")}
+              </p>
+            )}
+            {result.raw_text && (
+              <p class="hint">
+                {t("Raw model output")}: <code>{result.raw_text}</code>
+              </p>
+            )}
           </div>
         </details>
       </div>
@@ -459,6 +483,7 @@ export function WaypointConsole({
     robot.displayedFresh &&
     !robot.armed;
   const startup = backend?.recorded_startup_attempt;
+  const lightNav = overview?.profile === "lightnav05_manual_query_snapshot_v1";
   const activeNotice =
     resultNotice &&
     job?.id === resultNotice.jobId &&
@@ -477,7 +502,9 @@ export function WaypointConsole({
           ? t("Capture cancelled")
           : t("Capture failed")
         : job?.result
-          ? t("8 waypoints ready")
+          ? lightNav
+            ? t("{count} waypoints ready", { count: job.result.waypoints.length })
+            : t("8 waypoints ready")
           : t("Snapshot preview");
   return (
     <WorkspaceShell
@@ -597,7 +624,7 @@ export function WaypointConsole({
         <code>
           {overview?.fault?.code ||
             (backend?.ready
-              ? backend.device
+              ? backend.model || backend.device
               : startup
                 ? `${t("Last startup")}: ${startup.code}`
                 : backend?.code)}
@@ -624,12 +651,16 @@ export function WaypointConsole({
               placeholder={t("For example: Follow the person wearing a red jacket.")}
               onInput={(e) => setInstruction(e.currentTarget.value)}
             />
-            <p class="hint">{t("Capture one frame for MiniCPM. DAM disabled.")}</p>
+            <p class="hint">
+              {lightNav
+                ? t("Capture one RGB frame for LightNav-0.5.")
+                : t("Capture one frame for MiniCPM. DAM disabled.")}
+            </p>
             {!backend?.ready && (
               <div class="waypoint-prerequisite" role="status">
                 <div class="waypoint-prerequisite-head">
                   <strong>{t("Model worker required")}</strong>
-                  <code>make waypoint-worker</code>
+                  {!lightNav && <code>make waypoint-worker</code>}
                 </div>
                 <p>{backend?.message || t("Checking the dedicated CUDA worker…")}</p>
                 {startup && (

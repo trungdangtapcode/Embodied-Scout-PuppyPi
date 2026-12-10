@@ -146,10 +146,12 @@ def snapshot(settings, robot, recordings, observer, telemetry, telemetry_error, 
 
     waypoint_state = waypoints.backend()
     waypoint_fault = waypoints.fault
+    lightnav = settings.waypoints.backend == "lightnav05"
     row("waypoints", "Waypoint preview", "Workers", "Dedicated CUDA worker",
-        "MiniCPM manual query · no actuation",
+        "LightNav-0.5 manual query · no actuation" if lightnav else "MiniCPM manual query · no actuation",
         "off" if not settings.waypoints.enabled else "fault" if waypoint_fault else
         "active" if waypoints.busy else "ready" if waypoint_state["ready"] else "waiting",
         settings.waypoints.enabled, error=(waypoint_fault or waypoint_state).get("code") if settings.waypoints.enabled else None,
-        flag="PUPPYPI_WAYPOINT_ENABLED", setup="make waypoint-setup", start="make waypoint-worker")
+        flag="PUPPYPI_WAYPOINT_ENABLED", setup=None if lightnav else "make waypoint-setup",
+        start=None if lightnav else "make waypoint-worker")
     return {"sampled_at": utc_now(), "mode": mode, "worker_inventory_ok": inventory_ok, "modules": rows}

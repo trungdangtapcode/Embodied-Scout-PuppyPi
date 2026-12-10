@@ -700,6 +700,7 @@ class WaypointSettings:
     """Explicit manual-query probes; no captioning or model-generated actuation."""
 
     enabled: bool = field(default_factory=lambda: os.getenv("PUPPYPI_WAYPOINT_ENABLED", "0") == "1")
+    backend: str = field(default_factory=lambda: os.getenv("PUPPYPI_WAYPOINT_BACKEND", "minicpm"))
     worker_url: str = field(default_factory=lambda: os.getenv("PUPPYPI_WAYPOINT_URL", "http://127.0.0.1:18881"))
     source_dir: str = field(default_factory=lambda: os.getenv("PUPPYPI_WAYPOINT_SOURCE", ".upstream/follow-minicpm-robot"))
     model_dir: str = field(default_factory=lambda: os.getenv("PUPPYPI_WAYPOINT_MODEL_DIR", "data/models/manual-waypoints"))

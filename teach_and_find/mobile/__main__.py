@@ -17,6 +17,7 @@ def main():
     parser.add_argument("--robot", choices=["mock", "search-sim", "relay"], default="mock")
     parser.add_argument("--relay-host")
     parser.add_argument("--relay-port", type=int, default=cfg.edge_relay.port)
+    parser.add_argument("--relay-robot-id", help="Require the selected physical relay identity")
     parser.add_argument("--relay-command-port", type=int)
     parser.add_argument("--allow-motion", action="store_true")
     parser.add_argument("--wonderpi-normal", action="store_true",
@@ -41,6 +42,8 @@ def main():
     args = parser.parse_args()
     if args.robot == "relay" and not args.relay_host:
         parser.error("--robot relay requires an explicitly selected --relay-host")
+    if args.relay_robot_id is not None and (args.robot != "relay" or not args.relay_robot_id.strip()):
+        parser.error("--relay-robot-id requires --robot relay and a nonempty identity")
     if args.prepare_relay and (args.robot != "relay" or not args.allow_motion):
         parser.error("--prepare-relay requires --robot relay and --allow-motion")
     if args.continuous_drive and not args.wonderpi_normal:
@@ -84,6 +87,7 @@ def main():
             cfg.edge_relay,
             host=args.relay_host or cfg.edge_relay.host,
             port=args.relay_port,
+            expected_robot_id=args.relay_robot_id,
             command_port=args.relay_command_port,
             control_profile=WONDERPI_NORMAL if args.wonderpi_normal else None,
         ),

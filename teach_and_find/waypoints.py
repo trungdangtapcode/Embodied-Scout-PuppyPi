@@ -1,4 +1,4 @@
-"""Bounded snapshot orchestration and original MiniCPM HTTP transport.
+"""Bounded snapshot orchestration and original model transports.
 
 This module never imports Torch, captions a target or sends robot commands.
 """
@@ -18,6 +18,7 @@ import urllib.request
 from uuid import uuid4
 
 from teach_and_find.errors import AssistantError
+from teach_and_find.inference.lightnav import LightNavWebSocket, PROFILE as LIGHTNAV_PROFILE
 
 
 PROFILE = "minicpm_manual_query_snapshot_v1"
@@ -184,7 +185,13 @@ class WaypointProbes:
 
     def __init__(self, settings, runtime, transport=None):
         self.settings, self.runtime = settings, runtime
-        self.transport = transport or MiniCPMHTTP(settings)
+        self.is_lightnav = settings.backend == "lightnav05"
+        if settings.backend not in {"minicpm", "lightnav05"}:
+            raise ValueError(f"Unknown waypoint backend: {settings.backend}")
+        self.profile = LIGHTNAV_PROFILE if self.is_lightnav else PROFILE
+        self.transport = transport or (
+            LightNavWebSocket(settings) if self.is_lightnav else MiniCPMHTTP(settings)
+        )
         self.lock = threading.RLock()
         self.jobs = OrderedDict()
         self.inflight = None
@@ -209,7 +216,7 @@ class WaypointProbes:
             fault = self.fault
             busy = self.busy
         return {
-            "profile": PROFILE,
+            "profile": self.profile,
             "enabled": self.settings.enabled,
             "dam_enabled": False,
             "input_mode": "operator_query",
@@ -230,6 +237,8 @@ class WaypointProbes:
             return self.transport.health()
         except AssistantError as error:
             result = {"ready": False, "code": error.code, "message": str(error)}
+            if self.is_lightnav:
+                return result
             path = Path(self.settings.startup_file)
             if path.is_file() and path.stat().st_size < 65536:
                 try:
@@ -372,10 +381,9 @@ class WaypointProbes:
         result, error = None, None
         timer.start()
         try:
-            result = validate_prediction(
-                self.transport.infer(job["jpeg"], job["instruction"]),
-                job["instruction"],
-            )
+            result = self.transport.infer(job["jpeg"], job["instruction"])
+            if not self.is_lightnav:
+                result = validate_prediction(result, job["instruction"])
         except AssistantError as failure:
             error = {"code": failure.code, "message": str(failure)}
         except Exception as failure:
