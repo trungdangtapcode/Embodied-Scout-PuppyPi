@@ -1,0 +1,19 @@
+Run artifacts: /home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-compose-a7e58b31b435
+/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-compose-a7e58b31b435/simulator/services.json
+Can't find service: webviewupdate
+adb: failed to install /home/nguyentnt/PDWAIA/ecus/hi/dist/android/embodied-scout-debug.apk: cmd: Can't find service: package
+
+Traceback (most recent call last):
+  File "/home/nguyentnt/PDWAIA/ecus/hi/tests/acceptance/android/connection.py", line 243, in <module>
+    main()
+  File "/home/nguyentnt/PDWAIA/ecus/hi/tests/acceptance/android/connection.py", line 151, in main
+    android.call("install", "-r", str(args.apk), timeout=90)
+  File "/home/nguyentnt/PDWAIA/ecus/hi/tests/acceptance/android/device.py", line 21, in call
+    return subprocess.check_output(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nguyentnt/.local/share/mise/installs/python/3.12.13/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nguyentnt/.local/share/mise/installs/python/3.12.13/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/home/nguyentnt/PDWAIA/ecus/hi/runs/android-aosp30-two-cpu-warm-Vz92YpUE/adb', '-s', 'emulator-5580', 'install', '-r', '/home/nguyentnt/PDWAIA/ecus/hi/dist/android/embodied-scout-debug.apk']' returned non-zero exit status 1.

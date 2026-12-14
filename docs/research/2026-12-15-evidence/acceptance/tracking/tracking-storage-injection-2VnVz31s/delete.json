@@ -1,0 +1,27 @@
+{
+  "expected_journal_mode": "delete",
+  "artifacts": "runs/acceptance-tracking-1cf6792f9f85",
+  "actual_journal_mode": "delete",
+  "reader_held_s": 0.35012930491939187,
+  "reader_sequence_before": 31,
+  "reader_sequence_during": 31,
+  "independent_sequence_during_read": 31,
+  "launcher_exit_code": 1,
+  "terminal_code": "TRACKING_FRAME_GAP",
+  "painted_pairs": 21,
+  "returned_to_camera": null,
+  "stored_error": {
+    "type": "TrackingFrameGap",
+    "message": "No timely next source frame.",
+    "frame_gap": {
+      "phase": "live",
+      "reason": "no_pending_source",
+      "observed_s": 0.6467843055725098,
+      "limit_s": 0.6
+    }
+  },
+  "teardown": {
+    "run_exit_code": 1,
+    "teardown_exit_code": 0
+  }
+}

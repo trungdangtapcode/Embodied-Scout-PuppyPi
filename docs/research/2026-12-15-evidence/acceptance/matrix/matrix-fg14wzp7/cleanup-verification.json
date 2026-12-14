@@ -1,0 +1,63 @@
+{
+  "verified": true,
+  "receipts": {
+    "acceptance-fleet-cb2ab622d0b0": {
+      "case": "inventory-recovery",
+      "status": "FAIL",
+      "teardown": {
+        "run_exit_code": 1,
+        "teardown_exit_code": 0
+      },
+      "management_sockets": []
+    },
+    "acceptance-fleet-8614e1f5760a": {
+      "case": "inventory-recovery",
+      "status": "PASS",
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      },
+      "management_sockets": []
+    },
+    "acceptance-fleet-52933eefe36f": {
+      "case": "selection-race",
+      "status": "PASS",
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      },
+      "management_sockets": []
+    },
+    "acceptance-fleet-9774a1258c01": {
+      "case": "admin-ordering",
+      "status": "PASS",
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      },
+      "management_sockets": []
+    },
+    "acceptance-fleet-d74561deacc3": {
+      "case": "inventory-recovery",
+      "status": "PASS",
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      },
+      "management_sockets": []
+    }
+  },
+  "tested_ports": [
+    18531,
+    18534,
+    18541,
+    18544
+  ],
+  "leftovers": {
+    "containers": [],
+    "networks": [],
+    "images": [],
+    "volumes": [],
+    "tcp_listeners": []
+  }
+}

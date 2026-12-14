@@ -71,7 +71,7 @@ The storage case hit the real filesystem limit, retained the failed
 session, and recovered a new recording with SQLite integrity reported as
 `ok`. Every run exited with successful teardown. A final inspection
 found no containers, networks, image tags or listeners owned by the
-three cases. See the [matrix result](../../../runs/acceptance-package-Zbrol2cK/rebuilt/runs/acceptance-matrix-2n2a03sl/matrix.json).
+three cases. See the [matrix result](../../../docs/research/2026-12-15-evidence/acceptance/matrix/rebuilt-2n2a03sl/matrix.json).
 
 Use the [SDK preflight charter](lifecycle/sdk-prerequisites.md) to reproduce
 startup without the private files or the pinned QEMU userspace.
@@ -250,7 +250,7 @@ build. The default-quota duration case has a separate recording window.
 The installed Android journey still needs working Android system
 services and a selected device.
 
-[Operator receipt](../../../runs/acceptance-matrix-8j930fc2/matrix.json)
-[Session, camera and storage receipts](../../../runs/acceptance-matrix-rh25x8kk/matrix.json)
-[Remaining short-case matrix](../../../runs/acceptance-matrix-s25uqfu2/matrix.json)
-[Deployment build comparison](../../../runs/acceptance-matrix-s25uqfu2/build-comparison-before-duration.json)
+[Operator receipt](../../../docs/research/2026-12-15-evidence/acceptance/matrix/matrix-8j930fc2/matrix.json)
+[Session, camera and storage receipts](../../../docs/research/2026-12-15-evidence/acceptance/matrix/matrix-rh25x8kk/matrix.json)
+[Remaining short-case matrix](../../../docs/research/2026-12-15-evidence/acceptance/matrix/matrix-s25uqfu2/matrix.json)
+[Deployment build comparison](../../../docs/research/2026-12-15-evidence/acceptance/matrix/matrix-s25uqfu2/build-comparison-before-duration.json)

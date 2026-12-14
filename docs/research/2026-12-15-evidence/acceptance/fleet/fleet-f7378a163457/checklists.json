@@ -1,0 +1,336 @@
+{
+  "steps": [
+    {
+      "step": "upload an operator reference cut from Alpha's live image",
+      "objectId": "ec98f6f1-05e8-4913-9b63-e0410759ebe5",
+      "source": "42c8a3c7-8fd9-423f-aff2-08464f4b5eb3",
+      "frame": "42c8a3c7-8fd9-423f-aff2-08464f4b5eb3:319",
+      "referenceSha": "98d976a1385eab459b701cc76e60f1ad030f72ccc4931c31629bddb4bc3c545c"
+    },
+    {
+      "step": "create and assess a checklist without a recorded observation",
+      "checklist": "2cd51b19-a58c-4b17-a4e6-6a7175b16de2",
+      "report": "293e9f3d-9760-405a-9e58-0a76025a7216"
+    },
+    {
+      "step": "capture confirmed and later obstructed views, then review the historical Pass",
+      "captured": "42c8a3c7-8fd9-423f-aff2-08464f4b5eb3:325",
+      "clear": "c8486087-ae03-4b04-8919-913ae5f41bf2",
+      "obstructed": "c8fc074c-5093-427c-8039-df6209663f94",
+      "reportIds": [
+        "29564c88-e74d-4bda-84ec-c731384d75a7",
+        "2b0469c3-3531-4610-9144-ad72ced04169"
+      ]
+    },
+    {
+      "step": "inspect reference and captured evidence on desktop and narrow landscape",
+      "layouts": [
+        {
+          "label": "desktop-recorded-finding",
+          "reportId": "29564c88-e74d-4bda-84ec-c731384d75a7",
+          "regions": {
+            "row": {
+              "x": 93,
+              "y": 402.546875,
+              "width": 784.09375,
+              "height": 547.390625,
+              "top": 402.546875,
+              "right": 877.09375,
+              "bottom": 949.9375,
+              "left": 93
+            },
+            "figure": {
+              "x": 93,
+              "y": 419.546875,
+              "width": 96,
+              "height": 514.390625,
+              "top": 419.546875,
+              "right": 189,
+              "bottom": 933.9375,
+              "left": 93
+            },
+            "image": {
+              "x": 93,
+              "y": 419.546875,
+              "width": 640,
+              "height": 480,
+              "top": 419.546875,
+              "right": 733,
+              "bottom": 899.546875,
+              "left": 93
+            },
+            "caption": {
+              "x": 93,
+              "y": 905.9375,
+              "width": 96,
+              "height": 28,
+              "top": 905.9375,
+              "right": 189,
+              "bottom": 933.9375,
+              "left": 93
+            },
+            "details": {
+              "x": 201,
+              "y": 660.75,
+              "width": 623.09375,
+              "height": 31.984375,
+              "top": 660.75,
+              "right": 824.09375,
+              "bottom": 692.734375,
+              "left": 201
+            },
+            "verdict": {
+              "x": 836.09375,
+              "y": 662.9375,
+              "width": 41,
+              "height": 27.59375,
+              "top": 662.9375,
+              "right": 877.09375,
+              "bottom": 690.53125,
+              "left": 836.09375
+            }
+          },
+          "separated": true,
+          "contained": false,
+          "wholeImage": true,
+          "visibleWidth": 640,
+          "naturalSize": [
+            640,
+            480
+          ],
+          "imageSha": "269dd08882fe12a2ae1cd8d6a48f6414a028851c8d93dc2d13da433524ef2abc"
+        },
+        {
+          "label": "desktop-reference-finding",
+          "reportId": "293e9f3d-9760-405a-9e58-0a76025a7216",
+          "regions": {
+            "row": {
+              "x": 93,
+              "y": 553.546875,
+              "width": 784.09375,
+              "height": 167.390625,
+              "top": 553.546875,
+              "right": 877.09375,
+              "bottom": 720.9375,
+              "left": 93
+            },
+            "figure": {
+              "x": 93,
+              "y": 570.546875,
+              "width": 96,
+              "height": 134.390625,
+              "top": 570.546875,
+              "right": 189,
+              "bottom": 704.9375,
+              "left": 93
+            },
+            "image": {
+              "x": 93,
+              "y": 570.546875,
+              "width": 100,
+              "height": 100,
+              "top": 570.546875,
+              "right": 193,
+              "bottom": 670.546875,
+              "left": 93
+            },
+            "caption": {
+              "x": 93,
+              "y": 676.9375,
+              "width": 96,
+              "height": 28,
+              "top": 676.9375,
+              "right": 189,
+              "bottom": 704.9375,
+              "left": 93
+            },
+            "details": {
+              "x": 201,
+              "y": 621.75,
+              "width": 597.09375,
+              "height": 31.984375,
+              "top": 621.75,
+              "right": 798.09375,
+              "bottom": 653.734375,
+              "left": 201
+            },
+            "verdict": {
+              "x": 810.09375,
+              "y": 623.9375,
+              "width": 67,
+              "height": 27.59375,
+              "top": 623.9375,
+              "right": 877.09375,
+              "bottom": 651.53125,
+              "left": 810.09375
+            }
+          },
+          "separated": true,
+          "contained": false,
+          "wholeImage": true,
+          "visibleWidth": 100,
+          "naturalSize": [
+            100,
+            100
+          ],
+          "imageSha": "be1bfbc4d367104db265f9a5d205329f4b4b6760d88823404d921f57c7eab0e1"
+        },
+        {
+          "label": "landscape-recorded-finding",
+          "reportId": "29564c88-e74d-4bda-84ec-c731384d75a7",
+          "regions": {
+            "row": {
+              "x": 89,
+              "y": 176.109375,
+              "width": 270.0625,
+              "height": 103.390625,
+              "top": 176.109375,
+              "right": 359.0625,
+              "bottom": 279.5,
+              "left": 89
+            },
+            "figure": {
+              "x": 89,
+              "y": 193.109375,
+              "width": 96,
+              "height": 70.390625,
+              "top": 193.109375,
+              "right": 185,
+              "bottom": 263.5,
+              "left": 89
+            },
+            "image": {
+              "x": 89,
+              "y": 193.109375,
+              "width": 36,
+              "height": 36,
+              "top": 193.109375,
+              "right": 125,
+              "bottom": 229.109375,
+              "left": 89
+            },
+            "caption": {
+              "x": 89,
+              "y": 235.5,
+              "width": 96,
+              "height": 28,
+              "top": 235.5,
+              "right": 185,
+              "bottom": 263.5,
+              "left": 89
+            },
+            "details": {
+              "x": 193,
+              "y": 207.5,
+              "width": 121.0625,
+              "height": 41.59375,
+              "top": 207.5,
+              "right": 314.0625,
+              "bottom": 249.09375,
+              "left": 193
+            },
+            "verdict": {
+              "x": 322.0625,
+              "y": 216.109375,
+              "width": 37,
+              "height": 24.390625,
+              "top": 216.109375,
+              "right": 359.0625,
+              "bottom": 240.5,
+              "left": 322.0625
+            }
+          },
+          "separated": true,
+          "contained": true,
+          "wholeImage": false,
+          "visibleWidth": 36,
+          "naturalSize": [
+            640,
+            480
+          ],
+          "imageSha": "269dd08882fe12a2ae1cd8d6a48f6414a028851c8d93dc2d13da433524ef2abc"
+        },
+        {
+          "label": "landscape-reference-finding",
+          "reportId": "293e9f3d-9760-405a-9e58-0a76025a7216",
+          "regions": {
+            "row": {
+              "x": 89,
+              "y": 176.109375,
+              "width": 270.0625,
+              "height": 103.390625,
+              "top": 176.109375,
+              "right": 359.0625,
+              "bottom": 279.5,
+              "left": 89
+            },
+            "figure": {
+              "x": 89,
+              "y": 193.109375,
+              "width": 96,
+              "height": 70.390625,
+              "top": 193.109375,
+              "right": 185,
+              "bottom": 263.5,
+              "left": 89
+            },
+            "image": {
+              "x": 89,
+              "y": 193.109375,
+              "width": 36,
+              "height": 36,
+              "top": 193.109375,
+              "right": 125,
+              "bottom": 229.109375,
+              "left": 89
+            },
+            "caption": {
+              "x": 89,
+              "y": 235.5,
+              "width": 96,
+              "height": 28,
+              "top": 235.5,
+              "right": 185,
+              "bottom": 263.5,
+              "left": 89
+            },
+            "details": {
+              "x": 193,
+              "y": 207.5,
+              "width": 101.0625,
+              "height": 41.59375,
+              "top": 207.5,
+              "right": 294.0625,
+              "bottom": 249.09375,
+              "left": 193
+            },
+            "verdict": {
+              "x": 302.0625,
+              "y": 216.109375,
+              "width": 57,
+              "height": 24.390625,
+              "top": 216.109375,
+              "right": 359.0625,
+              "bottom": 240.5,
+              "left": 302.0625
+            }
+          },
+          "separated": true,
+          "contained": true,
+          "wholeImage": true,
+          "visibleWidth": 36,
+          "naturalSize": [
+            100,
+            100
+          ],
+          "imageSha": "be1bfbc4d367104db265f9a5d205329f4b4b6760d88823404d921f57c7eab0e1"
+        }
+      ]
+    }
+  ],
+  "pageErrors": [],
+  "failure": {
+    "step": "download the Pass and reopen it after switching robots",
+    "message": "TimeoutError: locator.click: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Checklists', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button aria-pressed=\"true\">Checklists</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    13 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+  }
+}

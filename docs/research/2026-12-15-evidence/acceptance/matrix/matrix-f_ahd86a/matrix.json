@@ -1,0 +1,142 @@
+{
+  "scope": "Single-robot browser Compose",
+  "source_head": "e9256495273d97d56bd35879135fab93474c870d",
+  "started_at": "2026-12-05T02:12:12+00:00",
+  "status": "BLOCKED",
+  "launcher": "launcher/compose/run.sh",
+  "selected": [
+    "android-connection"
+  ],
+  "cases": {
+    "android-connection": {
+      "profile": "android",
+      "browser_reports": [
+        "android/result.json"
+      ],
+      "status": "BLOCKED",
+      "reason": "The selected Android device did not respond to ADB.",
+      "finished_at": "2026-12-05T02:12:22+00:00"
+    },
+    "archive": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "archive-results.json"
+      ],
+      "status": "UNRUN"
+    },
+    "archive-duration": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "archive-duration-results.json"
+      ],
+      "status": "UNRUN"
+    },
+    "archive-history": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "archive-history.json"
+      ],
+      "status": "UNRUN"
+    },
+    "archive-recovery": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "archive-duration-results.json"
+      ],
+      "status": "UNRUN"
+    },
+    "camera-replacement": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "camera-replacement.json"
+      ],
+      "status": "UNRUN"
+    },
+    "collector-recovery": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "collector-recovery-results.json"
+      ],
+      "status": "UNRUN"
+    },
+    "control-ownership": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "control-ownership.json"
+      ],
+      "status": "UNRUN"
+    },
+    "engine-crash-restart": {
+      "profile": "private-engine",
+      "browser_reports": [
+        "engine-restart-results.json",
+        "compose-exit.json",
+        "engine-stop.json",
+        "engine-start.json",
+        "cleanup.json"
+      ],
+      "status": "UNRUN"
+    },
+    "engine-restart": {
+      "profile": "private-engine",
+      "browser_reports": [
+        "engine-restart-results.json",
+        "compose-exit.json",
+        "engine-stop.json",
+        "engine-start.json",
+        "cleanup.json"
+      ],
+      "status": "UNRUN"
+    },
+    "operator": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "exploratory-result.json"
+      ],
+      "status": "UNRUN"
+    },
+    "recording-storage": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "recording-storage-results.json"
+      ],
+      "status": "UNRUN"
+    },
+    "replay-deletion": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "replay-deletion.json"
+      ],
+      "status": "UNRUN"
+    },
+    "replay-missing-image": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "replay-missing-image-results.json"
+      ],
+      "status": "UNRUN"
+    },
+    "sdk-crash-teardown": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "sdk-crash-teardown.json"
+      ],
+      "status": "UNRUN"
+    },
+    "session-boundary": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "session-boundary.json"
+      ],
+      "status": "UNRUN"
+    },
+    "workspace-tools": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "workspace-tools.json"
+      ],
+      "status": "UNRUN"
+    }
+  },
+  "finished_at": "2026-12-05T02:12:22+00:00"
+}

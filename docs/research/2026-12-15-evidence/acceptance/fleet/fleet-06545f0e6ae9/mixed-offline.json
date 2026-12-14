@@ -1,0 +1,16 @@
+{
+  "physicalHardware": "unavailable",
+  "walk": [],
+  "relay": {
+    "configured": "lab-sim-camera",
+    "initial": [
+      "acceptance-fleet-06545f0e6ae9-sim-gazebo-1",
+      "gazebo",
+      "sim"
+    ]
+  },
+  "failure": {
+    "step": "pair Scout and select the original Gazebo target",
+    "error": "Error: expect(locator).toContainText(expected) failed\n\nLocator: getByRole('combobox', { name: 'Select robot' })\nExpected substring: \"PuppyPi Simulator · Live\"\nReceived string:    \"Select robotPuppyPi A · OfflinePuppyPi B · OfflinePuppyPi Simulator · Offline\"\nTimeout: 5000ms\n\nCall log:\n  - Expect \"toContainText\" getByRole('combobox', { name: 'Select robot' }) with timeout 5000ms\n  - waiting for getByRole('combobox', { name: 'Select robot' })\n    - locator resolved to <select disabled aria-label=\"Select robot\">…</select>\n    - unexpected value \"Select robot\"\n    13 × locator resolved to <select aria-label=\"Select robot\">…</select>\n       - unexpected value \"Select robotPuppyPi A · OfflinePuppyPi B · OfflinePuppyPi Simulator · Offline\"\n"
+  }
+}

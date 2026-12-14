@@ -1,0 +1,14 @@
+Session artifacts: /home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-tracking-1cf6792f9f85/runtime/20261205-083731-b05e86fb
+Gazebo console: http://127.0.0.1:18770
+Pairing code [omitted]
+INFO:     Started server process [2438848]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18770 (Press CTRL+C to quit)
+INFO:     127.0.0.1:57338 - "WebSocket /api/live" [accepted]
+INFO:     connection open
+Tracking SQLite contention: {'type': 'OperationalError', 'message': 'database is locked', 'sqlite_error': 'SQLITE_BUSY', 'origin': 'TRACKING_FEED_FAILED', 'operation': 'publish'}
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [2438848]

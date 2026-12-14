@@ -1,0 +1,25 @@
+{
+  "expected_journal_mode": "wal",
+  "artifacts": "runs/acceptance-tracking-a8af1abc7a9b",
+  "actual_journal_mode": "wal",
+  "reader_held_s": 0.3500816151499748,
+  "reader_sequence_before": 29,
+  "reader_sequence_during": 29,
+  "independent_sequence_during_read": 30,
+  "writer_held_s": 0.35007660719566047,
+  "launcher_exit_code": 1,
+  "terminal_code": "TRACKING_STORAGE_BUSY",
+  "painted_pairs": 23,
+  "returned_to_camera": null,
+  "stored_error": {
+    "type": "OperationalError",
+    "message": "database is locked",
+    "sqlite_error": "SQLITE_BUSY",
+    "origin": "TRACKING_INFERENCE_FAILED",
+    "operation": "_publish"
+  },
+  "teardown": {
+    "run_exit_code": 1,
+    "teardown_exit_code": 0
+  }
+}

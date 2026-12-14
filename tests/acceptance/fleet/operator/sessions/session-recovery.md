@@ -58,5 +58,5 @@ with a fresh camera and disarmed controls.
 The separately hosted Fleet session-expiry and single-robot Compose
 session-boundary journeys passed. All five deployments released their
 owned Docker resources, management sockets and loopback ports.
-[Retry screen](../../../../../runs/acceptance-fleet-fb907f474240/alpha.png)
-[Cleanup and case results](../../../../../runs/acceptance-matrix-x9hsfslw/cleanup-verification.json)
+[Retry screen](../../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-fb907f474240/alpha.png)
+[Cleanup and case results](../../../../../docs/research/2026-12-15-evidence/acceptance/matrix/matrix-x9hsfslw/cleanup-verification.json)

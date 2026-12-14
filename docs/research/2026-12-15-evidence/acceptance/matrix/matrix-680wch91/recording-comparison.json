@@ -1,0 +1,89 @@
+{
+  "original": {
+    "run": "runs/acceptance-fleet-224b51e6b110",
+    "samples": 111,
+    "repeated_during_outage": 95,
+    "explicit_gaps": 0,
+    "image_sources": {
+      "245fcaa6-b236-4930-bc95-91f050b1e28a": {
+        "ordinal": 0,
+        "sha256": "7ae388899ebacf232d7c0cd38e1adba1d3227e7cb2e941e8d7d95c58b75e602f"
+      },
+      "f60d5ebb-8f55-4f2d-9c2f-adacc46af54e": {
+        "ordinal": 98,
+        "sha256": "b6734651ed0fd9f120ffec5335800de980b4bd9af4c454f83626dd6d0068e718"
+      }
+    },
+    "painted_outage": {
+      "image": "/api/robots/bravo/recordings/24a6295d-bf81-4d91-af3b-40d663c2302d/frames/11"
+    },
+    "landscape": null,
+    "image_response": {
+      "status": 200,
+      "sha256": "7ae388899ebacf232d7c0cd38e1adba1d3227e7cb2e941e8d7d95c58b75e602f"
+    }
+  },
+  "gap_only": {
+    "run": "runs/acceptance-fleet-45da8760ef38",
+    "samples": 113,
+    "repeated_during_outage": 0,
+    "explicit_gaps": 100,
+    "image_sources": {
+      "553ce15a-1294-44f7-b8e2-3ba38effe72e": {
+        "ordinal": 0,
+        "sha256": "8c98d796c51d333de2088a0f41a2e9d489864659eb29377ff390b2ba980df591"
+      },
+      "18719225-31fd-404b-9758-1d815c34c62e": {
+        "ordinal": 104,
+        "sha256": "3143af64757db16db4859120204401d0dbaf6ca93bbac86350cc2942c8314740"
+      }
+    },
+    "painted_outage": {
+      "image": null,
+      "scrubber_y_before_px": 550.78125,
+      "scrubber_y_at_gap_px": 179.171875,
+      "scrubber_y_after_px": 550.78125
+    },
+    "landscape": null,
+    "image_response": {
+      "status": 404,
+      "sha256": null,
+      "error": "RECORDING_IMAGE_NOT_FOUND"
+    }
+  },
+  "final": {
+    "run": "runs/acceptance-fleet-1bab3837877a",
+    "samples": 113,
+    "repeated_during_outage": 0,
+    "explicit_gaps": 99,
+    "image_sources": {
+      "6d36c8bd-8e79-4fa7-a173-ba878e652a29": {
+        "ordinal": 0,
+        "sha256": "f343f4a8591294a687547bdb5c2dea57e284a98fc3c3f1e15a116c414f99398f"
+      },
+      "7919469b-1ade-40d0-9152-c7fc04a07093": {
+        "ordinal": 102,
+        "sha256": "d844f12f922212a8f3e9ffe2267dff527bd0a471dde6bd2167853545f4b48f7e"
+      }
+    },
+    "painted_outage": {
+      "image": null,
+      "scrubber_y_before_px": 551,
+      "scrubber_y_at_gap_px": 551,
+      "scrubber_y_after_px": 551
+    },
+    "landscape": {
+      "viewport": "844x390",
+      "scrubber_y_px": [
+        388,
+        388,
+        388
+      ]
+    },
+    "image_response": {
+      "status": 404,
+      "sha256": null,
+      "error": "RECORDING_IMAGE_NOT_FOUND"
+    }
+  }
+}

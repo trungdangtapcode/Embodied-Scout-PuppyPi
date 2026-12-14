@@ -35,7 +35,7 @@ process and host state while Bravo was stopped. Its browser showed
 frame. The exported MCAP contained 88 disconnected host samples with
 the same previous frame reference. The same run kept its historical
 disconnect event and recovered with a new camera in the original archive.
-[Original dashboard](../../../../runs/acceptance-fleet-e153886a5ff5/telemetry-during-outage.png)
+[Original dashboard](../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-e153886a5ff5/telemetry-during-outage.png)
 
 The host sampler now omits the camera source and JPEG from disconnected
 host samples while still recording host time, resources and control
@@ -54,10 +54,10 @@ The export retained both camera sources and matched the original JPEG
 hash. History still displayed the disconnect event's last-known source
 frame. Bravo recovered on the same Live stream and archive, and Alpha
 and Charlie kept their original camera sessions.
-[Live during the interruption](../../../../runs/acceptance-fleet-110f609d7671/telemetry-during-outage.png)
-[Original frame in History](../../../../runs/acceptance-fleet-110f609d7671/telemetry-history-disconnect.png)
+[Live during the interruption](../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-110f609d7671/telemetry-during-outage.png)
+[Original frame in History](../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-110f609d7671/telemetry-history-disconnect.png)
 
 Replay across a simulator restart and the single-robot Archive History
 journey also passed. The post-run inventory found no test listeners,
 containers, networks, image tags or management sockets remaining.
-[Cleanup and case results](../../../../runs/acceptance-matrix-6njh9uca/cleanup-verification.json)
+[Cleanup and case results](../../../../docs/research/2026-12-15-evidence/acceptance/matrix/matrix-6njh9uca/cleanup-verification.json)

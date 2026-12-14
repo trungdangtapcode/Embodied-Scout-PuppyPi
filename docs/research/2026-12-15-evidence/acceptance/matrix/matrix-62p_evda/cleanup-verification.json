@@ -1,0 +1,94 @@
+{
+  "verified": true,
+  "receipts": {
+    "acceptance-fleet-06545f0e6ae9": {
+      "case": "mixed-relay-alias",
+      "status": "FAIL",
+      "teardown": {
+        "run_exit_code": 1,
+        "teardown_exit_code": 0
+      },
+      "management_sockets": []
+    },
+    "acceptance-fleet-084a12f34ea5": {
+      "case": "mixed-relay-alias",
+      "status": "FAIL",
+      "teardown": {
+        "run_exit_code": 1,
+        "teardown_exit_code": 0
+      },
+      "management_sockets": []
+    },
+    "acceptance-fleet-3c1899e99dcd": {
+      "case": "fleet-cold-start",
+      "status": "PASS",
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      },
+      "management_sockets": []
+    },
+    "acceptance-fleet-91a66a879895": {
+      "case": "mixed-offline",
+      "status": "FAIL",
+      "teardown": {
+        "run_exit_code": 1,
+        "teardown_exit_code": 0
+      },
+      "management_sockets": []
+    },
+    "acceptance-fleet-96d91a91eb39": {
+      "case": "memory-missing-key",
+      "status": "PASS",
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      },
+      "management_sockets": []
+    },
+    "acceptance-fleet-0a100ed4b35e": {
+      "case": "mixed-relay-alias",
+      "status": "PASS",
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      },
+      "management_sockets": []
+    },
+    "acceptance-fleet-6d941d1795b4": {
+      "case": "mixed-offline",
+      "status": "PASS",
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      },
+      "management_sockets": []
+    },
+    "acceptance-fleet-2495a13a784f": {
+      "case": "mixed-relay-alias",
+      "status": "PASS",
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      },
+      "management_sockets": []
+    }
+  },
+  "tested_ports": [
+    18531,
+    18534,
+    18541,
+    18544,
+    18551,
+    18554,
+    18561,
+    18564
+  ],
+  "leftovers": {
+    "containers": [],
+    "networks": [],
+    "images": [],
+    "volumes": [],
+    "tcp_listeners": []
+  }
+}

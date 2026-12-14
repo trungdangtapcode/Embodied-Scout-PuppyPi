@@ -1,0 +1,221 @@
+{
+  "scope": "Native hosted browser",
+  "source_head": "e9256495273d97d56bd35879135fab93474c870d",
+  "started_at": "2026-12-04T16:03:50+00:00",
+  "status": "PASS",
+  "launcher": "launcher/native/run.sh",
+  "selected": [
+    "tracking-availability",
+    "tracking-evidence-retry",
+    "tracking-camera-gap",
+    "tracking-stop-ack",
+    "tracking-landscape-preview"
+  ],
+  "cases": {
+    "search-admin": {
+      "profile": "native-search",
+      "browser_reports": [
+        "admin-search.json",
+        "renderer-stop-check.json"
+      ],
+      "status": "UNRUN"
+    },
+    "tracking-availability": {
+      "profile": "native-tracking",
+      "browser_reports": [
+        "browser/availability.json"
+      ],
+      "status": "PASS",
+      "started_at": "2026-12-04T16:03:50+00:00",
+      "log": "tracking-availability.log",
+      "launcher_pid": 2704680,
+      "exit_code": 0,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-tracking-733fa63dce3a",
+      "owner": {
+        "worker_exit_code": 0,
+        "interrupted": false
+      },
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      },
+      "evidence": {
+        "deployment-fingerprints.json": {
+          "sha256": "f1353c5145eb0d419a57491f3c4e226dba2180e8913fe62616f2e71c07f20760",
+          "bytes": 21942
+        },
+        "browser/availability.json": {
+          "sha256": "bba660fcc7c0d9de472b51694068fb69cf2188f6c1f2a8dce39ac3efe7695cf5",
+          "bytes": 58181
+        }
+      },
+      "evidence_errors": [],
+      "finished_at": "2026-12-04T16:04:50+00:00"
+    },
+    "tracking-camera-gap": {
+      "profile": "native-tracking",
+      "browser_reports": [
+        "browser/camera-gap.json"
+      ],
+      "status": "PASS",
+      "started_at": "2026-12-04T16:05:20+00:00",
+      "log": "tracking-camera-gap.log",
+      "launcher_pid": 2731643,
+      "exit_code": 0,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-tracking-70f6b6da7409",
+      "owner": {
+        "worker_exit_code": 0,
+        "interrupted": false
+      },
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      },
+      "evidence": {
+        "deployment-fingerprints.json": {
+          "sha256": "f1353c5145eb0d419a57491f3c4e226dba2180e8913fe62616f2e71c07f20760",
+          "bytes": 21942
+        },
+        "browser/camera-gap.json": {
+          "sha256": "4098f2513442f2f143275c753dfe4157c130c2060456d8159e879d73b46c12dd",
+          "bytes": 144524
+        }
+      },
+      "evidence_errors": [],
+      "finished_at": "2026-12-04T16:05:52+00:00"
+    },
+    "tracking-duration": {
+      "profile": "native-tracking",
+      "browser_reports": [
+        "browser/result.json"
+      ],
+      "status": "UNRUN"
+    },
+    "tracking-evidence-retry": {
+      "profile": "native-tracking",
+      "browser_reports": [
+        "browser/evidence-retry.json"
+      ],
+      "status": "PASS",
+      "started_at": "2026-12-04T16:04:50+00:00",
+      "log": "tracking-evidence-retry.log",
+      "launcher_pid": 2722143,
+      "exit_code": 0,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-tracking-a8018780195a",
+      "owner": {
+        "worker_exit_code": 0,
+        "interrupted": false
+      },
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      },
+      "evidence": {
+        "deployment-fingerprints.json": {
+          "sha256": "f1353c5145eb0d419a57491f3c4e226dba2180e8913fe62616f2e71c07f20760",
+          "bytes": 21942
+        },
+        "browser/evidence-retry.json": {
+          "sha256": "8cd8d9ecb83dd09fad5cf539336419c5dee2864c9f62b367cb5f8a9a19dffbf5",
+          "bytes": 713
+        }
+      },
+      "evidence_errors": [],
+      "finished_at": "2026-12-04T16:05:20+00:00"
+    },
+    "tracking-landscape-preview": {
+      "profile": "native-tracking",
+      "browser_reports": [
+        "browser/landscape-preview.json"
+      ],
+      "status": "PASS",
+      "started_at": "2026-12-04T16:06:31+00:00",
+      "log": "tracking-landscape-preview.log",
+      "launcher_pid": 2753651,
+      "exit_code": 0,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-tracking-c2b679beced5",
+      "owner": {
+        "worker_exit_code": 0,
+        "interrupted": false
+      },
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      },
+      "evidence": {
+        "deployment-fingerprints.json": {
+          "sha256": "f1353c5145eb0d419a57491f3c4e226dba2180e8913fe62616f2e71c07f20760",
+          "bytes": 21942
+        },
+        "browser/landscape-preview.json": {
+          "sha256": "0df63a91e9aadd78cdfe51bbb695a3266ac5ca8b0311da403d8d636c4e178a82",
+          "bytes": 138793
+        }
+      },
+      "evidence_errors": [],
+      "finished_at": "2026-12-04T16:07:06+00:00"
+    },
+    "tracking-source-clock": {
+      "profile": "native-tracking-source",
+      "browser_reports": [
+        "source-clock-result.json"
+      ],
+      "status": "UNRUN"
+    },
+    "tracking-stop-ack": {
+      "profile": "native-tracking",
+      "browser_reports": [
+        "browser/stop-ack.json"
+      ],
+      "status": "PASS",
+      "started_at": "2026-12-04T16:05:52+00:00",
+      "log": "tracking-stop-ack.log",
+      "launcher_pid": 2741785,
+      "exit_code": 0,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-tracking-79eb99e4459a",
+      "owner": {
+        "worker_exit_code": 0,
+        "interrupted": false
+      },
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      },
+      "evidence": {
+        "deployment-fingerprints.json": {
+          "sha256": "f1353c5145eb0d419a57491f3c4e226dba2180e8913fe62616f2e71c07f20760",
+          "bytes": 21942
+        },
+        "browser/stop-ack.json": {
+          "sha256": "68ebb9f51d22db1467ca3129ea290de992fee6445006b0009f786a599a692adb",
+          "bytes": 731
+        }
+      },
+      "evidence_errors": [],
+      "finished_at": "2026-12-04T16:06:31+00:00"
+    },
+    "vision-admin": {
+      "profile": "native-vision",
+      "browser_reports": [
+        "admin-vision.json"
+      ],
+      "status": "UNRUN"
+    },
+    "vision-host-restart": {
+      "profile": "native-vision",
+      "browser_reports": [
+        "admin-vision.json",
+        "host-restart.json"
+      ],
+      "status": "UNRUN"
+    },
+    "vision-source-window": {
+      "profile": "native-tracking-source",
+      "browser_reports": [
+        "source-clock-result.json"
+      ],
+      "status": "UNRUN"
+    }
+  },
+  "finished_at": "2026-12-04T16:07:06+00:00"
+}

@@ -1,0 +1,886 @@
+{
+  "scope": "Archived native ROS camera-clock receipt times from Fleet motion probes only. Offline camera supply diagnostic. No JPEG worker, browser, Tracking admission or scheduler execution.",
+  "slot_period_ms": 200,
+  "runs": [
+    {
+      "source": "runs/acceptance-fleet-194b253fe3b5/gazebo-camera-clock.jsonl",
+      "samples": 47,
+      "observed_s": 12.592,
+      "arrival_gap_median_ms": 274.918,
+      "arrival_gap_max_ms": 502.41,
+      "sequence_gaps": 0,
+      "phases": [
+        {
+          "phase_ms": 0.0,
+          "slots": 62,
+          "slots_without_new_frame": 18
+        },
+        {
+          "phase_ms": 10.0,
+          "slots": 62,
+          "slots_without_new_frame": 17
+        },
+        {
+          "phase_ms": 20.0,
+          "slots": 62,
+          "slots_without_new_frame": 17
+        },
+        {
+          "phase_ms": 30.0,
+          "slots": 62,
+          "slots_without_new_frame": 17
+        },
+        {
+          "phase_ms": 40.0,
+          "slots": 62,
+          "slots_without_new_frame": 17
+        },
+        {
+          "phase_ms": 50.0,
+          "slots": 62,
+          "slots_without_new_frame": 17
+        },
+        {
+          "phase_ms": 60.0,
+          "slots": 62,
+          "slots_without_new_frame": 17
+        },
+        {
+          "phase_ms": 70.0,
+          "slots": 62,
+          "slots_without_new_frame": 17
+        },
+        {
+          "phase_ms": 80.0,
+          "slots": 62,
+          "slots_without_new_frame": 17
+        },
+        {
+          "phase_ms": 90.0,
+          "slots": 62,
+          "slots_without_new_frame": 17
+        },
+        {
+          "phase_ms": 100.0,
+          "slots": 62,
+          "slots_without_new_frame": 17
+        },
+        {
+          "phase_ms": 110.0,
+          "slots": 62,
+          "slots_without_new_frame": 17
+        },
+        {
+          "phase_ms": 120.0,
+          "slots": 62,
+          "slots_without_new_frame": 17
+        },
+        {
+          "phase_ms": 130.0,
+          "slots": 62,
+          "slots_without_new_frame": 17
+        },
+        {
+          "phase_ms": 140.0,
+          "slots": 62,
+          "slots_without_new_frame": 17
+        },
+        {
+          "phase_ms": 150.0,
+          "slots": 62,
+          "slots_without_new_frame": 17
+        },
+        {
+          "phase_ms": 160.0,
+          "slots": 62,
+          "slots_without_new_frame": 17
+        },
+        {
+          "phase_ms": 170.0,
+          "slots": 62,
+          "slots_without_new_frame": 17
+        },
+        {
+          "phase_ms": 180.0,
+          "slots": 62,
+          "slots_without_new_frame": 17
+        },
+        {
+          "phase_ms": 190.0,
+          "slots": 62,
+          "slots_without_new_frame": 17
+        }
+      ]
+    },
+    {
+      "source": "runs/acceptance-fleet-33e0c65fd2d5/gazebo-camera-clock.jsonl",
+      "samples": 60,
+      "observed_s": 9.793,
+      "arrival_gap_median_ms": 144.553,
+      "arrival_gap_max_ms": 264.288,
+      "sequence_gaps": 0,
+      "phases": [
+        {
+          "phase_ms": 0.0,
+          "slots": 48,
+          "slots_without_new_frame": 2
+        },
+        {
+          "phase_ms": 10.0,
+          "slots": 48,
+          "slots_without_new_frame": 2
+        },
+        {
+          "phase_ms": 20.0,
+          "slots": 48,
+          "slots_without_new_frame": 2
+        },
+        {
+          "phase_ms": 30.0,
+          "slots": 48,
+          "slots_without_new_frame": 2
+        },
+        {
+          "phase_ms": 40.0,
+          "slots": 48,
+          "slots_without_new_frame": 2
+        },
+        {
+          "phase_ms": 50.0,
+          "slots": 48,
+          "slots_without_new_frame": 2
+        },
+        {
+          "phase_ms": 60.0,
+          "slots": 48,
+          "slots_without_new_frame": 2
+        },
+        {
+          "phase_ms": 70.0,
+          "slots": 48,
+          "slots_without_new_frame": 2
+        },
+        {
+          "phase_ms": 80.0,
+          "slots": 48,
+          "slots_without_new_frame": 2
+        },
+        {
+          "phase_ms": 90.0,
+          "slots": 48,
+          "slots_without_new_frame": 2
+        },
+        {
+          "phase_ms": 100.0,
+          "slots": 48,
+          "slots_without_new_frame": 2
+        },
+        {
+          "phase_ms": 110.0,
+          "slots": 48,
+          "slots_without_new_frame": 3
+        },
+        {
+          "phase_ms": 120.0,
+          "slots": 48,
+          "slots_without_new_frame": 3
+        },
+        {
+          "phase_ms": 130.0,
+          "slots": 48,
+          "slots_without_new_frame": 3
+        },
+        {
+          "phase_ms": 140.0,
+          "slots": 48,
+          "slots_without_new_frame": 3
+        },
+        {
+          "phase_ms": 150.0,
+          "slots": 48,
+          "slots_without_new_frame": 4
+        },
+        {
+          "phase_ms": 160.0,
+          "slots": 48,
+          "slots_without_new_frame": 3
+        },
+        {
+          "phase_ms": 170.0,
+          "slots": 48,
+          "slots_without_new_frame": 3
+        },
+        {
+          "phase_ms": 180.0,
+          "slots": 48,
+          "slots_without_new_frame": 3
+        },
+        {
+          "phase_ms": 190.0,
+          "slots": 48,
+          "slots_without_new_frame": 3
+        }
+      ]
+    },
+    {
+      "source": "runs/acceptance-fleet-61f1a08d4f80/gazebo-camera-clock.jsonl",
+      "samples": 53,
+      "observed_s": 13.506,
+      "arrival_gap_median_ms": 280.352,
+      "arrival_gap_max_ms": 372.109,
+      "sequence_gaps": 0,
+      "phases": [
+        {
+          "phase_ms": 0.0,
+          "slots": 67,
+          "slots_without_new_frame": 17
+        },
+        {
+          "phase_ms": 10.0,
+          "slots": 67,
+          "slots_without_new_frame": 17
+        },
+        {
+          "phase_ms": 20.0,
+          "slots": 67,
+          "slots_without_new_frame": 16
+        },
+        {
+          "phase_ms": 30.0,
+          "slots": 67,
+          "slots_without_new_frame": 16
+        },
+        {
+          "phase_ms": 40.0,
+          "slots": 67,
+          "slots_without_new_frame": 16
+        },
+        {
+          "phase_ms": 50.0,
+          "slots": 67,
+          "slots_without_new_frame": 16
+        },
+        {
+          "phase_ms": 60.0,
+          "slots": 67,
+          "slots_without_new_frame": 16
+        },
+        {
+          "phase_ms": 70.0,
+          "slots": 67,
+          "slots_without_new_frame": 16
+        },
+        {
+          "phase_ms": 80.0,
+          "slots": 67,
+          "slots_without_new_frame": 16
+        },
+        {
+          "phase_ms": 90.0,
+          "slots": 67,
+          "slots_without_new_frame": 16
+        },
+        {
+          "phase_ms": 100.0,
+          "slots": 67,
+          "slots_without_new_frame": 16
+        },
+        {
+          "phase_ms": 110.0,
+          "slots": 66,
+          "slots_without_new_frame": 15
+        },
+        {
+          "phase_ms": 120.0,
+          "slots": 66,
+          "slots_without_new_frame": 15
+        },
+        {
+          "phase_ms": 130.0,
+          "slots": 66,
+          "slots_without_new_frame": 15
+        },
+        {
+          "phase_ms": 140.0,
+          "slots": 66,
+          "slots_without_new_frame": 15
+        },
+        {
+          "phase_ms": 150.0,
+          "slots": 66,
+          "slots_without_new_frame": 15
+        },
+        {
+          "phase_ms": 160.0,
+          "slots": 66,
+          "slots_without_new_frame": 15
+        },
+        {
+          "phase_ms": 170.0,
+          "slots": 66,
+          "slots_without_new_frame": 15
+        },
+        {
+          "phase_ms": 180.0,
+          "slots": 66,
+          "slots_without_new_frame": 15
+        },
+        {
+          "phase_ms": 190.0,
+          "slots": 66,
+          "slots_without_new_frame": 15
+        }
+      ]
+    },
+    {
+      "source": "runs/acceptance-fleet-6f597f7b1f12/gazebo-camera-clock.jsonl",
+      "samples": 43,
+      "observed_s": 8.492,
+      "arrival_gap_median_ms": 202.407,
+      "arrival_gap_max_ms": 273.623,
+      "sequence_gaps": 0,
+      "phases": [
+        {
+          "phase_ms": 0.0,
+          "slots": 42,
+          "slots_without_new_frame": 2
+        },
+        {
+          "phase_ms": 10.0,
+          "slots": 42,
+          "slots_without_new_frame": 2
+        },
+        {
+          "phase_ms": 20.0,
+          "slots": 42,
+          "slots_without_new_frame": 2
+        },
+        {
+          "phase_ms": 30.0,
+          "slots": 42,
+          "slots_without_new_frame": 2
+        },
+        {
+          "phase_ms": 40.0,
+          "slots": 42,
+          "slots_without_new_frame": 2
+        },
+        {
+          "phase_ms": 50.0,
+          "slots": 42,
+          "slots_without_new_frame": 2
+        },
+        {
+          "phase_ms": 60.0,
+          "slots": 42,
+          "slots_without_new_frame": 2
+        },
+        {
+          "phase_ms": 70.0,
+          "slots": 42,
+          "slots_without_new_frame": 3
+        },
+        {
+          "phase_ms": 80.0,
+          "slots": 42,
+          "slots_without_new_frame": 1
+        },
+        {
+          "phase_ms": 90.0,
+          "slots": 42,
+          "slots_without_new_frame": 2
+        },
+        {
+          "phase_ms": 100.0,
+          "slots": 41,
+          "slots_without_new_frame": 2
+        },
+        {
+          "phase_ms": 110.0,
+          "slots": 41,
+          "slots_without_new_frame": 3
+        },
+        {
+          "phase_ms": 120.0,
+          "slots": 41,
+          "slots_without_new_frame": 3
+        },
+        {
+          "phase_ms": 130.0,
+          "slots": 41,
+          "slots_without_new_frame": 3
+        },
+        {
+          "phase_ms": 140.0,
+          "slots": 41,
+          "slots_without_new_frame": 3
+        },
+        {
+          "phase_ms": 150.0,
+          "slots": 41,
+          "slots_without_new_frame": 3
+        },
+        {
+          "phase_ms": 160.0,
+          "slots": 41,
+          "slots_without_new_frame": 3
+        },
+        {
+          "phase_ms": 170.0,
+          "slots": 41,
+          "slots_without_new_frame": 3
+        },
+        {
+          "phase_ms": 180.0,
+          "slots": 41,
+          "slots_without_new_frame": 2
+        },
+        {
+          "phase_ms": 190.0,
+          "slots": 41,
+          "slots_without_new_frame": 3
+        }
+      ]
+    },
+    {
+      "source": "runs/acceptance-fleet-8bd3f2194d28/gazebo-camera-clock.jsonl",
+      "samples": 25,
+      "observed_s": 8.398,
+      "arrival_gap_median_ms": 347.386,
+      "arrival_gap_max_ms": 399.872,
+      "sequence_gaps": 0,
+      "phases": [
+        {
+          "phase_ms": 0.0,
+          "slots": 41,
+          "slots_without_new_frame": 18
+        },
+        {
+          "phase_ms": 10.0,
+          "slots": 41,
+          "slots_without_new_frame": 18
+        },
+        {
+          "phase_ms": 20.0,
+          "slots": 41,
+          "slots_without_new_frame": 18
+        },
+        {
+          "phase_ms": 30.0,
+          "slots": 41,
+          "slots_without_new_frame": 18
+        },
+        {
+          "phase_ms": 40.0,
+          "slots": 41,
+          "slots_without_new_frame": 18
+        },
+        {
+          "phase_ms": 50.0,
+          "slots": 41,
+          "slots_without_new_frame": 18
+        },
+        {
+          "phase_ms": 60.0,
+          "slots": 41,
+          "slots_without_new_frame": 18
+        },
+        {
+          "phase_ms": 70.0,
+          "slots": 41,
+          "slots_without_new_frame": 18
+        },
+        {
+          "phase_ms": 80.0,
+          "slots": 41,
+          "slots_without_new_frame": 18
+        },
+        {
+          "phase_ms": 90.0,
+          "slots": 41,
+          "slots_without_new_frame": 18
+        },
+        {
+          "phase_ms": 100.0,
+          "slots": 41,
+          "slots_without_new_frame": 18
+        },
+        {
+          "phase_ms": 110.0,
+          "slots": 41,
+          "slots_without_new_frame": 18
+        },
+        {
+          "phase_ms": 120.0,
+          "slots": 41,
+          "slots_without_new_frame": 18
+        },
+        {
+          "phase_ms": 130.0,
+          "slots": 41,
+          "slots_without_new_frame": 18
+        },
+        {
+          "phase_ms": 140.0,
+          "slots": 41,
+          "slots_without_new_frame": 18
+        },
+        {
+          "phase_ms": 150.0,
+          "slots": 41,
+          "slots_without_new_frame": 18
+        },
+        {
+          "phase_ms": 160.0,
+          "slots": 41,
+          "slots_without_new_frame": 18
+        },
+        {
+          "phase_ms": 170.0,
+          "slots": 41,
+          "slots_without_new_frame": 18
+        },
+        {
+          "phase_ms": 180.0,
+          "slots": 41,
+          "slots_without_new_frame": 18
+        },
+        {
+          "phase_ms": 190.0,
+          "slots": 41,
+          "slots_without_new_frame": 18
+        }
+      ]
+    },
+    {
+      "source": "runs/acceptance-fleet-9a216f18ea3a/gazebo-camera-clock.jsonl",
+      "samples": 35,
+      "observed_s": 8.376,
+      "arrival_gap_median_ms": 243.413,
+      "arrival_gap_max_ms": 377.805,
+      "sequence_gaps": 0,
+      "phases": [
+        {
+          "phase_ms": 0.0,
+          "slots": 41,
+          "slots_without_new_frame": 8
+        },
+        {
+          "phase_ms": 10.0,
+          "slots": 41,
+          "slots_without_new_frame": 9
+        },
+        {
+          "phase_ms": 20.0,
+          "slots": 41,
+          "slots_without_new_frame": 10
+        },
+        {
+          "phase_ms": 30.0,
+          "slots": 41,
+          "slots_without_new_frame": 10
+        },
+        {
+          "phase_ms": 40.0,
+          "slots": 41,
+          "slots_without_new_frame": 10
+        },
+        {
+          "phase_ms": 50.0,
+          "slots": 41,
+          "slots_without_new_frame": 10
+        },
+        {
+          "phase_ms": 60.0,
+          "slots": 41,
+          "slots_without_new_frame": 10
+        },
+        {
+          "phase_ms": 70.0,
+          "slots": 41,
+          "slots_without_new_frame": 9
+        },
+        {
+          "phase_ms": 80.0,
+          "slots": 41,
+          "slots_without_new_frame": 8
+        },
+        {
+          "phase_ms": 90.0,
+          "slots": 41,
+          "slots_without_new_frame": 8
+        },
+        {
+          "phase_ms": 100.0,
+          "slots": 41,
+          "slots_without_new_frame": 8
+        },
+        {
+          "phase_ms": 110.0,
+          "slots": 41,
+          "slots_without_new_frame": 8
+        },
+        {
+          "phase_ms": 120.0,
+          "slots": 41,
+          "slots_without_new_frame": 8
+        },
+        {
+          "phase_ms": 130.0,
+          "slots": 41,
+          "slots_without_new_frame": 8
+        },
+        {
+          "phase_ms": 140.0,
+          "slots": 41,
+          "slots_without_new_frame": 8
+        },
+        {
+          "phase_ms": 150.0,
+          "slots": 41,
+          "slots_without_new_frame": 8
+        },
+        {
+          "phase_ms": 160.0,
+          "slots": 41,
+          "slots_without_new_frame": 8
+        },
+        {
+          "phase_ms": 170.0,
+          "slots": 41,
+          "slots_without_new_frame": 8
+        },
+        {
+          "phase_ms": 180.0,
+          "slots": 40,
+          "slots_without_new_frame": 7
+        },
+        {
+          "phase_ms": 190.0,
+          "slots": 40,
+          "slots_without_new_frame": 7
+        }
+      ]
+    },
+    {
+      "source": "runs/acceptance-fleet-9d0b560591e3/gazebo-camera-clock.jsonl",
+      "samples": 45,
+      "observed_s": 12.207,
+      "arrival_gap_median_ms": 269.505,
+      "arrival_gap_max_ms": 496.483,
+      "sequence_gaps": 0,
+      "phases": [
+        {
+          "phase_ms": 0.0,
+          "slots": 61,
+          "slots_without_new_frame": 18
+        },
+        {
+          "phase_ms": 10.0,
+          "slots": 60,
+          "slots_without_new_frame": 17
+        },
+        {
+          "phase_ms": 20.0,
+          "slots": 60,
+          "slots_without_new_frame": 17
+        },
+        {
+          "phase_ms": 30.0,
+          "slots": 60,
+          "slots_without_new_frame": 18
+        },
+        {
+          "phase_ms": 40.0,
+          "slots": 60,
+          "slots_without_new_frame": 17
+        },
+        {
+          "phase_ms": 50.0,
+          "slots": 60,
+          "slots_without_new_frame": 17
+        },
+        {
+          "phase_ms": 60.0,
+          "slots": 60,
+          "slots_without_new_frame": 17
+        },
+        {
+          "phase_ms": 70.0,
+          "slots": 60,
+          "slots_without_new_frame": 17
+        },
+        {
+          "phase_ms": 80.0,
+          "slots": 60,
+          "slots_without_new_frame": 17
+        },
+        {
+          "phase_ms": 90.0,
+          "slots": 60,
+          "slots_without_new_frame": 17
+        },
+        {
+          "phase_ms": 100.0,
+          "slots": 60,
+          "slots_without_new_frame": 17
+        },
+        {
+          "phase_ms": 110.0,
+          "slots": 60,
+          "slots_without_new_frame": 17
+        },
+        {
+          "phase_ms": 120.0,
+          "slots": 60,
+          "slots_without_new_frame": 17
+        },
+        {
+          "phase_ms": 130.0,
+          "slots": 60,
+          "slots_without_new_frame": 17
+        },
+        {
+          "phase_ms": 140.0,
+          "slots": 60,
+          "slots_without_new_frame": 17
+        },
+        {
+          "phase_ms": 150.0,
+          "slots": 60,
+          "slots_without_new_frame": 17
+        },
+        {
+          "phase_ms": 160.0,
+          "slots": 60,
+          "slots_without_new_frame": 17
+        },
+        {
+          "phase_ms": 170.0,
+          "slots": 60,
+          "slots_without_new_frame": 17
+        },
+        {
+          "phase_ms": 180.0,
+          "slots": 60,
+          "slots_without_new_frame": 17
+        },
+        {
+          "phase_ms": 190.0,
+          "slots": 60,
+          "slots_without_new_frame": 17
+        }
+      ]
+    },
+    {
+      "source": "runs/acceptance-fleet-cbb9587cc3d2/gazebo-camera-clock.jsonl",
+      "samples": 34,
+      "observed_s": 15.084,
+      "arrival_gap_median_ms": 398.654,
+      "arrival_gap_max_ms": 685.808,
+      "sequence_gaps": 0,
+      "phases": [
+        {
+          "phase_ms": 0.0,
+          "slots": 75,
+          "slots_without_new_frame": 43
+        },
+        {
+          "phase_ms": 10.0,
+          "slots": 75,
+          "slots_without_new_frame": 43
+        },
+        {
+          "phase_ms": 20.0,
+          "slots": 75,
+          "slots_without_new_frame": 43
+        },
+        {
+          "phase_ms": 30.0,
+          "slots": 75,
+          "slots_without_new_frame": 43
+        },
+        {
+          "phase_ms": 40.0,
+          "slots": 75,
+          "slots_without_new_frame": 43
+        },
+        {
+          "phase_ms": 50.0,
+          "slots": 75,
+          "slots_without_new_frame": 43
+        },
+        {
+          "phase_ms": 60.0,
+          "slots": 75,
+          "slots_without_new_frame": 43
+        },
+        {
+          "phase_ms": 70.0,
+          "slots": 75,
+          "slots_without_new_frame": 43
+        },
+        {
+          "phase_ms": 80.0,
+          "slots": 75,
+          "slots_without_new_frame": 43
+        },
+        {
+          "phase_ms": 90.0,
+          "slots": 74,
+          "slots_without_new_frame": 42
+        },
+        {
+          "phase_ms": 100.0,
+          "slots": 74,
+          "slots_without_new_frame": 42
+        },
+        {
+          "phase_ms": 110.0,
+          "slots": 74,
+          "slots_without_new_frame": 42
+        },
+        {
+          "phase_ms": 120.0,
+          "slots": 74,
+          "slots_without_new_frame": 42
+        },
+        {
+          "phase_ms": 130.0,
+          "slots": 74,
+          "slots_without_new_frame": 42
+        },
+        {
+          "phase_ms": 140.0,
+          "slots": 74,
+          "slots_without_new_frame": 42
+        },
+        {
+          "phase_ms": 150.0,
+          "slots": 74,
+          "slots_without_new_frame": 42
+        },
+        {
+          "phase_ms": 160.0,
+          "slots": 74,
+          "slots_without_new_frame": 42
+        },
+        {
+          "phase_ms": 170.0,
+          "slots": 74,
+          "slots_without_new_frame": 42
+        },
+        {
+          "phase_ms": 180.0,
+          "slots": 74,
+          "slots_without_new_frame": 42
+        },
+        {
+          "phase_ms": 190.0,
+          "slots": 74,
+          "slots_without_new_frame": 42
+        }
+      ]
+    }
+  ]
+}

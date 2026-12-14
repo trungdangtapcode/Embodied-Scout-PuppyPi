@@ -1,0 +1,7 @@
+{
+  "scope": "Original hosted Tracking with an auxiliary ROS clock observer",
+  "tracking_artifacts": "runs/acceptance-tracking-eaa2e99def59",
+  "container_name": "puppypi-gazebo-20261205-100115-fd0f1ba4",
+  "launcher_exit": 1,
+  "observer_exit": 0
+}

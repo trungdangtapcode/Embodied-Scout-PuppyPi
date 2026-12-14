@@ -52,7 +52,7 @@ Alpha's 12-CPU, 20 ms diagnostic quota. With no optional probe flags it
 completed all four gestures and the matrix reported PASS from relay
 readback. The four native verdicts were absent.
 
-The [archived recheck](../../../../../runs/drive-native-evidence-S2ed5k/archived-recheck.json)
+The [archived recheck](../../../../../docs/research/2026-12-15-evidence/acceptance/fleet/drive-native-evidence-S2ed5k/archived-recheck.json)
 recomputed the keyboard Stop and +170 ms direct loss from the raw
 Gazebo callbacks. The relay distances of 0.70 and 0.75 cm passed,
 while the native distances of 1.29 and 1.35 cm failed. A separate
@@ -70,7 +70,7 @@ gesture the relay endpoint slightly exceeded 1 cm and the native gate
 passed. The two checks remain separate. The native bracket uses a pose
 22.7 ms before ACK and one 11.4 ms after the 500 ms cutoff. The relay's
 first reported pose came 49.3 ms after ACK.
-[Keyboard STOP measurements](../../../../../runs/acceptance-fleet-fc4e4d4f068a/keyboard-stop-endpoints.png)
+[Keyboard STOP measurements](../../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-fc4e4d4f068a/keyboard-stop-endpoints.png)
 
 The expanded run `acceptance-fleet-25d237b13829` completed all eight
 windows and kept controller evidence for seven moving stops. The
@@ -80,7 +80,7 @@ Both rebuilt runs compared the same application source hashes as
 the baseline. All three runs recorded successful teardown, and an
 independent scan found no owned containers, image tags, networks,
 sockets or listeners.
-[Verification receipt](../../../../../runs/drive-native-evidence-S2ed5k/verification.json)
+[Verification receipt](../../../../../docs/research/2026-12-15-evidence/acceptance/fleet/drive-native-evidence-S2ed5k/verification.json)
 
 ### Verify native coverage when pose samples are lost
 
@@ -859,8 +859,8 @@ show the delay between the relay acknowledgement and new joint targets.
 The effect of each stage on the final displacement needs a controlled
 comparison.
 
-[Canonical browser results](../../../../../runs/acceptance-fleet-3b349c887bb7/drive-loss-results.json)
-[Raw pose comparison](../../../../../runs/acceptance-fleet-3b349c887bb7/ack-bracket-comparison.json)
+[Canonical browser results](../../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-3b349c887bb7/drive-loss-results.json)
+[Raw pose comparison](../../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-3b349c887bb7/ack-bracket-comparison.json)
 
 The sweep ran on the split 6.5/1.5/2 CPU Alpha layout with four render
 workers and both effort-controller and stamped-pose observers. All eight
@@ -885,9 +885,9 @@ source-stamped pose after the final target match, peak excursion was
 with faster SDK delivery. The relationship between loss timing, starting
 motion and endpoint warrants measurement across additional gait states.
 
-[Sweep browser trace](../../../../../runs/acceptance-fleet-2066233013ce/drive-loss-results.json)
-[Raw pose replay](../../../../../runs/acceptance-fleet-2066233013ce/ack-bracket-analysis.json)
-[Controller and stamped pose join](../../../../../runs/acceptance-fleet-2066233013ce/joint-settling-analysis.json)
+[Sweep browser trace](../../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-2066233013ce/drive-loss-results.json)
+[Raw pose replay](../../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-2066233013ce/ack-bracket-analysis.json)
+[Controller and stamped pose join](../../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-2066233013ce/joint-settling-analysis.json)
 
 A second canonical run after the harness refactor passed all four
 operator actions on the unchanged combined runtime. The native endpoints
@@ -900,9 +900,9 @@ from their saved data. The product controller was unchanged between
 these runs, so the contrasting outcomes leave stopping repeatability
 open.
 
-[Second canonical receipt](../../../../../runs/acceptance-matrix-jopvjamg/matrix.json)
-[Second canonical browser results](../../../../../runs/acceptance-fleet-8061505c3abd/drive-loss-results.json)
-[Pose replay for all 16 stop windows](../../../../../runs/acceptance-fleet-8061505c3abd/ack-bracket-comparison.json)
+[Second canonical receipt](../../../../../docs/research/2026-12-15-evidence/acceptance/matrix/matrix-jopvjamg/matrix.json)
+[Second canonical browser results](../../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-8061505c3abd/drive-loss-results.json)
+[Pose replay for all 16 stop windows](../../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-8061505c3abd/ack-bracket-comparison.json)
 
 The later rebuilt-image repeat passed all four canonical stop actions.
 Native endpoint distances were 0.20, 0.31, 0.48 and 0.68 cm for direct
@@ -912,4 +912,4 @@ Gazebo contact samples and zero acknowledgements. Both deployments
 teardown cleanly. The earlier failed motion windows still establish
 variation across loss timing on the unchanged controller.
 
-[Rebuilt-image Drive matrix](../../../../../runs/acceptance-matrix-j840wxcj/matrix.json)
+[Rebuilt-image Drive matrix](../../../../../docs/research/2026-12-15-evidence/acceptance/matrix/matrix-j840wxcj/matrix.json)

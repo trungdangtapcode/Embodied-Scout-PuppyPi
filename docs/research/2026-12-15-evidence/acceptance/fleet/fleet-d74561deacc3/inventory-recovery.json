@@ -1,0 +1,36 @@
+{
+  "selection": {
+    "old_generation": 1,
+    "recovered_generation": 2,
+    "submitted": {
+      "robot_id": "charlie",
+      "generation": 2
+    },
+    "camera": "ab15f421-3912-4cc3-921f-595e0e7274f4:147",
+    "armed": false
+  },
+  "after_sign_out": {
+    "inventory_status": 401
+  },
+  "status": "PASS",
+  "observations": [
+    {
+      "name": "landing-inventory-timeout",
+      "sawTimeout": true,
+      "picker_disabled": true,
+      "retry": true,
+      "options": 0,
+      "same_document": true,
+      "old_delivery": "released"
+    },
+    {
+      "name": "selected-inventory-timeout",
+      "sawTimeout": true,
+      "picker_disabled": true,
+      "retry": true,
+      "options": 3,
+      "recovered_before_release": true,
+      "old_delivery": "released"
+    }
+  ]
+}

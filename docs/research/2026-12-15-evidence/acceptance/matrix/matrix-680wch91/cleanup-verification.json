@@ -1,0 +1,42 @@
+{
+  "verified": true,
+  "ports": [
+    18531,
+    18534,
+    18541,
+    18544
+  ],
+  "remaining": {
+    "containers": [],
+    "networks": [],
+    "image_tags": [],
+    "listeners": [],
+    "management_sockets": []
+  },
+  "receipts": {
+    "acceptance-fleet-224b51e6b110": {
+      "run_exit_code": 1,
+      "teardown_exit_code": 0
+    },
+    "acceptance-fleet-45da8760ef38": {
+      "run_exit_code": 1,
+      "teardown_exit_code": 0
+    },
+    "acceptance-fleet-47c37d76e534": {
+      "run_exit_code": 0,
+      "teardown_exit_code": 0
+    },
+    "acceptance-fleet-1bab3837877a": {
+      "run_exit_code": 0,
+      "teardown_exit_code": 0
+    },
+    "acceptance-fleet-218be0e08609": {
+      "run_exit_code": 0,
+      "teardown_exit_code": 0
+    },
+    "acceptance-compose-148f3dce5caf": {
+      "run_exit_code": 0,
+      "teardown_exit_code": 0
+    }
+  }
+}

@@ -54,7 +54,7 @@ After the held response was delivered 811 ms later, the old observation
 appeared again in the DOM even though the host budget was 500 ms. The
 real SDK had already acknowledged zero. The old frontend had started
 its display deadline from the WebSocket receive event.
-[Browser evidence](../../../../../runs/acceptance-fleet-c9227e3fed75/drive-motion-readout.json)
+[Browser evidence](../../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-c9227e3fed75/drive-motion-readout.json)
 
 ## Hosted repeat
 
@@ -66,9 +66,9 @@ further 871 ms. No element painted its motion sample ID. The readout
 stayed unavailable until current statuses resumed, then displayed
 0.0 cm/s and 0.0°/s with Drive still disarmed. The SDK command count
 stayed fixed after Stop.
-[Browser evidence](../../../../../runs/acceptance-fleet-e99a32ef2b1f/drive-motion-readout.json)
-[Independent motion after ACK](../../../../../runs/acceptance-fleet-e99a32ef2b1f/drive-post-ack-body-motion.png)
-[Unavailable readout](../../../../../runs/acceptance-fleet-e99a32ef2b1f/drive-body-motion-unavailable.png)
+[Browser evidence](../../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-e99a32ef2b1f/drive-motion-readout.json)
+[Independent motion after ACK](../../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-e99a32ef2b1f/drive-post-ack-body-motion.png)
+[Unavailable readout](../../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-e99a32ef2b1f/drive-body-motion-unavailable.png)
 
 The default Drive-loss scenario passed all four windows. The expanded
 16 cm/s sweep completed all eight and failed the original distance gate.
@@ -76,6 +76,6 @@ The +95 ms browser-loss case measured 1.50 cm from native pose and
 1.70 cm through the relay. Two other relay windows also exceeded 1 cm.
 The largest gap in the eight native windows was 32.9 ms, below the
 existing 50 ms coverage limit. These are Gazebo measurements.
-[Default sweep](../../../../../runs/acceptance-fleet-e6f6c3ebb3d5/drive-loss-results.json)
-[Expanded sweep](../../../../../runs/acceptance-fleet-ea2ed66453f6/drive-loss-results.json)
-[Cleanup verification](../../../../../runs/acceptance-matrix-a5j6ircr/cleanup-verification.json)
+[Default sweep](../../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-e6f6c3ebb3d5/drive-loss-results.json)
+[Expanded sweep](../../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-ea2ed66453f6/drive-loss-results.json)
+[Cleanup verification](../../../../../docs/research/2026-12-15-evidence/acceptance/matrix/matrix-a5j6ircr/cleanup-verification.json)

@@ -1,0 +1,85 @@
+{
+  "scope": "Analysis of archived actual runs. Runtime, model and scheduling policy unchanged.",
+  "measurements": [
+    {
+      "browser_report": "runs/acceptance-tracking-688bb94d1a84/browser/result.json",
+      "observations": 1417,
+      "claimed_to_precommit": {
+        "median_ms": 196.792,
+        "p95_ms": 242.408,
+        "over_200_ms": 655
+      },
+      "original_cutie_wall_span": {
+        "median_ms": 186.774,
+        "p95_ms": 233.318,
+        "over_200_ms": 427
+      },
+      "non_model_span_before_commit": {
+        "median_ms": 9.42,
+        "p95_ms": 12.496,
+        "over_200_ms": 0
+      },
+      "crossed_200_ms_in_non_model_path": 228,
+      "model_only_summed_active_seconds": 266.578,
+      "precommit_summed_active_seconds": 280.683,
+      "window_admission_bounds": [
+        1490,
+        1492
+      ],
+      "new_admissions_required_with_two_carry_in": 1498,
+      "missing_admissions_even_with_two_carry_in": 6,
+      "skip_transitions_by_later_selected_input": {
+        "admitted_during_prior_model_step": {
+          "adjacent_pairs": 54,
+          "skipped_inputs_in_pairs": 54,
+          "pairs_with_prior_model_over_200_ms": 52
+        },
+        "admitted_after_prior_model_step": {
+          "adjacent_pairs": 19,
+          "skipped_inputs_in_pairs": 19,
+          "pairs_with_prior_model_over_200_ms": 13
+        }
+      }
+    },
+    {
+      "browser_report": "runs/acceptance-tracking-8ac437d088e6/browser/result.json",
+      "observations": 1436,
+      "claimed_to_precommit": {
+        "median_ms": 199.916,
+        "p95_ms": 244.295,
+        "over_200_ms": 716
+      },
+      "original_cutie_wall_span": {
+        "median_ms": 190.873,
+        "p95_ms": 234.664,
+        "over_200_ms": 527
+      },
+      "non_model_span_before_commit": {
+        "median_ms": 8.79,
+        "p95_ms": 11.781,
+        "over_200_ms": 0
+      },
+      "crossed_200_ms_in_non_model_path": 189,
+      "model_only_summed_active_seconds": 276.498,
+      "precommit_summed_active_seconds": 289.587,
+      "window_admission_bounds": [
+        1494,
+        1496
+      ],
+      "new_admissions_required_with_two_carry_in": 1498,
+      "missing_admissions_even_with_two_carry_in": 2,
+      "skip_transitions_by_later_selected_input": {
+        "admitted_during_prior_model_step": {
+          "adjacent_pairs": 50,
+          "skipped_inputs_in_pairs": 50,
+          "pairs_with_prior_model_over_200_ms": 49
+        },
+        "admitted_after_prior_model_step": {
+          "adjacent_pairs": 7,
+          "skipped_inputs_in_pairs": 7,
+          "pairs_with_prior_model_over_200_ms": 5
+        }
+      }
+    }
+  ]
+}

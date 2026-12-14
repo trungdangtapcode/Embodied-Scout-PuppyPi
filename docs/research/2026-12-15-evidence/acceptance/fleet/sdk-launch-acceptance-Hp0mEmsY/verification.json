@@ -1,0 +1,47 @@
+{
+  "pre_build_rejections": 9,
+  "hosted_passes": {
+    "camera-replacement": {
+      "deployment": "/home/nguyentnt/PDWAIA/ecus/hi/runs/sdk-launch-acceptance-Hp0mEmsY/checkout/runs/acceptance-compose-c53666bf44f2",
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      }
+    },
+    "engine-restart": {
+      "deployment": "/home/nguyentnt/PDWAIA/ecus/hi/runs/sdk-launch-acceptance-Hp0mEmsY/checkout/runs/acceptance-compose-7ebfe9d30a3a",
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      }
+    },
+    "admin-ordering": {
+      "deployment": "/home/nguyentnt/PDWAIA/ecus/hi/runs/sdk-launch-acceptance-Hp0mEmsY/checkout/runs/acceptance-fleet-3cea865376b5",
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      }
+    },
+    "checklists": {
+      "deployment": "/home/nguyentnt/PDWAIA/ecus/hi/runs/sdk-launch-acceptance-Hp0mEmsY/checkout/runs/acceptance-fleet-166fc2814285",
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      }
+    },
+    "tracking-source-clock": {
+      "deployment": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-tracking-564dad3c1d4b",
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      }
+    }
+  },
+  "remaining_owned_resources": {
+    "containers": [],
+    "networks": [],
+    "image_tags": [],
+    "management_sockets": [],
+    "listeners": []
+  }
+}

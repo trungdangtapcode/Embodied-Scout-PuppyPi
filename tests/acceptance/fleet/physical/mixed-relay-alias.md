@@ -32,14 +32,14 @@ Compose started the original Gazebo and SDK containers. The Gazebo
 container had `sim` on the private network while the registry
 specified `lab-sim-camera`. The paired Scout listed the simulator as
 Offline. The browser failed before it could select a live camera.
-[Original browser and Docker observations](../../../../runs/acceptance-fleet-06545f0e6ae9/mixed-offline.json)
+[Original browser and Docker observations](../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-06545f0e6ae9/mixed-offline.json)
 
 The first host repeat reached both physical rows, the live simulator
 and the real Admin 503 during Scout shutdown. The journey still
 expected an old phrasing of that error and stopped there. It now compares
 the alert with the actual 503 from the Scout service and still
 requires the simulator's unavailable status and disabled Stop action.
-[Alias repeat before updating the assertion](../../../../runs/acceptance-fleet-084a12f34ea5/mixed-offline.json)
+[Alias repeat before updating the assertion](../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-084a12f34ea5/mixed-offline.json)
 
 ## Hosted recovery
 
@@ -50,15 +50,15 @@ The revised Fleet launcher prepared only the `sim` profile. Docker used
 each returned a matching original SDK zero receipt. The returned
 camera and SDK sessions were new and Drive was disarmed. Both Pi
 entries stayed offline.
-[Alias restart](../../../../runs/acceptance-fleet-0a100ed4b35e/mixed-offline.json)
-[Restored Scout camera](../../../../runs/acceptance-fleet-0a100ed4b35e/mixed-new-simulator-source.png)
+[Alias restart](../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-0a100ed4b35e/mixed-offline.json)
+[Restored Scout camera](../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-0a100ed4b35e/mixed-new-simulator-source.png)
 
 The recreation repeat removed the stopped test-owned Gazebo container
 after the SDK zero receipt. Admin Start created a different Docker
 container with the same configured alias. The browser returned to
 the simulator's new source while Drive remained disarmed.
-[Recreation observations](../../../../runs/acceptance-fleet-2495a13a784f/mixed-offline.json)
-[Camera after recreation](../../../../runs/acceptance-fleet-2495a13a784f/mixed-new-simulator-source.png)
+[Recreation observations](../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-2495a13a784f/mixed-offline.json)
+[Camera after recreation](../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-2495a13a784f/mixed-new-simulator-source.png)
 
 Regression runs covered the standard mixed alias, cold-start Admin
 with three simulators and the missing-key Memory overlay. The Memory
@@ -67,11 +67,11 @@ The CLI also accepted a physical-only registry with zero simulator
 rows and rejected duplicate aliases. Resolving the same prepared profile
 through Docker Compose with the two aliases changed only the private
 Gazebo alias. No simulator service published a host port.
-[Default mixed run](../../../../runs/acceptance-fleet-6d941d1795b4/mixed-offline.json)
-[Cold start](../../../../runs/acceptance-fleet-3c1899e99dcd/fleet-cold-start.json)
-[Memory missing-key run](../../../../runs/acceptance-fleet-96d91a91eb39/memory-lifecycle.json)
-[CLI verification](../../../../runs/acceptance-matrix-8bb8zglz/registry-cli-verification.json)
+[Default mixed run](../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-6d941d1795b4/mixed-offline.json)
+[Cold start](../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-3c1899e99dcd/fleet-cold-start.json)
+[Memory missing-key run](../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-96d91a91eb39/memory-lifecycle.json)
+[CLI verification](../../../../docs/research/2026-12-15-evidence/acceptance/matrix/matrix-8bb8zglz/registry-cli-verification.json)
 
 Eight owned deployments reached terminal teardown with no retained
 containers, networks, image tags, volumes, sockets or listeners.
-[Cleanup verification](../../../../runs/acceptance-matrix-62p_evda/cleanup-verification.json)
+[Cleanup verification](../../../../docs/research/2026-12-15-evidence/acceptance/matrix/matrix-62p_evda/cleanup-verification.json)

@@ -1,0 +1,24 @@
+{
+  "passed_cases": {
+    "tracking-availability": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-tracking-733fa63dce3a",
+    "tracking-evidence-retry": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-tracking-a8018780195a",
+    "tracking-camera-gap": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-tracking-70f6b6da7409",
+    "tracking-stop-ack": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-tracking-79eb99e4459a",
+    "tracking-landscape-preview": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-tracking-c2b679beced5",
+    "tracking": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-fleet-e5bfca0ea05d"
+  },
+  "fleet_completed_stages": 11,
+  "matching_deployed_modules": [
+    "worker.py",
+    "runner.py",
+    "service.py",
+    "evidence.py"
+  ],
+  "remaining_test_resources": {
+    "containers": [],
+    "networks": [],
+    "image_tags": [],
+    "listeners": [],
+    "management_sockets": []
+  }
+}

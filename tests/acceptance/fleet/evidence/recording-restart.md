@@ -62,10 +62,10 @@ the before, gap and after samples at both tested viewport sizes.
 Alpha and Charlie kept their original and advancing camera sources.
 Bravo required a new Arm, moved 2.10 cm in Gazebo and returned to zero
 with an acknowledged STOP.
-[Landscape screenshot](../../../../runs/acceptance-fleet-1bab3837877a/recording-restart-gap-landscape.png)
-[Archived sample comparison](../../../../runs/acceptance-matrix-680wch91/recording-comparison.json)
+[Landscape screenshot](../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-1bab3837877a/recording-restart-gap-landscape.png)
+[Archived sample comparison](../../../../docs/research/2026-12-15-evidence/acceptance/matrix/matrix-680wch91/recording-comparison.json)
 
 The same build passed Fleet Replay with an actual SQLite writer lock and
 the one-robot Compose source-image retry. All six deployments released
 their owned Docker resources, management sockets and loopback listeners.
-[Cleanup verification](../../../../runs/acceptance-matrix-680wch91/cleanup-verification.json)
+[Cleanup verification](../../../../docs/research/2026-12-15-evidence/acceptance/matrix/matrix-680wch91/cleanup-verification.json)

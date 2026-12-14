@@ -1,0 +1,1795 @@
+{
+  "browser": {
+    "engine": "chromium",
+    "version": "156.0.8078.4",
+    "hasTouch": true
+  },
+  "walks": [
+    {
+      "viewport": {
+        "width": 900,
+        "height": 420
+      },
+      "views": [
+        {
+          "name": "Drive",
+          "stop": {
+            "x": 808,
+            "y": 1.5,
+            "width": 84,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "action": {
+            "x": 693,
+            "y": 364,
+            "width": 195,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "image": {
+            "x": 56,
+            "y": 76,
+            "width": 624,
+            "height": 299,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true,
+            "natural": [
+              640,
+              480
+            ],
+            "objectFit": "contain",
+            "contained": [
+              399,
+              299
+            ],
+            "undecodedSamples": 0
+          }
+        },
+        {
+          "name": "Observe · Camera",
+          "stop": {
+            "x": 808,
+            "y": 1.5,
+            "width": 84,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "action": {
+            "x": 625,
+            "y": 302.96875,
+            "width": 110.5,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [
+              {
+                "element": "workspace-task",
+                "offset": 0
+              }
+            ],
+            "fits": true
+          },
+          "image": {
+            "x": 56,
+            "y": 76,
+            "width": 556,
+            "height": 316,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true,
+            "natural": [
+              640,
+              480
+            ],
+            "objectFit": "contain",
+            "contained": [
+              421,
+              316
+            ],
+            "undecodedSamples": 0
+          }
+        },
+        {
+          "name": "Observe · Track target",
+          "stop": {
+            "x": 808,
+            "y": 1.5,
+            "width": 84,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "action": {
+            "x": 77,
+            "y": 69,
+            "width": 80,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          }
+        },
+        {
+          "name": "Observe · Compare objects",
+          "stop": {
+            "x": 808,
+            "y": 1.5,
+            "width": 84,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          }
+        },
+        {
+          "name": "Observe · Phone camera",
+          "stop": {
+            "x": 808,
+            "y": 1.5,
+            "width": 84,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "action": {
+            "x": 68,
+            "y": 282.78125,
+            "width": 174,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          }
+        },
+        {
+          "name": "Missions · Waypoints",
+          "stop": {
+            "x": 808,
+            "y": 1.5,
+            "width": 84,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "image": {
+            "x": 56,
+            "y": 54,
+            "width": 600,
+            "height": 360,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true,
+            "natural": [
+              640,
+              480
+            ],
+            "objectFit": "contain",
+            "contained": [
+              480,
+              360
+            ],
+            "undecodedSamples": 0
+          }
+        },
+        {
+          "name": "Missions · Station search",
+          "stop": {
+            "x": 808,
+            "y": 1.5,
+            "width": 84,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "image": {
+            "x": 56,
+            "y": 76,
+            "width": 556,
+            "height": 316,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true,
+            "natural": [
+              640,
+              480
+            ],
+            "objectFit": "contain",
+            "contained": [
+              421,
+              316
+            ],
+            "undecodedSamples": 0
+          }
+        },
+        {
+          "name": "Missions · Checklists",
+          "stop": {
+            "x": 808,
+            "y": 1.5,
+            "width": 84,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "action": {
+            "x": 455.28125,
+            "y": 81,
+            "width": 91,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          }
+        },
+        {
+          "name": "Memory · Library",
+          "stop": {
+            "x": 808,
+            "y": 1.5,
+            "width": 84,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "action": {
+            "x": 724,
+            "y": 56,
+            "width": 164,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          }
+        },
+        {
+          "name": "Memory · Room memory",
+          "stop": {
+            "x": 808,
+            "y": 1.5,
+            "width": 84,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "action": {
+            "x": 844,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [
+              {
+                "element": "workspace-task",
+                "offset": 0
+              }
+            ],
+            "fits": true
+          },
+          "image": {
+            "x": 56,
+            "y": 76,
+            "width": 556,
+            "height": 316,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true,
+            "natural": [
+              640,
+              480
+            ],
+            "objectFit": "contain",
+            "contained": [
+              421,
+              316
+            ],
+            "undecodedSamples": 0
+          }
+        },
+        {
+          "name": "Replay",
+          "stop": {
+            "x": 808,
+            "y": 1.5,
+            "width": 84,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "action": {
+            "x": 268,
+            "y": 459.34375,
+            "width": 130,
+            "height": 44,
+            "hit": false,
+            "scrollOwners": [
+              {
+                "element": "replay-detail",
+                "offset": 0
+              }
+            ],
+            "fits": false
+          },
+          "image": {
+            "x": 268,
+            "y": 161.96875,
+            "width": 620,
+            "height": 231,
+            "hit": true,
+            "scrollOwners": [
+              {
+                "element": "replay-detail",
+                "offset": 0
+              }
+            ],
+            "fits": true,
+            "natural": [
+              640,
+              480
+            ],
+            "objectFit": "contain",
+            "contained": [
+              308,
+              231
+            ],
+            "undecodedSamples": 0
+          }
+        }
+      ],
+      "toolNavigation": [
+        {
+          "name": "Observe tools",
+          "rect": {
+            "x": 272,
+            "y": 1.5,
+            "width": 154,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "labels": [
+            "Camera",
+            "Track target",
+            "Compare objects",
+            "Phone camera"
+          ],
+          "selected": {
+            "text": "Compare objects",
+            "width": 88,
+            "available": 124
+          }
+        },
+        {
+          "name": "Mission tools",
+          "rect": {
+            "x": 278,
+            "y": 1.5,
+            "width": 154,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "labels": [
+            "Waypoints",
+            "Station search",
+            "Checklists"
+          ],
+          "selected": {
+            "text": "Station search",
+            "width": 75,
+            "available": 124
+          }
+        },
+        {
+          "name": "Memory tools",
+          "rect": {
+            "x": 270,
+            "y": 1.5,
+            "width": 154,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "labels": [
+            "Library",
+            "Room memory"
+          ],
+          "selected": {
+            "text": "Library",
+            "width": 36,
+            "available": 124
+          }
+        }
+      ],
+      "capture": {
+        "id": "0b045b0e-6541-4e64-b7b0-51e26cb0a29c",
+        "frame_id": "d91acba7-4544-408b-97e0-5c9b5027aac4:306",
+        "captured_at": "2026-12-04T17:52:08.389533+00:00"
+      },
+      "pressedStop": {
+        "x": 808,
+        "y": 1.5,
+        "width": 84,
+        "height": 44,
+        "hit": true,
+        "scrollOwners": [],
+        "fits": true
+      },
+      "stationSearchStop": true,
+      "exportAfterScroll": {
+        "x": 268,
+        "y": 212.34375,
+        "width": 130,
+        "height": 44,
+        "hit": true,
+        "scrollOwners": [
+          {
+            "element": "replay-detail",
+            "offset": 247
+          }
+        ],
+        "fits": true
+      },
+      "completed": true
+    },
+    {
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "views": [
+        {
+          "name": "Drive",
+          "stop": {
+            "x": 585,
+            "y": 1.5,
+            "width": 76,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "action": {
+            "x": 484,
+            "y": 327,
+            "width": 175,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "image": {
+            "x": 56,
+            "y": 91.1875,
+            "width": 419,
+            "height": 238.8125,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true,
+            "natural": [
+              640,
+              480
+            ],
+            "objectFit": "contain",
+            "contained": [
+              318,
+              239
+            ],
+            "undecodedSamples": 0
+          }
+        },
+        {
+          "name": "Observe · Camera",
+          "stop": {
+            "x": 585,
+            "y": 1.5,
+            "width": 76,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "action": {
+            "x": 436,
+            "y": 298.96875,
+            "width": 94.5,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [
+              {
+                "element": "workspace-task",
+                "offset": 0
+              }
+            ],
+            "fits": true
+          },
+          "image": {
+            "x": 56,
+            "y": 76,
+            "width": 371,
+            "height": 271,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true,
+            "natural": [
+              640,
+              480
+            ],
+            "objectFit": "contain",
+            "contained": [
+              361,
+              271
+            ],
+            "undecodedSamples": 0
+          }
+        },
+        {
+          "name": "Observe · Track target",
+          "stop": {
+            "x": 585,
+            "y": 1.5,
+            "width": 76,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "action": {
+            "x": 77,
+            "y": 69,
+            "width": 80,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          }
+        },
+        {
+          "name": "Observe · Compare objects",
+          "stop": {
+            "x": 585,
+            "y": 1.5,
+            "width": 76,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          }
+        },
+        {
+          "name": "Observe · Phone camera",
+          "stop": {
+            "x": 585,
+            "y": 1.5,
+            "width": 76,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "action": {
+            "x": 68,
+            "y": 301.96875,
+            "width": 174,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [
+              {
+                "element": "phone-observer panel",
+                "offset": 0
+              }
+            ],
+            "fits": true
+          }
+        },
+        {
+          "name": "Missions · Waypoints",
+          "stop": {
+            "x": 585,
+            "y": 1.5,
+            "width": 76,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "image": {
+            "x": 56,
+            "y": 54,
+            "width": 367,
+            "height": 315,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true,
+            "natural": [
+              640,
+              480
+            ],
+            "objectFit": "contain",
+            "contained": [
+              367,
+              275
+            ],
+            "undecodedSamples": 0
+          }
+        },
+        {
+          "name": "Missions · Station search",
+          "stop": {
+            "x": 585,
+            "y": 1.5,
+            "width": 76,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "image": {
+            "x": 56,
+            "y": 76,
+            "width": 371,
+            "height": 271,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true,
+            "natural": [
+              640,
+              480
+            ],
+            "objectFit": "contain",
+            "contained": [
+              361,
+              271
+            ],
+            "undecodedSamples": 0
+          }
+        },
+        {
+          "name": "Missions · Checklists",
+          "stop": {
+            "x": 585,
+            "y": 1.5,
+            "width": 76,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "action": {
+            "x": 268.0625,
+            "y": 81,
+            "width": 91,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          }
+        },
+        {
+          "name": "Memory · Library",
+          "stop": {
+            "x": 585,
+            "y": 1.5,
+            "width": 76,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "action": {
+            "x": 499,
+            "y": 56,
+            "width": 156,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          }
+        },
+        {
+          "name": "Memory · Room memory",
+          "stop": {
+            "x": 585,
+            "y": 1.5,
+            "width": 76,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "action": {
+            "x": 615,
+            "y": 56,
+            "width": 44,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [
+              {
+                "element": "workspace-task",
+                "offset": 0
+              }
+            ],
+            "fits": true
+          },
+          "image": {
+            "x": 56,
+            "y": 76,
+            "width": 371,
+            "height": 271,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true,
+            "natural": [
+              640,
+              480
+            ],
+            "objectFit": "contain",
+            "contained": [
+              361,
+              271
+            ],
+            "undecodedSamples": 0
+          }
+        },
+        {
+          "name": "Replay",
+          "stop": {
+            "x": 585,
+            "y": 1.5,
+            "width": 76,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "action": {
+            "x": 268,
+            "y": 434.59375,
+            "width": 130,
+            "height": 44,
+            "hit": false,
+            "scrollOwners": [
+              {
+                "element": "replay-detail",
+                "offset": 0
+              }
+            ],
+            "fits": false
+          },
+          "image": {
+            "x": 268,
+            "y": 161.96875,
+            "width": 387,
+            "height": 206.25,
+            "hit": true,
+            "scrollOwners": [
+              {
+                "element": "replay-detail",
+                "offset": 0
+              }
+            ],
+            "fits": true,
+            "natural": [
+              640,
+              480
+            ],
+            "objectFit": "contain",
+            "contained": [
+              275,
+              206
+            ],
+            "undecodedSamples": 0
+          }
+        }
+      ],
+      "toolNavigation": [
+        {
+          "name": "Observe tools",
+          "rect": {
+            "x": 256,
+            "y": 1.5,
+            "width": 119,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "labels": [
+            "Camera",
+            "Track target",
+            "Compare objects",
+            "Phone camera"
+          ],
+          "selected": {
+            "text": "Compare objects",
+            "width": 88,
+            "available": 89
+          }
+        },
+        {
+          "name": "Mission tools",
+          "rect": {
+            "x": 262,
+            "y": 1.5,
+            "width": 113,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "labels": [
+            "Waypoints",
+            "Station search",
+            "Checklists"
+          ],
+          "selected": {
+            "text": "Station search",
+            "width": 75,
+            "available": 83
+          }
+        },
+        {
+          "name": "Memory tools",
+          "rect": {
+            "x": 254,
+            "y": 1.5,
+            "width": 121,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "labels": [
+            "Library",
+            "Room memory"
+          ],
+          "selected": {
+            "text": "Library",
+            "width": 36,
+            "available": 91
+          }
+        }
+      ],
+      "capture": {
+        "id": "1e0f9212-615f-443e-b88f-c4e6e4e4491e",
+        "frame_id": "d91acba7-4544-408b-97e0-5c9b5027aac4:324",
+        "captured_at": "2026-12-04T17:52:11.219831+00:00"
+      },
+      "stationSearchStop": true,
+      "exportAfterScroll": {
+        "x": 268,
+        "y": 189.59375,
+        "width": 130,
+        "height": 44,
+        "hit": true,
+        "scrollOwners": [
+          {
+            "element": "replay-detail",
+            "offset": 245
+          }
+        ],
+        "fits": true
+      },
+      "oldTab": {
+        "stop": {
+          "x": 585,
+          "y": 1.5,
+          "width": 76,
+          "height": 44,
+          "hit": true,
+          "scrollOwners": [],
+          "fits": true
+        },
+        "retry": {
+          "x": 141,
+          "y": 80.28125,
+          "width": 127,
+          "height": 44,
+          "hit": true,
+          "scrollOwners": [],
+          "fits": true
+        },
+        "picker": {
+          "x": 132,
+          "y": 1.296875,
+          "width": 126,
+          "height": 44.390625,
+          "hit": true,
+          "scrollOwners": [],
+          "fits": true
+        },
+        "feedback": {
+          "x": 141,
+          "y": 58.6875,
+          "width": 195,
+          "height": 17.59375,
+          "hit": true,
+          "scrollOwners": [],
+          "fits": true
+        }
+      },
+      "completed": true
+    },
+    {
+      "viewport": {
+        "width": 1024,
+        "height": 576
+      },
+      "views": [
+        {
+          "name": "Drive",
+          "stop": {
+            "x": 932,
+            "y": 1.5,
+            "width": 84,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "action": {
+            "x": 817,
+            "y": 520,
+            "width": 195,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "image": {
+            "x": 56,
+            "y": 76,
+            "width": 748,
+            "height": 455,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true,
+            "natural": [
+              640,
+              480
+            ],
+            "objectFit": "contain",
+            "contained": [
+              607,
+              455
+            ],
+            "undecodedSamples": 0
+          }
+        },
+        {
+          "name": "Observe · Camera",
+          "stop": {
+            "x": 932,
+            "y": 1.5,
+            "width": 84,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "action": {
+            "x": 749,
+            "y": 302.96875,
+            "width": 110.5,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "image": {
+            "x": 56,
+            "y": 76,
+            "width": 680,
+            "height": 472,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true,
+            "natural": [
+              640,
+              480
+            ],
+            "objectFit": "contain",
+            "contained": [
+              629,
+              472
+            ],
+            "undecodedSamples": 0
+          }
+        },
+        {
+          "name": "Observe · Track target",
+          "stop": {
+            "x": 932,
+            "y": 1.5,
+            "width": 84,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "action": {
+            "x": 77,
+            "y": 69,
+            "width": 80,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          }
+        },
+        {
+          "name": "Observe · Compare objects",
+          "stop": {
+            "x": 932,
+            "y": 1.5,
+            "width": 84,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          }
+        },
+        {
+          "name": "Observe · Phone camera",
+          "stop": {
+            "x": 932,
+            "y": 1.5,
+            "width": 84,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "action": {
+            "x": 68,
+            "y": 282.78125,
+            "width": 174,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          }
+        },
+        {
+          "name": "Missions · Waypoints",
+          "stop": {
+            "x": 932,
+            "y": 1.5,
+            "width": 84,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "image": {
+            "x": 56,
+            "y": 54,
+            "width": 701.765625,
+            "height": 516,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true,
+            "natural": [
+              640,
+              480
+            ],
+            "objectFit": "contain",
+            "contained": [
+              688,
+              516
+            ],
+            "undecodedSamples": 0
+          }
+        },
+        {
+          "name": "Missions · Station search",
+          "stop": {
+            "x": 932,
+            "y": 1.5,
+            "width": 84,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "image": {
+            "x": 56,
+            "y": 76,
+            "width": 680,
+            "height": 472,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true,
+            "natural": [
+              640,
+              480
+            ],
+            "objectFit": "contain",
+            "contained": [
+              629,
+              472
+            ],
+            "undecodedSamples": 0
+          }
+        },
+        {
+          "name": "Missions · Checklists",
+          "stop": {
+            "x": 932,
+            "y": 1.5,
+            "width": 84,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "action": {
+            "x": 532.171875,
+            "y": 81,
+            "width": 91,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          }
+        },
+        {
+          "name": "Memory · Library",
+          "stop": {
+            "x": 932,
+            "y": 1.5,
+            "width": 84,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "action": {
+            "x": 848,
+            "y": 56,
+            "width": 164,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          }
+        },
+        {
+          "name": "Memory · Room memory",
+          "stop": {
+            "x": 932,
+            "y": 1.5,
+            "width": 84,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "action": {
+            "x": 968,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [
+              {
+                "element": "workspace-task",
+                "offset": 0
+              }
+            ],
+            "fits": true
+          },
+          "image": {
+            "x": 56,
+            "y": 76,
+            "width": 680,
+            "height": 472,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true,
+            "natural": [
+              640,
+              480
+            ],
+            "objectFit": "contain",
+            "contained": [
+              629,
+              472
+            ],
+            "undecodedSamples": 0
+          }
+        },
+        {
+          "name": "Replay",
+          "stop": {
+            "x": 932,
+            "y": 1.5,
+            "width": 84,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "action": {
+            "x": 268,
+            "y": 506.765625,
+            "width": 130,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [
+              {
+                "element": "replay-detail",
+                "offset": 0
+              }
+            ],
+            "fits": true
+          },
+          "image": {
+            "x": 268,
+            "y": 142.78125,
+            "width": 744,
+            "height": 316.796875,
+            "hit": true,
+            "scrollOwners": [
+              {
+                "element": "replay-detail",
+                "offset": 0
+              }
+            ],
+            "fits": true,
+            "natural": [
+              640,
+              480
+            ],
+            "objectFit": "contain",
+            "contained": [
+              422,
+              317
+            ],
+            "undecodedSamples": 0
+          }
+        }
+      ],
+      "toolNavigation": [
+        {
+          "name": "Observe tools",
+          "rect": {
+            "x": 317.71875,
+            "y": 1.5,
+            "width": 154,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "labels": [
+            "Camera",
+            "Track target",
+            "Compare objects",
+            "Phone camera"
+          ],
+          "selected": {
+            "text": "Compare objects",
+            "width": 88,
+            "available": 124
+          }
+        },
+        {
+          "name": "Mission tools",
+          "rect": {
+            "x": 321.28125,
+            "y": 1.5,
+            "width": 154,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "labels": [
+            "Waypoints",
+            "Station search",
+            "Checklists"
+          ],
+          "selected": {
+            "text": "Station search",
+            "width": 75,
+            "available": 124
+          }
+        },
+        {
+          "name": "Memory tools",
+          "rect": {
+            "x": 316.53125,
+            "y": 1.5,
+            "width": 154,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "labels": [
+            "Library",
+            "Room memory"
+          ],
+          "selected": {
+            "text": "Library",
+            "width": 36,
+            "available": 124
+          }
+        }
+      ],
+      "capture": {
+        "id": "d3929077-6614-4da3-b068-bd3fbcf7ce00",
+        "frame_id": "d91acba7-4544-408b-97e0-5c9b5027aac4:358",
+        "captured_at": "2026-12-04T17:52:16.407661+00:00"
+      },
+      "stationSearchStop": true,
+      "exportAfterScroll": {
+        "x": 268,
+        "y": 506.765625,
+        "width": 130,
+        "height": 44,
+        "hit": true,
+        "scrollOwners": [
+          {
+            "element": "replay-detail",
+            "offset": 0
+          }
+        ],
+        "fits": true
+      },
+      "completed": true
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "views": [
+        {
+          "name": "Drive",
+          "stop": {
+            "x": 1188,
+            "y": 1.5,
+            "width": 84,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "action": {
+            "x": 1073,
+            "y": 664,
+            "width": 195,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "image": {
+            "x": 56,
+            "y": 76,
+            "width": 1004,
+            "height": 599,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true,
+            "natural": [
+              640,
+              480
+            ],
+            "objectFit": "contain",
+            "contained": [
+              799,
+              599
+            ],
+            "undecodedSamples": 0
+          }
+        },
+        {
+          "name": "Observe · Camera",
+          "stop": {
+            "x": 1188,
+            "y": 1.5,
+            "width": 84,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "action": {
+            "x": 1005,
+            "y": 302.96875,
+            "width": 110.5,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "image": {
+            "x": 56,
+            "y": 76,
+            "width": 936,
+            "height": 616,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true,
+            "natural": [
+              640,
+              480
+            ],
+            "objectFit": "contain",
+            "contained": [
+              821,
+              616
+            ],
+            "undecodedSamples": 0
+          }
+        },
+        {
+          "name": "Observe · Track target",
+          "stop": {
+            "x": 1188,
+            "y": 1.5,
+            "width": 84,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "action": {
+            "x": 81,
+            "y": 73,
+            "width": 80,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          }
+        },
+        {
+          "name": "Observe · Compare objects",
+          "stop": {
+            "x": 1188,
+            "y": 1.5,
+            "width": 84,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          }
+        },
+        {
+          "name": "Observe · Phone camera",
+          "stop": {
+            "x": 1188,
+            "y": 1.5,
+            "width": 84,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "action": {
+            "x": 68,
+            "y": 282.78125,
+            "width": 174,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          }
+        },
+        {
+          "name": "Missions · Waypoints",
+          "stop": {
+            "x": 1188,
+            "y": 1.5,
+            "width": 84,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "image": {
+            "x": 56,
+            "y": 54,
+            "width": 912,
+            "height": 660,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true,
+            "natural": [
+              640,
+              480
+            ],
+            "objectFit": "contain",
+            "contained": [
+              880,
+              660
+            ],
+            "undecodedSamples": 0
+          }
+        },
+        {
+          "name": "Missions · Station search",
+          "stop": {
+            "x": 1188,
+            "y": 1.5,
+            "width": 84,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "image": {
+            "x": 56,
+            "y": 76,
+            "width": 936,
+            "height": 616,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true,
+            "natural": [
+              640,
+              480
+            ],
+            "objectFit": "contain",
+            "contained": [
+              821,
+              616
+            ],
+            "undecodedSamples": 0
+          }
+        },
+        {
+          "name": "Missions · Checklists",
+          "stop": {
+            "x": 1188,
+            "y": 1.5,
+            "width": 84,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "action": {
+            "x": 686.890625,
+            "y": 85,
+            "width": 91,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          }
+        },
+        {
+          "name": "Memory · Library",
+          "stop": {
+            "x": 1188,
+            "y": 1.5,
+            "width": 84,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "action": {
+            "x": 1104,
+            "y": 56,
+            "width": 164,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          }
+        },
+        {
+          "name": "Memory · Room memory",
+          "stop": {
+            "x": 1188,
+            "y": 1.5,
+            "width": 84,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "action": {
+            "x": 1224,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [
+              {
+                "element": "workspace-task",
+                "offset": 0
+              }
+            ],
+            "fits": true
+          },
+          "image": {
+            "x": 56,
+            "y": 76,
+            "width": 936,
+            "height": 616,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true,
+            "natural": [
+              640,
+              480
+            ],
+            "objectFit": "contain",
+            "contained": [
+              821,
+              616
+            ],
+            "undecodedSamples": 0
+          }
+        },
+        {
+          "name": "Replay",
+          "stop": {
+            "x": 1188,
+            "y": 1.5,
+            "width": 84,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [],
+            "fits": true
+          },
+          "action": {
+            "x": 268,
+            "y": 585.96875,
+            "width": 130,
+            "height": 44,
+            "hit": true,
+            "scrollOwners": [
+              {
+                "element": "replay-detail",
+                "offset": 0
+              }
+            ],
+            "fits": true
+          },
+          "image": {
+            "x": 268,
+            "y": 142.78125,
+            "width": 1000,
+            "height": 396,
+            "hit": true,
+            "scrollOwners": [
+              {
+                "element": "replay-detail",
+                "offset": 0
+              }
+            ],
+            "fits": true,
+            "natural": [
+              640,
+              480
+            ],
+            "objectFit": "contain",
+            "contained": [
+              528,
+              396
+            ],
+            "undecodedSamples": 0
+          }
+        }
+      ],
+      "toolNavigation": [
+        {
+          "name": "Observe tools",
+          "buttons": [
+            {
+              "name": "Camera",
+              "x": 392,
+              "width": 55,
+              "visible": true
+            },
+            {
+              "name": "Track target",
+              "x": 449,
+              "width": 76,
+              "visible": true
+            },
+            {
+              "name": "Compare objects",
+              "x": 527,
+              "width": 104,
+              "visible": true
+            },
+            {
+              "name": "Phone camera",
+              "x": 633,
+              "width": 89,
+              "visible": true
+            }
+          ]
+        },
+        {
+          "name": "Mission tools",
+          "buttons": [
+            {
+              "name": "Waypoints",
+              "x": 398,
+              "width": 72,
+              "visible": true
+            },
+            {
+              "name": "Station search",
+              "x": 472,
+              "width": 91,
+              "visible": true
+            },
+            {
+              "name": "Checklists",
+              "x": 565,
+              "width": 70,
+              "visible": true
+            }
+          ]
+        },
+        {
+          "name": "Memory tools",
+          "buttons": [
+            {
+              "name": "Library",
+              "x": 390,
+              "width": 52,
+              "visible": true
+            },
+            {
+              "name": "Room memory",
+              "x": 444,
+              "width": 89,
+              "visible": true
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "id": "351bd9e0-7d04-4447-b9a8-758280e59c67",
+        "frame_id": "d91acba7-4544-408b-97e0-5c9b5027aac4:379",
+        "captured_at": "2026-12-04T17:52:19.516136+00:00"
+      },
+      "stationSearchStop": true,
+      "exportAfterScroll": {
+        "x": 268,
+        "y": 585.96875,
+        "width": 130,
+        "height": 44,
+        "hit": true,
+        "scrollOwners": [
+          {
+            "element": "replay-detail",
+            "offset": 0
+          }
+        ],
+        "fits": true
+      },
+      "completed": true
+    }
+  ],
+  "findings": []
+}

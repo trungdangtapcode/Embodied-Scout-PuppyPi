@@ -1,0 +1,449 @@
+{
+  "direction": "forward",
+  "speed_cm_s": 16,
+  "readiness_tolerance_rad": 0.04,
+  "controller_probe_discarded": 0,
+  "stop_windows": [
+    {
+      "case": "Direct loss: motion around adapter ACK",
+      "native_endpoint_cm": 0.7682157439622899,
+      "native_endpoint_yaw_rad": 0.007942455666408181,
+      "native_post_ack_peak_yaw_rad": 0.007694313549007881,
+      "status": "observed",
+      "body_peak_after_controller_match_cm": 0.6689459864719564,
+      "yaw_peak_after_controller_match_rad": 0.008347161180588973,
+      "early_body_excursion_cm": 0.6689459864719562,
+      "early_body_samples": 6,
+      "tail_body_excursion_cm": 0.04711723377182918,
+      "tail_yaw_excursion_rad": 6.327156480296497e-05,
+      "tail_body_samples": 5,
+      "endpoint_projection": {
+        "before_target_match_pose_projected_cm": 0.32660504702001664,
+        "after_target_match_pose_projected_cm": 0.44161069694227323,
+        "start_pose_ms_from_ack": -27.007568359375,
+        "target_match_pose_ms_from_ack": 58.215087890625,
+        "end_pose_ms_from_ack": 513.1533203125
+      },
+      "target_receipts": {
+        "first_ms_after_publication": 3.1185,
+        "last_ms_after_publication": 3.6896,
+        "receipt_span_ms": 0.5711,
+        "simulation_stamp_span_ms": 0.0
+      },
+      "position_feedback": {
+        "snapshots": 23,
+        "within_readiness_tolerance": 17,
+        "best_max_error_rad": 0.020147512236269094,
+        "last_max_error_rad": 0.032058551278797864,
+        "last_sim_stamp_ns": 54606000000,
+        "last_received_unix_ns": 1796406023257306740,
+        "largest_joint_angle_range_rad": 0.1698425452039629
+      },
+      "tail_position_feedback": {
+        "snapshots": 5,
+        "within_readiness_tolerance": 5,
+        "best_max_error_rad": 0.032058551278797864,
+        "last_max_error_rad": 0.032058551278797864,
+        "last_sim_stamp_ns": 54606000000,
+        "last_received_unix_ns": 1796406023257306740,
+        "largest_joint_angle_range_rad": 0.005031949409039171
+      },
+      "effort_feedback": {
+        "partial_frames": 1,
+        "complete_frames_with_other_targets": 0,
+        "matching_frames": 44,
+        "first_100_ms": {
+          "frames": 10,
+          "peak_abs_velocity_rad_s": 10.872304161664166,
+          "peak_abs_requested_effort_nm": 0.46140354119305593,
+          "last_max_abs_velocity_rad_s": 0.3064753426030452
+        },
+        "last_100_ms": {
+          "frames": 9,
+          "peak_abs_velocity_rad_s": 0.11404130779844077,
+          "peak_abs_requested_effort_nm": 0.1127407111427825,
+          "last_max_abs_velocity_rad_s": 0.006314750143789405
+        }
+      }
+    },
+    {
+      "case": "Half-open transport: motion after observing a newer SDK stop count",
+      "native_endpoint_cm": 0.28909122751010913,
+      "native_endpoint_yaw_rad": 0.015883266964947296,
+      "native_post_ack_peak_yaw_rad": 0.016388382805150453,
+      "status": "observed",
+      "body_peak_after_controller_match_cm": 0.47875002528024146,
+      "yaw_peak_after_controller_match_rad": 0.01277155792273038,
+      "early_body_excursion_cm": 0.3139649965243412,
+      "early_body_samples": 6,
+      "tail_body_excursion_cm": 0.023232488373540253,
+      "tail_yaw_excursion_rad": 6.312941401977191e-05,
+      "tail_body_samples": 6,
+      "endpoint_projection": {
+        "before_target_match_pose_projected_cm": 0.4583614869070436,
+        "after_target_match_pose_projected_cm": -0.16927025939693446,
+        "start_pose_ms_from_ack": -10.577880859375,
+        "target_match_pose_ms_from_ack": 73.287109375,
+        "end_pose_ms_from_ack": 501.565673828125
+      },
+      "target_receipts": {
+        "first_ms_after_publication": 8.0322,
+        "last_ms_after_publication": 8.6852,
+        "receipt_span_ms": 0.653,
+        "simulation_stamp_span_ms": 0.0
+      },
+      "position_feedback": {
+        "snapshots": 20,
+        "within_readiness_tolerance": 11,
+        "best_max_error_rad": 0.033231371094666784,
+        "last_max_error_rad": 0.03686793305664615,
+        "last_sim_stamp_ns": 56656000000,
+        "last_received_unix_ns": 1796406025317478736,
+        "largest_joint_angle_range_rad": 0.15627321646114734
+      },
+      "tail_position_feedback": {
+        "snapshots": 4,
+        "within_readiness_tolerance": 4,
+        "best_max_error_rad": 0.03686793305664615,
+        "last_max_error_rad": 0.03686793305664615,
+        "last_sim_stamp_ns": 56656000000,
+        "last_received_unix_ns": 1796406025317478736,
+        "largest_joint_angle_range_rad": 0.002315350240790437
+      },
+      "effort_feedback": {
+        "partial_frames": 0,
+        "complete_frames_with_other_targets": 0,
+        "matching_frames": 42,
+        "first_100_ms": {
+          "frames": 9,
+          "peak_abs_velocity_rad_s": 17.094126238113724,
+          "peak_abs_requested_effort_nm": 0.7212241748853634,
+          "last_max_abs_velocity_rad_s": 0.9210324727472246
+        },
+        "last_100_ms": {
+          "frames": 10,
+          "peak_abs_velocity_rad_s": 0.12076077690275891,
+          "peak_abs_requested_effort_nm": 0.11749272468734606,
+          "last_max_abs_velocity_rad_s": 0.08257162134451575
+        }
+      }
+    },
+    {
+      "case": "Explicit Stop: motion around adapter ACK",
+      "native_endpoint_cm": 0.4930916776579373,
+      "native_endpoint_yaw_rad": -0.004332001122097695,
+      "native_post_ack_peak_yaw_rad": 0.004916943044644268,
+      "status": "changed_target_window_unavailable"
+    },
+    {
+      "case": "Keyboard STOP while Forward was held",
+      "native_endpoint_cm": 0.5839499017048878,
+      "native_endpoint_yaw_rad": 0.01413142738510878,
+      "native_post_ack_peak_yaw_rad": 0.011963970323644782,
+      "status": "observed",
+      "body_peak_after_controller_match_cm": 0.4234111529734972,
+      "yaw_peak_after_controller_match_rad": 0.01165892794004994,
+      "early_body_excursion_cm": 0.4218964207349756,
+      "early_body_samples": 5,
+      "tail_body_excursion_cm": 0.06258139940583517,
+      "tail_yaw_excursion_rad": 1.3334606945428207e-05,
+      "tail_body_samples": 6,
+      "endpoint_projection": {
+        "before_target_match_pose_projected_cm": 0.302699574770831,
+        "after_target_match_pose_projected_cm": 0.2812503269340568,
+        "start_pose_ms_from_ack": -6.9697265625,
+        "target_match_pose_ms_from_ack": 76.215576171875,
+        "end_pose_ms_from_ack": 503.384765625
+      },
+      "target_receipts": {
+        "first_ms_after_publication": 9.0783,
+        "last_ms_after_publication": 9.6671,
+        "receipt_span_ms": 0.5888,
+        "simulation_stamp_span_ms": 0.0
+      },
+      "position_feedback": {
+        "snapshots": 20,
+        "within_readiness_tolerance": 15,
+        "best_max_error_rad": 0.02865387715867973,
+        "last_max_error_rad": 0.032567712276014404,
+        "last_sim_stamp_ns": 59826000000,
+        "last_received_unix_ns": 1796406028508454999,
+        "largest_joint_angle_range_rad": 0.04472893159123714
+      },
+      "tail_position_feedback": {
+        "snapshots": 5,
+        "within_readiness_tolerance": 5,
+        "best_max_error_rad": 0.032567712276014404,
+        "last_max_error_rad": 0.032567712276014404,
+        "last_sim_stamp_ns": 59826000000,
+        "last_received_unix_ns": 1796406028508454999,
+        "largest_joint_angle_range_rad": 0.006784008230320104
+      },
+      "effort_feedback": {
+        "partial_frames": 0,
+        "complete_frames_with_other_targets": 0,
+        "matching_frames": 42,
+        "first_100_ms": {
+          "frames": 9,
+          "peak_abs_velocity_rad_s": 8.974919924291122,
+          "peak_abs_requested_effort_nm": 0.25758552735325724,
+          "last_max_abs_velocity_rad_s": 0.24291388372527975
+        },
+        "last_100_ms": {
+          "frames": 10,
+          "peak_abs_velocity_rad_s": 0.11467517475510058,
+          "peak_abs_requested_effort_nm": 0.11752299382158249,
+          "last_max_abs_velocity_rad_s": 0.009825014588345289
+        }
+      }
+    },
+    {
+      "case": "Direct loss (+45 ms): motion around adapter ACK",
+      "native_endpoint_cm": 0.9547300758015256,
+      "native_endpoint_yaw_rad": -0.007310861543393666,
+      "native_post_ack_peak_yaw_rad": 0.010626319055983132,
+      "status": "observed",
+      "body_peak_after_controller_match_cm": 0.4363466648255399,
+      "yaw_peak_after_controller_match_rad": 0.009701023995371288,
+      "early_body_excursion_cm": 0.4363466648255399,
+      "early_body_samples": 5,
+      "tail_body_excursion_cm": 0.019012780235612172,
+      "tail_yaw_excursion_rad": 1.4596437474978519e-05,
+      "tail_body_samples": 5,
+      "endpoint_projection": {
+        "before_target_match_pose_projected_cm": 0.7736001927348586,
+        "after_target_match_pose_projected_cm": 0.181129883066667,
+        "start_pose_ms_from_ack": -19.435546875,
+        "target_match_pose_ms_from_ack": 48.456298828125,
+        "end_pose_ms_from_ack": 501.9755859375
+      },
+      "target_receipts": {
+        "first_ms_after_publication": 2.8296,
+        "last_ms_after_publication": 3.3242,
+        "receipt_span_ms": 0.4946,
+        "simulation_stamp_span_ms": 0.0
+      },
+      "position_feedback": {
+        "snapshots": 22,
+        "within_readiness_tolerance": 17,
+        "best_max_error_rad": 0.03553803028878999,
+        "last_max_error_rad": 0.035671768633275924,
+        "last_sim_stamp_ns": 61876000000,
+        "last_received_unix_ns": 1796406030591729348,
+        "largest_joint_angle_range_rad": 0.09826802979092264
+      },
+      "tail_position_feedback": {
+        "snapshots": 5,
+        "within_readiness_tolerance": 5,
+        "best_max_error_rad": 0.035671768633275924,
+        "last_max_error_rad": 0.035671768633275924,
+        "last_sim_stamp_ns": 61876000000,
+        "last_received_unix_ns": 1796406030591729348,
+        "largest_joint_angle_range_rad": 0.0022379215996455315
+      },
+      "effort_feedback": {
+        "partial_frames": 0,
+        "complete_frames_with_other_targets": 0,
+        "matching_frames": 45,
+        "first_100_ms": {
+          "frames": 10,
+          "peak_abs_velocity_rad_s": 9.03801571654055,
+          "peak_abs_requested_effort_nm": 0.37612366912508444,
+          "last_max_abs_velocity_rad_s": 0.4338887391999526
+        },
+        "last_100_ms": {
+          "frames": 10,
+          "peak_abs_velocity_rad_s": 0.15258028975372753,
+          "peak_abs_requested_effort_nm": 0.10850972567982886,
+          "last_max_abs_velocity_rad_s": 0.10654512461385701
+        }
+      }
+    },
+    {
+      "case": "Direct loss (+95 ms): motion around adapter ACK",
+      "native_endpoint_cm": 1.5047317777899225,
+      "native_endpoint_yaw_rad": 0.003397775085471455,
+      "native_post_ack_peak_yaw_rad": 0.0024872524743350943,
+      "status": "observed",
+      "body_peak_after_controller_match_cm": 0.46969633379618425,
+      "yaw_peak_after_controller_match_rad": 0.0010707229421345057,
+      "early_body_excursion_cm": 0.46969633379618436,
+      "early_body_samples": 5,
+      "tail_body_excursion_cm": 0.05324281952666563,
+      "tail_yaw_excursion_rad": 9.859155032626576e-06,
+      "tail_body_samples": 6,
+      "endpoint_projection": {
+        "before_target_match_pose_projected_cm": 1.3190070796549516,
+        "after_target_match_pose_projected_cm": 0.18572469813497072,
+        "start_pose_ms_from_ack": -8.513427734375,
+        "target_match_pose_ms_from_ack": 73.689697265625,
+        "end_pose_ms_from_ack": 501.48583984375
+      },
+      "target_receipts": {
+        "first_ms_after_publication": 8.6715,
+        "last_ms_after_publication": 10.6287,
+        "receipt_span_ms": 1.9572,
+        "simulation_stamp_span_ms": 0.0
+      },
+      "position_feedback": {
+        "snapshots": 21,
+        "within_readiness_tolerance": 16,
+        "best_max_error_rad": 0.034116714349627486,
+        "last_max_error_rad": 0.037684568236924676,
+        "last_sim_stamp_ns": 63676000000,
+        "last_received_unix_ns": 1796406032405852605,
+        "largest_joint_angle_range_rad": 0.04499667284781417
+      },
+      "tail_position_feedback": {
+        "snapshots": 5,
+        "within_readiness_tolerance": 5,
+        "best_max_error_rad": 0.03574336719381588,
+        "last_max_error_rad": 0.037684568236924676,
+        "last_sim_stamp_ns": 63676000000,
+        "last_received_unix_ns": 1796406032405852605,
+        "largest_joint_angle_range_rad": 0.003335126386375009
+      },
+      "effort_feedback": {
+        "partial_frames": 0,
+        "complete_frames_with_other_targets": 0,
+        "matching_frames": 42,
+        "first_100_ms": {
+          "frames": 10,
+          "peak_abs_velocity_rad_s": 6.655073461636632,
+          "peak_abs_requested_effort_nm": 0.23685951956546214,
+          "last_max_abs_velocity_rad_s": 0.6295139423648073
+        },
+        "last_100_ms": {
+          "frames": 9,
+          "peak_abs_velocity_rad_s": 0.14580327535230125,
+          "peak_abs_requested_effort_nm": 0.11731327008618297,
+          "last_max_abs_velocity_rad_s": 0.10183922618997744
+        }
+      }
+    },
+    {
+      "case": "Direct loss (+170 ms): motion around adapter ACK",
+      "native_endpoint_cm": 0.8273616484619852,
+      "native_endpoint_yaw_rad": -0.004563152048386254,
+      "native_post_ack_peak_yaw_rad": 0.005035556055626472,
+      "status": "observed",
+      "body_peak_after_controller_match_cm": 0.25152017983819236,
+      "yaw_peak_after_controller_match_rad": 0.0038447740518795237,
+      "early_body_excursion_cm": 0.25152017983819236,
+      "early_body_samples": 6,
+      "tail_body_excursion_cm": 0.04200590814663759,
+      "tail_yaw_excursion_rad": 3.288771937554058e-05,
+      "tail_body_samples": 5,
+      "endpoint_projection": {
+        "before_target_match_pose_projected_cm": 0.8171557725520234,
+        "after_target_match_pose_projected_cm": 0.010205875909961803,
+        "start_pose_ms_from_ack": -7.080322265625,
+        "target_match_pose_ms_from_ack": 64.994384765625,
+        "end_pose_ms_from_ack": 517.716796875
+      },
+      "target_receipts": {
+        "first_ms_after_publication": 9.556,
+        "last_ms_after_publication": 10.0572,
+        "receipt_span_ms": 0.5012,
+        "simulation_stamp_span_ms": 0.0
+      },
+      "position_feedback": {
+        "snapshots": 22,
+        "within_readiness_tolerance": 15,
+        "best_max_error_rad": 0.03289623609346215,
+        "last_max_error_rad": 0.03318814082291688,
+        "last_sim_stamp_ns": 65556000000,
+        "last_received_unix_ns": 1796406034301882111,
+        "largest_joint_angle_range_rad": 0.05029648409688914
+      },
+      "tail_position_feedback": {
+        "snapshots": 5,
+        "within_readiness_tolerance": 5,
+        "best_max_error_rad": 0.03318814082291688,
+        "last_max_error_rad": 0.03318814082291688,
+        "last_sim_stamp_ns": 65556000000,
+        "last_received_unix_ns": 1796406034301882111,
+        "largest_joint_angle_range_rad": 0.004695982600670945
+      },
+      "effort_feedback": {
+        "partial_frames": 2,
+        "complete_frames_with_other_targets": 0,
+        "matching_frames": 44,
+        "first_100_ms": {
+          "frames": 10,
+          "peak_abs_velocity_rad_s": 8.540227739782045,
+          "peak_abs_requested_effort_nm": 0.3100956311881755,
+          "last_max_abs_velocity_rad_s": 0.47307349777348745
+        },
+        "last_100_ms": {
+          "frames": 9,
+          "peak_abs_velocity_rad_s": 0.10735247224838677,
+          "peak_abs_requested_effort_nm": 0.11244349847984036,
+          "last_max_abs_velocity_rad_s": 0.06657680857281983
+        }
+      }
+    },
+    {
+      "case": "Direct loss (+240 ms): motion around adapter ACK",
+      "native_endpoint_cm": 0.36895650105750255,
+      "native_endpoint_yaw_rad": 0.003623411860346065,
+      "native_post_ack_peak_yaw_rad": 0.005279000655549176,
+      "status": "observed",
+      "body_peak_after_controller_match_cm": 0.6381750275881655,
+      "yaw_peak_after_controller_match_rad": 0.0028430608163762805,
+      "early_body_excursion_cm": 0.536932716159149,
+      "early_body_samples": 5,
+      "tail_body_excursion_cm": 0.04206377671805175,
+      "tail_yaw_excursion_rad": 3.2928887165883935e-05,
+      "tail_body_samples": 5,
+      "endpoint_projection": {
+        "before_target_match_pose_projected_cm": -0.14841633315208522,
+        "after_target_match_pose_projected_cm": 0.5173728342095878,
+        "start_pose_ms_from_ack": -6.48779296875,
+        "target_match_pose_ms_from_ack": 78.74560546875,
+        "end_pose_ms_from_ack": 513.6875
+      },
+      "target_receipts": {
+        "first_ms_after_publication": 6.9322,
+        "last_ms_after_publication": 8.4242,
+        "receipt_span_ms": 1.492,
+        "simulation_stamp_span_ms": 0.0
+      },
+      "position_feedback": {
+        "snapshots": 22,
+        "within_readiness_tolerance": 14,
+        "best_max_error_rad": 0.03130041918602533,
+        "last_max_error_rad": 0.034637783855696824,
+        "last_sim_stamp_ns": 67516000000,
+        "last_received_unix_ns": 1796406036282379433,
+        "largest_joint_angle_range_rad": 0.3771163966667279
+      },
+      "tail_position_feedback": {
+        "snapshots": 5,
+        "within_readiness_tolerance": 5,
+        "best_max_error_rad": 0.034637783855696824,
+        "last_max_error_rad": 0.034637783855696824,
+        "last_sim_stamp_ns": 67516000000,
+        "last_received_unix_ns": 1796406036282379433,
+        "largest_joint_angle_range_rad": 0.004822826005292491
+      },
+      "effort_feedback": {
+        "partial_frames": 0,
+        "complete_frames_with_other_targets": 0,
+        "matching_frames": 44,
+        "first_100_ms": {
+          "frames": 10,
+          "peak_abs_velocity_rad_s": 17.43281108962252,
+          "peak_abs_requested_effort_nm": 1.1250208219000815,
+          "last_max_abs_velocity_rad_s": 1.1873471371420452
+        },
+        "last_100_ms": {
+          "frames": 11,
+          "peak_abs_velocity_rad_s": 0.14243306437040965,
+          "peak_abs_requested_effort_nm": 0.11831701287125007,
+          "last_max_abs_velocity_rad_s": 0.08600431238968485
+        }
+      }
+    }
+  ]
+}

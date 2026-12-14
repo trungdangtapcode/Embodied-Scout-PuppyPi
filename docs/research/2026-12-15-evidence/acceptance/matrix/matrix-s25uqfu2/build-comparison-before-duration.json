@@ -1,0 +1,109 @@
+{
+  "scope": "Actual Scout entrypoint, sources, packages and web bundles. SQLite/Python version included. Separate simulator/session identities.",
+  "reference": "runs/acceptance-compose-ad48d21628d9/deployment-fingerprints.json",
+  "cases": {
+    "android-connection": {
+      "status": "FAIL"
+    },
+    "archive": {
+      "status": "PASS",
+      "evidence_verified": true,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-compose-9de9671970f9",
+      "different_fields": []
+    },
+    "archive-duration": {
+      "status": "PASS",
+      "evidence_verified": true,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-compose-70a26ce2303e",
+      "different_fields": [
+        "sources",
+        "bundles",
+        "launcher"
+      ]
+    },
+    "archive-history": {
+      "status": "PASS",
+      "evidence_verified": true,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-compose-d15849af427b",
+      "different_fields": []
+    },
+    "archive-recovery": {
+      "status": "PASS",
+      "evidence_verified": true,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-compose-ca987dcdaae0",
+      "different_fields": []
+    },
+    "camera-replacement": {
+      "status": "PASS",
+      "evidence_verified": true,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-compose-76b6fbe4af0c",
+      "different_fields": []
+    },
+    "collector-recovery": {
+      "status": "PASS",
+      "evidence_verified": true,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-compose-8633e29c16d7",
+      "different_fields": []
+    },
+    "control-ownership": {
+      "status": "PASS",
+      "evidence_verified": true,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-compose-139f92c58eef",
+      "different_fields": []
+    },
+    "engine-crash-restart": {
+      "status": "PASS",
+      "evidence_verified": true,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-compose-80127fa70a7c",
+      "different_fields": []
+    },
+    "engine-restart": {
+      "status": "PASS",
+      "evidence_verified": true,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-compose-69dcb9dd5765",
+      "different_fields": []
+    },
+    "operator": {
+      "status": "PASS",
+      "evidence_verified": true,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-compose-e003bcde4549",
+      "different_fields": []
+    },
+    "recording-storage": {
+      "status": "PASS",
+      "evidence_verified": true,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-compose-2ba0925b0a81",
+      "different_fields": []
+    },
+    "replay-deletion": {
+      "status": "PASS",
+      "evidence_verified": true,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-compose-2487cbbc71d6",
+      "different_fields": []
+    },
+    "replay-missing-image": {
+      "status": "PASS",
+      "evidence_verified": true,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-compose-31f3fc66bcb5",
+      "different_fields": []
+    },
+    "sdk-crash-teardown": {
+      "status": "PASS",
+      "evidence_verified": true,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-compose-b502f76da329",
+      "different_fields": []
+    },
+    "session-boundary": {
+      "status": "PASS",
+      "evidence_verified": true,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-compose-b9247ad99941",
+      "different_fields": []
+    },
+    "workspace-tools": {
+      "status": "PASS",
+      "evidence_verified": true,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-compose-e6144cea6321",
+      "different_fields": []
+    }
+  }
+}

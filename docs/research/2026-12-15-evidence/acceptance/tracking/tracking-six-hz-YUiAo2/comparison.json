@@ -1,0 +1,179 @@
+[
+  {
+    "run": "runs/acceptance-tracking-5b05ce5edb5c",
+    "admission_hz": 5,
+    "status": "fail",
+    "elapsed_s": 300,
+    "results": 1493,
+    "results_fps": 4.976666666666667,
+    "painted_pairs": 1492,
+    "painted_fps": 4.973333333333334,
+    "paint_age_p95_ms": 574.484130859375,
+    "publication_interval_p95_ms": 248.62109375,
+    "model_wall_ms": {
+      "samples": 1493,
+      "median_ms": 150.6533203125,
+      "p95_ms": 190.4755859375
+    },
+    "model_cpu_seconds": 6878.139629502999,
+    "model_cpu_seconds_per_live_second": 22.92713209834333,
+    "window_admissions": {
+      "min_distinct_admissions": 1492,
+      "max_distinct_admissions": 1494,
+      "start": {
+        "before": {
+          "began": 1796436912627,
+          "finished": 1796436912641,
+          "count": 7
+        },
+        "after": {
+          "began": 1796436912891,
+          "finished": 1796436912907,
+          "count": 8
+        }
+      },
+      "end": {
+        "before": {
+          "began": 1796437212694,
+          "finished": 1796437212713,
+          "count": 1500
+        },
+        "after": {
+          "began": 1796437212963,
+          "finished": 1796437212979,
+          "count": 1501
+        }
+      }
+    },
+    "skipped_admissions": 0,
+    "peak_pending": 1,
+    "final_error": null,
+    "after_stop": "stopped"
+  },
+  {
+    "run": "runs/acceptance-tracking-75bfedb480ae",
+    "admission_hz": 6,
+    "status": "fail",
+    "elapsed_s": 6.03813525390625,
+    "results": 24,
+    "results_fps": 3.97473706546631,
+    "painted_pairs": 23,
+    "painted_fps": 3.8091230210718803,
+    "paint_age_p95_ms": 625.817138671875,
+    "publication_interval_p95_ms": 382.564697265625,
+    "model_wall_ms": {
+      "samples": 24,
+      "median_ms": 143.6119384765625,
+      "p95_ms": 331.4296875
+    },
+    "model_cpu_seconds": 123.96080621300001,
+    "model_cpu_seconds_per_live_second": 20.529650463329066,
+    "window_admissions": null,
+    "skipped_admissions": 0,
+    "peak_pending": 1,
+    "final_error": "TRACKING_FRAME_GAP",
+    "after_stop": "failed"
+  },
+  {
+    "run": "runs/acceptance-tracking-f66beef3bc83",
+    "admission_hz": 6,
+    "status": "pass",
+    "elapsed_s": 300,
+    "results": 1612,
+    "results_fps": 5.373333333333333,
+    "painted_pairs": 1611,
+    "painted_fps": 5.37,
+    "paint_age_p95_ms": 601.300048828125,
+    "publication_interval_p95_ms": 319.242919921875,
+    "model_wall_ms": {
+      "samples": 1612,
+      "median_ms": 152.9266357421875,
+      "p95_ms": 191.072509765625
+    },
+    "model_cpu_seconds": 7585.442316266002,
+    "model_cpu_seconds_per_live_second": 25.284807720886675,
+    "window_admissions": {
+      "min_distinct_admissions": 1631,
+      "max_distinct_admissions": 1634,
+      "start": {
+        "before": {
+          "began": 1796449768177,
+          "finished": 1796449768190,
+          "count": 9
+        },
+        "after": {
+          "began": 1796449768440,
+          "finished": 1796449768457,
+          "count": 11
+        }
+      },
+      "end": {
+        "before": {
+          "began": 1796450068247,
+          "finished": 1796450068262,
+          "count": 1642
+        },
+        "after": {
+          "began": 1796450068512,
+          "finished": 1796450068527,
+          "count": 1643
+        }
+      }
+    },
+    "skipped_admissions": 19,
+    "peak_pending": 1,
+    "final_error": null,
+    "after_stop": "stopped"
+  },
+  {
+    "run": "runs/acceptance-tracking-3c3ab764d09c",
+    "admission_hz": 6,
+    "status": "pass",
+    "elapsed_s": 300,
+    "results": 1615,
+    "results_fps": 5.383333333333334,
+    "painted_pairs": 1614,
+    "painted_fps": 5.38,
+    "paint_age_p95_ms": 595.1591796875,
+    "publication_interval_p95_ms": 318.93310546875,
+    "model_wall_ms": {
+      "samples": 1615,
+      "median_ms": 150.165771484375,
+      "p95_ms": 187.738525390625
+    },
+    "model_cpu_seconds": 7417.786654635987,
+    "model_cpu_seconds_per_live_second": 24.72595551545329,
+    "window_admissions": {
+      "min_distinct_admissions": 1626,
+      "max_distinct_admissions": 1629,
+      "start": {
+        "before": {
+          "began": 1796450154781,
+          "finished": 1796450154791,
+          "count": 8
+        },
+        "after": {
+          "began": 1796450155041,
+          "finished": 1796450155057,
+          "count": 9
+        }
+      },
+      "end": {
+        "before": {
+          "began": 1796450454605,
+          "finished": 1796450454621,
+          "count": 1635
+        },
+        "after": {
+          "began": 1796450455139,
+          "finished": 1796450455158,
+          "count": 1637
+        }
+      }
+    },
+    "skipped_admissions": 13,
+    "peak_pending": 1,
+    "final_error": null,
+    "after_stop": "stopped"
+  }
+]

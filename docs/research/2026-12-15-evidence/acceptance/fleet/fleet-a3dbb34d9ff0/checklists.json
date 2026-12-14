@@ -1,0 +1,667 @@
+{
+  "steps": [
+    {
+      "step": "upload an operator reference cut from Alpha's live image",
+      "objectId": "9678f32b-f033-4994-b8f8-bafc70067c4b",
+      "source": "47df2f15-b009-43b6-a996-ddea58f9b194",
+      "frame": "47df2f15-b009-43b6-a996-ddea58f9b194:376",
+      "referenceSha": "3a5c4c3596b0cbe6c323551c41fc086c5ac41ac89eb0cce8fae9f29b1f51bcd3"
+    },
+    {
+      "step": "create and assess a checklist without a recorded observation",
+      "checklist": "7d8f869f-c5ef-4a41-bd63-0194112bca04",
+      "report": "57bb9263-a867-4ffe-b4da-4ea0e2a0d181"
+    },
+    {
+      "step": "capture confirmed and later obstructed views, then review the historical Pass",
+      "captured": "47df2f15-b009-43b6-a996-ddea58f9b194:382",
+      "clear": "2bbfcc45-6520-4dfe-9b25-7467658203b4",
+      "obstructed": "fff265ad-1b42-48db-b297-898cbf2e4dae",
+      "reportIds": [
+        "ee70ed58-72ae-45b2-a9ae-6c64a940c000",
+        "154266f3-1d26-4827-8693-fc70cffe713c"
+      ]
+    },
+    {
+      "step": "inspect reference and captured evidence on desktop and narrow landscape",
+      "layouts": [
+        {
+          "label": "desktop-recorded-finding",
+          "reportId": "ee70ed58-72ae-45b2-a9ae-6c64a940c000",
+          "regions": {
+            "row": {
+              "x": 93,
+              "y": 559.546875,
+              "width": 784.09375,
+              "height": 162,
+              "top": 559.546875,
+              "right": 877.09375,
+              "bottom": 721.546875,
+              "left": 93
+            },
+            "figure": {
+              "x": 93,
+              "y": 576.546875,
+              "width": 148,
+              "height": 129,
+              "top": 576.546875,
+              "right": 241,
+              "bottom": 705.546875,
+              "left": 93
+            },
+            "image": {
+              "x": 93,
+              "y": 576.546875,
+              "width": 148,
+              "height": 111,
+              "top": 576.546875,
+              "right": 241,
+              "bottom": 687.546875,
+              "left": 93
+            },
+            "caption": {
+              "x": 93,
+              "y": 691.546875,
+              "width": 148,
+              "height": 14,
+              "top": 691.546875,
+              "right": 241,
+              "bottom": 705.546875,
+              "left": 93
+            },
+            "details": {
+              "x": 253,
+              "y": 576.546875,
+              "width": 571.09375,
+              "height": 38.390625,
+              "top": 576.546875,
+              "right": 824.09375,
+              "bottom": 614.9375,
+              "left": 253
+            },
+            "verdict": {
+              "x": 836.09375,
+              "y": 576.546875,
+              "width": 41,
+              "height": 27.59375,
+              "top": 576.546875,
+              "right": 877.09375,
+              "bottom": 604.140625,
+              "left": 836.09375
+            }
+          },
+          "separated": true,
+          "contained": true,
+          "wholeImage": true,
+          "visibleWidth": 148,
+          "naturalSize": [
+            640,
+            480
+          ],
+          "occluded": [],
+          "imageSha": "0201cbe9dc52fa23b44b121b3382f84d2530aa8d2ab3a3a6be376d389425eb41"
+        },
+        {
+          "label": "desktop-reference-finding",
+          "reportId": "57bb9263-a867-4ffe-b4da-4ea0e2a0d181",
+          "regions": {
+            "row": {
+              "x": 93,
+              "y": 559.546875,
+              "width": 784.09375,
+              "height": 162,
+              "top": 559.546875,
+              "right": 877.09375,
+              "bottom": 721.546875,
+              "left": 93
+            },
+            "figure": {
+              "x": 93,
+              "y": 576.546875,
+              "width": 148,
+              "height": 129,
+              "top": 576.546875,
+              "right": 241,
+              "bottom": 705.546875,
+              "left": 93
+            },
+            "image": {
+              "x": 93,
+              "y": 576.546875,
+              "width": 148,
+              "height": 111,
+              "top": 576.546875,
+              "right": 241,
+              "bottom": 687.546875,
+              "left": 93
+            },
+            "caption": {
+              "x": 93,
+              "y": 691.546875,
+              "width": 148,
+              "height": 14,
+              "top": 691.546875,
+              "right": 241,
+              "bottom": 705.546875,
+              "left": 93
+            },
+            "details": {
+              "x": 253,
+              "y": 576.546875,
+              "width": 545.09375,
+              "height": 38.390625,
+              "top": 576.546875,
+              "right": 798.09375,
+              "bottom": 614.9375,
+              "left": 253
+            },
+            "verdict": {
+              "x": 810.09375,
+              "y": 576.546875,
+              "width": 67,
+              "height": 27.59375,
+              "top": 576.546875,
+              "right": 877.09375,
+              "bottom": 604.140625,
+              "left": 810.09375
+            }
+          },
+          "separated": true,
+          "contained": true,
+          "wholeImage": true,
+          "visibleWidth": 148,
+          "naturalSize": [
+            100,
+            100
+          ],
+          "occluded": [],
+          "imageSha": "f895678faeecac2d572a993da80dcfb04685ea702c3707ed8a762e32b0b170a6"
+        },
+        {
+          "label": "wide-landscape-recorded-finding",
+          "reportId": "ee70ed58-72ae-45b2-a9ae-6c64a940c000",
+          "regions": {
+            "row": {
+              "x": 89,
+              "y": 160.734375,
+              "width": 457.28125,
+              "height": 147.296875,
+              "top": 160.734375,
+              "right": 546.28125,
+              "bottom": 308.03125,
+              "left": 89
+            },
+            "figure": {
+              "x": 89,
+              "y": 177.734375,
+              "width": 109.734375,
+              "height": 114.296875,
+              "top": 177.734375,
+              "right": 198.734375,
+              "bottom": 292.03125,
+              "left": 89
+            },
+            "image": {
+              "x": 89,
+              "y": 177.734375,
+              "width": 109.734375,
+              "height": 82.296875,
+              "top": 177.734375,
+              "right": 198.734375,
+              "bottom": 260.03125,
+              "left": 89
+            },
+            "caption": {
+              "x": 89,
+              "y": 264.03125,
+              "width": 109.734375,
+              "height": 28,
+              "top": 264.03125,
+              "right": 198.734375,
+              "bottom": 292.03125,
+              "left": 89
+            },
+            "details": {
+              "x": 210.734375,
+              "y": 177.734375,
+              "width": 282.546875,
+              "height": 38.390625,
+              "top": 177.734375,
+              "right": 493.28125,
+              "bottom": 216.125,
+              "left": 210.734375
+            },
+            "verdict": {
+              "x": 505.28125,
+              "y": 177.734375,
+              "width": 41,
+              "height": 27.59375,
+              "top": 177.734375,
+              "right": 546.28125,
+              "bottom": 205.328125,
+              "left": 505.28125
+            }
+          },
+          "separated": true,
+          "contained": true,
+          "wholeImage": true,
+          "visibleWidth": 109.734375,
+          "naturalSize": [
+            640,
+            480
+          ],
+          "occluded": [],
+          "imageSha": "0201cbe9dc52fa23b44b121b3382f84d2530aa8d2ab3a3a6be376d389425eb41"
+        },
+        {
+          "label": "wide-landscape-reference-finding",
+          "reportId": "57bb9263-a867-4ffe-b4da-4ea0e2a0d181",
+          "regions": {
+            "row": {
+              "x": 89,
+              "y": 160.734375,
+              "width": 457.28125,
+              "height": 147.296875,
+              "top": 160.734375,
+              "right": 546.28125,
+              "bottom": 308.03125,
+              "left": 89
+            },
+            "figure": {
+              "x": 89,
+              "y": 177.734375,
+              "width": 109.734375,
+              "height": 114.296875,
+              "top": 177.734375,
+              "right": 198.734375,
+              "bottom": 292.03125,
+              "left": 89
+            },
+            "image": {
+              "x": 89,
+              "y": 177.734375,
+              "width": 109.734375,
+              "height": 82.296875,
+              "top": 177.734375,
+              "right": 198.734375,
+              "bottom": 260.03125,
+              "left": 89
+            },
+            "caption": {
+              "x": 89,
+              "y": 264.03125,
+              "width": 109.734375,
+              "height": 28,
+              "top": 264.03125,
+              "right": 198.734375,
+              "bottom": 292.03125,
+              "left": 89
+            },
+            "details": {
+              "x": 210.734375,
+              "y": 177.734375,
+              "width": 256.546875,
+              "height": 38.390625,
+              "top": 177.734375,
+              "right": 467.28125,
+              "bottom": 216.125,
+              "left": 210.734375
+            },
+            "verdict": {
+              "x": 479.28125,
+              "y": 177.734375,
+              "width": 67,
+              "height": 27.59375,
+              "top": 177.734375,
+              "right": 546.28125,
+              "bottom": 205.328125,
+              "left": 479.28125
+            }
+          },
+          "separated": true,
+          "contained": true,
+          "wholeImage": true,
+          "visibleWidth": 109.734375,
+          "naturalSize": [
+            100,
+            100
+          ],
+          "occluded": [],
+          "imageSha": "f895678faeecac2d572a993da80dcfb04685ea702c3707ed8a762e32b0b170a6"
+        },
+        {
+          "label": "landscape-recorded-finding",
+          "reportId": "ee70ed58-72ae-45b2-a9ae-6c64a940c000",
+          "regions": {
+            "row": {
+              "x": 89,
+              "y": 145.109375,
+              "width": 270.0625,
+              "height": 133,
+              "top": 145.109375,
+              "right": 359.0625,
+              "bottom": 278.109375,
+              "left": 89
+            },
+            "figure": {
+              "x": 89,
+              "y": 162.109375,
+              "width": 72,
+              "height": 100,
+              "top": 162.109375,
+              "right": 161,
+              "bottom": 262.109375,
+              "left": 89
+            },
+            "image": {
+              "x": 89,
+              "y": 162.109375,
+              "width": 72,
+              "height": 54,
+              "top": 162.109375,
+              "right": 161,
+              "bottom": 216.109375,
+              "left": 89
+            },
+            "caption": {
+              "x": 89,
+              "y": 220.109375,
+              "width": 72,
+              "height": 42,
+              "top": 220.109375,
+              "right": 161,
+              "bottom": 262.109375,
+              "left": 89
+            },
+            "details": {
+              "x": 173,
+              "y": 162.109375,
+              "width": 133.0625,
+              "height": 55.984375,
+              "top": 162.109375,
+              "right": 306.0625,
+              "bottom": 218.09375,
+              "left": 173
+            },
+            "verdict": {
+              "x": 318.0625,
+              "y": 162.109375,
+              "width": 41,
+              "height": 27.59375,
+              "top": 162.109375,
+              "right": 359.0625,
+              "bottom": 189.703125,
+              "left": 318.0625
+            }
+          },
+          "separated": true,
+          "contained": true,
+          "wholeImage": true,
+          "visibleWidth": 72,
+          "naturalSize": [
+            640,
+            480
+          ],
+          "occluded": [],
+          "imageSha": "0201cbe9dc52fa23b44b121b3382f84d2530aa8d2ab3a3a6be376d389425eb41"
+        },
+        {
+          "label": "landscape-reference-finding",
+          "reportId": "57bb9263-a867-4ffe-b4da-4ea0e2a0d181",
+          "regions": {
+            "row": {
+              "x": 89,
+              "y": 145.109375,
+              "width": 270.0625,
+              "height": 133,
+              "top": 145.109375,
+              "right": 359.0625,
+              "bottom": 278.109375,
+              "left": 89
+            },
+            "figure": {
+              "x": 89,
+              "y": 162.109375,
+              "width": 72,
+              "height": 100,
+              "top": 162.109375,
+              "right": 161,
+              "bottom": 262.109375,
+              "left": 89
+            },
+            "image": {
+              "x": 89,
+              "y": 162.109375,
+              "width": 72,
+              "height": 54,
+              "top": 162.109375,
+              "right": 161,
+              "bottom": 216.109375,
+              "left": 89
+            },
+            "caption": {
+              "x": 89,
+              "y": 220.109375,
+              "width": 72,
+              "height": 42,
+              "top": 220.109375,
+              "right": 161,
+              "bottom": 262.109375,
+              "left": 89
+            },
+            "details": {
+              "x": 173,
+              "y": 162.109375,
+              "width": 107.0625,
+              "height": 76.78125,
+              "top": 162.109375,
+              "right": 280.0625,
+              "bottom": 238.890625,
+              "left": 173
+            },
+            "verdict": {
+              "x": 292.0625,
+              "y": 162.109375,
+              "width": 67,
+              "height": 27.59375,
+              "top": 162.109375,
+              "right": 359.0625,
+              "bottom": 189.703125,
+              "left": 292.0625
+            }
+          },
+          "separated": true,
+          "contained": true,
+          "wholeImage": true,
+          "visibleWidth": 72,
+          "naturalSize": [
+            100,
+            100
+          ],
+          "occluded": [],
+          "imageSha": "f895678faeecac2d572a993da80dcfb04685ea702c3707ed8a762e32b0b170a6"
+        },
+        {
+          "label": "portrait-recorded-finding",
+          "reportId": "ee70ed58-72ae-45b2-a9ae-6c64a940c000",
+          "regions": {
+            "row": {
+              "x": 33,
+              "y": 395.921875,
+              "width": 324,
+              "height": 123.3125,
+              "top": 395.921875,
+              "right": 357,
+              "bottom": 519.234375,
+              "left": 33
+            },
+            "figure": {
+              "x": 33,
+              "y": 412.921875,
+              "width": 77.75,
+              "height": 90.3125,
+              "top": 412.921875,
+              "right": 110.75,
+              "bottom": 503.234375,
+              "left": 33
+            },
+            "image": {
+              "x": 33,
+              "y": 412.921875,
+              "width": 77.75,
+              "height": 58.3125,
+              "top": 412.921875,
+              "right": 110.75,
+              "bottom": 471.234375,
+              "left": 33
+            },
+            "caption": {
+              "x": 33,
+              "y": 475.234375,
+              "width": 77.75,
+              "height": 28,
+              "top": 475.234375,
+              "right": 110.75,
+              "bottom": 503.234375,
+              "left": 33
+            },
+            "details": {
+              "x": 122.75,
+              "y": 412.921875,
+              "width": 181.25,
+              "height": 38.390625,
+              "top": 412.921875,
+              "right": 304,
+              "bottom": 451.3125,
+              "left": 122.75
+            },
+            "verdict": {
+              "x": 316,
+              "y": 412.921875,
+              "width": 41,
+              "height": 27.59375,
+              "top": 412.921875,
+              "right": 357,
+              "bottom": 440.515625,
+              "left": 316
+            }
+          },
+          "separated": true,
+          "contained": true,
+          "wholeImage": true,
+          "visibleWidth": 77.75,
+          "naturalSize": [
+            640,
+            480
+          ],
+          "occluded": [],
+          "imageSha": "0201cbe9dc52fa23b44b121b3382f84d2530aa8d2ab3a3a6be376d389425eb41"
+        },
+        {
+          "label": "portrait-reference-finding",
+          "reportId": "57bb9263-a867-4ffe-b4da-4ea0e2a0d181",
+          "regions": {
+            "row": {
+              "x": 33,
+              "y": 395.921875,
+              "width": 324,
+              "height": 123.3125,
+              "top": 395.921875,
+              "right": 357,
+              "bottom": 519.234375,
+              "left": 33
+            },
+            "figure": {
+              "x": 33,
+              "y": 412.921875,
+              "width": 77.75,
+              "height": 90.3125,
+              "top": 412.921875,
+              "right": 110.75,
+              "bottom": 503.234375,
+              "left": 33
+            },
+            "image": {
+              "x": 33,
+              "y": 412.921875,
+              "width": 77.75,
+              "height": 58.3125,
+              "top": 412.921875,
+              "right": 110.75,
+              "bottom": 471.234375,
+              "left": 33
+            },
+            "caption": {
+              "x": 33,
+              "y": 475.234375,
+              "width": 77.75,
+              "height": 28,
+              "top": 475.234375,
+              "right": 110.75,
+              "bottom": 503.234375,
+              "left": 33
+            },
+            "details": {
+              "x": 122.75,
+              "y": 412.921875,
+              "width": 155.25,
+              "height": 55.984375,
+              "top": 412.921875,
+              "right": 278,
+              "bottom": 468.90625,
+              "left": 122.75
+            },
+            "verdict": {
+              "x": 290,
+              "y": 412.921875,
+              "width": 67,
+              "height": 27.59375,
+              "top": 412.921875,
+              "right": 357,
+              "bottom": 440.515625,
+              "left": 290
+            }
+          },
+          "separated": true,
+          "contained": true,
+          "wholeImage": true,
+          "visibleWidth": 77.75,
+          "naturalSize": [
+            100,
+            100
+          ],
+          "occluded": [],
+          "imageSha": "f895678faeecac2d572a993da80dcfb04685ea702c3707ed8a762e32b0b170a6"
+        }
+      ],
+      "portraitCapture": {
+        "x": 12,
+        "y": 674.953125,
+        "width": 366,
+        "height": 44,
+        "reachable": true,
+        "blocker": null
+      }
+    },
+    {
+      "step": "download the Pass and reopen it after switching robots",
+      "reportId": "ee70ed58-72ae-45b2-a9ae-6c64a940c000",
+      "digest": "0201cbe9dc52fa23b44b121b3382f84d2530aa8d2ab3a3a6be376d389425eb41",
+      "isolated": true
+    },
+    {
+      "step": "try to capture before any camera image is painted after reloading",
+      "before": 2,
+      "enabledBeforePaint": false,
+      "after": 2,
+      "blankStatus": 422,
+      "afterBlank": 2
+    },
+    {
+      "step": "resume the actual camera response and save a newly painted frame",
+      "frameId": "47df2f15-b009-43b6-a996-ddea58f9b194:398",
+      "observationId": "52974fea-7a2b-4e83-a111-fe25c81722e6"
+    }
+  ],
+  "pageErrors": []
+}

@@ -1,0 +1,14 @@
+{
+  "duration_s": 300,
+  "source_db_results": 1436,
+  "matched_browser_paints": 1436,
+  "paint_age_p95_ms": 701.80810546875,
+  "hashed_assets": {
+    "image_sha": 671,
+    "mask_sha": 480
+  },
+  "sqlite_terminal": [
+    "stopped",
+    "OPERATOR_STOP"
+  ]
+}

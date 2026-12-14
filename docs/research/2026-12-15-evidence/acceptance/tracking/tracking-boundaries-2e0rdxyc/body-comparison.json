@@ -1,0 +1,11 @@
+{
+  "extracted_evidence_functions": [
+    "frame_record",
+    "save_mask",
+    "mask_bytes"
+  ],
+  "extracted_state_machine": [
+    "TrackingRunner"
+  ],
+  "comparison": "Exact Python AST equality for every relocated function and the runner class, excluding line locations."
+}

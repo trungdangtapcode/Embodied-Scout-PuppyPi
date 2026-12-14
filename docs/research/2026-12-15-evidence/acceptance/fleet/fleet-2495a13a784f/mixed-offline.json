@@ -1,0 +1,237 @@
+{
+  "physicalHardware": "unavailable",
+  "walk": [
+    {
+      "id": "pi-a",
+      "physical": {
+        "mode": "physical",
+        "connected": false,
+        "frame_id": null,
+        "control": {
+          "enabled": false,
+          "ready": false,
+          "armed": false,
+          "reason": "camera_disconnected"
+        }
+      },
+      "scopedFrameStatus": 409,
+      "continuingGazeboFrame": "26689312-6cd7-4501-b8b7-17e81b88eeb2:79"
+    },
+    {
+      "id": "pi-b",
+      "physical": {
+        "mode": "physical",
+        "connected": false,
+        "frame_id": null,
+        "control": {
+          "enabled": false,
+          "ready": false,
+          "armed": false,
+          "reason": "camera_disconnected"
+        }
+      },
+      "scopedFrameStatus": 409,
+      "continuingGazeboFrame": "26689312-6cd7-4501-b8b7-17e81b88eeb2:81"
+    }
+  ],
+  "relay": {
+    "configured": "lab-sim-camera",
+    "initial": [
+      "acceptance-fleet-2495a13a784f-sim-gazebo-1",
+      "gazebo",
+      "lab-sim-camera"
+    ],
+    "initialContainer": "99a04f2e2761",
+    "removedContainer": "99a04f2e2761",
+    "restarted": [
+      "acceptance-fleet-2495a13a784f-sim-gazebo-1",
+      "gazebo",
+      "lab-sim-camera"
+    ],
+    "restartedContainer": "fe66fb262521"
+  },
+  "preparedProfiles": [
+    "sim"
+  ],
+  "physicalLifecycleStatus": 404,
+  "resumed": {
+    "mode": "simulation",
+    "connected": true,
+    "frame_id": "26689312-6cd7-4501-b8b7-17e81b88eeb2:86",
+    "control": {
+      "enabled": true,
+      "ready": true,
+      "armed": false,
+      "reason": "disarmed"
+    }
+  },
+  "scoutOutage": {
+    "status": 503,
+    "body": {
+      "detail": "Scout live service unavailable (FileNotFoundError)."
+    }
+  },
+  "restored": {
+    "robots": [
+      {
+        "id": "pi-a",
+        "name": "PuppyPi A",
+        "connected": false,
+        "mode": "physical",
+        "drive_enabled": false,
+        "drive_ready": false,
+        "frame_id": null,
+        "fresh": false,
+        "bridge_ready": false,
+        "bridge_fault": null,
+        "bridge_disarmed": false,
+        "fault": null,
+        "maintenance": false,
+        "armed": false,
+        "operation": null
+      },
+      {
+        "id": "pi-b",
+        "name": "PuppyPi B",
+        "connected": false,
+        "mode": "physical",
+        "drive_enabled": false,
+        "drive_ready": false,
+        "frame_id": null,
+        "fresh": false,
+        "bridge_ready": false,
+        "bridge_fault": null,
+        "bridge_disarmed": false,
+        "fault": null,
+        "maintenance": false,
+        "armed": false,
+        "operation": null
+      },
+      {
+        "id": "sim",
+        "name": "PuppyPi Simulator",
+        "connected": true,
+        "mode": "simulation",
+        "drive_enabled": true,
+        "drive_ready": true,
+        "frame_id": "26689312-6cd7-4501-b8b7-17e81b88eeb2:130",
+        "fresh": true,
+        "bridge_ready": true,
+        "bridge_fault": null,
+        "bridge_disarmed": true,
+        "fault": null,
+        "maintenance": false,
+        "armed": false,
+        "operation": null
+      }
+    ],
+    "lifecycle_available": true,
+    "lifecycle_error": null,
+    "busy": false
+  },
+  "repairedDrive": {
+    "enabled": true,
+    "ready": true,
+    "armed": false,
+    "reason": "disarmed"
+  },
+  "simulatorCycle": {
+    "original": {
+      "mode": "simulation",
+      "connected": true,
+      "frame_id": "26689312-6cd7-4501-b8b7-17e81b88eeb2:134",
+      "control": {
+        "enabled": true,
+        "ready": true,
+        "armed": false,
+        "reason": "disarmed"
+      }
+    },
+    "originalSdk": "c3090f42-d904-4a1c-8a05-921f5e81c56d",
+    "stop": {
+      "id": "a7b82891-56c8-4a3b-b270-b8f756befb9a",
+      "action": "stop",
+      "state": "succeeded",
+      "stop": {
+        "request_id": "1799b079-693a-47d7-96aa-98da9190f334",
+        "bridge_acknowledged_at": "2026-12-04T18:01:03.245666+00:00",
+        "acknowledged_at": "2026-12-04T18:01:03.347469+00:00",
+        "sdk": {
+          "request_id": "1799b079-693a-47d7-96aa-98da9190f334",
+          "session": "c3090f42-d904-4a1c-8a05-921f5e81c56d",
+          "sequence": 1081,
+          "stop_count": 1
+        }
+      }
+    },
+    "simulatorWhileStopped": {
+      "mode": "simulation",
+      "connected": false,
+      "frame_id": "26689312-6cd7-4501-b8b7-17e81b88eeb2:137",
+      "control": {
+        "enabled": true,
+        "ready": false,
+        "armed": false,
+        "reason": "camera_disconnected"
+      },
+      "fresh": false
+    },
+    "piWhileStopped": {
+      "mode": "physical",
+      "connected": false,
+      "frame_id": null,
+      "control": {
+        "enabled": false,
+        "ready": false,
+        "armed": false,
+        "reason": "camera_disconnected"
+      }
+    },
+    "start": {
+      "id": "34aca246-2e50-4f3b-bf89-108426afe5dd",
+      "action": "start",
+      "state": "succeeded",
+      "reservation": {
+        "cpus": 10,
+        "memory_mib": 4864
+      },
+      "startup_stop": {
+        "request_id": "eb17c095-c7b2-40ce-9aa3-196babf1e2cd",
+        "bridge_acknowledged_at": "2026-12-04T18:01:22.941976+00:00",
+        "acknowledged_at": "2026-12-04T18:01:23.094193+00:00",
+        "sdk": {
+          "request_id": "eb17c095-c7b2-40ce-9aa3-196babf1e2cd",
+          "session": "4846eb2a-4122-4968-9705-880e2d840d5b",
+          "sequence": 198,
+          "stop_count": 1
+        }
+      },
+      "frame_id": "e962924b-d472-4d8e-9e33-ddd0c6ce7634:18"
+    },
+    "piAfterStart": {
+      "mode": "physical",
+      "connected": false,
+      "frame_id": null,
+      "control": {
+        "enabled": false,
+        "ready": false,
+        "armed": false,
+        "reason": "camera_disconnected"
+      }
+    },
+    "restarted": {
+      "mode": "simulation",
+      "connected": true,
+      "frame_id": "e962924b-d472-4d8e-9e33-ddd0c6ce7634:26",
+      "control": {
+        "enabled": true,
+        "ready": true,
+        "armed": false,
+        "reason": "fleet_admin_quiesce"
+      },
+      "painted": "e962924b-d472-4d8e-9e33-ddd0c6ce7634:26",
+      "sdkSession": "4846eb2a-4122-4968-9705-880e2d840d5b",
+      "sdkCommandCount": 0
+    }
+  }
+}

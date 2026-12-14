@@ -1,0 +1,423 @@
+{
+  "scope": "Fleet browser Compose",
+  "source_head": "e9256495273d97d56bd35879135fab93474c870d",
+  "started_at": "2026-12-04T17:25:27+00:00",
+  "status": "PASS",
+  "launcher": "launcher/fleet/run.sh",
+  "selected": [
+    "inventory-recovery",
+    "selection-race"
+  ],
+  "cases": {
+    "admin-journal-failure": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "admin-journal-failure.json"
+      ],
+      "status": "UNRUN"
+    },
+    "admin-ordering": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "admin-ordering.json"
+      ],
+      "status": "UNRUN"
+    },
+    "archive-isolation": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "archive-isolation.json"
+      ],
+      "status": "UNRUN"
+    },
+    "capture-feedback": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "capture-feedback.json"
+      ],
+      "status": "UNRUN"
+    },
+    "checklists": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "checklists.json"
+      ],
+      "status": "UNRUN"
+    },
+    "drive-after-monitoring": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "drive-after-monitoring.json"
+      ],
+      "status": "UNRUN"
+    },
+    "drive-directions": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "drive-directions.json"
+      ],
+      "status": "UNRUN"
+    },
+    "drive-dispatch": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "drive-dispatch.json"
+      ],
+      "status": "UNRUN"
+    },
+    "drive-latency": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "drive-latency.json"
+      ],
+      "status": "UNRUN"
+    },
+    "drive-loss": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "drive-loss-results.json"
+      ],
+      "status": "UNRUN"
+    },
+    "drive-motion-readout": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "drive-motion-readout.json"
+      ],
+      "status": "UNRUN"
+    },
+    "drive-obstacles": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "drive-obstacles.json"
+      ],
+      "status": "UNRUN"
+    },
+    "fleet": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "results.json",
+        "admin-results.json",
+        "admin-sdk-loss-results.json",
+        "admin-budget-results.json"
+      ],
+      "status": "UNRUN"
+    },
+    "fleet-cold-start": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "fleet-cold-start.json"
+      ],
+      "status": "UNRUN"
+    },
+    "independent-operators": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "independent-operators.json"
+      ],
+      "status": "UNRUN"
+    },
+    "inventory-recovery": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "inventory-recovery.json"
+      ],
+      "status": "PASS",
+      "started_at": "2026-12-04T17:25:27+00:00",
+      "log": "inventory-recovery.log",
+      "launcher_pid": 4148026,
+      "exit_code": 0,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-fleet-8614e1f5760a",
+      "owner": {
+        "worker_exit_code": 0,
+        "interrupted": false
+      },
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      },
+      "evidence_deployment_id": "acceptance-fleet-8614e1f5760a",
+      "evidence": {
+        "deployment-fingerprints.json": {
+          "sha256": "1fbb0836874640fc1d16e09f9984cb8620d90e07a9ff7decda7f5c529602a2e3",
+          "bytes": 18584
+        },
+        "inventory-recovery.json": {
+          "sha256": "cbf2257b487d2cf5c56f0ca1efa824de1296c2991bfc65c25f85525797c3e598",
+          "bytes": 778
+        }
+      },
+      "evidence_errors": [],
+      "finished_at": "2026-12-04T17:27:03+00:00"
+    },
+    "landscape": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "landscape-results.json"
+      ],
+      "status": "UNRUN"
+    },
+    "landscape-firefox": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "landscape-results.json"
+      ],
+      "status": "UNRUN"
+    },
+    "library": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "library.json"
+      ],
+      "status": "UNRUN"
+    },
+    "memory": {
+      "profile": "memory-key",
+      "browser_reports": [
+        "memory-lifecycle.json"
+      ],
+      "status": "UNRUN"
+    },
+    "memory-capture-source": {
+      "profile": "memory",
+      "browser_reports": [
+        "memory-capture-source.json"
+      ],
+      "status": "UNRUN"
+    },
+    "memory-interruption": {
+      "profile": "memory-key",
+      "browser_reports": [
+        "memory-lifecycle.json"
+      ],
+      "status": "UNRUN"
+    },
+    "memory-missing-key": {
+      "profile": "memory",
+      "browser_reports": [
+        "memory-lifecycle.json"
+      ],
+      "status": "UNRUN"
+    },
+    "memory-overview": {
+      "profile": "memory",
+      "browser_reports": [
+        "memory-overview.json"
+      ],
+      "status": "UNRUN"
+    },
+    "mixed-offline": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "mixed-offline.json"
+      ],
+      "status": "UNRUN"
+    },
+    "module-ordering": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "module-ordering.json"
+      ],
+      "status": "UNRUN"
+    },
+    "paused-simulator": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "paused-simulator.json"
+      ],
+      "status": "UNRUN"
+    },
+    "phone-observer": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "phone-observer.json"
+      ],
+      "status": "UNRUN"
+    },
+    "phone-observer-expiry": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "phone-observer-expiry.json"
+      ],
+      "status": "UNRUN"
+    },
+    "recording-restart": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "recording-restart.json"
+      ],
+      "status": "UNRUN"
+    },
+    "registration": {
+      "profile": "sam",
+      "browser_reports": [
+        "registration-results.json"
+      ],
+      "status": "UNRUN"
+    },
+    "registration-and-fleet": {
+      "profile": "sam",
+      "browser_reports": [
+        "registration-results.json",
+        "results.json",
+        "admin-results.json",
+        "admin-sdk-loss-results.json",
+        "admin-budget-results.json"
+      ],
+      "status": "UNRUN"
+    },
+    "replay": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "replay-results.json"
+      ],
+      "status": "UNRUN"
+    },
+    "room-queries": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "room-queries.json"
+      ],
+      "status": "UNRUN"
+    },
+    "scout-crash": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "scout-restart.json"
+      ],
+      "status": "UNRUN"
+    },
+    "scout-restart": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "scout-restart.json"
+      ],
+      "status": "UNRUN"
+    },
+    "sdk-loss": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "admin-sdk-loss-results.json"
+      ],
+      "status": "UNRUN"
+    },
+    "sdk-startup-diagnostics": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "fleet-cold-start.json"
+      ],
+      "status": "UNRUN"
+    },
+    "sdk-timeout-recovery": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "sdk-timeout-recovery.json"
+      ],
+      "status": "UNRUN"
+    },
+    "selection-race": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "selection-race-results.json"
+      ],
+      "status": "PASS",
+      "started_at": "2026-12-04T17:27:03+00:00",
+      "log": "selection-race.log",
+      "launcher_pid": 4185950,
+      "exit_code": 0,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-fleet-52933eefe36f",
+      "owner": {
+        "worker_exit_code": 0,
+        "interrupted": false
+      },
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      },
+      "evidence_deployment_id": "acceptance-fleet-52933eefe36f",
+      "evidence": {
+        "deployment-fingerprints.json": {
+          "sha256": "6d0e874d4c5ab4b81c9eb59eb5810b1e29fbc874612538cc2c59690e267d0196",
+          "bytes": 18584
+        },
+        "selection-race-results.json": {
+          "sha256": "e462504865447ee05b9ec397c536376e1234dc7699def25f74a381a63e4312f2",
+          "bytes": 7986
+        }
+      },
+      "evidence_errors": [],
+      "finished_at": "2026-12-04T17:28:24+00:00"
+    },
+    "session-expiry": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "session-expiry-results.json"
+      ],
+      "status": "UNRUN"
+    },
+    "session-recovery": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "session-recovery.json"
+      ],
+      "status": "UNRUN"
+    },
+    "sign-out": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "sign-out.json"
+      ],
+      "status": "UNRUN"
+    },
+    "simulator-startup-diagnostics": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "fleet-cold-start.json"
+      ],
+      "status": "UNRUN"
+    },
+    "supervisor-loss": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "supervisor-loss-results.json"
+      ],
+      "status": "UNRUN"
+    },
+    "supervisor-stop-loss": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "supervisor-loss-results.json"
+      ],
+      "status": "UNRUN"
+    },
+    "telemetry-camera-restart": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "telemetry-camera-restart.json"
+      ],
+      "status": "UNRUN"
+    },
+    "tracking": {
+      "profile": "tracking",
+      "browser_reports": [
+        "tracking-results.json"
+      ],
+      "status": "UNRUN"
+    },
+    "tracking-source-restart": {
+      "profile": "tracking",
+      "browser_reports": [
+        "tracking-source-restart.json"
+      ],
+      "status": "UNRUN"
+    },
+    "workload-isolation": {
+      "profile": "tracking",
+      "browser_reports": [
+        "workload-isolation.json"
+      ],
+      "status": "UNRUN"
+    }
+  },
+  "finished_at": "2026-12-04T17:28:24+00:00"
+}

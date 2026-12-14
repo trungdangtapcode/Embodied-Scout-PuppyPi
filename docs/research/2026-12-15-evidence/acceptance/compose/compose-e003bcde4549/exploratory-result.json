@@ -1,0 +1,119 @@
+{
+  "wrongCode": "Pairing code is incorrect.",
+  "initial": {
+    "frame": "ebad2ec4-43d4-41d2-8df7-537b66521d92:63",
+    "measured": {
+      "source": "gazebo_model_states_world_diagnostic_only",
+      "model": "puppy",
+      "received_unix_ns": 1796429508354120200,
+      "timestamp_basis": "callback_receipt_no_source_header",
+      "pose": {
+        "x_m": 0.0019079353172788433,
+        "y_m": 0.0006255739884641011,
+        "z_m": -0.023637986100742137,
+        "yaw_rad": 0.004857058303080149
+      },
+      "twist": {
+        "vx_m_s": 9.948557899215384e-9,
+        "vy_m_s": -6.98317243331363e-7,
+        "yaw_rad_s": 0.0000018823896597189716
+      },
+      "age_s": 0.018566526006907225,
+      "max_age_s": 0.5,
+      "fresh": true,
+      "expires_host_monotonic_ms": 1292746645.691474,
+      "session_id": "ebad2ec4-43d4-41d2-8df7-537b66521d92"
+    },
+    "armed": false,
+    "backend": "hiwonder_sdk_qemu_v1"
+  },
+  "pairedAfterReload": true,
+  "operatorCannotAccessModules": 401,
+  "operatorCannotStopArchive": 401,
+  "adminWrongCodeStatus": 401,
+  "archive": {
+    "original": "acac1f83-a222-4f00-ba6a-073256cd45f6",
+    "newArchive": "a5d903f9-e918-4e5d-bb13-253de6e6feb4",
+    "liveAdvancedWhileIdle": true
+  },
+  "afterDrive": {
+    "pose": {
+      "source": "gazebo_model_states_world_diagnostic_only",
+      "model": "puppy",
+      "received_unix_ns": 1796429511159939600,
+      "timestamp_basis": "callback_receipt_no_source_header",
+      "pose": {
+        "x_m": 0.1163076755173925,
+        "y_m": 0.003468462805148405,
+        "z_m": -0.023713016923705532,
+        "yaw_rad": 0.02217950326477421
+      },
+      "twist": {
+        "vx_m_s": 0.03182301858766856,
+        "vy_m_s": 0.0004987345213497668,
+        "yaw_rad_s": 0.0010321443568947354
+      },
+      "age_s": 0.05341507703997195,
+      "max_age_s": 0.5,
+      "fresh": true,
+      "expires_host_monotonic_ms": 1292749453.249022,
+      "session_id": "ebad2ec4-43d4-41d2-8df7-537b66521d92"
+    },
+    "stopAcknowledged": true
+  },
+  "forwardDisplacementCm": 11.441219882219317,
+  "capture": {
+    "id": "fede7795-a5c4-42f4-9ca6-aa2c8855401b",
+    "frame": "ebad2ec4-43d4-41d2-8df7-537b66521d92:78",
+    "sha256": "013b1c54ecbf11a44736fa92b9621b46fdfd36bec0a8a5c7f7fcff70236c8812",
+    "reopenedAfterRestart": true
+  },
+  "offline": {
+    "connected": false,
+    "cameraFresh": false,
+    "error": "gaierror",
+    "armed": false,
+    "banner": "Simulator disconnected\nGazebo RGB · Hiwonder joystick autogait / QEMU\nNo live link\nBody motion unavailable\n— FPS · 1007 ms\nButtons\nJoystick\nLocked\nJoystick speed\n16 cm/s\nHOST COMMAND\n0.0 cm/s\nTurn 0.00 rad/s\nArm controls"
+  },
+  "recovered": {
+    "camera": "39bc2695-173e-4f86-978f-7eaa818370c4:19",
+    "previous": "ebad2ec4-43d4-41d2-8df7-537b66521d92:80",
+    "armed": false,
+    "backend": "hiwonder_sdk_qemu_v1"
+  },
+  "sdkLoss": {
+    "fault": "LOCOMOTION_FAILED: ORIGINAL_SDK_FAILED: [Errno 104] Connection reset by peer",
+    "cameraFresh": true,
+    "armed": false,
+    "socketLeftByCrash": true,
+    "recoveredFrame": "99a80b1f-968f-4ba7-9824-9841513a3450:19"
+  },
+  "workspaceWalk": [
+    "Observe",
+    "Missions / Checklists",
+    "Memory / Library",
+    "Drive"
+  ],
+  "telemetryButtonName": "Telemetry",
+  "landscapeNavigation": {
+    "settingsBounds": {
+      "x": 142,
+      "y": 50.8125,
+      "width": 560,
+      "height": 288.375
+    },
+    "telemetryBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 844,
+      "height": 390
+    },
+    "replayImage": {
+      "width": 640,
+      "height": 480,
+      "source": "/api/recordings/fede7795-a5c4-42f4-9ca6-aa2c8855401b/frames/0"
+    },
+    "finalFrame": "99a80b1f-968f-4ba7-9824-9841513a3450:28",
+    "armed": false
+  }
+}

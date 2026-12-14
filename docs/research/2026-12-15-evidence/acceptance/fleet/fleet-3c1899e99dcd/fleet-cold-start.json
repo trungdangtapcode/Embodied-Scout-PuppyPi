@@ -1,0 +1,988 @@
+{
+  "stages": [
+    {
+      "step": "pair with the cold Fleet and select offline Alpha",
+      "simulators": [],
+      "operator_robot": "alpha",
+      "armed": false
+    },
+    {
+      "step": "start Alpha from Admin while the same Operator tab waits",
+      "robot": "alpha",
+      "action": "start",
+      "terminal": {
+        "id": "6585cb41-310a-4de8-b726-22ba955f6a2f",
+        "action": "start",
+        "state": "succeeded",
+        "reservation": {
+          "cpus": 10,
+          "memory_mib": 4864
+        },
+        "startup_stop": {
+          "request_id": "38413aac-69ca-4a77-ba88-2585768b2eab",
+          "bridge_acknowledged_at": "2026-12-04T17:57:32.748520+00:00",
+          "acknowledged_at": "2026-12-04T17:57:32.849596+00:00",
+          "sdk": {
+            "request_id": "38413aac-69ca-4a77-ba88-2585768b2eab",
+            "session": "06c21d46-cbd2-4606-948d-fe1eb7e95976",
+            "sequence": 194,
+            "stop_count": 1
+          }
+        },
+        "frame_id": "70564b87-e2df-4be6-8247-179f55277734:14"
+      },
+      "interim": [
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "70564b87-e2df-4be6-8247-179f55277734:1",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "70564b87-e2df-4be6-8247-179f55277734:5",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "70564b87-e2df-4be6-8247-179f55277734:8",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "70564b87-e2df-4be6-8247-179f55277734:13",
+          "ready": false,
+          "armed": false
+        }
+      ]
+    },
+    {
+      "step": "verify actual Alpha motion and save a capture",
+      "signed_forward_cm": 1.6821461555165749,
+      "capture": "8d92490c-06a9-4a6b-b3fd-5cdc349970d3",
+      "sha256": "a3b30a6fed9eb924f5f9199dd48f7ade77a38efccca3564b50697bea39b38193"
+    },
+    {
+      "step": "start Bravo while Alpha's original camera stays live",
+      "robot": "bravo",
+      "action": "start",
+      "terminal": {
+        "id": "d7d904c4-eb9e-410e-95e6-b6651a7c21a5",
+        "action": "start",
+        "state": "succeeded",
+        "reservation": {
+          "cpus": 20,
+          "memory_mib": 9728
+        },
+        "startup_stop": {
+          "request_id": "fcd09256-3c8b-4112-8c2c-3bc9caf71ef0",
+          "bridge_acknowledged_at": "2026-12-04T17:57:52.756635+00:00",
+          "acknowledged_at": "2026-12-04T17:57:52.807741+00:00",
+          "sdk": {
+            "request_id": "fcd09256-3c8b-4112-8c2c-3bc9caf71ef0",
+            "session": "fb09f012-bf07-458d-89e1-f5339822d170",
+            "sequence": 32,
+            "stop_count": 1
+          }
+        },
+        "frame_id": "eb8afc89-efc0-4f82-866a-0155ecd90126:5"
+      },
+      "interim": [
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        }
+      ]
+    },
+    {
+      "step": "stop and restart Alpha while Bravo stays available",
+      "robot": "alpha",
+      "action": "stop",
+      "terminal": {
+        "id": "acd0a691-126d-4585-8ed1-536942d4a436",
+        "action": "stop",
+        "state": "succeeded",
+        "stop": {
+          "request_id": "291a97c2-e4cf-402a-8d0a-946bbf72bca9",
+          "bridge_acknowledged_at": "2026-12-04T17:57:53.871492+00:00",
+          "acknowledged_at": "2026-12-04T17:57:54.023154+00:00",
+          "sdk": {
+            "request_id": "291a97c2-e4cf-402a-8d0a-946bbf72bca9",
+            "session": "06c21d46-cbd2-4606-948d-fe1eb7e95976",
+            "sequence": 1243,
+            "stop_count": 3
+          }
+        }
+      },
+      "interim": [
+        {
+          "camera": "70564b87-e2df-4be6-8247-179f55277734:149",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "70564b87-e2df-4be6-8247-179f55277734:150",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "70564b87-e2df-4be6-8247-179f55277734:151",
+          "ready": false,
+          "armed": false
+        }
+      ]
+    },
+    {
+      "step": "stop and restart Alpha while Bravo stays available",
+      "robot": "alpha",
+      "action": "start",
+      "terminal": {
+        "id": "29697f59-c08c-4513-9cfd-265888331b54",
+        "action": "start",
+        "state": "succeeded",
+        "reservation": {
+          "cpus": 20,
+          "memory_mib": 9728
+        },
+        "startup_stop": {
+          "request_id": "2d39f46c-fb43-406c-952d-96e0442baf39",
+          "bridge_acknowledged_at": "2026-12-04T17:58:17.256666+00:00",
+          "acknowledged_at": "2026-12-04T17:58:17.358327+00:00",
+          "sdk": {
+            "request_id": "2d39f46c-fb43-406c-952d-96e0442baf39",
+            "session": "5b6a5d0d-3170-49b1-84a6-7ad8beeb7e53",
+            "sequence": 198,
+            "stop_count": 1
+          }
+        },
+        "frame_id": "33a2744a-1a4f-49fc-ac85-0e075bed3cf2:19"
+      },
+      "interim": [
+        {
+          "camera": "70564b87-e2df-4be6-8247-179f55277734:151",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "70564b87-e2df-4be6-8247-179f55277734:151",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "70564b87-e2df-4be6-8247-179f55277734:151",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "70564b87-e2df-4be6-8247-179f55277734:151",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "70564b87-e2df-4be6-8247-179f55277734:151",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "70564b87-e2df-4be6-8247-179f55277734:151",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "70564b87-e2df-4be6-8247-179f55277734:151",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "70564b87-e2df-4be6-8247-179f55277734:151",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "70564b87-e2df-4be6-8247-179f55277734:151",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "70564b87-e2df-4be6-8247-179f55277734:151",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "70564b87-e2df-4be6-8247-179f55277734:151",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "70564b87-e2df-4be6-8247-179f55277734:151",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "70564b87-e2df-4be6-8247-179f55277734:151",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "70564b87-e2df-4be6-8247-179f55277734:151",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "70564b87-e2df-4be6-8247-179f55277734:151",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "70564b87-e2df-4be6-8247-179f55277734:151",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "70564b87-e2df-4be6-8247-179f55277734:151",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "70564b87-e2df-4be6-8247-179f55277734:151",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "70564b87-e2df-4be6-8247-179f55277734:151",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "70564b87-e2df-4be6-8247-179f55277734:151",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "70564b87-e2df-4be6-8247-179f55277734:151",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "70564b87-e2df-4be6-8247-179f55277734:151",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "70564b87-e2df-4be6-8247-179f55277734:151",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "70564b87-e2df-4be6-8247-179f55277734:151",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "70564b87-e2df-4be6-8247-179f55277734:151",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "70564b87-e2df-4be6-8247-179f55277734:151",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "70564b87-e2df-4be6-8247-179f55277734:151",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "70564b87-e2df-4be6-8247-179f55277734:151",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "70564b87-e2df-4be6-8247-179f55277734:151",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "70564b87-e2df-4be6-8247-179f55277734:151",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "70564b87-e2df-4be6-8247-179f55277734:151",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "33a2744a-1a4f-49fc-ac85-0e075bed3cf2:1",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "33a2744a-1a4f-49fc-ac85-0e075bed3cf2:5",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "33a2744a-1a4f-49fc-ac85-0e075bed3cf2:9",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "33a2744a-1a4f-49fc-ac85-0e075bed3cf2:12",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "33a2744a-1a4f-49fc-ac85-0e075bed3cf2:15",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "33a2744a-1a4f-49fc-ac85-0e075bed3cf2:19",
+          "ready": false,
+          "armed": false
+        }
+      ]
+    },
+    {
+      "step": "stop and restart Alpha while Bravo stays available",
+      "alpha_before": "70564b87-e2df-4be6-8247-179f55277734:18",
+      "alpha_after": "33a2744a-1a4f-49fc-ac85-0e075bed3cf2:28",
+      "bravo_before": "eb8afc89-efc0-4f82-866a-0155ecd90126:13",
+      "bravo_after": "eb8afc89-efc0-4f82-866a-0155ecd90126:202",
+      "unchanged_sha256": "a3b30a6fed9eb924f5f9199dd48f7ade77a38efccca3564b50697bea39b38193"
+    },
+    {
+      "step": "admit the third simulator and shut down through Admin",
+      "robot": "charlie",
+      "action": "start",
+      "terminal": {
+        "id": "73c922ea-54ec-480b-b3eb-ce9fbab7cac2",
+        "action": "start",
+        "state": "succeeded",
+        "reservation": {
+          "cpus": 30,
+          "memory_mib": 14592
+        },
+        "startup_stop": {
+          "request_id": "fc17c3b1-1672-41ea-b1d0-756860a11c42",
+          "bridge_acknowledged_at": "2026-12-04T17:58:40.237253+00:00",
+          "acknowledged_at": "2026-12-04T17:58:40.288705+00:00",
+          "sdk": {
+            "request_id": "fc17c3b1-1672-41ea-b1d0-756860a11c42",
+            "session": "69bf4772-2893-43fc-b9cc-d6826ce7cd8e",
+            "sequence": 206,
+            "stop_count": 1
+          }
+        },
+        "frame_id": "e125d282-cbab-4f0f-a61c-c2fb9abc3a53:25"
+      },
+      "interim": [
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": null,
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "e125d282-cbab-4f0f-a61c-c2fb9abc3a53:3",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "e125d282-cbab-4f0f-a61c-c2fb9abc3a53:8",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "e125d282-cbab-4f0f-a61c-c2fb9abc3a53:12",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "e125d282-cbab-4f0f-a61c-c2fb9abc3a53:16",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "e125d282-cbab-4f0f-a61c-c2fb9abc3a53:21",
+          "ready": false,
+          "armed": false
+        }
+      ]
+    },
+    {
+      "step": "admit the third simulator and shut down through Admin",
+      "robot": "alpha",
+      "action": "stop",
+      "terminal": {
+        "id": "9479aea1-7983-44b6-afa0-3ee690a7f8d3",
+        "action": "stop",
+        "state": "succeeded",
+        "stop": {
+          "request_id": "ca135a94-a5c4-496f-8983-34fbd20e9b9c",
+          "bridge_acknowledged_at": "2026-12-04T17:58:41.360436+00:00",
+          "acknowledged_at": "2026-12-04T17:58:41.461978+00:00",
+          "sdk": {
+            "request_id": "ca135a94-a5c4-496f-8983-34fbd20e9b9c",
+            "session": "5b6a5d0d-3170-49b1-84a6-7ad8beeb7e53",
+            "sequence": 1386,
+            "stop_count": 3
+          }
+        }
+      },
+      "interim": [
+        {
+          "camera": "33a2744a-1a4f-49fc-ac85-0e075bed3cf2:190",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "33a2744a-1a4f-49fc-ac85-0e075bed3cf2:192",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "33a2744a-1a4f-49fc-ac85-0e075bed3cf2:193",
+          "ready": false,
+          "armed": false
+        }
+      ]
+    },
+    {
+      "step": "admit the third simulator and shut down through Admin",
+      "robot": "bravo",
+      "action": "stop",
+      "terminal": {
+        "id": "b7e16bd7-b003-45b2-9903-bde6d2c7e4f7",
+        "action": "stop",
+        "state": "succeeded",
+        "stop": {
+          "request_id": "d14f45c3-d95b-4a6d-b1ac-8b09dccce5b5",
+          "bridge_acknowledged_at": "2026-12-04T17:58:42.945090+00:00",
+          "acknowledged_at": "2026-12-04T17:58:42.996049+00:00",
+          "sdk": {
+            "request_id": "d14f45c3-d95b-4a6d-b1ac-8b09dccce5b5",
+            "session": "fb09f012-bf07-458d-89e1-f5339822d170",
+            "sequence": 2507,
+            "stop_count": 2
+          }
+        }
+      },
+      "interim": [
+        {
+          "camera": "eb8afc89-efc0-4f82-866a-0155ecd90126:391",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "eb8afc89-efc0-4f82-866a-0155ecd90126:393",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "eb8afc89-efc0-4f82-866a-0155ecd90126:393",
+          "ready": false,
+          "armed": false
+        }
+      ]
+    },
+    {
+      "step": "admit the third simulator and shut down through Admin",
+      "robot": "charlie",
+      "action": "stop",
+      "terminal": {
+        "id": "8c5cf99c-07e8-4771-81c8-b047ac5ada79",
+        "action": "stop",
+        "state": "succeeded",
+        "stop": {
+          "request_id": "0dfc84e7-e880-472e-8f54-680fd337670b",
+          "bridge_acknowledged_at": "2026-12-04T17:58:44.250113+00:00",
+          "acknowledged_at": "2026-12-04T17:58:44.401371+00:00",
+          "sdk": {
+            "request_id": "0dfc84e7-e880-472e-8f54-680fd337670b",
+            "session": "69bf4772-2893-43fc-b9cc-d6826ce7cd8e",
+            "sequence": 406,
+            "stop_count": 2
+          }
+        }
+      },
+      "interim": [
+        {
+          "camera": "e125d282-cbab-4f0f-a61c-c2fb9abc3a53:56",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "e125d282-cbab-4f0f-a61c-c2fb9abc3a53:59",
+          "ready": false,
+          "armed": false
+        },
+        {
+          "camera": "e125d282-cbab-4f0f-a61c-c2fb9abc3a53:60",
+          "ready": false,
+          "armed": false
+        }
+      ]
+    }
+  ]
+}

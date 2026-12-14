@@ -1,0 +1,172 @@
+{
+  "scope": "Single-robot browser Compose",
+  "source_head": "e9256495273d97d56bd35879135fab93474c870d",
+  "started_at": "2026-12-05T00:22:05+00:00",
+  "status": "FAIL",
+  "launcher": "launcher/compose/run.sh",
+  "selected": [
+    "android-connection"
+  ],
+  "cases": {
+    "android-connection": {
+      "profile": "android",
+      "browser_reports": [
+        "android/result.json"
+      ],
+      "status": "FAIL",
+      "started_at": "2026-12-05T00:22:13+00:00",
+      "log": "android-connection.log",
+      "launcher_pid": 3116225,
+      "exit_code": 1,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-compose-a7e58b31b435",
+      "owner": {
+        "worker_exit_code": 1,
+        "interrupted": false
+      },
+      "teardown": {
+        "run_exit_code": 1,
+        "teardown_exit_code": 0
+      },
+      "evidence_deployment_id": "acceptance-compose-a7e58b31b435",
+      "evidence": {
+        "deployment-fingerprints.json": {
+          "sha256": "894dcb90929cdcf5b05f934a2d17e574d32f72f86d43d32270abdc597f8c8396",
+          "bytes": 18502
+        },
+        "android/result.json": {
+          "sha256": "6176071d32820f5ebea17221506998f64b05356aff857ae89d026e436c4d545a",
+          "bytes": 821
+        }
+      },
+      "evidence_errors": [
+        {
+          "file": "android/result.json",
+          "error": "reported_failure"
+        }
+      ],
+      "reason": "Hosted launcher returned a nonzero exit status.",
+      "finished_at": "2026-12-05T00:24:03+00:00"
+    },
+    "archive": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "archive-results.json"
+      ],
+      "status": "UNRUN"
+    },
+    "archive-duration": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "archive-duration-results.json"
+      ],
+      "status": "UNRUN"
+    },
+    "archive-history": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "archive-history.json"
+      ],
+      "status": "UNRUN"
+    },
+    "archive-recovery": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "archive-duration-results.json"
+      ],
+      "status": "UNRUN"
+    },
+    "camera-replacement": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "camera-replacement.json"
+      ],
+      "status": "UNRUN"
+    },
+    "collector-recovery": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "collector-recovery-results.json"
+      ],
+      "status": "UNRUN"
+    },
+    "control-ownership": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "control-ownership.json"
+      ],
+      "status": "UNRUN"
+    },
+    "engine-crash-restart": {
+      "profile": "private-engine",
+      "browser_reports": [
+        "engine-restart-results.json",
+        "compose-exit.json",
+        "engine-stop.json",
+        "engine-start.json",
+        "cleanup.json"
+      ],
+      "status": "UNRUN"
+    },
+    "engine-restart": {
+      "profile": "private-engine",
+      "browser_reports": [
+        "engine-restart-results.json",
+        "compose-exit.json",
+        "engine-stop.json",
+        "engine-start.json",
+        "cleanup.json"
+      ],
+      "status": "UNRUN"
+    },
+    "operator": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "exploratory-result.json"
+      ],
+      "status": "UNRUN"
+    },
+    "recording-storage": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "recording-storage-results.json"
+      ],
+      "status": "UNRUN"
+    },
+    "replay-deletion": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "replay-deletion.json"
+      ],
+      "status": "UNRUN"
+    },
+    "replay-missing-image": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "replay-missing-image-results.json"
+      ],
+      "status": "UNRUN"
+    },
+    "sdk-crash-teardown": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "sdk-crash-teardown.json"
+      ],
+      "status": "UNRUN"
+    },
+    "session-boundary": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "session-boundary.json"
+      ],
+      "status": "UNRUN"
+    },
+    "workspace-tools": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "workspace-tools.json"
+      ],
+      "status": "UNRUN"
+    }
+  },
+  "finished_at": "2026-12-05T00:24:03+00:00"
+}

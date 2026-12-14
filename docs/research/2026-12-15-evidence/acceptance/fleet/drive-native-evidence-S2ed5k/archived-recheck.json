@@ -1,0 +1,26 @@
+[
+  {
+    "run": "vqloktFL",
+    "label": "Keyboard STOP while Forward was held",
+    "relay_cm": 0.7003918558470994,
+    "native_cm": 1.2865846303572726,
+    "native_passed": false,
+    "missing_end_passed": false
+  },
+  {
+    "run": "zOTcCSHW",
+    "label": "Direct loss (+170 ms): motion around adapter ACK",
+    "relay_cm": 0.7527612787275227,
+    "native_cm": 1.352293127012532,
+    "native_passed": false,
+    "missing_end_passed": false
+  },
+  {
+    "run": "zOTcCSHW",
+    "label": "Keyboard STOP while Forward was held",
+    "relay_cm": 0.2558744922763739,
+    "native_cm": 0.23202113940704638,
+    "native_passed": true,
+    "missing_end_passed": false
+  }
+]

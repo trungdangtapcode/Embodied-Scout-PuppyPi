@@ -1,0 +1,210 @@
+{
+  "scope": "Single-robot browser Compose",
+  "source_head": "dadecc04701804b39208a8e00e4659322166c6a6",
+  "started_at": "2026-12-04T15:33:32+00:00",
+  "status": "PASS",
+  "launcher": "launcher/compose/run.sh",
+  "selected": [
+    "replay-missing-image",
+    "replay-deletion",
+    "recording-storage"
+  ],
+  "cases": {
+    "android-connection": {
+      "profile": "android",
+      "browser_reports": [
+        "android/result.json"
+      ],
+      "status": "UNRUN"
+    },
+    "archive": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "archive-results.json"
+      ],
+      "status": "UNRUN"
+    },
+    "archive-duration": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "archive-duration-results.json"
+      ],
+      "status": "UNRUN"
+    },
+    "archive-history": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "archive-history.json"
+      ],
+      "status": "UNRUN"
+    },
+    "archive-recovery": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "archive-duration-results.json"
+      ],
+      "status": "UNRUN"
+    },
+    "camera-replacement": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "camera-replacement.json"
+      ],
+      "status": "UNRUN"
+    },
+    "collector-recovery": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "collector-recovery-results.json"
+      ],
+      "status": "UNRUN"
+    },
+    "control-ownership": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "control-ownership.json"
+      ],
+      "status": "UNRUN"
+    },
+    "engine-crash-restart": {
+      "profile": "private-engine",
+      "browser_reports": [
+        "engine-restart-results.json",
+        "compose-exit.json",
+        "engine-stop.json",
+        "engine-start.json",
+        "cleanup.json"
+      ],
+      "status": "UNRUN"
+    },
+    "engine-restart": {
+      "profile": "private-engine",
+      "browser_reports": [
+        "engine-restart-results.json",
+        "compose-exit.json",
+        "engine-stop.json",
+        "engine-start.json",
+        "cleanup.json"
+      ],
+      "status": "UNRUN"
+    },
+    "operator": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "exploratory-result.json"
+      ],
+      "status": "UNRUN"
+    },
+    "recording-storage": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "recording-storage-results.json"
+      ],
+      "status": "PASS",
+      "started_at": "2026-12-04T15:35:11+00:00",
+      "log": "recording-storage.log",
+      "launcher_pid": 2248339,
+      "exit_code": 0,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-package-Zbrol2cK/rebuilt/runs/acceptance-compose-45b14e02f439",
+      "owner": {
+        "worker_exit_code": 0,
+        "interrupted": false
+      },
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      },
+      "evidence": {
+        "deployment-fingerprints.json": {
+          "sha256": "48bb11631e161982019fb1ae267f416530d43f0b2ed42cd28c1d91b1332c2c84",
+          "bytes": 18121
+        },
+        "recording-storage-results.json": {
+          "sha256": "a3efc461f94124825c8feb197a89616875aa18a6b7bba9ad358b3f1f5d2b74a6",
+          "bytes": 4143
+        }
+      },
+      "evidence_errors": [],
+      "finished_at": "2026-12-04T15:35:55+00:00"
+    },
+    "replay-deletion": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "replay-deletion.json"
+      ],
+      "status": "PASS",
+      "started_at": "2026-12-04T15:34:24+00:00",
+      "log": "replay-deletion.log",
+      "launcher_pid": 2233747,
+      "exit_code": 0,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-package-Zbrol2cK/rebuilt/runs/acceptance-compose-cdd993d5e65e",
+      "owner": {
+        "worker_exit_code": 0,
+        "interrupted": false
+      },
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      },
+      "evidence": {
+        "deployment-fingerprints.json": {
+          "sha256": "48bb11631e161982019fb1ae267f416530d43f0b2ed42cd28c1d91b1332c2c84",
+          "bytes": 18121
+        },
+        "replay-deletion.json": {
+          "sha256": "57bbe0ab608e316781168a568a81c97ab8fa225b2c6e3393242ce69b813f8583",
+          "bytes": 3265
+        }
+      },
+      "evidence_errors": [],
+      "finished_at": "2026-12-04T15:35:11+00:00"
+    },
+    "replay-missing-image": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "replay-missing-image-results.json"
+      ],
+      "status": "PASS",
+      "started_at": "2026-12-04T15:33:32+00:00",
+      "log": "replay-missing-image.log",
+      "launcher_pid": 2218003,
+      "exit_code": 0,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-package-Zbrol2cK/rebuilt/runs/acceptance-compose-0b47e9b9e347",
+      "owner": {
+        "worker_exit_code": 0,
+        "interrupted": false
+      },
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      },
+      "evidence": {
+        "deployment-fingerprints.json": {
+          "sha256": "48bb11631e161982019fb1ae267f416530d43f0b2ed42cd28c1d91b1332c2c84",
+          "bytes": 18121
+        },
+        "replay-missing-image-results.json": {
+          "sha256": "6f05c0b7e5fc770ea9db164e9b6079bcfc6d9350ff32f037bfe5f75d6c5519ec",
+          "bytes": 2424
+        }
+      },
+      "evidence_errors": [],
+      "finished_at": "2026-12-04T15:34:24+00:00"
+    },
+    "session-boundary": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "session-boundary.json"
+      ],
+      "status": "UNRUN"
+    },
+    "workspace-tools": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "workspace-tools.json"
+      ],
+      "status": "UNRUN"
+    }
+  },
+  "finished_at": "2026-12-04T15:35:55+00:00"
+}

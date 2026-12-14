@@ -1,0 +1,141 @@
+{
+  "stages": [
+    {
+      "step": "pair and open Drive in landscape",
+      "motion": {
+        "source": "gazebo_model_states_world_diagnostic_only",
+        "model": "puppy",
+        "received_unix_ns": 1796405841955878700,
+        "timestamp_basis": "callback_receipt_no_source_header",
+        "pose": {
+          "x_m": 0.003417129589736381,
+          "y_m": 0.00016702390493056354,
+          "z_m": -0.02363756260767569,
+          "yaw_rad": 0.0009406734662014824
+        },
+        "twist": {
+          "vx_m_s": 3.0729858844711904e-10,
+          "vy_m_s": -0.0000010737550196817016,
+          "yaw_rad_s": 8.084098519679676e-7
+        },
+        "age_s": 0.037290179170668125,
+        "max_age_s": 0.5,
+        "fresh": true,
+        "expires_host_monotonic_ms": 1269080227.0316749,
+        "session_id": "7e5eec47-532c-4658-89d9-43b5faa4668e"
+      },
+      "ack": null,
+      "text": "Body 0.0 cm/s · 0.0°/s"
+    },
+    {
+      "step": "compare actual yaw and linear speed while turning",
+      "motion": {
+        "source": "gazebo_model_states_world_diagnostic_only",
+        "model": "puppy",
+        "received_unix_ns": 1796405842460376300,
+        "timestamp_basis": "callback_receipt_no_source_header",
+        "pose": {
+          "x_m": 0.002047418724411201,
+          "y_m": 0.00031518610741191136,
+          "z_m": -0.025438867521858144,
+          "yaw_rad": 0.00026241230973846037
+        },
+        "twist": {
+          "vx_m_s": -0.01125531439124936,
+          "vy_m_s": -0.041553922727333034,
+          "yaw_rad_s": -0.1833045880277295
+        },
+        "age_s": 0.05948244989849627,
+        "max_age_s": 0.5,
+        "fresh": true,
+        "expires_host_monotonic_ms": 1269080751.077662,
+        "session_id": "7e5eec47-532c-4658-89d9-43b5faa4668e"
+      },
+      "ack": "2026-12-04T17:37:22.506709+00:00",
+      "text": "Body 4.3 cm/s · -10.5°/s",
+      "readingRect": {
+        "x": 122,
+        "y": 345,
+        "width": 110,
+        "height": 16
+      },
+      "footerRect": {
+        "x": 56,
+        "y": 331,
+        "width": 419,
+        "height": 44
+      }
+    },
+    {
+      "step": "verify a post-ACK body sample while Drive is disarmed",
+      "motion": {
+        "source": "gazebo_model_states_world_diagnostic_only",
+        "model": "puppy",
+        "received_unix_ns": 1796405842656631000,
+        "timestamp_basis": "callback_receipt_no_source_header",
+        "pose": {
+          "x_m": 0.004315357300566749,
+          "y_m": -0.0006080457840154623,
+          "z_m": -0.023897141778252445,
+          "yaw_rad": -0.02487580296677003
+        },
+        "twist": {
+          "vx_m_s": 0.058236509544906334,
+          "vy_m_s": 0.029394933685361932,
+          "yaw_rad_s": -0.34323092460980453
+        },
+        "age_s": 0.1102401779498905,
+        "max_age_s": 0.5,
+        "fresh": true,
+        "expires_host_monotonic_ms": 1269080949.541239,
+        "session_id": "7e5eec47-532c-4658-89d9-43b5faa4668e"
+      },
+      "ack": "2026-12-04T17:37:22.622317+00:00",
+      "text": "Body 6.5 cm/s · -19.7°/s",
+      "sdk": {
+        "session": "8271eb3b-6b96-4198-bfe8-493676c7573e",
+        "sequence": 2641,
+        "snapshot_monotonic": 1269080.44816925,
+        "timestamp_basis": "read_of_held_original_sdk_virtual_target_not_physical_feedback",
+        "command_count": 5,
+        "stop_count": 1,
+        "age_s": 0.0019740969873964787
+      }
+    },
+    {
+      "step": "expire browser evidence and deliver one genuine status after its motion deadline",
+      "status_sample": 1796405842754736400,
+      "host_sample_age_s": 0.09609097195789218,
+      "ageBudgetMs": 500,
+      "heldMs": 871.4903390000004,
+      "expiredAppearances": []
+    },
+    {
+      "step": "resume genuine status delivery while disarmed",
+      "motion": {
+        "source": "gazebo_model_states_world_diagnostic_only",
+        "model": "puppy",
+        "received_unix_ns": 1796405844255149300,
+        "timestamp_basis": "callback_receipt_no_source_header",
+        "pose": {
+          "x_m": 0.006125507431416441,
+          "y_m": -0.0001418946643109844,
+          "z_m": -0.02361875380600642,
+          "yaw_rad": -0.020891143219872198
+        },
+        "twist": {
+          "vx_m_s": 0.000016411057186364492,
+          "vy_m_s": -0.000010809255861365709,
+          "yaw_rad_s": -0.00005485364789216613
+        },
+        "age_s": 0.08115428173914552,
+        "max_age_s": 0.5,
+        "fresh": true,
+        "expires_host_monotonic_ms": 1269082545.9253414,
+        "session_id": "7e5eec47-532c-4658-89d9-43b5faa4668e"
+      },
+      "ack": "2026-12-04T17:37:22.622317+00:00",
+      "text": "Body 0.0 cm/s · 0.0°/s"
+    }
+  ]
+}

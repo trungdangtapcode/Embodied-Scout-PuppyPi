@@ -1,0 +1,46 @@
+{
+  "verified": true,
+  "outcomes": {
+    "t5voevry": {
+      "telemetry-camera-restart": "FAIL"
+    },
+    "6njh9uca": {
+      "telemetry-camera-restart": "PASS",
+      "recording-restart": "PASS"
+    },
+    "orae9mdu": {
+      "archive-history": "PASS"
+    }
+  },
+  "ports": [
+    18531,
+    18534,
+    18541,
+    18544
+  ],
+  "remaining": {
+    "containers": [],
+    "networks": [],
+    "image_tags": [],
+    "listeners": [],
+    "management_sockets": []
+  },
+  "receipts": {
+    "acceptance-fleet-e153886a5ff5": {
+      "run_exit_code": 1,
+      "teardown_exit_code": 0
+    },
+    "acceptance-fleet-110f609d7671": {
+      "run_exit_code": 0,
+      "teardown_exit_code": 0
+    },
+    "acceptance-fleet-884a9ac5ea30": {
+      "run_exit_code": 0,
+      "teardown_exit_code": 0
+    },
+    "acceptance-compose-e9b332ec4dd7": {
+      "run_exit_code": 0,
+      "teardown_exit_code": 0
+    }
+  }
+}

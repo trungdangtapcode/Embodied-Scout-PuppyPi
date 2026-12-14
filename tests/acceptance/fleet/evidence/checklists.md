@@ -51,8 +51,8 @@ original saved image bytes. On the later visit to Bravo, the test
 tried to click a responsive tab that was already selected and hidden
 behind its native picker. The journey now checks the selected
 Checklist view before attempting that action.
-[Original report](../../../../runs/acceptance-fleet-f7378a163457/checklists.json)
-[Desktop overlap](../../../../runs/acceptance-fleet-f7378a163457/desktop-recorded-finding.png)
+[Original report](../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-f7378a163457/checklists.json)
+[Desktop overlap](../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-f7378a163457/desktop-recorded-finding.png)
 
 The first layout repair separated the finding's columns. On portrait,
 the Capture panel still covered the report. A hit-test repeat confirmed
@@ -60,7 +60,7 @@ that the image, caption, item name and verdict were behind the Capture
 form in both report states. The portrait layout now stacks both panes
 in one scroll region. Desktop and landscape use separate report and
 Capture panes.
-[Portrait overlap](../../../../runs/acceptance-fleet-9fc8a1e485d4/portrait-recorded-finding.png)
+[Portrait overlap](../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-9fc8a1e485d4/portrait-recorded-finding.png)
 
 ## Hosted repeat
 
@@ -74,16 +74,16 @@ the historical Pass after switching to Bravo and back, matched the
 downloaded image hash to the saved capture, and refused capture while
 the browser was waiting for a real JPEG to paint. Delivering the JPEG
 restored capture without arming Drive.
-[Browser findings](../../../../runs/acceptance-fleet-a3dbb34d9ff0/checklists.json)
-[Desktop](../../../../runs/acceptance-fleet-a3dbb34d9ff0/desktop-recorded-finding.png)
-[Landscape](../../../../runs/acceptance-fleet-a3dbb34d9ff0/landscape-recorded-finding.png)
-[Portrait report](../../../../runs/acceptance-fleet-a3dbb34d9ff0/portrait-recorded-finding.png)
-[Portrait Capture](../../../../runs/acceptance-fleet-a3dbb34d9ff0/portrait-capture-action.png)
+[Browser findings](../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-a3dbb34d9ff0/checklists.json)
+[Desktop](../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-a3dbb34d9ff0/desktop-recorded-finding.png)
+[Landscape](../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-a3dbb34d9ff0/landscape-recorded-finding.png)
+[Portrait report](../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-a3dbb34d9ff0/portrait-recorded-finding.png)
+[Portrait Capture](../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-a3dbb34d9ff0/portrait-capture-action.png)
 
 The companion Fleet landscape walk completed 44 workspace views with
 no findings. The disposable frontend suite passed 87 browser cases in
 the final build. All six Fleet test deployments were removed, with
 their Docker resources, management sockets and listeners checked after
 teardown.
-[Landscape run](../../../../runs/acceptance-fleet-b1f639cf4a20/landscape-results.json)
-[Cleanup verification](../../../../runs/acceptance-matrix-5hl8e6sb/cleanup-verification.json)
+[Landscape run](../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-b1f639cf4a20/landscape-results.json)
+[Cleanup verification](../../../../docs/research/2026-12-15-evidence/acceptance/matrix/matrix-5hl8e6sb/cleanup-verification.json)

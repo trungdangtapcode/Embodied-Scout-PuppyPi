@@ -1692,7 +1692,7 @@ cases. The +45 ms and +95 ms cases had already accumulated a projected
 The stamped Gazebo comparison measured a further peak excursion of
 0.38–0.65 cm from the first sampled model pose after the complete matching
 controller frame across the three failures.
-[Recorded motion plot](../runs/acceptance-matrix-iv5ujdky/stop-coverage/endpoint-failures-after-dispatch-fix.png)
+[Recorded motion plot](research/2026-12-15-evidence/acceptance/matrix/matrix-iv5ujdky/stop-coverage/endpoint-failures-after-dispatch-fix.png)
 
 The [pose-loss replay charter](../tests/acceptance/fleet/operator/drive/drive-loss.md#verify-native-coverage-when-pose-samples-are-lost)
 found the old test could grant a PASS with a long gap before or through
@@ -2556,7 +2556,7 @@ that endpoint direction had occurred by the first native pose after the
 full Stop setpoint matched, 73.7 ms after host ACK. The body showed a
 further 0.47 cm sampled peak from that pose. This locates displacement
 relative to recorded events and does not isolate its cause.
-[Joint and body analysis](../runs/acceptance-matrix-a5j6ircr/joint-settling.json)
+[Joint and body analysis](research/2026-12-15-evidence/acceptance/matrix/matrix-a5j6ircr/joint-settling.json)
 
 ### Drive after sustained Observe
 

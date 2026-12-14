@@ -1,0 +1,1190 @@
+{
+  "direction": "forward",
+  "speed_cm_s": 16,
+  "readiness_tolerance_rad": 0.04,
+  "controller_probe_discarded": 0,
+  "stop_windows": [
+    {
+      "case": "Direct loss: motion around adapter ACK",
+      "native_endpoint_cm": 0.6161105476481321,
+      "native_endpoint_yaw_rad": -0.00023404261506110996,
+      "native_post_ack_peak_yaw_rad": 0.00080003743930274,
+      "stop_timeline": {
+        "status": "recorded",
+        "sdk_stop_count": 1,
+        "callback_cause": "halt",
+        "relay_halt_to_callback_ms": 7.962646484375,
+        "callback_wall_ms": 0.4698,
+        "publications": {
+          "first_target": {
+            "sdk_snapshot_sequence": 2517,
+            "publication_ms_from_ack": 14.452392578125,
+            "callback_return_to_publication_ms": 6.1772,
+            "joint_writes_after_callback": 0,
+            "joint_writes_observed": 8,
+            "latest_pulse_ms_from_callback_return": -7.659137016162276,
+            "latest_pulse_to_publication_ms": 13.831587042659521,
+            "first_complete_target_sim_stamp_ns": 50967000000,
+            "publication_to_controller_ms": 9.68893,
+            "status": "observed",
+            "endpoint_projection": {
+              "before_target_match_pose_projected_cm": 0.7123220917387187,
+              "after_target_match_pose_projected_cm": -0.09621154409058663,
+              "start_pose_ms_from_ack": -20.412109375,
+              "target_match_pose_ms_from_ack": 41.0576171875,
+              "end_pose_ms_from_ack": 518.232177734375
+            }
+          },
+          "first_all_joints_refreshed": {
+            "sdk_snapshot_sequence": 2519,
+            "publication_ms_from_ack": 41.56298828125,
+            "callback_return_to_publication_ms": 33.2878,
+            "joint_writes_after_callback": 8,
+            "joint_writes_observed": 8,
+            "latest_pulse_ms_from_callback_return": 15.18165715970099,
+            "latest_pulse_to_publication_ms": 18.10137089341879,
+            "first_complete_target_sim_stamp_ns": 50987000000,
+            "publication_to_controller_ms": 2.199663,
+            "status": "observed",
+            "endpoint_projection": {
+              "before_target_match_pose_projected_cm": 0.8602401615168289,
+              "after_target_match_pose_projected_cm": -0.2441296138686968,
+              "start_pose_ms_from_ack": -20.412109375,
+              "target_match_pose_ms_from_ack": 62.136962890625,
+              "end_pose_ms_from_ack": 518.232177734375
+            }
+          },
+          "latest_changed_target": {
+            "sdk_snapshot_sequence": 2519,
+            "publication_ms_from_ack": 41.56298828125,
+            "callback_return_to_publication_ms": 33.2878,
+            "joint_writes_after_callback": 8,
+            "joint_writes_observed": 8,
+            "latest_pulse_ms_from_callback_return": 15.18165715970099,
+            "latest_pulse_to_publication_ms": 18.10137089341879,
+            "first_complete_target_sim_stamp_ns": 50987000000,
+            "publication_to_controller_ms": 2.199663,
+            "status": "observed",
+            "endpoint_projection": {
+              "before_target_match_pose_projected_cm": 0.8602401615168289,
+              "after_target_match_pose_projected_cm": -0.2441296138686968,
+              "start_pose_ms_from_ack": -20.412109375,
+              "target_match_pose_ms_from_ack": 62.136962890625,
+              "end_pose_ms_from_ack": 518.232177734375
+            }
+          }
+        }
+      },
+      "status": "observed",
+      "body_peak_after_controller_match_cm": 0.38430782850213757,
+      "yaw_peak_after_controller_match_rad": 0.00027033751002750184,
+      "early_body_excursion_cm": 0.3628607678955334,
+      "early_body_samples": 5,
+      "tail_body_excursion_cm": 0.027541479508077945,
+      "tail_yaw_excursion_rad": 1.846006007858239e-05,
+      "tail_body_samples": 5,
+      "endpoint_projection": {
+        "before_target_match_pose_projected_cm": 0.8602401615168289,
+        "after_target_match_pose_projected_cm": -0.2441296138686968,
+        "start_pose_ms_from_ack": -20.412109375,
+        "target_match_pose_ms_from_ack": 62.13720703125,
+        "end_pose_ms_from_ack": 518.232177734375
+      },
+      "target_receipts": {
+        "first_ms_after_publication": 1.5863,
+        "last_ms_after_publication": 2.1996,
+        "receipt_span_ms": 0.6133,
+        "simulation_stamp_span_ms": 0.0
+      },
+      "position_feedback": {
+        "snapshots": 23,
+        "within_readiness_tolerance": 17,
+        "best_max_error_rad": 0.023007800736328132,
+        "last_max_error_rad": 0.0334772024917207,
+        "last_sim_stamp_ns": 51456000000,
+        "last_received_unix_ns": 1796428372486827950,
+        "largest_joint_angle_range_rad": 0.08082625995709414
+      },
+      "tail_position_feedback": {
+        "snapshots": 5,
+        "within_readiness_tolerance": 5,
+        "best_max_error_rad": 0.03309508871104505,
+        "last_max_error_rad": 0.0334772024917207,
+        "last_sim_stamp_ns": 51456000000,
+        "last_received_unix_ns": 1796428372486827950,
+        "largest_joint_angle_range_rad": 0.0037109988784331804
+      },
+      "effort_feedback": {
+        "partial_frames": 0,
+        "complete_frames_with_other_targets": 0,
+        "matching_frames": 46,
+        "first_100_ms": {
+          "frames": 10,
+          "peak_abs_velocity_rad_s": 5.820075841631816,
+          "peak_abs_requested_effort_nm": 0.20380150229213223,
+          "last_max_abs_velocity_rad_s": 0.19776744036228935
+        },
+        "last_100_ms": {
+          "frames": 10,
+          "peak_abs_velocity_rad_s": 0.10781258250417965,
+          "peak_abs_requested_effort_nm": 0.1132703416813019,
+          "last_max_abs_velocity_rad_s": 0.037803006170475606
+        }
+      },
+      "stamped_world_pose": {
+        "first_complete_target_sim_stamp_ns": 50987000000,
+        "first_complete_target_latest_receipt_unix_ns": 1796428372016827663,
+        "status": "observed",
+        "before": {
+          "sim_stamp_ns": 50980000000,
+          "received_unix_ns": 1796428372009487038,
+          "model": "puppy",
+          "model_id": 227,
+          "pose": {
+            "x_m": 0.051985906315437,
+            "y_m": 0.0046027302230089,
+            "z_m": -0.024990990465801
+          }
+        },
+        "after": {
+          "sim_stamp_ns": 50997000000,
+          "received_unix_ns": 1796428372027762200,
+          "model": "puppy",
+          "model_id": 227,
+          "pose": {
+            "x_m": 0.053195051802708,
+            "y_m": 0.004901627767945,
+            "z_m": -0.023495544230462
+          }
+        },
+        "last": {
+          "sim_stamp_ns": 51456000000,
+          "received_unix_ns": 1796428372486747552,
+          "model": "puppy",
+          "model_id": 227,
+          "pose": {
+            "x_m": 0.051129088723932,
+            "y_m": 0.0051225414095958,
+            "z_m": -0.023595516342531
+          }
+        },
+        "pose_bracket_ms": 17.0,
+        "largest_post_match_gap_ms": 18.0,
+        "model_samples": 28,
+        "body_peak_post_match_cm": 0.34432745715881774
+      }
+    },
+    {
+      "case": "Half-open transport: motion after observing a newer SDK stop count",
+      "native_endpoint_cm": 0.11007695575166176,
+      "native_endpoint_yaw_rad": -0.0008245424293295764,
+      "native_post_ack_peak_yaw_rad": 0.0011918210339448912,
+      "stop_timeline": {
+        "status": "recorded",
+        "sdk_stop_count": 2,
+        "callback_cause": "halt",
+        "relay_halt_to_callback_ms": 2.810791015625,
+        "callback_wall_ms": 0.3635,
+        "publications": {
+          "first_target": {
+            "sdk_snapshot_sequence": 2622,
+            "publication_ms_from_ack": 7.302734375,
+            "callback_return_to_publication_ms": 4.3756,
+            "joint_writes_after_callback": 0,
+            "joint_writes_observed": 8,
+            "latest_pulse_ms_from_callback_return": -5.823766114190221,
+            "latest_pulse_to_publication_ms": 10.196552146226168,
+            "first_complete_target_sim_stamp_ns": 53047000000,
+            "publication_to_controller_ms": 3.880272,
+            "status": "observed",
+            "endpoint_projection": {
+              "before_target_match_pose_projected_cm": -0.15676394681395975,
+              "after_target_match_pose_projected_cm": 0.26684090256562154,
+              "start_pose_ms_from_ack": -3.330322265625,
+              "target_match_pose_ms_from_ack": 18.122314453125,
+              "end_pose_ms_from_ack": 515.453857421875
+            }
+          },
+          "first_all_joints_refreshed": {
+            "sdk_snapshot_sequence": 2623,
+            "publication_ms_from_ack": 20.387451171875,
+            "callback_return_to_publication_ms": 17.4603,
+            "joint_writes_after_callback": 8,
+            "joint_writes_observed": 8,
+            "latest_pulse_ms_from_callback_return": 11.002996936440468,
+            "latest_pulse_to_publication_ms": 6.453990004956722,
+            "first_complete_target_sim_stamp_ns": 53067000000,
+            "publication_to_controller_ms": 10.780963,
+            "status": "observed",
+            "endpoint_projection": {
+              "before_target_match_pose_projected_cm": -0.02717969462529482,
+              "after_target_match_pose_projected_cm": 0.13725665037695658,
+              "start_pose_ms_from_ack": -3.330322265625,
+              "target_match_pose_ms_from_ack": 39.623046875,
+              "end_pose_ms_from_ack": 515.453857421875
+            }
+          },
+          "latest_changed_target": {
+            "sdk_snapshot_sequence": 2623,
+            "publication_ms_from_ack": 20.387451171875,
+            "callback_return_to_publication_ms": 17.4603,
+            "joint_writes_after_callback": 8,
+            "joint_writes_observed": 8,
+            "latest_pulse_ms_from_callback_return": 11.002996936440468,
+            "latest_pulse_to_publication_ms": 6.453990004956722,
+            "first_complete_target_sim_stamp_ns": 53067000000,
+            "publication_to_controller_ms": 10.780963,
+            "status": "observed",
+            "endpoint_projection": {
+              "before_target_match_pose_projected_cm": -0.02717969462529482,
+              "after_target_match_pose_projected_cm": 0.13725665037695658,
+              "start_pose_ms_from_ack": -3.330322265625,
+              "target_match_pose_ms_from_ack": 39.623046875,
+              "end_pose_ms_from_ack": 515.453857421875
+            }
+          }
+        }
+      },
+      "status": "observed",
+      "body_peak_after_controller_match_cm": 0.30232001628572897,
+      "yaw_peak_after_controller_match_rad": 0.0013557672088602146,
+      "early_body_excursion_cm": 0.1775159281895572,
+      "early_body_samples": 5,
+      "tail_body_excursion_cm": 0.03262445688332288,
+      "tail_yaw_excursion_rad": 6.297172702377646e-05,
+      "tail_body_samples": 5,
+      "endpoint_projection": {
+        "before_target_match_pose_projected_cm": -0.02717969462529482,
+        "after_target_match_pose_projected_cm": 0.13725665037695658,
+        "start_pose_ms_from_ack": -3.330322265625,
+        "target_match_pose_ms_from_ack": 39.623046875,
+        "end_pose_ms_from_ack": 515.453857421875
+      },
+      "target_receipts": {
+        "first_ms_after_publication": 9.6555,
+        "last_ms_after_publication": 10.7809,
+        "receipt_span_ms": 1.1254,
+        "simulation_stamp_span_ms": 0.0
+      },
+      "position_feedback": {
+        "snapshots": 23,
+        "within_readiness_tolerance": 17,
+        "best_max_error_rad": 0.03270379737267959,
+        "last_max_error_rad": 0.03385338262639337,
+        "last_sim_stamp_ns": 53546000000,
+        "last_received_unix_ns": 1796428374580350381,
+        "largest_joint_angle_range_rad": 0.05320392087296977
+      },
+      "tail_position_feedback": {
+        "snapshots": 5,
+        "within_readiness_tolerance": 5,
+        "best_max_error_rad": 0.03377875649170292,
+        "last_max_error_rad": 0.03385338262639337,
+        "last_sim_stamp_ns": 53546000000,
+        "last_received_unix_ns": 1796428374580350381,
+        "largest_joint_angle_range_rad": 0.003880519257040582
+      },
+      "effort_feedback": {
+        "partial_frames": 0,
+        "complete_frames_with_other_targets": 0,
+        "matching_frames": 48,
+        "first_100_ms": {
+          "frames": 10,
+          "peak_abs_velocity_rad_s": 19.016029147810453,
+          "peak_abs_requested_effort_nm": 0.5230480504335384,
+          "last_max_abs_velocity_rad_s": 0.5959169681772313
+        },
+        "last_100_ms": {
+          "frames": 10,
+          "peak_abs_velocity_rad_s": 0.09154235645861544,
+          "peak_abs_requested_effort_nm": 0.11511169837924395,
+          "last_max_abs_velocity_rad_s": 0.029323486044719897
+        }
+      },
+      "stamped_world_pose": {
+        "first_complete_target_sim_stamp_ns": 53067000000,
+        "first_complete_target_latest_receipt_unix_ns": 1796428374101094463,
+        "status": "observed",
+        "before": {
+          "sim_stamp_ns": 53055000000,
+          "received_unix_ns": 1796428374087925359,
+          "model": "puppy",
+          "model_id": 227,
+          "pose": {
+            "x_m": 0.14499366830078,
+            "y_m": 0.011111261897427,
+            "z_m": -0.025987424505484
+          }
+        },
+        "after": {
+          "sim_stamp_ns": 53072000000,
+          "received_unix_ns": 1796428374105854072,
+          "model": "puppy",
+          "model_id": 227,
+          "pose": {
+            "x_m": 0.14395029565888,
+            "y_m": 0.011441644989576,
+            "z_m": -0.024960904420444
+          }
+        },
+        "last": {
+          "sim_stamp_ns": 53547000000,
+          "received_unix_ns": 1796428374582225765,
+          "model": "puppy",
+          "model_id": 227,
+          "pose": {
+            "x_m": 0.14198491909943,
+            "y_m": 0.011438083035644,
+            "z_m": -0.023552326072589
+          }
+        },
+        "pose_bracket_ms": 17.0,
+        "largest_post_match_gap_ms": 18.0,
+        "model_samples": 29,
+        "body_peak_post_match_cm": 0.33918153640702675
+      }
+    },
+    {
+      "case": "Explicit Stop: motion around adapter ACK",
+      "native_endpoint_cm": 0.036497697135365784,
+      "native_endpoint_yaw_rad": 0.00023712117773685978,
+      "native_post_ack_peak_yaw_rad": 5.5620579935161674e-05,
+      "stop_timeline": {
+        "status": "stop_timing_unavailable"
+      },
+      "status": "changed_target_window_unavailable"
+    },
+    {
+      "case": "Keyboard STOP while Forward was held",
+      "native_endpoint_cm": 0.2790331647794875,
+      "native_endpoint_yaw_rad": 0.016961543438736695,
+      "native_post_ack_peak_yaw_rad": 0.01616524488420966,
+      "stop_timeline": {
+        "status": "recorded",
+        "sdk_stop_count": 5,
+        "callback_cause": "halt",
+        "relay_halt_to_callback_ms": 4.99462890625,
+        "callback_wall_ms": 0.3942,
+        "publications": {
+          "first_target": {
+            "sdk_snapshot_sequence": 2796,
+            "publication_ms_from_ack": 11.481689453125,
+            "callback_return_to_publication_ms": 6.6906,
+            "joint_writes_after_callback": 0,
+            "joint_writes_observed": 8,
+            "latest_pulse_ms_from_callback_return": -4.151740111410618,
+            "latest_pulse_to_publication_ms": 10.839041089639068,
+            "first_complete_target_sim_stamp_ns": 56537000000,
+            "publication_to_controller_ms": 6.516176,
+            "status": "observed",
+            "endpoint_projection": {
+              "before_target_match_pose_projected_cm": 0.3782373364869,
+              "after_target_match_pose_projected_cm": -0.09920417170741253,
+              "start_pose_ms_from_ack": -6.03564453125,
+              "target_match_pose_ms_from_ack": 35.790771484375,
+              "end_pose_ms_from_ack": 510.00439453125
+            }
+          },
+          "first_all_joints_refreshed": {
+            "sdk_snapshot_sequence": 2797,
+            "publication_ms_from_ack": 25.054931640625,
+            "callback_return_to_publication_ms": 20.2638,
+            "joint_writes_after_callback": 8,
+            "joint_writes_observed": 8,
+            "latest_pulse_ms_from_callback_return": 12.74497783742845,
+            "latest_pulse_to_publication_ms": 7.515639066696167,
+            "first_complete_target_sim_stamp_ns": 56547000000,
+            "publication_to_controller_ms": 3.077773,
+            "status": "observed",
+            "endpoint_projection": {
+              "before_target_match_pose_projected_cm": 0.3782373364869,
+              "after_target_match_pose_projected_cm": -0.09920417170741253,
+              "start_pose_ms_from_ack": -6.03564453125,
+              "target_match_pose_ms_from_ack": 35.790771484375,
+              "end_pose_ms_from_ack": 510.00439453125
+            }
+          },
+          "latest_changed_target": {
+            "sdk_snapshot_sequence": 2797,
+            "publication_ms_from_ack": 25.054931640625,
+            "callback_return_to_publication_ms": 20.2638,
+            "joint_writes_after_callback": 8,
+            "joint_writes_observed": 8,
+            "latest_pulse_ms_from_callback_return": 12.74497783742845,
+            "latest_pulse_to_publication_ms": 7.515639066696167,
+            "first_complete_target_sim_stamp_ns": 56547000000,
+            "publication_to_controller_ms": 3.077773,
+            "status": "observed",
+            "endpoint_projection": {
+              "before_target_match_pose_projected_cm": 0.3782373364869,
+              "after_target_match_pose_projected_cm": -0.09920417170741253,
+              "start_pose_ms_from_ack": -6.03564453125,
+              "target_match_pose_ms_from_ack": 35.790771484375,
+              "end_pose_ms_from_ack": 510.00439453125
+            }
+          }
+        }
+      },
+      "status": "observed",
+      "body_peak_after_controller_match_cm": 0.3382535261848873,
+      "yaw_peak_after_controller_match_rad": 0.016690194831742486,
+      "early_body_excursion_cm": 0.30832667928463897,
+      "early_body_samples": 6,
+      "tail_body_excursion_cm": 0.034997624581605616,
+      "tail_yaw_excursion_rad": 4.59657422791082e-06,
+      "tail_body_samples": 5,
+      "endpoint_projection": {
+        "before_target_match_pose_projected_cm": 0.3782373364869,
+        "after_target_match_pose_projected_cm": -0.09920417170741253,
+        "start_pose_ms_from_ack": -6.03564453125,
+        "target_match_pose_ms_from_ack": 35.790771484375,
+        "end_pose_ms_from_ack": 510.00439453125
+      },
+      "target_receipts": {
+        "first_ms_after_publication": 2.545,
+        "last_ms_after_publication": 3.0778,
+        "receipt_span_ms": 0.5328,
+        "simulation_stamp_span_ms": 0.0
+      },
+      "position_feedback": {
+        "snapshots": 23,
+        "within_readiness_tolerance": 15,
+        "best_max_error_rad": 0.02778854996529878,
+        "last_max_error_rad": 0.033246504626222695,
+        "last_sim_stamp_ns": 57026000000,
+        "last_received_unix_ns": 1796428378068878721,
+        "largest_joint_angle_range_rad": 0.14041415067172736
+      },
+      "tail_position_feedback": {
+        "snapshots": 5,
+        "within_readiness_tolerance": 5,
+        "best_max_error_rad": 0.03255963246034188,
+        "last_max_error_rad": 0.033246504626222695,
+        "last_sim_stamp_ns": 57026000000,
+        "last_received_unix_ns": 1796428378068878721,
+        "largest_joint_angle_range_rad": 0.00496969317481355
+      },
+      "effort_feedback": {
+        "partial_frames": 0,
+        "complete_frames_with_other_targets": 0,
+        "matching_frames": 48,
+        "first_100_ms": {
+          "frames": 10,
+          "peak_abs_velocity_rad_s": 14.85480486436466,
+          "peak_abs_requested_effort_nm": 0.552087089360509,
+          "last_max_abs_velocity_rad_s": 0.5184350122321006
+        },
+        "last_100_ms": {
+          "frames": 10,
+          "peak_abs_velocity_rad_s": 0.12199468706016492,
+          "peak_abs_requested_effort_nm": 0.11163898189346355,
+          "last_max_abs_velocity_rad_s": 0.05446251366618064
+        }
+      },
+      "stamped_world_pose": {
+        "first_complete_target_sim_stamp_ns": 56547000000,
+        "first_complete_target_latest_receipt_unix_ns": 1796428377590048773,
+        "status": "observed",
+        "before": {
+          "sim_stamp_ns": 56535000000,
+          "received_unix_ns": 1796428377578086571,
+          "model": "puppy",
+          "model_id": 227,
+          "pose": {
+            "x_m": 0.28117817293076,
+            "y_m": 0.02448701185317,
+            "z_m": -0.024450070519888
+          }
+        },
+        "after": {
+          "sim_stamp_ns": 56552000000,
+          "received_unix_ns": 1796428377594869048,
+          "model": "puppy",
+          "model_id": 227,
+          "pose": {
+            "x_m": 0.28112164341965,
+            "y_m": 0.02416878990224,
+            "z_m": -0.024528484453328
+          }
+        },
+        "last": {
+          "sim_stamp_ns": 57027000000,
+          "received_unix_ns": 1796428378069659537,
+          "model": "puppy",
+          "model_id": 227,
+          "pose": {
+            "x_m": 0.27955786201406,
+            "y_m": 0.025232602580198,
+            "z_m": -0.023586492844309
+          }
+        },
+        "pose_bracket_ms": 17.0,
+        "largest_post_match_gap_ms": 18.0,
+        "model_samples": 29,
+        "body_peak_post_match_cm": 0.3481767423329782
+      }
+    },
+    {
+      "case": "Half-open transport (+45 ms): motion after observing a newer SDK stop count",
+      "native_endpoint_cm": 0.05135946236117014,
+      "native_endpoint_yaw_rad": 0.008268985859040151,
+      "native_post_ack_peak_yaw_rad": 0.00918160223218392,
+      "stop_timeline": {
+        "status": "recorded",
+        "sdk_stop_count": 6,
+        "callback_cause": "halt",
+        "relay_halt_to_callback_ms": 5.198486328125,
+        "callback_wall_ms": 0.3646,
+        "publications": {
+          "first_target": {
+            "sdk_snapshot_sequence": 2905,
+            "publication_ms_from_ack": 11.40771484375,
+            "callback_return_to_publication_ms": 6.0813,
+            "joint_writes_after_callback": 0,
+            "joint_writes_observed": 8,
+            "latest_pulse_ms_from_callback_return": -10.504959849640727,
+            "latest_pulse_to_publication_ms": 16.583431977778673,
+            "first_complete_target_sim_stamp_ns": 58697000000,
+            "publication_to_controller_ms": 1.514063,
+            "status": "observed",
+            "endpoint_projection": {
+              "before_target_match_pose_projected_cm": 0.4151255402630651,
+              "after_target_match_pose_projected_cm": -0.36376607790189497,
+              "start_pose_ms_from_ack": -1.445556640625,
+              "target_match_pose_ms_from_ack": 39.90576171875,
+              "end_pose_ms_from_ack": 513.962158203125
+            }
+          },
+          "first_all_joints_refreshed": {
+            "sdk_snapshot_sequence": 2906,
+            "publication_ms_from_ack": 21.0517578125,
+            "callback_return_to_publication_ms": 15.7253,
+            "joint_writes_after_callback": 8,
+            "joint_writes_observed": 8,
+            "latest_pulse_ms_from_callback_return": 5.4730011615902185,
+            "latest_pulse_to_publication_ms": 10.249645914882421,
+            "first_complete_target_sim_stamp_ns": 58717000000,
+            "publication_to_controller_ms": 11.700799,
+            "status": "observed",
+            "endpoint_projection": {
+              "before_target_match_pose_projected_cm": 0.4151255402630651,
+              "after_target_match_pose_projected_cm": -0.36376607790189497,
+              "start_pose_ms_from_ack": -1.445556640625,
+              "target_match_pose_ms_from_ack": 39.90576171875,
+              "end_pose_ms_from_ack": 513.962158203125
+            }
+          },
+          "latest_changed_target": {
+            "sdk_snapshot_sequence": 2907,
+            "publication_ms_from_ack": 38.524169921875,
+            "callback_return_to_publication_ms": 33.1976,
+            "joint_writes_after_callback": 8,
+            "joint_writes_observed": 8,
+            "latest_pulse_ms_from_callback_return": 14.545900980010629,
+            "latest_pulse_to_publication_ms": 18.648958997800946,
+            "first_complete_target_sim_stamp_ns": 58727000000,
+            "publication_to_controller_ms": 3.72936,
+            "status": "observed",
+            "endpoint_projection": {
+              "before_target_match_pose_projected_cm": 0.383047225643753,
+              "after_target_match_pose_projected_cm": -0.33168776328258287,
+              "start_pose_ms_from_ack": -1.445556640625,
+              "target_match_pose_ms_from_ack": 53.81298828125,
+              "end_pose_ms_from_ack": 513.962158203125
+            }
+          }
+        }
+      },
+      "status": "observed",
+      "body_peak_after_controller_match_cm": 0.46979193642924766,
+      "yaw_peak_after_controller_match_rad": 0.009378066807149019,
+      "early_body_excursion_cm": 0.2268471155506147,
+      "early_body_samples": 5,
+      "tail_body_excursion_cm": 0.04750713722701397,
+      "tail_yaw_excursion_rad": 9.992436966897722e-05,
+      "tail_body_samples": 5,
+      "endpoint_projection": {
+        "before_target_match_pose_projected_cm": 0.383047225643753,
+        "after_target_match_pose_projected_cm": -0.33168776328258287,
+        "start_pose_ms_from_ack": -1.445556640625,
+        "target_match_pose_ms_from_ack": 53.812744140625,
+        "end_pose_ms_from_ack": 513.962158203125
+      },
+      "target_receipts": {
+        "first_ms_after_publication": 3.0374,
+        "last_ms_after_publication": 3.7294,
+        "receipt_span_ms": 0.692,
+        "simulation_stamp_span_ms": 0.0
+      },
+      "position_feedback": {
+        "snapshots": 23,
+        "within_readiness_tolerance": 14,
+        "best_max_error_rad": 0.031062256651624764,
+        "last_max_error_rad": 0.033904364789049346,
+        "last_sim_stamp_ns": 59196000000,
+        "last_received_unix_ns": 1796428380243488387,
+        "largest_joint_angle_range_rad": 0.32039422160378095
+      },
+      "tail_position_feedback": {
+        "snapshots": 5,
+        "within_readiness_tolerance": 5,
+        "best_max_error_rad": 0.033904364789049346,
+        "last_max_error_rad": 0.033904364789049346,
+        "last_sim_stamp_ns": 59196000000,
+        "last_received_unix_ns": 1796428380243488387,
+        "largest_joint_angle_range_rad": 0.005171286842394984
+      },
+      "effort_feedback": {
+        "partial_frames": 0,
+        "complete_frames_with_other_targets": 0,
+        "matching_frames": 46,
+        "first_100_ms": {
+          "frames": 10,
+          "peak_abs_velocity_rad_s": 17.632731880008173,
+          "peak_abs_requested_effort_nm": 0.9350213537479721,
+          "last_max_abs_velocity_rad_s": 0.9313607698801041
+        },
+        "last_100_ms": {
+          "frames": 10,
+          "peak_abs_velocity_rad_s": 0.08829511359257713,
+          "peak_abs_requested_effort_nm": 0.11683752965384908,
+          "last_max_abs_velocity_rad_s": 0.046925494330021064
+        }
+      },
+      "stamped_world_pose": {
+        "first_complete_target_sim_stamp_ns": 58727000000,
+        "first_complete_target_latest_receipt_unix_ns": 1796428379775631360,
+        "status": "observed",
+        "before": {
+          "sim_stamp_ns": 58724000000,
+          "received_unix_ns": 1796428379772250440,
+          "model": "puppy",
+          "model_id": 227,
+          "pose": {
+            "x_m": 0.37259771421558,
+            "y_m": 0.039515041907941,
+            "z_m": -0.025215824405818
+          }
+        },
+        "after": {
+          "sim_stamp_ns": 58741000000,
+          "received_unix_ns": 1796428379790051893,
+          "model": "puppy",
+          "model_id": 227,
+          "pose": {
+            "x_m": 0.37230004158324,
+            "y_m": 0.039600817878336,
+            "z_m": -0.024279220320338
+          }
+        },
+        "last": {
+          "sim_stamp_ns": 59185000000,
+          "received_unix_ns": 1796428380232713550,
+          "model": "puppy",
+          "model_id": 227,
+          "pose": {
+            "x_m": 0.36877589088227,
+            "y_m": 0.038995517701958,
+            "z_m": -0.023535454803416
+          }
+        },
+        "pose_bracket_ms": 17.0,
+        "largest_post_match_gap_ms": 18.0,
+        "model_samples": 27,
+        "body_peak_post_match_cm": 0.47087102744702336
+      }
+    },
+    {
+      "case": "Half-open transport (+95 ms): motion after observing a newer SDK stop count",
+      "native_endpoint_cm": 0.7497061688789765,
+      "native_endpoint_yaw_rad": 0.00987014085466359,
+      "native_post_ack_peak_yaw_rad": 0.011455672814745299,
+      "stop_timeline": {
+        "status": "recorded",
+        "sdk_stop_count": 7,
+        "callback_cause": "halt",
+        "relay_halt_to_callback_ms": 3.253662109375,
+        "callback_wall_ms": 0.3856,
+        "publications": {
+          "first_target": {
+            "sdk_snapshot_sequence": 3016,
+            "publication_ms_from_ack": 11.000244140625,
+            "callback_return_to_publication_ms": 7.5248,
+            "joint_writes_after_callback": 0,
+            "joint_writes_observed": 8,
+            "latest_pulse_ms_from_callback_return": -1.177645055577159,
+            "latest_pulse_to_publication_ms": 8.698375895619392,
+            "first_complete_target_sim_stamp_ns": 60927000000,
+            "publication_to_controller_ms": 3.512797,
+            "status": "observed",
+            "endpoint_projection": {
+              "before_target_match_pose_projected_cm": 0.5401992993591181,
+              "after_target_match_pose_projected_cm": 0.2095068695198583,
+              "start_pose_ms_from_ack": -3.363037109375,
+              "target_match_pose_ms_from_ack": 24.023681640625,
+              "end_pose_ms_from_ack": 513.955322265625
+            }
+          },
+          "first_all_joints_refreshed": {
+            "sdk_snapshot_sequence": 3017,
+            "publication_ms_from_ack": 23.777587890625,
+            "callback_return_to_publication_ms": 20.3023,
+            "joint_writes_after_callback": 8,
+            "joint_writes_observed": 8,
+            "latest_pulse_ms_from_callback_return": 16.41337899491191,
+            "latest_pulse_to_publication_ms": 3.8846158422529697,
+            "first_complete_target_sim_stamp_ns": 60947000000,
+            "publication_to_controller_ms": 10.3379,
+            "status": "observed",
+            "endpoint_projection": {
+              "before_target_match_pose_projected_cm": 0.5951697152430175,
+              "after_target_match_pose_projected_cm": 0.15453645363595891,
+              "start_pose_ms_from_ack": -3.363037109375,
+              "target_match_pose_ms_from_ack": 37.677490234375,
+              "end_pose_ms_from_ack": 513.955322265625
+            }
+          },
+          "latest_changed_target": {
+            "sdk_snapshot_sequence": 3017,
+            "publication_ms_from_ack": 23.777587890625,
+            "callback_return_to_publication_ms": 20.3023,
+            "joint_writes_after_callback": 8,
+            "joint_writes_observed": 8,
+            "latest_pulse_ms_from_callback_return": 16.41337899491191,
+            "latest_pulse_to_publication_ms": 3.8846158422529697,
+            "first_complete_target_sim_stamp_ns": 60947000000,
+            "publication_to_controller_ms": 10.3379,
+            "status": "observed",
+            "endpoint_projection": {
+              "before_target_match_pose_projected_cm": 0.5951697152430175,
+              "after_target_match_pose_projected_cm": 0.15453645363595891,
+              "start_pose_ms_from_ack": -3.363037109375,
+              "target_match_pose_ms_from_ack": 37.677490234375,
+              "end_pose_ms_from_ack": 513.955322265625
+            }
+          }
+        }
+      },
+      "status": "observed",
+      "body_peak_after_controller_match_cm": 0.3861387139322221,
+      "yaw_peak_after_controller_match_rad": 0.011471756538437239,
+      "early_body_excursion_cm": 0.3861387139322221,
+      "early_body_samples": 5,
+      "tail_body_excursion_cm": 0.05620968301623,
+      "tail_yaw_excursion_rad": 7.980757783432325e-05,
+      "tail_body_samples": 6,
+      "endpoint_projection": {
+        "before_target_match_pose_projected_cm": 0.5951697152430175,
+        "after_target_match_pose_projected_cm": 0.15453645363595891,
+        "start_pose_ms_from_ack": -3.363037109375,
+        "target_match_pose_ms_from_ack": 37.677490234375,
+        "end_pose_ms_from_ack": 513.955322265625
+      },
+      "target_receipts": {
+        "first_ms_after_publication": 9.7311,
+        "last_ms_after_publication": 10.3378,
+        "receipt_span_ms": 0.6067,
+        "simulation_stamp_span_ms": 0.0
+      },
+      "position_feedback": {
+        "snapshots": 24,
+        "within_readiness_tolerance": 16,
+        "best_max_error_rad": 0.032269574159636605,
+        "last_max_error_rad": 0.03417361442597322,
+        "last_sim_stamp_ns": 61426000000,
+        "last_received_unix_ns": 1796428382476230055,
+        "largest_joint_angle_range_rad": 0.20487180688557416
+      },
+      "tail_position_feedback": {
+        "snapshots": 5,
+        "within_readiness_tolerance": 5,
+        "best_max_error_rad": 0.03417361442597322,
+        "last_max_error_rad": 0.03417361442597322,
+        "last_sim_stamp_ns": 61426000000,
+        "last_received_unix_ns": 1796428382476230055,
+        "largest_joint_angle_range_rad": 0.005599595330545881
+      },
+      "effort_feedback": {
+        "partial_frames": 1,
+        "complete_frames_with_other_targets": 0,
+        "matching_frames": 47,
+        "first_100_ms": {
+          "frames": 10,
+          "peak_abs_velocity_rad_s": 9.080565245482587,
+          "peak_abs_requested_effort_nm": 0.5913169350775651,
+          "last_max_abs_velocity_rad_s": 0.6363423547239729
+        },
+        "last_100_ms": {
+          "frames": 9,
+          "peak_abs_velocity_rad_s": 0.1172634840500329,
+          "peak_abs_requested_effort_nm": 0.11928970342729706,
+          "last_max_abs_velocity_rad_s": 0.05104982467265659
+        }
+      },
+      "stamped_world_pose": {
+        "first_complete_target_sim_stamp_ns": 60947000000,
+        "first_complete_target_latest_receipt_unix_ns": 1796428381998260600,
+        "status": "observed",
+        "before": {
+          "sim_stamp_ns": 60936000000,
+          "received_unix_ns": 1796428381987196628,
+          "model": "puppy",
+          "model_id": 227,
+          "pose": {
+            "x_m": 0.49178802434882,
+            "y_m": 0.058241817461842,
+            "z_m": -0.022842205597817
+          }
+        },
+        "after": {
+          "sim_stamp_ns": 60953000000,
+          "received_unix_ns": 1796428382004841278,
+          "model": "puppy",
+          "model_id": 227,
+          "pose": {
+            "x_m": 0.49253187781252,
+            "y_m": 0.057855900463224,
+            "z_m": -0.022663510695605
+          }
+        },
+        "last": {
+          "sim_stamp_ns": 61412000000,
+          "received_unix_ns": 1796428382462475203,
+          "model": "puppy",
+          "model_id": 227,
+          "pose": {
+            "x_m": 0.49382649701274,
+            "y_m": 0.057230201272343,
+            "z_m": -0.023520625604602
+          }
+        },
+        "pose_bracket_ms": 17.0,
+        "largest_post_match_gap_ms": 17.0,
+        "model_samples": 28,
+        "body_peak_post_match_cm": 0.3727846810224883
+      }
+    },
+    {
+      "case": "Half-open transport (+170 ms): motion after observing a newer SDK stop count",
+      "native_endpoint_cm": 0.5990246305878928,
+      "native_endpoint_yaw_rad": 0.010436353995747077,
+      "native_post_ack_peak_yaw_rad": 0.011110700711955968,
+      "stop_timeline": {
+        "status": "recorded",
+        "sdk_stop_count": 8,
+        "callback_cause": "halt",
+        "relay_halt_to_callback_ms": 8.127685546875,
+        "callback_wall_ms": 0.3834,
+        "publications": {
+          "first_target": {
+            "sdk_snapshot_sequence": 3128,
+            "publication_ms_from_ack": 11.419921875,
+            "callback_return_to_publication_ms": 3.0758,
+            "joint_writes_after_callback": 0,
+            "joint_writes_observed": 8,
+            "latest_pulse_ms_from_callback_return": -8.328038034960628,
+            "latest_pulse_to_publication_ms": 11.401009047403932,
+            "status": "complete_target_frame_unavailable"
+          },
+          "first_all_joints_refreshed": {
+            "sdk_snapshot_sequence": 3129,
+            "publication_ms_from_ack": 21.121337890625,
+            "callback_return_to_publication_ms": 12.7773,
+            "joint_writes_after_callback": 8,
+            "joint_writes_observed": 8,
+            "latest_pulse_ms_from_callback_return": 4.830620950087905,
+            "latest_pulse_to_publication_ms": 7.943793898448348,
+            "first_complete_target_sim_stamp_ns": 63187000000,
+            "publication_to_controller_ms": 12.34236,
+            "status": "observed",
+            "endpoint_projection": {
+              "before_target_match_pose_projected_cm": 0.655643545894625,
+              "after_target_match_pose_projected_cm": -0.05661891530673213,
+              "start_pose_ms_from_ack": -5.81494140625,
+              "target_match_pose_ms_from_ack": 36.911865234375,
+              "end_pose_ms_from_ack": 513.533447265625
+            }
+          },
+          "latest_changed_target": {
+            "sdk_snapshot_sequence": 3130,
+            "publication_ms_from_ack": 39.5068359375,
+            "callback_return_to_publication_ms": 31.1627,
+            "joint_writes_after_callback": 8,
+            "joint_writes_observed": 8,
+            "latest_pulse_ms_from_callback_return": 10.987807996571064,
+            "latest_pulse_to_publication_ms": 20.172100979834795,
+            "first_complete_target_sim_stamp_ns": 63197000000,
+            "publication_to_controller_ms": 3.846364,
+            "status": "observed",
+            "endpoint_projection": {
+              "before_target_match_pose_projected_cm": 0.6636721613828591,
+              "after_target_match_pose_projected_cm": -0.06464753079496621,
+              "start_pose_ms_from_ack": -5.81494140625,
+              "target_match_pose_ms_from_ack": 50.8974609375,
+              "end_pose_ms_from_ack": 513.533447265625
+            }
+          }
+        }
+      },
+      "status": "observed",
+      "body_peak_after_controller_match_cm": 0.1892544699392116,
+      "yaw_peak_after_controller_match_rad": 0.012600994624475531,
+      "early_body_excursion_cm": 0.12527382243246027,
+      "early_body_samples": 5,
+      "tail_body_excursion_cm": 0.03907794091864658,
+      "tail_yaw_excursion_rad": 6.535519752004504e-05,
+      "tail_body_samples": 6,
+      "endpoint_projection": {
+        "before_target_match_pose_projected_cm": 0.6636721613828591,
+        "after_target_match_pose_projected_cm": -0.06464753079496621,
+        "start_pose_ms_from_ack": -5.81494140625,
+        "target_match_pose_ms_from_ack": 50.8974609375,
+        "end_pose_ms_from_ack": 513.533447265625
+      },
+      "target_receipts": {
+        "first_ms_after_publication": 3.0725,
+        "last_ms_after_publication": 3.8464,
+        "receipt_span_ms": 0.7739,
+        "simulation_stamp_span_ms": 0.0
+      },
+      "position_feedback": {
+        "snapshots": 23,
+        "within_readiness_tolerance": 17,
+        "best_max_error_rad": 0.030588759453733072,
+        "last_max_error_rad": 0.03426598816938409,
+        "last_sim_stamp_ns": 63666000000,
+        "last_received_unix_ns": 1796428384719391156,
+        "largest_joint_angle_range_rad": 0.23883343691623704
+      },
+      "tail_position_feedback": {
+        "snapshots": 5,
+        "within_readiness_tolerance": 5,
+        "best_max_error_rad": 0.03426598816938409,
+        "last_max_error_rad": 0.03426598816938409,
+        "last_sim_stamp_ns": 63666000000,
+        "last_received_unix_ns": 1796428384719391156,
+        "largest_joint_angle_range_rad": 0.0036622747814822887
+      },
+      "effort_feedback": {
+        "partial_frames": 0,
+        "complete_frames_with_other_targets": 0,
+        "matching_frames": 46,
+        "first_100_ms": {
+          "frames": 10,
+          "peak_abs_velocity_rad_s": 10.628054040025308,
+          "peak_abs_requested_effort_nm": 0.724848398136468,
+          "last_max_abs_velocity_rad_s": 0.4354454876051638
+        },
+        "last_100_ms": {
+          "frames": 9,
+          "peak_abs_velocity_rad_s": 0.09612939201150417,
+          "peak_abs_requested_effort_nm": 0.1153906055464109,
+          "last_max_abs_velocity_rad_s": 0.04270178669463848
+        }
+      },
+      "stamped_world_pose": {
+        "first_complete_target_sim_stamp_ns": 63197000000,
+        "first_complete_target_latest_receipt_unix_ns": 1796428384250358264,
+        "status": "observed",
+        "before": {
+          "sim_stamp_ns": 63195000000,
+          "received_unix_ns": 1796428384248006653,
+          "model": "puppy",
+          "model_id": 227,
+          "pose": {
+            "x_m": 0.61584508007249,
+            "y_m": 0.084535870874806,
+            "z_m": -0.024202102865769
+          }
+        },
+        "after": {
+          "sim_stamp_ns": 63212000000,
+          "received_unix_ns": 1796428384265821607,
+          "model": "puppy",
+          "model_id": 227,
+          "pose": {
+            "x_m": 0.61537995891541,
+            "y_m": 0.084076198629775,
+            "z_m": -0.023870425588723
+          }
+        },
+        "last": {
+          "sim_stamp_ns": 63655000000,
+          "received_unix_ns": 1796428384708122638,
+          "model": "puppy",
+          "model_id": 227,
+          "pose": {
+            "x_m": 0.61478902958725,
+            "y_m": 0.083504145849398,
+            "z_m": -0.023540054776988
+          }
+        },
+        "pose_bracket_ms": 17.0,
+        "largest_post_match_gap_ms": 18.0,
+        "model_samples": 27,
+        "body_peak_post_match_cm": 0.17864959692338198
+      }
+    },
+    {
+      "case": "Half-open transport (+240 ms): motion after observing a newer SDK stop count",
+      "native_endpoint_cm": 1.245844980418704,
+      "native_endpoint_yaw_rad": -0.011147708677935547,
+      "native_post_ack_peak_yaw_rad": 0.020783557439056022,
+      "stop_timeline": {
+        "status": "recorded",
+        "sdk_stop_count": 9,
+        "callback_cause": "halt",
+        "relay_halt_to_callback_ms": 0.9951171875,
+        "callback_wall_ms": 0.4014,
+        "publications": {
+          "first_target": {
+            "sdk_snapshot_sequence": 3248,
+            "publication_ms_from_ack": 8.923583984375,
+            "callback_return_to_publication_ms": 7.7514,
+            "joint_writes_after_callback": 0,
+            "joint_writes_observed": 8,
+            "latest_pulse_ms_from_callback_return": -14.676270075142384,
+            "latest_pulse_to_publication_ms": 22.424726048484445,
+            "status": "complete_target_frame_unavailable"
+          },
+          "first_all_joints_refreshed": {
+            "sdk_snapshot_sequence": 3249,
+            "publication_ms_from_ack": 12.837158203125,
+            "callback_return_to_publication_ms": 11.6648,
+            "joint_writes_after_callback": 8,
+            "joint_writes_observed": 8,
+            "latest_pulse_ms_from_callback_return": 4.597424063831568,
+            "latest_pulse_to_publication_ms": 7.064522942528129,
+            "first_complete_target_sim_stamp_ns": 65567000000,
+            "publication_to_controller_ms": 2.348501,
+            "status": "observed",
+            "endpoint_projection": {
+              "before_target_match_pose_projected_cm": 0.6440537150500759,
+              "after_target_match_pose_projected_cm": 0.601791265368628,
+              "start_pose_ms_from_ack": -9.091796875,
+              "target_match_pose_ms_from_ack": 17.347900390625,
+              "end_pose_ms_from_ack": 510.6767578125
+            }
+          },
+          "latest_changed_target": {
+            "sdk_snapshot_sequence": 3250,
+            "publication_ms_from_ack": 32.052978515625,
+            "callback_return_to_publication_ms": 30.8808,
+            "joint_writes_after_callback": 8,
+            "joint_writes_observed": 8,
+            "latest_pulse_ms_from_callback_return": 12.016379972919822,
+            "latest_pulse_to_publication_ms": 18.861494958400726,
+            "first_complete_target_sim_stamp_ns": 65587000000,
+            "publication_to_controller_ms": 3.170431,
+            "status": "observed",
+            "endpoint_projection": {
+              "before_target_match_pose_projected_cm": 1.2472157362371115,
+              "after_target_match_pose_projected_cm": -0.0013707558184075097,
+              "start_pose_ms_from_ack": -9.091796875,
+              "target_match_pose_ms_from_ack": 60.7880859375,
+              "end_pose_ms_from_ack": 510.6767578125
+            }
+          }
+        }
+      },
+      "status": "observed",
+      "body_peak_after_controller_match_cm": 0.22244778721577962,
+      "yaw_peak_after_controller_match_rad": 0.007071462640988486,
+      "early_body_excursion_cm": 0.22244778721577962,
+      "early_body_samples": 6,
+      "tail_body_excursion_cm": 0.038310698168697054,
+      "tail_yaw_excursion_rad": 2.6600710511998082e-05,
+      "tail_body_samples": 5,
+      "endpoint_projection": {
+        "before_target_match_pose_projected_cm": 1.2472157362371115,
+        "after_target_match_pose_projected_cm": -0.0013707558184075097,
+        "start_pose_ms_from_ack": -9.091796875,
+        "target_match_pose_ms_from_ack": 60.788330078125,
+        "end_pose_ms_from_ack": 510.6767578125
+      },
+      "target_receipts": {
+        "first_ms_after_publication": 2.6294,
+        "last_ms_after_publication": 3.1705,
+        "receipt_span_ms": 0.5411,
+        "simulation_stamp_span_ms": 0.0
+      },
+      "position_feedback": {
+        "snapshots": 22,
+        "within_readiness_tolerance": 15,
+        "best_max_error_rad": 0.033443982779010284,
+        "last_max_error_rad": 0.035654605524436,
+        "last_sim_stamp_ns": 66056000000,
+        "last_received_unix_ns": 1796428387116200369,
+        "largest_joint_angle_range_rad": 0.04631577108611662
+      },
+      "tail_position_feedback": {
+        "snapshots": 5,
+        "within_readiness_tolerance": 5,
+        "best_max_error_rad": 0.035654605524436,
+        "last_max_error_rad": 0.035654605524436,
+        "last_sim_stamp_ns": 66056000000,
+        "last_received_unix_ns": 1796428387116200369,
+        "largest_joint_angle_range_rad": 0.004197294599691759
+      },
+      "effort_feedback": {
+        "partial_frames": 0,
+        "complete_frames_with_other_targets": 0,
+        "matching_frames": 45,
+        "first_100_ms": {
+          "frames": 10,
+          "peak_abs_velocity_rad_s": 2.7087954536317222,
+          "peak_abs_requested_effort_nm": 0.1501263898907248,
+          "last_max_abs_velocity_rad_s": 0.6348925428172234
+        },
+        "last_100_ms": {
+          "frames": 10,
+          "peak_abs_velocity_rad_s": 0.1201357169304115,
+          "peak_abs_requested_effort_nm": 0.11638935711344978,
+          "last_max_abs_velocity_rad_s": 0.07306319257412916
+        }
+      },
+      "stamped_world_pose": {
+        "first_complete_target_sim_stamp_ns": 65587000000,
+        "first_complete_target_latest_receipt_unix_ns": 1796428386643873431,
+        "status": "observed",
+        "before": {
+          "sim_stamp_ns": 65578000000,
+          "received_unix_ns": 1796428386634827927,
+          "model": "puppy",
+          "model_id": 227,
+          "pose": {
+            "x_m": 0.76097927968342,
+            "y_m": 0.12102651663548,
+            "z_m": -0.02266054059008
+          }
+        },
+        "after": {
+          "sim_stamp_ns": 65595000000,
+          "received_unix_ns": 1796428386651615173,
+          "model": "puppy",
+          "model_id": 227,
+          "pose": {
+            "x_m": 0.76254884634884,
+            "y_m": 0.11995506076202,
+            "z_m": -0.022641295168817
+          }
+        },
+        "last": {
+          "sim_stamp_ns": 66052000000,
+          "received_unix_ns": 1796428387112424389,
+          "model": "puppy",
+          "model_id": 227,
+          "pose": {
+            "x_m": 0.76485652237126,
+            "y_m": 0.11671245251731,
+            "z_m": -0.023570576973786
+          }
+        },
+        "pose_bracket_ms": 17.0,
+        "largest_post_match_gap_ms": 18.0,
+        "model_samples": 28,
+        "body_peak_post_match_cm": 0.533959658560844
+      }
+    }
+  ]
+}

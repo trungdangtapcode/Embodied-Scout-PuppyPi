@@ -1,0 +1,38 @@
+{
+  "standard": {
+    "exit": 0,
+    "rows": [
+      "alpha\talpha",
+      "bravo\tbravo",
+      "charlie\tcharlie"
+    ],
+    "stderr": []
+  },
+  "mixed": {
+    "exit": 0,
+    "rows": [
+      "sim\tsim"
+    ],
+    "stderr": []
+  },
+  "custom": {
+    "exit": 0,
+    "rows": [
+      "sim\tlab-sim-camera"
+    ],
+    "stderr": []
+  },
+  "physical-only": {
+    "exit": 0,
+    "rows": [],
+    "stderr": []
+  },
+  "duplicate-host": {
+    "exit": 2,
+    "rows": [],
+    "stderr": [
+      "usage: targets.py [-h] registry",
+      "targets.py: error: Fleet identities and Gazebo relay hosts must be unique."
+    ]
+  }
+}

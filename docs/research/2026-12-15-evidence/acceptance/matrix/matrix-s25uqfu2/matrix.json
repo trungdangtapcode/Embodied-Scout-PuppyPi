@@ -1,0 +1,468 @@
+{
+  "scope": "Single-robot browser Compose",
+  "source_head": "e9256495273d97d56bd35879135fab93474c870d",
+  "started_at": "2026-12-05T00:47:51+00:00",
+  "status": "PASS",
+  "launcher": "launcher/compose/run.sh",
+  "selected": [
+    "archive",
+    "archive-history",
+    "archive-recovery",
+    "collector-recovery",
+    "control-ownership",
+    "replay-deletion",
+    "replay-missing-image",
+    "sdk-crash-teardown",
+    "workspace-tools",
+    "engine-restart",
+    "engine-crash-restart"
+  ],
+  "cases": {
+    "android-connection": {
+      "profile": "android",
+      "browser_reports": [
+        "android/result.json"
+      ],
+      "status": "UNRUN"
+    },
+    "archive": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "archive-results.json"
+      ],
+      "status": "PASS",
+      "started_at": "2026-12-05T00:47:51+00:00",
+      "log": "archive.log",
+      "launcher_pid": 3491839,
+      "exit_code": 0,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-compose-9de9671970f9",
+      "owner": {
+        "worker_exit_code": 0,
+        "interrupted": false
+      },
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      },
+      "evidence_deployment_id": "acceptance-compose-9de9671970f9",
+      "evidence": {
+        "deployment-fingerprints.json": {
+          "sha256": "6144a7f3f8e82fb7c15be662d6c4f72a8aa35cc40021bb9578b49ab72712c977",
+          "bytes": 18502
+        },
+        "archive-results.json": {
+          "sha256": "547684cecb379efddb2f233d3f3ee91210127ee05b01bfcae0309b83ad6ad240",
+          "bytes": 2720
+        }
+      },
+      "evidence_errors": [],
+      "finished_at": "2026-12-05T00:49:22+00:00"
+    },
+    "archive-duration": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "archive-duration-results.json"
+      ],
+      "status": "UNRUN"
+    },
+    "archive-history": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "archive-history.json"
+      ],
+      "status": "PASS",
+      "started_at": "2026-12-05T00:49:22+00:00",
+      "log": "archive-history.log",
+      "launcher_pid": 3521181,
+      "exit_code": 0,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-compose-d15849af427b",
+      "owner": {
+        "worker_exit_code": 0,
+        "interrupted": false
+      },
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      },
+      "evidence_deployment_id": "acceptance-compose-d15849af427b",
+      "evidence": {
+        "deployment-fingerprints.json": {
+          "sha256": "f21bc35992c85c48593e2506344b4aa500a5c484e215e637d9a89985e396377c",
+          "bytes": 18502
+        },
+        "archive-history.json": {
+          "sha256": "7dd72279153835195f3259b1387533881a34de9ea6a0e15d3e8cac5790db5317",
+          "bytes": 1937
+        }
+      },
+      "evidence_errors": [],
+      "finished_at": "2026-12-05T00:50:08+00:00"
+    },
+    "archive-recovery": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "archive-duration-results.json"
+      ],
+      "status": "PASS",
+      "started_at": "2026-12-05T00:50:08+00:00",
+      "log": "archive-recovery.log",
+      "launcher_pid": 3536287,
+      "exit_code": 0,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-compose-ca987dcdaae0",
+      "owner": {
+        "worker_exit_code": 0,
+        "interrupted": false
+      },
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      },
+      "evidence_deployment_id": "acceptance-compose-ca987dcdaae0",
+      "evidence": {
+        "deployment-fingerprints.json": {
+          "sha256": "735f78a2b7d480e59e6e34391b7eeffdd9445342ae031b7d421007b852d211ab",
+          "bytes": 18502
+        },
+        "archive-duration-results.json": {
+          "sha256": "d5c2a956b337face81f147391e0a9610b5b71429ea4d24a12bd7304ee43db992",
+          "bytes": 3816
+        }
+      },
+      "evidence_errors": [],
+      "finished_at": "2026-12-05T00:51:23+00:00"
+    },
+    "camera-replacement": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "camera-replacement.json"
+      ],
+      "status": "UNRUN"
+    },
+    "collector-recovery": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "collector-recovery-results.json"
+      ],
+      "status": "PASS",
+      "started_at": "2026-12-05T00:51:23+00:00",
+      "log": "collector-recovery.log",
+      "launcher_pid": 3558920,
+      "exit_code": 0,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-compose-8633e29c16d7",
+      "owner": {
+        "worker_exit_code": 0,
+        "interrupted": false
+      },
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      },
+      "evidence_deployment_id": "acceptance-compose-8633e29c16d7",
+      "evidence": {
+        "deployment-fingerprints.json": {
+          "sha256": "573ca3e7346abeb904b374d2989a920b77fffd3343b319ee14eed6823ef34417",
+          "bytes": 18502
+        },
+        "collector-recovery-results.json": {
+          "sha256": "8bc36122e9957048b1b06d750e81de52a2f7f4ba07ea1e6381be0831d259ba8e",
+          "bytes": 2752
+        }
+      },
+      "evidence_errors": [],
+      "finished_at": "2026-12-05T00:52:03+00:00"
+    },
+    "control-ownership": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "control-ownership.json"
+      ],
+      "status": "PASS",
+      "started_at": "2026-12-05T00:52:03+00:00",
+      "log": "control-ownership.log",
+      "launcher_pid": 3572171,
+      "exit_code": 0,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-compose-139f92c58eef",
+      "owner": {
+        "worker_exit_code": 0,
+        "interrupted": false
+      },
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      },
+      "evidence_deployment_id": "acceptance-compose-139f92c58eef",
+      "evidence": {
+        "deployment-fingerprints.json": {
+          "sha256": "12842c5dd95883f4f0d2f798e661d532668b653d72e8b62256cba9fdaaba6ce5",
+          "bytes": 18502
+        },
+        "control-ownership.json": {
+          "sha256": "3af74612f5deb2b691900369549e32c8b0af41b28ee65c0ffc625f0c56f5bdd8",
+          "bytes": 29193
+        }
+      },
+      "evidence_errors": [],
+      "finished_at": "2026-12-05T00:52:48+00:00"
+    },
+    "engine-crash-restart": {
+      "profile": "private-engine",
+      "browser_reports": [
+        "engine-restart-results.json",
+        "compose-exit.json",
+        "engine-stop.json",
+        "engine-start.json",
+        "cleanup.json"
+      ],
+      "status": "PASS",
+      "started_at": "2026-12-05T00:58:27+00:00",
+      "log": "engine-crash-restart.log",
+      "launcher_pid": 3691624,
+      "exit_code": 0,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-compose-80127fa70a7c",
+      "owner": {
+        "worker_exit_code": 0,
+        "interrupted": false
+      },
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      },
+      "evidence_deployment_id": "acceptance-compose-c236ace9d81b",
+      "evidence": {
+        "deployment-fingerprints.json": {
+          "sha256": "8cdea2ee69c2f4bc29c047037bc95e3a27dc8f0633b73a2461ab6c16fea63c92",
+          "bytes": 18502
+        },
+        "engine-restart-results.json": {
+          "sha256": "1727989020bb6d3b1ee7cacefaa679e0d814b717d4e5f73a3fbe5def6aa41a6f",
+          "bytes": 6280
+        },
+        "compose-exit.json": {
+          "sha256": "80db90c3578d1c0928712e9a470126832da86b0544ed866aebe6c1c35a969321",
+          "bytes": 232
+        },
+        "engine-stop.json": {
+          "sha256": "055868ca9fe47c10c354130dfedd7af92711a3f0e85a320afd0b8bbc312b8ce8",
+          "bytes": 265
+        },
+        "engine-start.json": {
+          "sha256": "187929e78f705c200659b40b74594c0c83dd181d45eadd6e0c6dc773218c3e2a",
+          "bytes": 121
+        },
+        "cleanup.json": {
+          "sha256": "f7643a2ebf881b6a9be9e79b34cc71946f49a445af75638aca104d50b2db1ddf",
+          "bytes": 236
+        }
+      },
+      "evidence_errors": [],
+      "finished_at": "2026-12-05T01:01:08+00:00"
+    },
+    "engine-restart": {
+      "profile": "private-engine",
+      "browser_reports": [
+        "engine-restart-results.json",
+        "compose-exit.json",
+        "engine-stop.json",
+        "engine-start.json",
+        "cleanup.json"
+      ],
+      "status": "PASS",
+      "started_at": "2026-12-05T00:55:44+00:00",
+      "log": "engine-restart.log",
+      "launcher_pid": 3644538,
+      "exit_code": 0,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-compose-69dcb9dd5765",
+      "owner": {
+        "worker_exit_code": 0,
+        "interrupted": false
+      },
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      },
+      "evidence_deployment_id": "acceptance-compose-a977cc764dc5",
+      "evidence": {
+        "deployment-fingerprints.json": {
+          "sha256": "34d22a38d7e6fc9a7ab243764982397a9f88253ff3d7436eac5d926d1d19c738",
+          "bytes": 18502
+        },
+        "engine-restart-results.json": {
+          "sha256": "3e09c94a0de491a3c0fa652a44ba71a2b266419b9a021955518e6d336cf15df5",
+          "bytes": 6206
+        },
+        "compose-exit.json": {
+          "sha256": "017b5678da092e587127c54ca3166f348ca42171688435a586562037ec2ae84c",
+          "bytes": 232
+        },
+        "engine-stop.json": {
+          "sha256": "43bd1a5046b404256de9b0c2d26735c7396d7e906e739c1f939c23c984194f40",
+          "bytes": 206
+        },
+        "engine-start.json": {
+          "sha256": "414fb6710298a19df06d453cea8b4dfa08ea4f301f5f9b085046a141acd26f2c",
+          "bytes": 121
+        },
+        "cleanup.json": {
+          "sha256": "f7643a2ebf881b6a9be9e79b34cc71946f49a445af75638aca104d50b2db1ddf",
+          "bytes": 236
+        }
+      },
+      "evidence_errors": [],
+      "finished_at": "2026-12-05T00:58:27+00:00"
+    },
+    "operator": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "exploratory-result.json"
+      ],
+      "status": "UNRUN"
+    },
+    "recording-storage": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "recording-storage-results.json"
+      ],
+      "status": "UNRUN"
+    },
+    "replay-deletion": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "replay-deletion.json"
+      ],
+      "status": "PASS",
+      "started_at": "2026-12-05T00:52:48+00:00",
+      "log": "replay-deletion.log",
+      "launcher_pid": 3587001,
+      "exit_code": 0,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-compose-2487cbbc71d6",
+      "owner": {
+        "worker_exit_code": 0,
+        "interrupted": false
+      },
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      },
+      "evidence_deployment_id": "acceptance-compose-2487cbbc71d6",
+      "evidence": {
+        "deployment-fingerprints.json": {
+          "sha256": "8d27c1cf08376465d96ab9798b7260af35aa0df7716d7d7b40b1ea04126a6c9c",
+          "bytes": 18502
+        },
+        "replay-deletion.json": {
+          "sha256": "b532251eddee96192e29ec60a2532049bfc2ea6d2bab448f1d60cc4e3fcf8059",
+          "bytes": 3265
+        }
+      },
+      "evidence_errors": [],
+      "finished_at": "2026-12-05T00:53:38+00:00"
+    },
+    "replay-missing-image": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "replay-missing-image-results.json"
+      ],
+      "status": "PASS",
+      "started_at": "2026-12-05T00:53:38+00:00",
+      "log": "replay-missing-image.log",
+      "launcher_pid": 3602784,
+      "exit_code": 0,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-compose-31f3fc66bcb5",
+      "owner": {
+        "worker_exit_code": 0,
+        "interrupted": false
+      },
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      },
+      "evidence_deployment_id": "acceptance-compose-31f3fc66bcb5",
+      "evidence": {
+        "deployment-fingerprints.json": {
+          "sha256": "c5ca079c76cfe75b205921d6576ecf5a430c7f90aea9345e9dcabbbf077db371",
+          "bytes": 18502
+        },
+        "replay-missing-image-results.json": {
+          "sha256": "3e00d8c9f131e173efd71d8d7e6d9544b31993b1db01e6ba0ce1f3e43be0bad0",
+          "bytes": 2424
+        }
+      },
+      "evidence_errors": [],
+      "finished_at": "2026-12-05T00:54:29+00:00"
+    },
+    "sdk-crash-teardown": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "sdk-crash-teardown.json"
+      ],
+      "status": "PASS",
+      "started_at": "2026-12-05T00:54:29+00:00",
+      "log": "sdk-crash-teardown.log",
+      "launcher_pid": 3619314,
+      "exit_code": 0,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-compose-b502f76da329",
+      "owner": {
+        "worker_exit_code": 0,
+        "interrupted": false
+      },
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      },
+      "evidence_deployment_id": "acceptance-compose-b502f76da329",
+      "evidence": {
+        "deployment-fingerprints.json": {
+          "sha256": "ab8bce92ef5bc3688a092dcc06924fc9f36d005ebaad3c1731a5ece609cce382",
+          "bytes": 18502
+        },
+        "sdk-crash-teardown.json": {
+          "sha256": "74aaa1e43e6e26dc04c150986333761279c6e76f69274aec8c6bff5daa4b1a16",
+          "bytes": 957
+        }
+      },
+      "evidence_errors": [],
+      "finished_at": "2026-12-05T00:55:07+00:00"
+    },
+    "session-boundary": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "session-boundary.json"
+      ],
+      "status": "UNRUN"
+    },
+    "workspace-tools": {
+      "profile": "gazebo",
+      "browser_reports": [
+        "workspace-tools.json"
+      ],
+      "status": "PASS",
+      "started_at": "2026-12-05T00:55:07+00:00",
+      "log": "workspace-tools.log",
+      "launcher_pid": 3631768,
+      "exit_code": 0,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-compose-e6144cea6321",
+      "owner": {
+        "worker_exit_code": 0,
+        "interrupted": false
+      },
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      },
+      "evidence_deployment_id": "acceptance-compose-e6144cea6321",
+      "evidence": {
+        "deployment-fingerprints.json": {
+          "sha256": "7e678f0195b4081e8195acc80d968a9bc937ff04487f4f98af857c1777feea8d",
+          "bytes": 18502
+        },
+        "workspace-tools.json": {
+          "sha256": "660aa41716ced856b8ef4874e7064812630e7f351f817838b6ecc4b865dfb712",
+          "bytes": 3554
+        }
+      },
+      "evidence_errors": [],
+      "finished_at": "2026-12-05T00:55:44+00:00"
+    }
+  },
+  "finished_at": "2026-12-05T01:01:08+00:00"
+}

@@ -1,0 +1,244 @@
+--------- beginning of main
+12-05 09:24:00.003   940   940 V GraphicsEnvironment: Currently set values for:
+12-05 09:24:00.009   919   919 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-05 09:24:00.011   940   940 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-05 09:24:00.021   940   940 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-05 09:24:00.034   940   940 V GraphicsEnvironment: ANGLE GameManagerService for com.android.permissioncontroller: false
+12-05 09:24:00.040   919   919 V GraphicsEnvironment: ANGLE GameManagerService for com.android.systemui: false
+12-05 09:24:00.046   940   940 V GraphicsEnvironment: com.android.permissioncontroller is not listed in per-application setting
+12-05 09:24:00.053   919   919 V GraphicsEnvironment: com.android.systemui is not listed in per-application setting
+12-05 09:24:00.055   940   940 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-05 09:24:00.062   919   919 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-05 09:24:00.132   967   967 I crash_dump64: obtaining output fd from tombstoned, type: kDebuggerdNativeBacktrace
+12-05 09:24:00.202   195   195 I tombstoned: received crash request for pid 330
+12-05 09:24:00.203   195   195 I tombstoned: found intercept fd 512 for pid 330 and type kDebuggerdNativeBacktrace
+12-05 09:24:00.243   967   967 I crash_dump64: performing dump of process 330 (target tid = 330)
+--------- beginning of system
+12-05 09:24:00.431   537   613 W StorageManagerService: No primary storage defined yet; hacking together a stub
+12-05 09:24:00.541   940   971 I carui   : CarUi plugin is disabled
+--------- beginning of events
+12-05 09:24:00.804   537   882 I service_manager_stats: [100,1845,9181]
+12-05 09:24:01.371   919   919 V WindowManagerShell: Adding init callback for DisplayChangeController
+12-05 09:24:01.379   537   564 I system_server: libdebuggerd_client: done dumping process 330
+12-05 09:24:01.397   195   195 W tombstoned: skipping tombstone file creation due to intercept
+12-05 09:24:01.465   537   564 E ActivityManager: Aborting stack trace dump (current native pid=330); deadline exceeded.
+12-05 09:24:01.502   919   919 V WindowManagerShell: Adding init callback for DisplayController
+12-05 09:24:01.542   919   919 V WindowManagerShell: Adding init callback for DisplayInsetsController
+12-05 09:24:01.555   537   612 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-05 09:24:01.597   537   612 D PackageManager: Clear ephemeral installer activity
+12-05 09:24:01.625   919   919 V WindowManagerShell: Adding init callback for DisplayImeController
+12-05 09:24:01.655   919   919 V WindowManagerShell: Adding init callback for ShellController
+--------- beginning of kernel
+12-05 09:24:01.671     0     0 I init    : Untracked pid 967 exited with status 0
+12-05 09:24:01.671     0     0 I init    : Untracked pid 967 did not have an associated service entry and will not be reaped
+12-05 09:24:01.739     0     0 I init    : Untracked pid 970 exited with status 0
+12-05 09:24:01.739     0     0 I init    : Untracked pid 970 did not have an associated service entry and will not be reaped
+12-05 09:24:01.834   919   919 V WindowManagerShell: Adding init callback for DragAndDropController
+12-05 09:24:01.857   537   612 W ContentProviderHelper: Slow operation: 52ms so far, now at getContentProviderImpl: after checkContentProviderPermission
+12-05 09:24:01.866   537   612 W ContentProviderHelper: Slow operation: 60ms so far, now at getContentProviderImpl: incProviderCountLocked
+12-05 09:24:01.888   537   612 W ContentProviderHelper: Slow operation: 71ms so far, now at getContentProviderImpl: before updateLruProcess
+12-05 09:24:01.899   537   612 W ContentProviderHelper: Slow operation: 94ms so far, now at getContentProviderImpl: after updateLruProcess
+12-05 09:24:01.905   537   612 W ContentProviderHelper: Slow operation: 100ms so far, now at getContentProviderImpl: before updateOomAdj
+12-05 09:24:01.922   537   612 W ContentProviderHelper: Slow operation: 117ms so far, now at getContentProviderImpl: after updateOomAdj
+12-05 09:24:01.931   537   612 W ContentProviderHelper: Slow operation: 126ms so far, now at getContentProviderImpl: done!
+12-05 09:24:02.036   537   572 W system_server: Long monitor contention with owner binder:537_4 (612) at android.app.ContentProviderHolder com.android.server.am.ContentProviderHelper.getContentProviderImpl(android.app.IApplicationThread, java.lang.String, android.os.IBinder, int, java.lang.String, java.lang.String, boolean, int)(ContentProviderHelper.java:614) waiters=1 in boolean com.android.server.am.BroadcastQueueModernImpl.lambda$new$0(android.os.Message) for 115ms
+12-05 09:24:02.038   537   572 I dvm_lock_sample: [system_server,1,ActivityManager,115,BroadcastQueueModernImpl.java,293,boolean com.android.server.am.BroadcastQueueModernImpl.lambda$new$0(android.os.Message),ContentProviderHelper.java,614,android.app.ContentProviderHolder com.android.server.am.ContentProviderHelper.getContentProviderImpl(android.app.IApplicationThread, java.lang.String, android.os.IBinder, int, java.lang.String, java.lang.String, boolean, int),23]
+12-05 09:24:02.256   470   493 I mediaswcodec: missing struct descriptor #Param::CoreIndex(--004) for field values of struct #Param::CoreIndex(F-12004)
+12-05 09:24:02.259   470   493 I mediaswcodec: missing struct descriptor #Param::CoreIndex(--1812) for field values of struct #Param::CoreIndex(F-11812)
+12-05 09:24:02.323   919   919 V WindowManagerShell: Adding init callback for CompatUIController
+12-05 09:24:02.366   537   612 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10129. pid: 940
+12-05 09:24:02.529   919   919 V WindowManagerShell: Adding init callback for RecentTasksController
+12-05 09:24:02.625   919   919 V WindowManagerShell: Adding init callback for ShellTaskOrganizer
+12-05 09:24:02.647   537   596 W BroadcastLoopers: Found previously unknown looper Thread[PackageManager,5,main]
+12-05 09:24:03.362   940   976 I RuntimePermissions: observing UserPackageInfoLiveData for 0 in RuntimePermissionsUpgradeController
+12-05 09:24:03.395   537   558 W Looper  : Slow dispatch took 140ms android.fg h=android.os.Handler c=com.android.server.am.SameProcessApplicationThread$$ExternalSyntheticLambda1@57ffc8a m=0
+12-05 09:24:03.474   537   571 W BroadcastLoopers: Found previously unknown looper Thread[android.bg,5,main]
+12-05 09:24:03.497   537   892 I service_manager_slow: [11,user]
+12-05 09:24:03.545   919   919 V WindowManagerShell: Adding init callback for OneHandedController
+12-05 09:24:03.945   919   919 V WindowManagerShell: Adding init callback for DefaultTransitionHandler
+12-05 09:24:03.990   919   919 V WindowManagerShell: addHandler: Default
+12-05 09:24:03.993   919   919 V WindowManagerShell: addHandler: Remote
+12-05 09:24:04.013   919   919 V WindowManagerShell: Adding init callback for Transitions
+12-05 09:24:04.049   470   493 D C2SoftH263Enc: Given level 3004 does not cover current configuration: adjusting to 3003
+12-05 09:24:04.216   919   919 V WindowManagerShell: Adding init callback for BubbleController
+12-05 09:24:04.243   919   919 V WindowManagerShell: Adding init callback for SplitScreenController
+12-05 09:24:04.385   537   860 I service_manager_slow: [12,tethering]
+12-05 09:24:04.398   537   882 I service_manager_slow: [21,network_stack]
+12-05 09:24:04.429   537   611 D CompatibilityChangeReporter: Compat change id reported: 161145287; UID 10118; state: ENABLED
+12-05 09:24:04.454   919   919 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10118; state: ENABLED
+12-05 09:24:04.457   470   493 I mediaswcodec: missing struct descriptor #Param::CoreIndex(--004) for field values of struct #Param::CoreIndex(F-12004)
+12-05 09:24:04.573   919   919 V WindowManagerShell: Adding init callback for PipTransition
+12-05 09:24:04.571   470   493 I mediaswcodec: missing struct descriptor #Param::CoreIndex(--1812) for field values of struct #Param::CoreIndex(F-11812)
+12-05 09:24:04.696   919   919 V WindowManagerShell: Adding init callback for PipTouchHandler
+12-05 09:24:04.707   919   919 V WindowManagerShell: Adding init callback for DevicePostureController
+12-05 09:24:04.725   919   919 V WindowManagerShell: Adding init callback for TabletopModeController
+12-05 09:24:04.763   919   919 V WindowManagerShell: Adding init callback for PipController
+12-05 09:24:04.857   919   972 W Looper  : Slow dispatch took 54ms wmshell.main h=android.os.Handler c=com.android.wm.shell.common.ShellExecutor$$ExternalSyntheticLambda0@32907c2 m=0
+12-05 09:24:04.871   919   919 V WindowManagerShell: Adding init callback for FullscreenTaskListener
+12-05 09:24:04.955   919   919 V WindowManagerShell: Adding init callback for FreeformTaskTransitionHandler
+12-05 09:24:04.975   919   919 V WindowManagerShell: Adding init callback for RecentsTransitionHandler
+12-05 09:24:05.019   919   919 V WindowManagerShell: Adding init callback for ActivityEmbeddingController
+12-05 09:24:05.139   919   919 V WindowManagerShell: Adding init callback for StartingWindowController
+12-05 09:24:05.167   919   919 V WindowManagerShell: Adding init callback for ProtoLogController
+12-05 09:24:05.191   919   919 V WindowManagerShell: Adding init callback for KeyguardTransitionHandler
+12-05 09:24:05.207   919   919 V WindowManagerShell: Adding init callback for DefaultMixedHandler
+12-05 09:24:05.342   919   919 V WindowManagerShell: Adding init callback for BackAnimationController
+12-05 09:24:05.379   919   972 V WindowManagerShell: Initializing Shell Components: 28
+12-05 09:24:05.409   919   972 V WindowManagerShell: 	DisplayChangeController init took 17ms
+12-05 09:24:05.443   919   972 V WindowManagerShell: 	DisplayController init took 32ms
+12-05 09:24:05.469   919   972 V WindowManagerShell: 	DisplayInsetsController init took 21ms
+12-05 09:24:05.501   919   972 V WindowManagerShell: 	DisplayImeController init took 31ms
+12-05 09:24:05.510   919   972 V WindowManagerShell: Adding dump callback for ShellController
+12-05 09:24:05.517   919   972 V WindowManagerShell: 	ShellController init took 8ms
+12-05 09:24:05.519   919   972 V WindowManagerShell: Adding external interface from DragAndDropController with key extra_shell_drag_and_drop
+12-05 09:24:05.527   919   972 V WindowManagerShell: Adding dump callback for DragAndDropController
+12-05 09:24:05.533   919   972 V WindowManagerShell: 	DragAndDropController init took 14ms
+12-05 09:24:05.535   919   972 V WindowManagerShell: Adding command class compatui for CompatUIShellCommandHandler
+12-05 09:24:05.552   919   972 V WindowManagerShell: 	CompatUIController init took 3ms
+12-05 09:24:05.555   919   972 V WindowManagerShell: Adding external interface from RecentTasksController with key extra_shell_recent_tasks
+12-05 09:24:05.569   919   972 V WindowManagerShell: Adding dump callback for RecentTasksController
+12-05 09:24:05.612   919   972 V WindowManagerShell: 	RecentTasksController init took 57ms
+12-05 09:24:05.619   919   972 V WindowManagerShell: Adding dump callback for ShellTaskOrganizer
+12-05 09:24:05.706   919   972 V WindowManagerShell: 	ShellTaskOrganizer init took 88ms
+12-05 09:24:05.714   919   972 V WindowManagerShell: Adding dump callback for OneHandedController
+12-05 09:24:05.850   392   867 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10118 => granted (23480 us)
+12-05 09:24:05.861   392   867 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10118 => granted (9296 us)
+12-05 09:24:05.869   392   867 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10118 => granted (7458 us)
+12-05 09:24:06.023   919   972 V WindowManagerShell: Adding external interface from OneHandedController with key extra_shell_one_handed
+12-05 09:24:06.034   919   972 V WindowManagerShell: 	OneHandedController init took 327ms
+12-05 09:24:06.214   919   972 V WindowManagerShell: 	DefaultTransitionHandler init took 178ms
+12-05 09:24:06.236   919   972 V WindowManagerShell: Adding external interface from Transitions with key extra_shell_shell_transitions
+12-05 09:24:06.314   919   972 V WindowManagerShell: Adding command class transitions for Transitions
+12-05 09:24:06.315   919   972 V WindowManagerShell: 	Transitions init took 100ms
+12-05 09:24:06.413   919   972 V WindowManagerShell: Adding external interface from BubbleController with key extra_shell_bubbles
+12-05 09:24:06.415   919   972 V WindowManagerShell: Adding dump callback for BubbleController
+12-05 09:24:06.415   919   972 V WindowManagerShell: 	BubbleController init took 100ms
+12-05 09:24:06.421   919   972 V WindowManagerShell: Adding dump callback for SplitScreenController
+12-05 09:24:06.422   919   972 V WindowManagerShell: Adding command class splitscreen for SplitScreenController
+12-05 09:24:06.423   919   972 V WindowManagerShell: Adding external interface from SplitScreenController with key extra_shell_split_screen
+12-05 09:24:06.470   537   611 I wm_task_created: 2
+12-05 09:24:06.777   537   611 I dvm_lock_sample: [system_server,1,binder:537_3,74,TaskOrganizerController.java,866,void com.android.server.wm.TaskOrganizerController.createRootTask(int, int, android.os.IBinder, boolean),WindowAnimator.java,103,void com.android.server.wm.WindowAnimator.lambda$new$1(long),14]
+12-05 09:24:06.784   537   611 I wm_task_created: 3
+12-05 09:24:06.838   470   493 I C2SoftVpxEnc: setting temporal layering 0 + 0
+12-05 09:24:06.917   537   611 I wm_task_created: 4
+12-05 09:24:07.075   919   972 V WindowManagerShell: addHandler: StageCoordinator
+12-05 09:24:07.153   919   972 D CompatibilityChangeReporter: Compat change id reported: 147798919; UID 10118; state: ENABLED
+12-05 09:24:07.161   919   972 V WindowManagerShell: 	SplitScreenController init took 746ms
+12-05 09:24:07.178   919   972 V WindowManagerShell: addHandler: PipTransition
+12-05 09:24:07.185   919   972 V WindowManagerShell: 	PipTransition init took 7ms
+12-05 09:24:07.450   470   493 I C2SoftVpxEnc: setting temporal layering 0 + 0
+12-05 09:24:07.597   537   882 I service_manager_slow: [35,network_stack]
+12-05 09:24:07.895   919   972 V WindowManagerShell: 	PipTouchHandler init took 708ms
+12-05 09:24:07.973   919   972 V WindowManagerShell: 	DevicePostureController init took 70ms
+12-05 09:24:07.991   919   972 V WindowManagerShell: 	TabletopModeController init took 2ms
+12-05 09:24:07.998   919   972 V WindowManagerShell: Adding dump callback for PipController
+12-05 09:24:07.968   453   898 D MediaCodecsXmlParser: parsing /apex/com.android.media.swcodec/etc/media_codecs.xml...
+12-05 09:24:08.263   919   972 V WindowManagerShell: Adding external interface from PipController with key extra_shell_pip
+12-05 09:24:08.267   919   972 V WindowManagerShell: 	PipController init took 270ms
+12-05 09:24:08.279   919   972 V WindowManagerShell: 	FullscreenTaskListener init took 3ms
+12-05 09:24:08.323   919   972 V WindowManagerShell: 	FreeformTaskTransitionHandler init took 1ms
+12-05 09:24:08.346   919   972 V WindowManagerShell: addHandler: RecentsTransitionHandler
+12-05 09:24:08.367   919   972 V WindowManagerShell: 	RecentsTransitionHandler init took 21ms
+12-05 09:24:08.393   919   972 V WindowManagerShell: addHandler: ActivityEmbeddingController
+12-05 09:24:08.399   919   972 V WindowManagerShell: 	ActivityEmbeddingController init took 32ms
+12-05 09:24:08.422   919   972 V WindowManagerShell: Adding external interface from StartingWindowController with key extra_shell_starting_window
+12-05 09:24:08.445   919   972 V WindowManagerShell: 	StartingWindowController init took 32ms
+12-05 09:24:08.455   919   972 V WindowManagerShell: Adding command class protolog for ProtoLogController
+12-05 09:24:08.477   919   972 V WindowManagerShell: 	ProtoLogController init took 22ms
+12-05 09:24:08.496   919   972 V WindowManagerShell: addHandler: KeyguardTransitionHandler
+12-05 09:24:08.498   919   972 V WindowManagerShell: 	KeyguardTransitionHandler init took 7ms
+12-05 09:24:08.499   919   972 V WindowManagerShell: addHandler: DefaultMixedHandler
+12-05 09:24:08.530   537   826 W AS.SfxHelper: onLoadSoundEffects(), Error while loading samples
+12-05 09:24:08.550   919   972 V WindowManagerShell: 	DefaultMixedHandler init took 51ms
+12-05 09:24:09.142   537   984 I DropBoxManagerService: add tag=system_server_pre_watchdog isTagEnabled=true flags=0x6
+12-05 09:24:09.154   919   972 D ShellBackPreview: Back animation enabled=false
+12-05 09:24:09.130   537   860 I service_manager_slow: [123,tethering]
+12-05 09:24:09.217   537   882 I service_manager_slow: [320,network_stack]
+12-05 09:24:09.225   453   898 D MediaCodecsXmlParser: disabling c2.android.gsm.decoder
+12-05 09:24:09.349   919   972 V WindowManagerShell: Adding external interface from BackAnimationController with key extra_shell_back_animation
+12-05 09:24:09.402   453   898 D MediaCodecsXmlParser: disabling c2.android.mpeg2.decoder
+12-05 09:24:09.502   453   898 D MediaCodecsXmlParser: disabling c2.android.av1.encoder
+12-05 09:24:09.503   453   898 I MediaCodecsXmlParser: codec c2.android.av1.encoder enabled, device sdk 35 >= required 34
+12-05 09:24:09.585   453   898 I MediaCodecsXmlParser: Did not find media_codecs_performance.xml in search path
+12-05 09:24:09.587   453   898 I MediaCodecsXmlParser: Did not find media_codecs_c2.xml in search path
+12-05 09:24:09.678   453   898 D MediaCodecsXmlParser: parsing /vendor/etc/media_codecs_performance_c2.xml...
+12-05 09:24:09.734   919   919 I service_manager_slow: [82,wallpaper]
+12-05 09:24:09.728   919   972 V WindowManagerShell: 	BackAnimationController init took 1171ms
+12-05 09:24:09.741   919   972 W Looper  : Slow dispatch took 4372ms wmshell.main h=android.os.Handler c=com.android.wm.shell.common.ShellExecutor$$ExternalSyntheticLambda0@6fb52e9 m=0
+12-05 09:24:09.743   919   972 V WindowManagerShell: Display added: 0
+12-05 09:24:09.889   453   898 D MediaCodecsXmlParser: parsing /vendor/etc/media_codecs.xml...
+12-05 09:24:09.906   453   898 D MediaCodecsXmlParser: Ignoring unrecognized tag <MediaCodec> at line 85 of /vendor/etc/media_codecs.xml
+12-05 09:24:09.918   453   898 D MediaCodecsXmlParser: Ignoring unrecognized tag <MediaCodec> at line 88 of /vendor/etc/media_codecs.xml
+12-05 09:24:09.924   453   898 D MediaCodecsXmlParser: Ignoring unrecognized tag <MediaCodec> at line 91 of /vendor/etc/media_codecs.xml
+12-05 09:24:09.928   453   898 D MediaCodecsXmlParser: Ignoring unrecognized tag <MediaCodec> at line 95 of /vendor/etc/media_codecs.xml
+12-05 09:24:09.929   453   898 D MediaCodecsXmlParser: Ignoring unrecognized tag <MediaCodec> at line 98 of /vendor/etc/media_codecs.xml
+12-05 09:24:09.931   453   898 D MediaCodecsXmlParser: Ignoring unrecognized tag <MediaCodec> at line 101 of /vendor/etc/media_codecs.xml
+12-05 09:24:09.932   453   898 D MediaCodecsXmlParser: Ignoring unrecognized tag <MediaCodec> at line 104 of /vendor/etc/media_codecs.xml
+12-05 09:24:09.947   453   898 D MediaCodecsXmlParser: parsing /vendor/etc/media_codecs_google_tv.xml...
+12-05 09:24:09.973   453   898 D MediaCodecsXmlParser: unable to open media codecs configuration xml file: /vendor/etc/media_codecs_google_tv.xml
+12-05 09:24:09.975   453   898 D MediaCodecsXmlParser: parsing /vendor/etc/media_codecs_google_audio.xml...
+12-05 09:24:10.018   453   898 D MediaCodecsXmlParser: parsing /vendor/etc/media_codecs_google_telephony.xml...
+12-05 09:24:10.038   453   898 D MediaCodecsXmlParser: parsing /vendor/etc/media_codecs_google_video.xml...
+12-05 09:24:10.209   919   972 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10118; state: DISABLED
+12-05 09:24:10.215   453   898 D MediaCodecsXmlParser: parsing /vendor/etc/media_codecs_performance.xml...
+12-05 09:24:10.243   919   972 W OpenGLRenderer: Unknown dataspace 0
+12-05 09:24:10.259   453   898 I MediaCodecsXmlParser: Did not find media_codecs_shaping.xml in search path
+12-05 09:24:10.310   453   898 I MediaCodecsXmlParser: Did not find media_codecs_shaping.xml in search path
+12-05 09:24:10.358   340   340 I GoldfishComponentStore: in init
+12-05 09:24:10.377   340   340 I GoldfishComponentStore: loading dll of path libcodec2_goldfish_avcdec.so
+12-05 09:24:10.404   340   340 I GoldfishComponentStore: Create()
+12-05 09:24:10.521   340   340 I GoldfishComponentStore: created interface
+12-05 09:24:10.546   340   340 I GoldfishComponentStore: created interface
+12-05 09:24:10.562   340   340 E Codec2-FilterWrapper: plugin not OK: -19
+12-05 09:24:10.610   453   898 I Codec2InfoBuilder: adding type 'video/avc'
+12-05 09:24:10.670   537   611 D CompatibilityChangeReporter: Compat change id reported: 171306433; UID 1000; state: ENABLED
+12-05 09:24:10.773   340   340 I GoldfishComponentStore: in ~ComponentModule
+12-05 09:24:10.776   340   340 I GoldfishComponentStore: unloading dll
+12-05 09:24:10.802   340   340 I GoldfishComponentStore: in init
+12-05 09:24:10.803   340   340 I GoldfishComponentStore: loading dll of path libcodec2_goldfish_hevcdec.so
+12-05 09:24:10.822   340   340 I GoldfishComponentStore: Create()
+12-05 09:24:10.870   340   340 I GoldfishComponentStore: created interface
+12-05 09:24:10.899   340   340 I GoldfishComponentStore: created interface
+12-05 09:24:10.920   453   898 I Codec2InfoBuilder: adding type 'video/hevc'
+12-05 09:24:10.943   537   613 D GameManagerService: User ID '0' does not have a Game Mode selected for package: 'com.android.systemui'
+12-05 09:24:10.967   340   340 I GoldfishComponentStore: in ~ComponentModule
+12-05 09:24:10.973   340   340 I GoldfishComponentStore: unloading dll
+12-05 09:24:10.995   340   340 I GoldfishComponentStore: in init
+12-05 09:24:11.000   340   340 I GoldfishComponentStore: loading dll of path libcodec2_goldfish_vp8dec.so
+12-05 09:24:11.003   340   340 I GoldfishComponentStore: Create()
+12-05 09:24:11.030   340   340 I C2GoldfishVpxDec: platform store is 0x7b39f04193e8, reflector is 0x7b3920414f78
+12-05 09:24:11.066   340   340 I GoldfishComponentStore: created interface
+12-05 09:24:11.090   340   340 I GoldfishComponentStore: created interface
+12-05 09:24:11.106   453   898 I Codec2InfoBuilder: adding type 'video/x-vnd.on2.vp8'
+12-05 09:24:11.119   340   340 I GoldfishComponentStore: in ~ComponentModule
+12-05 09:24:11.124   340   340 I GoldfishComponentStore: unloading dll
+12-05 09:24:11.127   340   340 I GoldfishComponentStore: in init
+12-05 09:24:11.128   340   340 I GoldfishComponentStore: loading dll of path libcodec2_goldfish_vp9dec.so
+12-05 09:24:11.131   340   340 I GoldfishComponentStore: Create()
+12-05 09:24:11.142   340   340 I C2GoldfishVpxDec: platform store is 0x7b39f0417708, reflector is 0x7b3920414f78
+12-05 09:24:11.182   340   340 I GoldfishComponentStore: created interface
+12-05 09:24:11.207   340   340 I GoldfishComponentStore: created interface
+12-05 09:24:11.220   453   898 I Codec2InfoBuilder: adding type 'video/x-vnd.on2.vp9'
+12-05 09:24:11.251   537   562 W system_server: Long monitor contention with owner binder:537_5 (613) at float com.android.server.wm.WindowManagerService.getCurrentAnimatorScale()(WindowManagerService.java:3495) waiters=0 in void com.android.server.wm.WindowAnimator.lambda$new$1(long) for 346ms
+12-05 09:24:11.258   340   340 I GoldfishComponentStore: in ~ComponentModule
+12-05 09:24:11.259   340   340 I GoldfishComponentStore: unloading dll
+12-05 09:24:11.270   537   562 I dvm_lock_sample: [system_server,1,android.anim,346,WindowAnimator.java,97,void com.android.server.wm.WindowAnimator.lambda$new$1(long),WindowManagerService.java,3495,float com.android.server.wm.WindowManagerService.getCurrentAnimatorScale(),69]
+12-05 09:24:11.551   919   972 W Looper  : Slow delivery took 4225ms wmshell.main h=android.os.Handler c=com.android.wm.shell.draganddrop.DragAndDropController$$ExternalSyntheticLambda0@87c35d0 m=0
+12-05 09:24:11.552   919   972 W Looper  : Slow dispatch took 1807ms wmshell.main h=android.os.Handler c=com.android.wm.shell.draganddrop.DragAndDropController$$ExternalSyntheticLambda0@87c35d0 m=0
+12-05 09:24:11.590   919   972 W Looper  : Slow dispatch took 35ms wmshell.main h=android.os.Handler c=com.android.wm.shell.pip.PinnedStackListenerForwarder$PinnedTaskListenerImpl$$ExternalSyntheticLambda2@c90eee8 m=0
+12-05 09:24:11.671   919   972 W Looper  : Slow dispatch took 76ms wmshell.main h=android.os.Handler c=android.window.TaskOrganizer$1$$ExternalSyntheticLambda5@851462e m=0
+12-05 09:24:11.751   919   972 W Looper  : Slow dispatch took 73ms wmshell.main h=android.os.Handler c=android.window.TaskOrganizer$1$$ExternalSyntheticLambda5@36fed06 m=0
+12-05 09:24:11.822   537   613 I wm_task_removed: [3,3,0,reParentTask:sanitizeAndApplyHierarchyOp]
+12-05 09:24:11.846   537   613 I wm_task_moved: [3,2,0,1,2147483647]
+12-05 09:24:11.847   537   613 I wm_task_removed: [4,4,0,reParentTask:sanitizeAndApplyHierarchyOp]
+12-05 09:24:11.854   537   613 I wm_task_moved: [4,2,0,1,2147483647]
+12-05 09:24:11.998   919   972 W Looper  : Slow dispatch took 241ms wmshell.main h=android.os.Handler c=android.window.TaskOrganizer$1$$ExternalSyntheticLambda5@325251d m=0
+12-05 09:24:12.045   919   972 I Choreographer: Skipped 76 frames!  The application may be doing too much work on its main thread.
+12-05 09:24:12.147   537   611 D CoreBackPreview: Window{e17311c u0 ShellDropTarget}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a7f8cd9, mPriority=0, mIsAnimationCallback=false}
+12-05 09:24:12.259   919   972 W Looper  : Slow dispatch took 213ms wmshell.main h=android.view.Choreographer$FrameHandler c=android.view.Choreographer$FrameDisplayEventReceiver@6b1b160 m=0
+12-05 09:24:12.339   919   972 W Looper  : Slow dispatch took 39ms wmshell.main h=android.os.Handler c=com.android.wm.shell.common.SyncTransactionQueue$SyncCallback$$ExternalSyntheticLambda0@770838c m=0
+12-05 09:24:12.495   453   898 I Codec2InfoBuilder: adding type 'audio/mp4a-latm'
+12-05 09:24:12.542   537   860 I service_manager_stats: [100,1046,11738]
+12-05 09:24:13.059   453   898 I Codec2InfoBuilder: adding type 'audio/mp4a-latm'
+12-05 09:24:13.536   453   898 I Codec2InfoBuilder: adding type 'audio/3gpp'
+12-05 09:24:13.467   940   952 I ssioncontroller: Background concurrent copying GC freed 41269(2342KB) AllocSpace objects, 11(1372KB) LOS objects, 49% free, 7214KB/14MB, paused 1.129ms,896us total 7.062s

@@ -1,0 +1,172 @@
+{
+  "scope": "Native hosted browser",
+  "source_head": "e9256495273d97d56bd35879135fab93474c870d",
+  "started_at": "2026-12-04T23:31:14+00:00",
+  "status": "PASS",
+  "launcher": "launcher/native/run.sh",
+  "selected": [
+    "tracking-availability",
+    "tracking-camera-gap",
+    "tracking-stop-ack"
+  ],
+  "cases": {
+    "search-admin": {
+      "profile": "native-search",
+      "browser_reports": [
+        "admin-search.json",
+        "renderer-stop-check.json"
+      ],
+      "status": "UNRUN"
+    },
+    "tracking-availability": {
+      "profile": "native-tracking",
+      "browser_reports": [
+        "browser/availability.json"
+      ],
+      "status": "PASS",
+      "started_at": "2026-12-04T23:31:14+00:00",
+      "log": "tracking-availability.log",
+      "launcher_pid": 2333270,
+      "exit_code": 0,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-tracking-72119d1f7802",
+      "owner": {
+        "worker_exit_code": 0,
+        "interrupted": false
+      },
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      },
+      "evidence_deployment_id": "acceptance-tracking-72119d1f7802",
+      "evidence": {
+        "deployment-fingerprints.json": {
+          "sha256": "ec1a5b474ea3582b4e64da4c35d1e1efb9540640f7119acc6e85e89e9b01b620",
+          "bytes": 23268
+        },
+        "browser/availability.json": {
+          "sha256": "e04ba7f920fe5ee6b61b809e560c692b85c31ef98834af548d91a8b9ddc6eff6",
+          "bytes": 60914
+        }
+      },
+      "evidence_errors": [],
+      "finished_at": "2026-12-04T23:32:07+00:00"
+    },
+    "tracking-camera-gap": {
+      "profile": "native-tracking",
+      "browser_reports": [
+        "browser/camera-gap.json"
+      ],
+      "status": "PASS",
+      "started_at": "2026-12-04T23:32:07+00:00",
+      "log": "tracking-camera-gap.log",
+      "launcher_pid": 2349446,
+      "exit_code": 0,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-tracking-fca13c17ad95",
+      "owner": {
+        "worker_exit_code": 0,
+        "interrupted": false
+      },
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      },
+      "evidence_deployment_id": "acceptance-tracking-fca13c17ad95",
+      "evidence": {
+        "deployment-fingerprints.json": {
+          "sha256": "83e0815954f9febda7be272f8e9f50b343eac16680fece570cf544d002b06e90",
+          "bytes": 23268
+        },
+        "browser/camera-gap.json": {
+          "sha256": "10c4d40aaa356c7be1e41cf0f3f2e0bcf983c7f3aa79ed67019483c5fbd91805",
+          "bytes": 140804
+        }
+      },
+      "evidence_errors": [],
+      "finished_at": "2026-12-04T23:32:45+00:00"
+    },
+    "tracking-duration": {
+      "profile": "native-tracking",
+      "browser_reports": [
+        "browser/result.json"
+      ],
+      "status": "UNRUN"
+    },
+    "tracking-evidence-retry": {
+      "profile": "native-tracking",
+      "browser_reports": [
+        "browser/evidence-retry.json"
+      ],
+      "status": "UNRUN"
+    },
+    "tracking-landscape-preview": {
+      "profile": "native-tracking",
+      "browser_reports": [
+        "browser/landscape-preview.json"
+      ],
+      "status": "UNRUN"
+    },
+    "tracking-source-clock": {
+      "profile": "native-tracking-source",
+      "browser_reports": [
+        "source-clock-result.json"
+      ],
+      "status": "UNRUN"
+    },
+    "tracking-stop-ack": {
+      "profile": "native-tracking",
+      "browser_reports": [
+        "browser/stop-ack.json"
+      ],
+      "status": "PASS",
+      "started_at": "2026-12-04T23:32:45+00:00",
+      "log": "tracking-stop-ack.log",
+      "launcher_pid": 2361586,
+      "exit_code": 0,
+      "artifacts": "/home/nguyentnt/PDWAIA/ecus/hi/runs/acceptance-tracking-2f0096fb4d4c",
+      "owner": {
+        "worker_exit_code": 0,
+        "interrupted": false
+      },
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      },
+      "evidence_deployment_id": "acceptance-tracking-2f0096fb4d4c",
+      "evidence": {
+        "deployment-fingerprints.json": {
+          "sha256": "353cf4424f4b3ecb9024f524ffb3eba84f76232ac9b952949867b524a8b80237",
+          "bytes": 23268
+        },
+        "browser/stop-ack.json": {
+          "sha256": "84441bc4acd031bb9f5e3540788392481a6e8f5e7db83f0f1455b1c4a07e809e",
+          "bytes": 731
+        }
+      },
+      "evidence_errors": [],
+      "finished_at": "2026-12-04T23:33:28+00:00"
+    },
+    "vision-admin": {
+      "profile": "native-vision",
+      "browser_reports": [
+        "admin-vision.json"
+      ],
+      "status": "UNRUN"
+    },
+    "vision-host-restart": {
+      "profile": "native-vision",
+      "browser_reports": [
+        "admin-vision.json",
+        "host-restart.json"
+      ],
+      "status": "UNRUN"
+    },
+    "vision-source-window": {
+      "profile": "native-tracking-source",
+      "browser_reports": [
+        "source-clock-result.json"
+      ],
+      "status": "UNRUN"
+    }
+  },
+  "finished_at": "2026-12-04T23:33:28+00:00"
+}

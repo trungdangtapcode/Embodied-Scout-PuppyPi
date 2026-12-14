@@ -1,0 +1,20 @@
+[
+  {
+    "origin": "http://127.0.0.1:18673",
+    "secure": true,
+    "randomUuidAvailable": true,
+    "getRandomValuesAvailable": true,
+    "enteredDrive": true,
+    "ready": true,
+    "errors": []
+  },
+  {
+    "origin": "http://scout.test:18673",
+    "secure": false,
+    "randomUuidAvailable": false,
+    "getRandomValuesAvailable": true,
+    "enteredDrive": true,
+    "ready": true,
+    "errors": []
+  }
+]

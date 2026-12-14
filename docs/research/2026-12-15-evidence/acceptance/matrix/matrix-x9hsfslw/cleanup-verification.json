@@ -1,0 +1,53 @@
+{
+  "verified": true,
+  "ports": [
+    18531,
+    18534,
+    18541,
+    18544
+  ],
+  "remaining": {
+    "containers": [],
+    "networks": [],
+    "image_tags": [],
+    "listeners": [],
+    "management_sockets": []
+  },
+  "outcomes": {
+    "z5onpt4a": {
+      "session-recovery": "FAIL"
+    },
+    "vuxz1e_f": {
+      "session-recovery": "FAIL",
+      "session-expiry": "PASS"
+    },
+    "407ntl8y": {
+      "session-boundary": "PASS"
+    },
+    "x9hsfslw": {
+      "session-recovery": "PASS"
+    }
+  },
+  "receipts": {
+    "acceptance-fleet-e384432e4b1a": {
+      "run_exit_code": 1,
+      "teardown_exit_code": 0
+    },
+    "acceptance-fleet-21076d9e0b2c": {
+      "run_exit_code": 1,
+      "teardown_exit_code": 0
+    },
+    "acceptance-fleet-f9b4989ae424": {
+      "run_exit_code": 0,
+      "teardown_exit_code": 0
+    },
+    "acceptance-compose-b0c47490a435": {
+      "run_exit_code": 0,
+      "teardown_exit_code": 0
+    },
+    "acceptance-fleet-fb907f474240": {
+      "run_exit_code": 0,
+      "teardown_exit_code": 0
+    }
+  }
+}

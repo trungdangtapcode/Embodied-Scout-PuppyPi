@@ -284,10 +284,10 @@ the explicit readiness failure. A completed connection report records
 the installed APK hash, package version, Android build and native
 screenshots for the matrix to verify.
 
-[Cold boot progress](../runs/android-aosp30-two-cpu-fCPkHTrb/boot-progress.log)
-[WebView provider](../runs/android-aosp30-two-cpu-fCPkHTrb/webview.txt)
-[Scout container startup failure](../runs/acceptance-compose-a3be402f3977/console.log)
-[ADB readiness receipt](../runs/acceptance-matrix-s9joyria/matrix.json)
+[Cold boot progress](research/2026-12-15-evidence/acceptance/android/android-aosp30-two-cpu-fCPkHTrb/boot-progress.log.txt)
+[WebView provider](research/2026-12-15-evidence/acceptance/android/android-aosp30-two-cpu-fCPkHTrb/webview.txt)
+[Scout container startup failure](research/2026-12-15-evidence/acceptance/compose/compose-a3be402f3977/console.log.txt)
+[ADB readiness receipt](research/2026-12-15-evidence/acceptance/matrix/matrix-s9joyria/matrix.json)
 
 The rebuilt single-robot Compose operator journey passed. Chromium paired,
 measured 11.44 cm of forward displacement in the original Gazebo/SDK
@@ -296,8 +296,8 @@ reopened the captured evidence. The runtime recorded clean teardown. This
 verifies the image repair through the normal console entry point. The
 Android runtime trial has separate device and shell evidence.
 
-[Rebuilt Compose operator matrix](../runs/acceptance-matrix-8j930fc2/matrix.json)
-[Rebuilt Compose operator browser trace](../runs/acceptance-compose-e003bcde4549/exploratory-result.json)
+[Rebuilt Compose operator matrix](research/2026-12-15-evidence/acceptance/matrix/matrix-8j930fc2/matrix.json)
+[Rebuilt Compose operator browser trace](research/2026-12-15-evidence/acceptance/compose/compose-e003bcde4549/exploratory-result.json)
 
 The warm Android 11 repeat used a copy of the successful cold data disk.
 It opened the rebuilt Compose deployment, then `adb install` failed with
@@ -307,9 +307,9 @@ startup check. The Android readiness check now also requires Package
 Manager and Activity Manager at preflight and immediately before
 installation. The host, emulator and private ADB server closed cleanly.
 
-[Warm Android 11 matrix receipt](../runs/acceptance-matrix-wrvsq0sn/matrix.json)
-[Warm Android 11 install error](../runs/acceptance-matrix-wrvsq0sn/android-connection.log)
-[Warm Android 11 device trace](../runs/acceptance-compose-a7e58b31b435/android/result.json)
+[Warm Android 11 matrix receipt](research/2026-12-15-evidence/acceptance/matrix/matrix-wrvsq0sn/matrix.json)
+[Warm Android 11 install error](research/2026-12-15-evidence/acceptance/matrix/matrix-wrvsq0sn/android-connection.log.txt)
+[Warm Android 11 device trace](research/2026-12-15-evidence/acceptance/compose/compose-a7e58b31b435/android/result.json)
 
 The separate Android 14 repeat used a new AVD and the official default
 API 34 image revision 2, with two vCPUs and software rendering. It reached
@@ -320,10 +320,10 @@ Android failed to report boot completion over 80 polls spanning about
 teardown after the boot timeout. The hosted case never started. The
 owned emulator, private ADB and test listeners were gone after cleanup.
 
-[Android 14 boot polls](../runs/android-aosp34-two-cpu-YIIsfpcM/boot-progress.log)
-[Android 14 guest milestones](../runs/android-aosp34-two-cpu-YIIsfpcM/guest-current.log)
-[Android 14 WebView service query](../runs/android-aosp34-two-cpu-YIIsfpcM/preboot-webview.txt)
-[Android 14 listener check](../runs/android-aosp34-two-cpu-YIIsfpcM/listeners-after.txt)
+[Android 14 boot polls](research/2026-12-15-evidence/acceptance/android/android-aosp34-two-cpu-YIIsfpcM/boot-progress.log.txt)
+[Android 14 guest milestones](research/2026-12-15-evidence/acceptance/android/android-aosp34-two-cpu-YIIsfpcM/guest-current.log.txt)
+[Android 14 WebView service query](research/2026-12-15-evidence/acceptance/android/android-aosp34-two-cpu-YIIsfpcM/preboot-webview.txt)
+[Android 14 listener check](research/2026-12-15-evidence/acceptance/android/android-aosp34-two-cpu-YIIsfpcM/listeners-after.txt)
 
 ### Android 14 with explicit multi-threaded software emulation
 
@@ -351,11 +351,11 @@ provider before launching the host and again before installing the APK.
 This preserves the distinction between a package listed by Android and
 the runtime a Scout WebView can actually use.
 
-[Engine arguments and warning](../runs/android-aosp34-tcg-14YiYroR/boot-emulator.log)
-[Host CPU sample](../runs/android-aosp34-tcg-14YiYroR/cpu-thread-samples.jsonl)
-[Android boot polls](../runs/android-aosp34-tcg-14YiYroR/boot-progress.log)
-[WebView readiness query](../runs/android-aosp34-tcg-14YiYroR/guest-webview-late.txt)
-[Listener check](../runs/android-aosp34-tcg-14YiYroR/listeners-after.txt)
+[Engine arguments and warning](research/2026-12-15-evidence/acceptance/android/android-aosp34-tcg-14YiYroR/boot-emulator.log.txt.gz)
+[Host CPU sample](research/2026-12-15-evidence/acceptance/android/android-aosp34-tcg-14YiYroR/cpu-thread-samples.jsonl)
+[Android boot polls](research/2026-12-15-evidence/acceptance/android/android-aosp34-tcg-14YiYroR/boot-progress.log.txt)
+[WebView readiness query](research/2026-12-15-evidence/acceptance/android/android-aosp34-tcg-14YiYroR/guest-webview-late.txt)
+[Listener check](research/2026-12-15-evidence/acceptance/android/android-aosp34-tcg-14YiYroR/listeners-after.txt)
 
 ### LAN HTTP pairing and Drive repair
 
@@ -377,8 +377,8 @@ acceptance case.
 
 [UUID source](https://github.com/uuidjs/uuid/tree/993ff7b64a289ef7f921ccafc8bb98ef9461d214)
 [Browser Crypto API](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues)
-[Original browser result](../runs/android-lan-origin-10TwZ1/before-drive.json)
-[Repaired browser result](../runs/android-lan-origin-10TwZ1/after-drive.json)
+[Original browser result](research/2026-12-15-evidence/acceptance/android/android-lan-origin-10TwZ1/before-drive.json)
+[Repaired browser result](research/2026-12-15-evidence/acceptance/android/android-lan-origin-10TwZ1/after-drive.json)
 
 The first repeat used a fresh Android 11 AVD and a private ADB server. The
 guest exposed Package Manager and selected WebView 83, then lost Package
@@ -387,8 +387,8 @@ Manager before the diagnostic APK installation. The install returned
 the contemporaneous logs. The boot gate remained unset and the native
 journey never ran. The emulator, ADB server and their listeners were closed.
 
-[Guest boot polls](../runs/android-aosp30-hosted-Fn2ByR/boot-progress.log)
-[Install error](../runs/android-aosp30-hosted-Fn2ByR/preboot-install.log)
+[Guest boot polls](research/2026-12-15-evidence/acceptance/android/android-aosp30-hosted-Fn2ByR/boot-progress.log.txt)
+[Install error](research/2026-12-15-evidence/acceptance/android/android-aosp30-hosted-Fn2ByR/preboot-install.log.txt.gz)
 
 The next fresh Android 11 AVD used explicit multithreaded TCG with the same
 signed APK and stock image. Android reported boot complete. The subsequent
@@ -397,6 +397,6 @@ canonical matrix reported the selected device did not respond to ADB.
 The Android connection case is **BLOCKED**. The stock emulator and private
 ADB listener closed, with no Compose test listeners left.
 
-[Multithreaded TCG boot](../runs/android-aosp30-mttcg-Bd1Q4l/boot-progress.log)
-[Android matrix receipt](../runs/acceptance-matrix-f_ahd86a/matrix.json)
-[Android teardown listeners](../runs/android-aosp30-mttcg-Bd1Q4l/listeners-after.txt)
+[Multithreaded TCG boot](research/2026-12-15-evidence/acceptance/android/android-aosp30-mttcg-Bd1Q4l/boot-progress.log.txt)
+[Android matrix receipt](research/2026-12-15-evidence/acceptance/matrix/matrix-f_ahd86a/matrix.json)
+[Android teardown listeners](research/2026-12-15-evidence/acceptance/android/android-aosp30-mttcg-Bd1Q4l/listeners-after.txt)

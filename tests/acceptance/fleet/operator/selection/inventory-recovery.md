@@ -38,7 +38,7 @@ stayed on an empty disabled picker. The Alpha page kept three options
 enabled after Bravo was selected in the peer tab. Neither view showed
 timeout feedback or Retry. Releasing the held responses let the older
 build resume its polling and complete the remaining actions.
-[Original landing screen](../../../../../runs/acceptance-fleet-cb2ab622d0b0/landing-inventory-timeout.png)
+[Original landing screen](../../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-cb2ab622d0b0/landing-inventory-timeout.png)
 
 Fleet selection now uses the shared snapshot poller with a four-second
 deadline. It polls again two seconds after the previous read settles;
@@ -58,9 +58,9 @@ response was then released and the next operator action submitted the
 host's current generation (2) for Charlie. The Charlie camera displayed
 a fresh frame with Drive disarmed. Signing out returned the landing
 tab to pairing after a real HTTP 401.
-[Browser findings](../../../../../runs/acceptance-fleet-d74561deacc3/inventory-recovery.json)
-[Landing timeout screen](../../../../../runs/acceptance-fleet-d74561deacc3/landing-inventory-timeout.png)
-[Alpha timeout screen](../../../../../runs/acceptance-fleet-d74561deacc3/selected-inventory-timeout.png)
+[Browser findings](../../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-d74561deacc3/inventory-recovery.json)
+[Landing timeout screen](../../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-d74561deacc3/landing-inventory-timeout.png)
+[Alpha timeout screen](../../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-d74561deacc3/selected-inventory-timeout.png)
 
 The first repaired build showed a low-contrast alert on landing. The
 final run uses the existing light and dark theme error colors and
@@ -68,7 +68,7 @@ passed the full inventory scenario again. The hosted selection race
 and Admin lifecycle ordering passed before that color change.
 The five test deployments were removed. Docker inventory, management
 sockets and the four allocated TCP ports were checked after teardown.
-[First repaired build's landing timeout](../../../../../runs/acceptance-fleet-8614e1f5760a/landing-inventory-timeout.png)
-[Selection race](../../../../../runs/acceptance-matrix-6_avvfxp/matrix.json)
-[Admin ordering](../../../../../runs/acceptance-matrix-cm45jphi/matrix.json)
-[Cleanup verification](../../../../../runs/acceptance-matrix-fg14wzp7/cleanup-verification.json)
+[First repaired build's landing timeout](../../../../../docs/research/2026-12-15-evidence/acceptance/fleet/fleet-8614e1f5760a/landing-inventory-timeout.png)
+[Selection race](../../../../../docs/research/2026-12-15-evidence/acceptance/matrix/matrix-6_avvfxp/matrix.json)
+[Admin ordering](../../../../../docs/research/2026-12-15-evidence/acceptance/matrix/matrix-cm45jphi/matrix.json)
+[Cleanup verification](../../../../../docs/research/2026-12-15-evidence/acceptance/matrix/matrix-fg14wzp7/cleanup-verification.json)

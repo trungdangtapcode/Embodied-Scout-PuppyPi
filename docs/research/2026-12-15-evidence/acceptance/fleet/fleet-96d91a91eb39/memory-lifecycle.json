@@ -1,0 +1,21 @@
+{
+  "mode": "memory-missing-key",
+  "stages": [
+    {
+      "step": "show the original missing-key startup failure",
+      "fault": {
+        "id": 1,
+        "worker_id": "598b7439-8442-46e9-b7e1-b6141bed4e49",
+        "pid": 579533,
+        "seen_at": "2026-12-04T17:58:18.040342+00:00",
+        "status": "failed",
+        "error_code": "MODEL_KEY_REQUIRED",
+        "alive": false
+      }
+    },
+    {
+      "step": "show the original missing-key startup failure",
+      "peerCamerasVerified": true
+    }
+  ]
+}

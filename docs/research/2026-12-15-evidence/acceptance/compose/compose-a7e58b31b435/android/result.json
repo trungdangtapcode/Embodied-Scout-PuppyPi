@@ -1,0 +1,18 @@
+{
+  "apk_sha256": "f4e39a213be8b3a028b48c06d1c4513ee02aba0234e4bee0b655579f37ca37ce",
+  "server_origin": "http://10.0.2.2:18671",
+  "screenshots": {
+    "failure.png": "2a5df6816793815669d72be08b3ada68c9805d21e9bf9e4d41d487ec61006aa7"
+  },
+  "stages": [],
+  "android_api": "30",
+  "android_build_fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+  "android_emulator": true,
+  "webview": "",
+  "failure": {
+    "step": "install and open Scout",
+    "type": "CalledProcessError",
+    "detail": "Command '['/home/nguyentnt/PDWAIA/ecus/hi/runs/android-aosp30-two-cpu-warm-Vz92YpUE/adb', '-s', 'emulator-5580', 'install', '-r', '/home/nguyentnt/PDWAIA/ecus/hi/dist/android/embodied-scout-debug.apk']' returned non-zero exit status 1."
+  },
+  "ui_dump_removed": true
+}

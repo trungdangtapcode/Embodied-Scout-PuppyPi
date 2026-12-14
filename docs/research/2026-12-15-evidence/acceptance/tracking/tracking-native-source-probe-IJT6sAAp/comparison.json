@@ -1,0 +1,169 @@
+{
+  "scope": "Read-only native clock supply and exact stage join. Offline grid simulation, original deployed Tracking cadence unchanged.",
+  "tracking_artifacts": "runs/acceptance-tracking-eaa2e99def59",
+  "live_seconds": 300,
+  "fresh_product_results": 1372,
+  "product_admission_bounds": {
+    "min_distinct_admissions": 1496,
+    "max_distinct_admissions": 1498,
+    "start": {
+      "before": {
+        "began": 1796432493848,
+        "finished": 1796432493874,
+        "count": 7
+      },
+      "after": {
+        "began": 1796432494125,
+        "finished": 1796432494136,
+        "count": 8
+      }
+    },
+    "end": {
+      "before": {
+        "began": 1796432793851,
+        "finished": 1796432793871,
+        "count": 1504
+      },
+      "after": {
+        "began": 1796432794122,
+        "finished": 1796432794136,
+        "count": 1505
+      }
+    }
+  },
+  "observer_seconds": 309.39676699,
+  "observer_startup_notices": [
+    "Unable to register with master node [http://localhost:11311]: master may not be running yet. Will keep trying."
+  ],
+  "observer_brackets_live_window": true,
+  "camera_captured_within_live_window": 2273,
+  "observer_receipts_within_live_window": 2273,
+  "observer_sequence_gap_count_within_window": 0,
+  "observer_gap_median_ms": 129.192575,
+  "observer_gap_max_ms": 196.711062,
+  "original_observation_join_matched": 1372,
+  "missing_camera_observation_ids": [],
+  "native_capture_to_product_admission_stamp_median_ms": 150.5682373046875,
+  "slot_grid": [
+    {
+      "phase_ms": 0.0,
+      "slots": 1500,
+      "slots_with_fresh_clock_message": 1500,
+      "slots_without_new_clock_message": 0
+    },
+    {
+      "phase_ms": 10.0,
+      "slots": 1499,
+      "slots_with_fresh_clock_message": 1499,
+      "slots_without_new_clock_message": 0
+    },
+    {
+      "phase_ms": 20.0,
+      "slots": 1499,
+      "slots_with_fresh_clock_message": 1499,
+      "slots_without_new_clock_message": 0
+    },
+    {
+      "phase_ms": 30.0,
+      "slots": 1499,
+      "slots_with_fresh_clock_message": 1499,
+      "slots_without_new_clock_message": 0
+    },
+    {
+      "phase_ms": 40.0,
+      "slots": 1499,
+      "slots_with_fresh_clock_message": 1499,
+      "slots_without_new_clock_message": 0
+    },
+    {
+      "phase_ms": 50.0,
+      "slots": 1499,
+      "slots_with_fresh_clock_message": 1499,
+      "slots_without_new_clock_message": 0
+    },
+    {
+      "phase_ms": 60.0,
+      "slots": 1499,
+      "slots_with_fresh_clock_message": 1499,
+      "slots_without_new_clock_message": 0
+    },
+    {
+      "phase_ms": 70.0,
+      "slots": 1499,
+      "slots_with_fresh_clock_message": 1499,
+      "slots_without_new_clock_message": 0
+    },
+    {
+      "phase_ms": 80.0,
+      "slots": 1499,
+      "slots_with_fresh_clock_message": 1499,
+      "slots_without_new_clock_message": 0
+    },
+    {
+      "phase_ms": 90.0,
+      "slots": 1499,
+      "slots_with_fresh_clock_message": 1499,
+      "slots_without_new_clock_message": 0
+    },
+    {
+      "phase_ms": 100.0,
+      "slots": 1499,
+      "slots_with_fresh_clock_message": 1499,
+      "slots_without_new_clock_message": 0
+    },
+    {
+      "phase_ms": 110.0,
+      "slots": 1499,
+      "slots_with_fresh_clock_message": 1499,
+      "slots_without_new_clock_message": 0
+    },
+    {
+      "phase_ms": 120.0,
+      "slots": 1499,
+      "slots_with_fresh_clock_message": 1499,
+      "slots_without_new_clock_message": 0
+    },
+    {
+      "phase_ms": 130.0,
+      "slots": 1499,
+      "slots_with_fresh_clock_message": 1499,
+      "slots_without_new_clock_message": 0
+    },
+    {
+      "phase_ms": 140.0,
+      "slots": 1499,
+      "slots_with_fresh_clock_message": 1499,
+      "slots_without_new_clock_message": 0
+    },
+    {
+      "phase_ms": 150.0,
+      "slots": 1499,
+      "slots_with_fresh_clock_message": 1499,
+      "slots_without_new_clock_message": 0
+    },
+    {
+      "phase_ms": 160.0,
+      "slots": 1499,
+      "slots_with_fresh_clock_message": 1499,
+      "slots_without_new_clock_message": 0
+    },
+    {
+      "phase_ms": 170.0,
+      "slots": 1499,
+      "slots_with_fresh_clock_message": 1499,
+      "slots_without_new_clock_message": 0
+    },
+    {
+      "phase_ms": 180.0,
+      "slots": 1499,
+      "slots_with_fresh_clock_message": 1499,
+      "slots_without_new_clock_message": 0
+    },
+    {
+      "phase_ms": 190.0,
+      "slots": 1499,
+      "slots_with_fresh_clock_message": 1499,
+      "slots_without_new_clock_message": 0
+    }
+  ]
+}

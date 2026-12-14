@@ -1,0 +1,117 @@
+{
+  "stages": [
+    {
+      "step": "pair and open Drive in landscape",
+      "motion": {
+        "source": "gazebo_model_states_world_diagnostic_only",
+        "model": "puppy",
+        "received_unix_ns": 1796405722677320700,
+        "timestamp_basis": "callback_receipt_no_source_header",
+        "pose": {
+          "x_m": 0.0014730970745439852,
+          "y_m": 0.0004230494873704861,
+          "z_m": -0.02363728603255888,
+          "yaw_rad": 0.002341923535846172
+        },
+        "twist": {
+          "vx_m_s": -1.3898420582379923e-8,
+          "vy_m_s": -0.0000013157057994684365,
+          "yaw_rad_s": 1.8783279800957798e-7
+        },
+        "age_s": 0.04880985524505377,
+        "max_age_s": 0.5,
+        "fresh": true,
+        "session_id": "29406b51-2a7f-4c1b-95bb-51d246767ae1"
+      },
+      "ack": null,
+      "text": "Body 0.0 cm/s · 0.0°/s"
+    },
+    {
+      "step": "compare actual yaw and linear speed while turning",
+      "motion": {
+        "source": "gazebo_model_states_world_diagnostic_only",
+        "model": "puppy",
+        "received_unix_ns": 1796405723181571800,
+        "timestamp_basis": "callback_receipt_no_source_header",
+        "pose": {
+          "x_m": -0.0015111620739627761,
+          "y_m": 0.000371720155691765,
+          "z_m": -0.02459992342955039,
+          "yaw_rad": -0.003637907095127565
+        },
+        "twist": {
+          "vx_m_s": 0.012338036291387605,
+          "vy_m_s": -0.09352110024100763,
+          "yaw_rad_s": -0.19149863967830794
+        },
+        "age_s": 0.057301267283037305,
+        "max_age_s": 0.5,
+        "fresh": true,
+        "session_id": "29406b51-2a7f-4c1b-95bb-51d246767ae1"
+      },
+      "ack": "2026-12-04T17:35:23.159666+00:00",
+      "text": "Body 9.4 cm/s · -11.0°/s",
+      "readingRect": {
+        "x": 112,
+        "y": 345,
+        "width": 110,
+        "height": 16
+      },
+      "footerRect": {
+        "x": 56,
+        "y": 331,
+        "width": 419,
+        "height": 44
+      }
+    },
+    {
+      "step": "verify a post-ACK body sample while Drive is disarmed",
+      "motion": {
+        "source": "gazebo_model_states_world_diagnostic_only",
+        "model": "puppy",
+        "received_unix_ns": 1796405723377771000,
+        "timestamp_basis": "callback_receipt_no_source_header",
+        "pose": {
+          "x_m": 0.0014754834948557762,
+          "y_m": -0.0002395690851508007,
+          "z_m": -0.024302087639271455,
+          "yaw_rad": -0.02045357212022913
+        },
+        "twist": {
+          "vx_m_s": 0.02214642374844529,
+          "vy_m_s": 0.0018721994069698308,
+          "yaw_rad_s": -0.05409976312613156
+        },
+        "age_s": 0.023333132034167647,
+        "max_age_s": 0.5,
+        "fresh": true,
+        "session_id": "29406b51-2a7f-4c1b-95bb-51d246767ae1"
+      },
+      "ack": "2026-12-04T17:35:23.309512+00:00",
+      "text": "Body 2.2 cm/s · -3.1°/s",
+      "sdk": {
+        "session": "5957a733-f389-42e9-a464-f4a8424e7fc2",
+        "sequence": 2689,
+        "snapshot_monotonic": 1268961.161231268,
+        "timestamp_basis": "read_of_held_original_sdk_virtual_target_not_physical_feedback",
+        "command_count": 4,
+        "stop_count": 1,
+        "age_s": 0.01138272206299007
+      }
+    },
+    {
+      "step": "expire browser evidence and deliver one genuine status after its motion deadline",
+      "status_sample": 1796405723476124700,
+      "host_sample_age_s": 0.09325939393602312,
+      "ageBudgetMs": 500,
+      "heldMs": 811.0751179999997,
+      "expiredAppearances": [
+        "1796405723476124700"
+      ]
+    }
+  ],
+  "failure": {
+    "step": "expire browser evidence and deliver one genuine status after its motion deadline",
+    "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 3\n\n- Array []\n+ Array [\n+   \"1796405723476124700\",\n+ ]"
+  }
+}

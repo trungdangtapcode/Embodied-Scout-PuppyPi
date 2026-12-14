@@ -2152,16 +2152,16 @@ The code move preserved the runner body and the three evidence
 functions by Python AST comparison. Re-encoding 58 unique original
 Cutie masks from `acceptance-tracking-688bb94d1a84` produced the exact
 archived PNG bytes and SHA-256 values in every case.
-[Migration evidence](../runs/tracking-boundaries-2e0rdxyc/)
+[Migration evidence](research/2026-12-15-evidence/acceptance/tracking/tracking-boundaries-2e0rdxyc/)
 
-The rebuilt [native matrix](../runs/acceptance-matrix-neqgk_ab/matrix.json)
+The rebuilt [native matrix](research/2026-12-15-evidence/acceptance/matrix/matrix-neqgk_ab/matrix.json)
 passed five browser journeys with the original SAM/Cutie worker and
 Gazebo. It exercised missing checkpoints and worker restart, archived
 image retry, camera interruption and explicit recovery, Stop response
 loss, and landscape selection with delayed-review rejection. The
 five-minute throughput gate remains separate.
 
-The [Fleet Compose matrix](../runs/acceptance-matrix-6a977viv/matrix.json)
+The [Fleet Compose matrix](research/2026-12-15-evidence/acceptance/matrix/matrix-6a977viv/matrix.json)
 passed all eleven steps of the managed tracking journey. Admin
 transferred the model slot to registration and back, recovered an
 actual worker loss and supervisor replacement, and released the
@@ -2169,7 +2169,7 @@ worker again. Scout matched a live Cutie paint to its stored observation
 after a fresh preview on Alpha. The deployed hashes of all four
 tracking modules matched the worktree in both matrices. The final scan
 found no owned containers, networks, image tags, listeners or management
-sockets. [Verification receipt](../runs/tracking-boundaries-2e0rdxyc/verification.json)
+sockets. [Verification receipt](research/2026-12-15-evidence/acceptance/tracking/tracking-boundaries-2e0rdxyc/verification.json)
 
 ### December 5 native lifecycle and source-window repeat
 
@@ -2214,8 +2214,8 @@ excluded from live cadence. Ten paints in this short window had a P95 of
 zero. The trace identifies the stage where the deadline was exceeded.
 The cause of the long Cutie step remains unknown.
 
-[Browser trace](../runs/acceptance-tracking-d01478a97282/browser/result.json)
-[Matrix receipt](../runs/acceptance-matrix-3l47s9vf/matrix.json)
+[Browser trace](research/2026-12-15-evidence/acceptance/tracking/tracking-d01478a97282/browser/result.json)
+[Matrix receipt](research/2026-12-15-evidence/acceptance/matrix/matrix-3l47s9vf/matrix.json)
 
 A repeat with the same configuration reached 99.29 live seconds. It
 published 456 fresh results at 4.59 FPS, and Chromium painted all 456
@@ -2237,8 +2237,8 @@ is separate from the 300-second admission measure. The worker can lose
 fresh outputs even when the camera continues supplying frames and the
 queue remains bounded.
 
-[Repeat browser trace](../runs/acceptance-tracking-0f8f7dfc98fa/browser/result.json)
-[Repeat matrix receipt](../runs/acceptance-matrix-y2nselr5/matrix.json)
+[Repeat browser trace](research/2026-12-15-evidence/acceptance/tracking/tracking-0f8f7dfc98fa/browser/result.json.gz)
+[Repeat matrix receipt](research/2026-12-15-evidence/acceptance/matrix/matrix-y2nselr5/matrix.json)
 
 The same worker change passed three more hosted browser journeys. A
 missing checkpoint prevented startup, and restoration enabled a genuine
@@ -2249,7 +2249,7 @@ reply and a dropped request, and reconciled the actual terminal session
 after a later Stop. The matrix verified the deployment and teardown
 receipts for all three cases.
 
-[Lifecycle matrix receipt](../runs/acceptance-matrix-yfkra8sl/matrix.json)
+[Lifecycle matrix receipt](research/2026-12-15-evidence/acceptance/matrix/matrix-yfkra8sl/matrix.json)
 
 The next rollback-journal duration run stopped at 65.31 seconds with
 `TRACKING_STORAGE_BUSY`. Chromium painted 304 pairs at 4.65 FPS with a
@@ -2260,7 +2260,7 @@ raised. The browser freshness notice also describes the source frame's
 age and whether the check took place before or after saving the result.
 The new notice was present in the built bundle for the 65-second run.
 
-[Rollback duration trace](../runs/acceptance-tracking-4991d6338eee/browser/result.json)
+[Rollback duration trace](research/2026-12-15-evidence/acceptance/tracking/tracking-4991d6338eee/browser/result.json.gz)
 
 The [contention charter](../tests/acceptance/tracking/README.md#sqlite-contention-during-a-hosted-tracking-session)
 compared two more disposable native deployments using SQLite 3.53.1.
@@ -2278,10 +2278,10 @@ failure has no recorded owner of the competing lock. The native default
 journal mode remains unchanged. Fleet continues to use its existing WAL
 overlay for the local tracking store.
 
-[Read transaction, rollback journal](../runs/tracking-storage-injection-2VnVz31s/delete.json)
-[Read and write reservations, WAL](../runs/tracking-storage-injection-2VnVz31s/wal.json)
-[Camera feed log](../runs/acceptance-tracking-1cf6792f9f85/host.log)
-[Cutie worker log](../runs/acceptance-tracking-a8af1abc7a9b/worker.log)
+[Read transaction, rollback journal](research/2026-12-15-evidence/acceptance/tracking/tracking-storage-injection-2VnVz31s/delete.json)
+[Read and write reservations, WAL](research/2026-12-15-evidence/acceptance/tracking/tracking-storage-injection-2VnVz31s/wal.json)
+[Camera feed log](research/2026-12-15-evidence/acceptance/tracking/tracking-1cf6792f9f85/host.log.txt)
+[Cutie worker log](research/2026-12-15-evidence/acceptance/tracking/tracking-a8af1abc7a9b/worker.log.txt)
 
 The December 5 native duration repeat selected `PUPPYPI_EVIDENCE_WAL=1`
 with the same explicit CPU placement and original tracking profile. The
@@ -2302,9 +2302,9 @@ the preceding model step was still running. The model's median and P95
 were 191 ms and 235 ms. The full window and display age passed. Cadence
 and the overall duration case remain **FAIL**.
 
-[Full duration browser trace](../runs/acceptance-tracking-8ac437d088e6/browser/result.json)
-[Independent database, image and browser verification](../runs/acceptance-tracking-8ac437d088e6/duration-verification.json)
-[Matrix receipt](../runs/acceptance-matrix-pxw39vzn/matrix.json)
+[Full duration browser trace](research/2026-12-15-evidence/acceptance/tracking/tracking-8ac437d088e6/browser/result.json.gz)
+[Independent database, image and browser verification](research/2026-12-15-evidence/acceptance/tracking/tracking-8ac437d088e6/duration-verification.json)
+[Matrix receipt](research/2026-12-15-evidence/acceptance/matrix/matrix-pxw39vzn/matrix.json)
 
 ### Per-result service budget in the completed five-minute runs
 
@@ -2331,7 +2331,7 @@ over-budget count measures service-time pressure, while the source
 sequence records actual skips. Both timing constraints remain relevant to
 the 5 FPS gate under the unchanged profile.
 
-[Two-run timing comparison](../runs/tracking-worker-budget-kOSbueNX/comparison.json)
+[Two-run timing comparison](research/2026-12-15-evidence/acceptance/tracking/tracking-worker-budget-kOSbueNX/comparison.json)
 
 Eight archived Fleet motion probes also retained 342 original Gazebo
 camera-clock messages over short intervals between 8.4 and 15.1 seconds.
@@ -2345,7 +2345,7 @@ evidence for the sampled Fleet motion workloads. The native Tracking
 duration profile needs its own raw camera measurement alongside actual
 JPEG admission and worker results.
 
-[Fleet source-clock grid analysis](../runs/camera-clock-slot-analysis-Dumwc4Kj/comparison.json)
+[Fleet source-clock grid analysis](research/2026-12-15-evidence/acceptance/tracking/camera-clock-slot-analysis-Dumwc4Kj/comparison.json)
 
 ### Native camera supply in a complete hosted Tracking window
 
@@ -2375,9 +2375,9 @@ inbox admission and Cutie measurements are separate product stages. A future
 slot scheduler would still need to preserve the source pair and clear
 the service-time requirement on the actual worker.
 
-[Source sequence join and slot analysis](../runs/tracking-native-source-probe-IJT6sAAp/comparison.json)
-[Hosted Tracking browser result](../runs/acceptance-tracking-eaa2e99def59/browser/result.json)
-[Observer and launcher receipt](../runs/tracking-native-source-probe-IJT6sAAp/receipt.json)
+[Source sequence join and slot analysis](research/2026-12-15-evidence/acceptance/tracking/tracking-native-source-probe-IJT6sAAp/comparison.json)
+[Hosted Tracking browser result](research/2026-12-15-evidence/acceptance/tracking/tracking-eaa2e99def59/browser/result.json.gz)
+[Observer and launcher receipt](research/2026-12-15-evidence/acceptance/tracking/tracking-native-source-probe-IJT6sAAp/receipt.json)
 
 The rebuilt Fleet Tracking lifecycle and source-restart journeys also
 passed. Admin stopped an original SAM preview, handed the CPU slot to
@@ -2389,7 +2389,7 @@ preview. Both deployments reported clean teardown. These cases verify
 ownership transfer and source recovery on the tested build. The sustained
 5 FPS criterion remains open.
 
-[Rebuilt Fleet model lifecycle matrix](../runs/acceptance-matrix-81hezo8y/matrix.json)
+[Rebuilt Fleet model lifecycle matrix](research/2026-12-15-evidence/acceptance/matrix/matrix-81hezo8y/matrix.json)
 
 ### Fixed-slot admission experiment
 
@@ -2415,9 +2415,9 @@ the 1,408 credited observations. Claim-to-precommit time was 206 ms median
 and 250 ms P95. The run separates the admission cap from the serial
 inference budget. Both constrain the usable throughput on this host.
 
-[Fixed-slot matrix](../runs/acceptance-matrix-2oed8xzr/matrix.json)
-[Fixed-slot browser evidence](../runs/acceptance-tracking-2afae7b43ae0/browser/result.json)
-[Fixed-slot cleanup](../runs/acceptance-tracking-2afae7b43ae0/teardown-status.json)
+[Fixed-slot matrix](research/2026-12-15-evidence/acceptance/matrix/matrix-2oed8xzr/matrix.json)
+[Fixed-slot browser evidence](research/2026-12-15-evidence/acceptance/tracking/tracking-2afae7b43ae0/browser/result.json.gz)
+[Fixed-slot cleanup](research/2026-12-15-evidence/acceptance/tracking/tracking-2afae7b43ae0/teardown-status.json)
 
 The new minimum-interval control used the same supported model, scene, CPU
 configuration, WAL and acceptance criteria. Both were full 300-second
@@ -2435,9 +2435,9 @@ and browser pairing gates. The observed five-result difference is small
 compared with variation across prior shared-host runs. The experiment leaves
 the default schedule unchanged and does not qualify sustained 5 FPS.
 
-[Minimum-interval matrix](../runs/acceptance-matrix-npzb0e0h/matrix.json)
-[Minimum-interval browser evidence](../runs/acceptance-tracking-c8abc5c3add4/browser/result.json)
-[Minimum-interval cleanup](../runs/acceptance-tracking-c8abc5c3add4/teardown-status.json)
+[Minimum-interval matrix](research/2026-12-15-evidence/acceptance/matrix/matrix-npzb0e0h/matrix.json)
+[Minimum-interval browser evidence](research/2026-12-15-evidence/acceptance/tracking/tracking-c8abc5c3add4/browser/result.json.gz)
+[Minimum-interval cleanup](research/2026-12-15-evidence/acceptance/tracking/tracking-c8abc5c3add4/teardown-status.json)
 
 A separate CPU-affinity replay used 25 saved entries from the fixed-slot
 native run and the retained Fleet clip with their original seeds. Each
@@ -2452,7 +2452,7 @@ reuse the same Torch/Cutie code. These timings are offline model steps.
 | 32 logical CPUs on 16 physical cores | 128 ms | 171 ms | 50 / 50 |
 | 16 physical cores, repeat | 176 ms | 226 ms | 39 / 50 |
 
-[Saved-input CPU results](../runs/tracking-slot-comparison-ZNu03X/)
+[Saved-input CPU results](research/2026-12-15-evidence/acceptance/tracking/tracking-slot-comparison-ZNu03X/)
 
 The 24-physical-core hosted rerun kept fixed-slot scheduling and the original
 model and criteria. It completed the full duration with 1,460 credited
@@ -2461,8 +2461,8 @@ results at 4.867 FPS and 1,458 matching browser paints. Display-age P95 was
 fell during the preceding model call. The throughput criterion still failed,
 and teardown returned zero.
 
-[24-core matrix](../runs/acceptance-matrix-luohg2ba/matrix.json)
-[24-core browser evidence](../runs/acceptance-tracking-70b5e85af308/browser/result.json)
+[24-core matrix](research/2026-12-15-evidence/acceptance/matrix/matrix-luohg2ba/matrix.json)
+[24-core browser evidence](research/2026-12-15-evidence/acceptance/tracking/tracking-70b5e85af308/browser/result.json.gz)
 
 The first hosted 32-logical-CPU placement stopped after 52.29 seconds on a
 614 ms capture gap against the original 600 ms limit. Two model calls
@@ -2471,8 +2471,8 @@ all 252 credited results before the terminal state; display-age P95 was
 696 ms. The gap remained visible and the scoped host and worker closed.
 The offline replay timing did not predict this shared-host tail behavior.
 
-[32-thread matrix](../runs/acceptance-matrix-tnocf7jv/matrix.json)
-[32-thread browser evidence](../runs/acceptance-tracking-78e3427699dc/browser/result.json)
+[32-thread matrix](research/2026-12-15-evidence/acceptance/matrix/matrix-tnocf7jv/matrix.json)
+[32-thread browser evidence](research/2026-12-15-evidence/acceptance/tracking/tracking-78e3427699dc/browser/result.json.gz)
 
 With the 32 worker threads moved to the other CPU socket and Gazebo kept
 on separate physical cores, the final fixed-slot run completed the full
@@ -2485,9 +2485,9 @@ window, the input supply was below 1,500. The 5 FPS gate remains **FAIL**.
 The run ended with explicit Stop and no test listeners or containers
 remaining. The result applies to the measured shared-host placement.
 
-[Final fixed-slot matrix](../runs/acceptance-matrix-aylah5yi/matrix.json)
-[Final fixed-slot browser evidence](../runs/acceptance-tracking-5b05ce5edb5c/browser/result.json)
-[Final fixed-slot cleanup](../runs/acceptance-tracking-5b05ce5edb5c/teardown-status.json)
+[Final fixed-slot matrix](research/2026-12-15-evidence/acceptance/matrix/matrix-aylah5yi/matrix.json)
+[Final fixed-slot browser evidence](research/2026-12-15-evidence/acceptance/tracking/tracking-5b05ce5edb5c/browser/result.json.gz)
+[Final fixed-slot cleanup](research/2026-12-15-evidence/acceptance/tracking/tracking-5b05ce5edb5c/teardown-status.json)
 
 ### Experimental 6 Hz camera admission
 
@@ -2521,9 +2521,9 @@ different times. The comparison measures the Gazebo tracking workflow.
 It leaves held-out mask quality, physical-phone latency and run-to-run
 repeatability open. The default 5 Hz configuration stays in place.
 
-[First 6 Hz matrix](../runs/acceptance-matrix-wb6cxy2q/matrix.json)
-[Full 6 Hz measurement with the terminal-check failure](../runs/acceptance-matrix-9s7ph8rn/matrix.json)
-[Measurement comparison](../runs/tracking-six-hz-YUiAo2/comparison.json)
+[First 6 Hz matrix](research/2026-12-15-evidence/acceptance/matrix/matrix-wb6cxy2q/matrix.json)
+[Full 6 Hz measurement with the terminal-check failure](research/2026-12-15-evidence/acceptance/matrix/matrix-9s7ph8rn/matrix.json)
+[Measurement comparison](research/2026-12-15-evidence/acceptance/tracking/tracking-six-hz-YUiAo2/comparison.json)
 
 The final rerun passed the complete native `tracking-duration` case at
 6 Hz. Over 300 seconds it credited 1,615 original Cutie results (5.383
@@ -2537,6 +2537,6 @@ SQLite and asset check confirmed 1,371 unique PNG digests for the credited
 results and terminal pair. All owned test resources closed. The first
 6 Hz failure remains relevant when evaluating shared-host reliability.
 
-[Passing native matrix](../runs/acceptance-matrix-_x_9ck1t/matrix.json)
-[Passing browser journey](../runs/acceptance-tracking-3c3ab764d09c/browser/result.json)
-[Independent asset verification](../runs/tracking-six-hz-YUiAo2/verified-assets.json)
+[Passing native matrix](research/2026-12-15-evidence/acceptance/matrix/matrix-_x_9ck1t/matrix.json)
+[Passing browser journey](research/2026-12-15-evidence/acceptance/tracking/tracking-3c3ab764d09c/browser/result.json.gz)
+[Independent asset verification](research/2026-12-15-evidence/acceptance/tracking/tracking-six-hz-YUiAo2/verified-assets.json)

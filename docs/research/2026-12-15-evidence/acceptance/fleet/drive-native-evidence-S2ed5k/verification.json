@@ -1,0 +1,297 @@
+{
+  "runs": {
+    "baseline": {
+      "run": "acceptance-fleet-f331e24e6a04",
+      "matrix": "PASS",
+      "windows": [
+        {
+          "label": "Direct loss: motion around adapter ACK",
+          "displacement_cm": 0.8291446086461495,
+          "passed": true,
+          "coverage_complete": true,
+          "native_coverage_complete": null,
+          "native_ack_endpoint_cm": null,
+          "native_ack_endpoint_yaw_rad": null,
+          "native_post_ack_peak_yaw_rad": null,
+          "contact_samples_in_window": null,
+          "native_ack_endpoint_passed": null,
+          "sdk_timing_complete": true,
+          "pulse_joint_evidence_complete": null,
+          "controller_evidence_complete": null
+        },
+        {
+          "label": "Half-open transport: motion after observing a newer SDK stop count",
+          "displacement_cm": 0.14298215677068704,
+          "passed": true,
+          "coverage_complete": true,
+          "native_coverage_complete": null,
+          "native_ack_endpoint_cm": null,
+          "native_ack_endpoint_yaw_rad": null,
+          "native_post_ack_peak_yaw_rad": null,
+          "contact_samples_in_window": null,
+          "native_ack_endpoint_passed": null,
+          "sdk_timing_complete": true,
+          "pulse_joint_evidence_complete": null,
+          "controller_evidence_complete": null
+        },
+        {
+          "label": "Explicit Stop: motion around adapter ACK",
+          "displacement_cm": 0.131021931634264,
+          "passed": true,
+          "coverage_complete": true,
+          "native_coverage_complete": null,
+          "native_ack_endpoint_cm": null,
+          "native_ack_endpoint_yaw_rad": null,
+          "native_post_ack_peak_yaw_rad": null,
+          "contact_samples_in_window": null,
+          "native_ack_endpoint_passed": null,
+          "sdk_timing_complete": null,
+          "pulse_joint_evidence_complete": null,
+          "controller_evidence_complete": null
+        },
+        {
+          "label": "Keyboard STOP while Forward was held",
+          "displacement_cm": 0.7090310879695517,
+          "passed": true,
+          "coverage_complete": true,
+          "native_coverage_complete": null,
+          "native_ack_endpoint_cm": null,
+          "native_ack_endpoint_yaw_rad": null,
+          "native_post_ack_peak_yaw_rad": null,
+          "contact_samples_in_window": null,
+          "native_ack_endpoint_passed": null,
+          "sdk_timing_complete": true,
+          "pulse_joint_evidence_complete": null,
+          "controller_evidence_complete": null
+        }
+      ],
+      "native_probe": null,
+      "teardown": {
+        "run_exit_code": 0,
+        "teardown_exit_code": 0
+      }
+    },
+    "required_pose": {
+      "run": "acceptance-fleet-fc4e4d4f068a",
+      "matrix": "FAIL",
+      "windows": [
+        {
+          "label": "Direct loss: motion around adapter ACK",
+          "displacement_cm": 1.0092668390406678,
+          "passed": false,
+          "coverage_complete": true,
+          "native_coverage_complete": true,
+          "native_ack_endpoint_cm": 0.5401995142502024,
+          "native_ack_endpoint_yaw_rad": 0.014401005128596683,
+          "native_post_ack_peak_yaw_rad": 0.013075255039240095,
+          "contact_samples_in_window": null,
+          "native_ack_endpoint_passed": true,
+          "sdk_timing_complete": true,
+          "pulse_joint_evidence_complete": true,
+          "controller_evidence_complete": null
+        },
+        {
+          "label": "Half-open transport: motion after observing a newer SDK stop count",
+          "displacement_cm": 0.11256226289716961,
+          "passed": true,
+          "coverage_complete": true,
+          "native_coverage_complete": true,
+          "native_ack_endpoint_cm": 0.6560428895148713,
+          "native_ack_endpoint_yaw_rad": 0.006628236664884089,
+          "native_post_ack_peak_yaw_rad": 0.007269295588730047,
+          "contact_samples_in_window": null,
+          "native_ack_endpoint_passed": true,
+          "sdk_timing_complete": true,
+          "pulse_joint_evidence_complete": true,
+          "controller_evidence_complete": null
+        },
+        {
+          "label": "Explicit Stop: motion around adapter ACK",
+          "displacement_cm": 0.21936920564823345,
+          "passed": true,
+          "coverage_complete": true,
+          "native_coverage_complete": true,
+          "native_ack_endpoint_cm": 0.3256529356987973,
+          "native_ack_endpoint_yaw_rad": 0.011291705657191202,
+          "native_post_ack_peak_yaw_rad": 0.010969475903766483,
+          "contact_samples_in_window": null,
+          "native_ack_endpoint_passed": true,
+          "sdk_timing_complete": null,
+          "pulse_joint_evidence_complete": null,
+          "controller_evidence_complete": null
+        },
+        {
+          "label": "Keyboard STOP while Forward was held",
+          "displacement_cm": 0.1578397768145211,
+          "passed": true,
+          "coverage_complete": true,
+          "native_coverage_complete": true,
+          "native_ack_endpoint_cm": 1.1346269580298878,
+          "native_ack_endpoint_yaw_rad": 0.016538896335117636,
+          "native_post_ack_peak_yaw_rad": 0.018777412058291573,
+          "contact_samples_in_window": null,
+          "native_ack_endpoint_passed": false,
+          "sdk_timing_complete": true,
+          "pulse_joint_evidence_complete": true,
+          "controller_evidence_complete": null
+        }
+      ],
+      "native_probe": {
+        "code": 0,
+        "signal": null,
+        "sample_count": 362,
+        "errors": [],
+        "stream_errors": []
+      },
+      "teardown": {
+        "run_exit_code": 1,
+        "teardown_exit_code": 0
+      }
+    },
+    "expanded": {
+      "run": "acceptance-fleet-25d237b13829",
+      "matrix": "FAIL",
+      "windows": [
+        {
+          "label": "Direct loss: motion around adapter ACK",
+          "displacement_cm": 0.09733733307888497,
+          "passed": true,
+          "coverage_complete": true,
+          "native_coverage_complete": true,
+          "native_ack_endpoint_cm": 0.03155588343789976,
+          "native_ack_endpoint_yaw_rad": -0.0030876654043940134,
+          "native_post_ack_peak_yaw_rad": 0.0034096524318032876,
+          "contact_samples_in_window": null,
+          "native_ack_endpoint_passed": true,
+          "sdk_timing_complete": true,
+          "pulse_joint_evidence_complete": true,
+          "controller_evidence_complete": true
+        },
+        {
+          "label": "Half-open transport: motion after observing a newer SDK stop count",
+          "displacement_cm": 0.05671834520952201,
+          "passed": true,
+          "coverage_complete": true,
+          "native_coverage_complete": true,
+          "native_ack_endpoint_cm": 0.8130569665008704,
+          "native_ack_endpoint_yaw_rad": -0.0019231544810897558,
+          "native_post_ack_peak_yaw_rad": 0.004001860732775456,
+          "contact_samples_in_window": null,
+          "native_ack_endpoint_passed": true,
+          "sdk_timing_complete": true,
+          "pulse_joint_evidence_complete": true,
+          "controller_evidence_complete": true
+        },
+        {
+          "label": "Explicit Stop: motion around adapter ACK",
+          "displacement_cm": 0.22131495578113594,
+          "passed": true,
+          "coverage_complete": true,
+          "native_coverage_complete": true,
+          "native_ack_endpoint_cm": 0.10501009147784811,
+          "native_ack_endpoint_yaw_rad": 0.00024092189244422077,
+          "native_post_ack_peak_yaw_rad": 0.00038742283021103024,
+          "contact_samples_in_window": null,
+          "native_ack_endpoint_passed": true,
+          "sdk_timing_complete": null,
+          "pulse_joint_evidence_complete": null,
+          "controller_evidence_complete": null
+        },
+        {
+          "label": "Keyboard STOP while Forward was held",
+          "displacement_cm": 0.2854199713430817,
+          "passed": true,
+          "coverage_complete": true,
+          "native_coverage_complete": true,
+          "native_ack_endpoint_cm": 0.16303741438075925,
+          "native_ack_endpoint_yaw_rad": -0.006967983146898616,
+          "native_post_ack_peak_yaw_rad": 0.006694876792983512,
+          "contact_samples_in_window": null,
+          "native_ack_endpoint_passed": true,
+          "sdk_timing_complete": true,
+          "pulse_joint_evidence_complete": true,
+          "controller_evidence_complete": true
+        },
+        {
+          "label": "Direct loss (+45 ms): motion around adapter ACK",
+          "displacement_cm": 0.9601533432926057,
+          "passed": true,
+          "coverage_complete": true,
+          "native_coverage_complete": true,
+          "native_ack_endpoint_cm": 0.9505024431380311,
+          "native_ack_endpoint_yaw_rad": -0.013364986531948965,
+          "native_post_ack_peak_yaw_rad": 0.014588866783861036,
+          "contact_samples_in_window": null,
+          "native_ack_endpoint_passed": true,
+          "sdk_timing_complete": true,
+          "pulse_joint_evidence_complete": true,
+          "controller_evidence_complete": true
+        },
+        {
+          "label": "Direct loss (+95 ms): motion around adapter ACK",
+          "displacement_cm": 1.8681305256927718,
+          "passed": false,
+          "coverage_complete": true,
+          "native_coverage_complete": true,
+          "native_ack_endpoint_cm": 1.4906481373644862,
+          "native_ack_endpoint_yaw_rad": -0.0010687990092419844,
+          "native_post_ack_peak_yaw_rad": 0.0031768318853729605,
+          "contact_samples_in_window": null,
+          "native_ack_endpoint_passed": false,
+          "sdk_timing_complete": true,
+          "pulse_joint_evidence_complete": true,
+          "controller_evidence_complete": true
+        },
+        {
+          "label": "Direct loss (+170 ms): motion around adapter ACK",
+          "displacement_cm": 0.7869762182329666,
+          "passed": true,
+          "coverage_complete": true,
+          "native_coverage_complete": true,
+          "native_ack_endpoint_cm": 1.4542837764354855,
+          "native_ack_endpoint_yaw_rad": -0.0009750188117869583,
+          "native_post_ack_peak_yaw_rad": 0.005964225561892801,
+          "contact_samples_in_window": null,
+          "native_ack_endpoint_passed": false,
+          "sdk_timing_complete": true,
+          "pulse_joint_evidence_complete": true,
+          "controller_evidence_complete": true
+        },
+        {
+          "label": "Direct loss (+240 ms): motion around adapter ACK",
+          "displacement_cm": 0.4155526062948249,
+          "passed": true,
+          "coverage_complete": true,
+          "native_coverage_complete": true,
+          "native_ack_endpoint_cm": 0.6051909508949692,
+          "native_ack_endpoint_yaw_rad": -0.001294378346179126,
+          "native_post_ack_peak_yaw_rad": 0.0019828928621408864,
+          "contact_samples_in_window": null,
+          "native_ack_endpoint_passed": true,
+          "sdk_timing_complete": true,
+          "pulse_joint_evidence_complete": true,
+          "controller_evidence_complete": true
+        }
+      ],
+      "native_probe": {
+        "code": 0,
+        "signal": null,
+        "sample_count": 790,
+        "errors": [],
+        "stream_errors": []
+      },
+      "teardown": {
+        "run_exit_code": 1,
+        "teardown_exit_code": 0
+      }
+    }
+  },
+  "matching_app_source_fingerprints": true,
+  "remaining_owned_resources": {
+    "containers": [],
+    "image_tags": [],
+    "networks": [],
+    "listeners": [],
+    "sockets": []
+  }
+}

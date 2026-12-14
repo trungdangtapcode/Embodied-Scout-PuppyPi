@@ -1,0 +1,6 @@
+scout-1  | Traceback (most recent call last):
+scout-1  |   File "/app/scripts/gazebo_session.py", line 17, in <module>
+scout-1  |     from deployment.simulation.runtime_container import gazebo_cpu_resources, prepare_compose, setup
+scout-1  |   File "/app/deployment/simulation/runtime_container.py", line 11, in <module>
+scout-1  |     from .bridge_services import isolate_bridge
+scout-1  | ModuleNotFoundError: No module named 'deployment.simulation.bridge_services'

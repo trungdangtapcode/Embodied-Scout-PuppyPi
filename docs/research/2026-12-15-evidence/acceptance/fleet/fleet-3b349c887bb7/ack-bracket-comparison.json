@@ -1,0 +1,350 @@
+[
+  {
+    "run": "runs/acceptance-fleet-3b349c887bb7",
+    "native_pose_samples": 407,
+    "windows": [
+      {
+        "name": "Direct loss: motion around adapter ACK",
+        "before_ack": {
+          "trigger_to_ack_ms": 21,
+          "pre_trigger_age_ms": 1.829345703125,
+          "pre_ack_age_ms": 2.605712890625,
+          "maximum_bracketing_gap_ms": 20.8193359375,
+          "start_sample_ms": 1796428083867.1707,
+          "last_pre_ack_sample_cm": 0.2137652013645613,
+          "issue": null
+        },
+        "across_ack": {
+          "bracketing_samples_ms": 20.8193359375,
+          "between_samples_cm": 0.19197427095046085,
+          "first_post_ack_sample_ms": 18.213623046875,
+          "from_first_post_ack_sample_to_end_cm": 0.3256354005735795
+        },
+        "sdk_from_ack": {
+          "callback_start_ms_from_ack": 8.149169921875,
+          "callback_wall_ms": 2.328857421875,
+          "first_target_ms_from_ack": 17.344482421875,
+          "post_callback_joint_writes_at_first_target": 1,
+          "all_joints_refreshed_target_ms_from_ack": 59.672119140625
+        },
+        "native_endpoint_cm": 0.13381400767799273,
+        "native_endpoint_passed": true,
+        "native_coverage_issue": null,
+        "sampled_peak_from_first_post_ack_cm": 0.4625964476159648
+      },
+      {
+        "name": "Half-open transport: motion after observing a newer SDK stop count",
+        "before_ack": {
+          "trigger_to_ack_ms": 298,
+          "pre_trigger_age_ms": 7.924560546875,
+          "pre_ack_age_ms": 15.27587890625,
+          "maximum_bracketing_gap_ms": 22.303466796875,
+          "start_sample_ms": 1796428085867.0754,
+          "last_pre_ack_sample_cm": 3.5738010504115283,
+          "issue": null
+        },
+        "across_ack": {
+          "bracketing_samples_ms": 19.96728515625,
+          "between_samples_cm": 0.396562294590843,
+          "first_post_ack_sample_ms": 4.69140625,
+          "from_first_post_ack_sample_to_end_cm": 1.017167077359135
+        },
+        "sdk_from_ack": {
+          "callback_start_ms_from_ack": 9.392578125,
+          "callback_wall_ms": 2.193115234375,
+          "first_target_ms_from_ack": 16.350830078125,
+          "post_callback_joint_writes_at_first_target": 0,
+          "all_joints_refreshed_target_ms_from_ack": 42.11083984375
+        },
+        "native_endpoint_cm": 1.4125727355228994,
+        "native_endpoint_passed": false,
+        "native_coverage_issue": null,
+        "sampled_peak_from_first_post_ack_cm": 1.2864922753262322
+      },
+      {
+        "name": "Explicit Stop: motion around adapter ACK",
+        "before_ack": {
+          "trigger_to_ack_ms": 124,
+          "pre_trigger_age_ms": 3.678955078125,
+          "pre_ack_age_ms": 4.57568359375,
+          "maximum_bracketing_gap_ms": 21.22265625,
+          "start_sample_ms": 1796428087996.321,
+          "last_pre_ack_sample_cm": 0.4771303740095986,
+          "issue": null
+        },
+        "across_ack": {
+          "bracketing_samples_ms": 20.00439453125,
+          "between_samples_cm": 0.1432034662200069,
+          "first_post_ack_sample_ms": 15.4287109375,
+          "from_first_post_ack_sample_to_end_cm": 0.0021292702126309675
+        },
+        "sdk_from_ack": null,
+        "native_endpoint_cm": 0.145287786088712,
+        "native_endpoint_passed": true,
+        "native_coverage_issue": null,
+        "sampled_peak_from_first_post_ack_cm": 0.12326368078670275
+      },
+      {
+        "name": "Keyboard STOP while Forward was held",
+        "before_ack": {
+          "trigger_to_ack_ms": 13,
+          "pre_trigger_age_ms": 9.41015625,
+          "pre_ack_age_ms": 2.368896484375,
+          "maximum_bracketing_gap_ms": 20.955810546875,
+          "start_sample_ms": 1796428089360.5898,
+          "last_pre_ack_sample_cm": 0.28703705955860886,
+          "issue": null
+        },
+        "across_ack": {
+          "bracketing_samples_ms": 20.955810546875,
+          "between_samples_cm": 0.08943154158862214,
+          "first_post_ack_sample_ms": 18.5869140625,
+          "from_first_post_ack_sample_to_end_cm": 0.3344600065340221
+        },
+        "sdk_from_ack": {
+          "callback_start_ms_from_ack": 13.66943359375,
+          "callback_wall_ms": 0.398681640625,
+          "first_target_ms_from_ack": 20.07373046875,
+          "post_callback_joint_writes_at_first_target": 0,
+          "all_joints_refreshed_target_ms_from_ack": 26.467041015625
+        },
+        "native_endpoint_cm": 0.31646626526783794,
+        "native_endpoint_passed": true,
+        "native_coverage_issue": null,
+        "sampled_peak_from_first_post_ack_cm": 0.3781356103514615
+      }
+    ]
+  },
+  {
+    "run": "runs/acceptance-fleet-b9105dc0a125",
+    "native_pose_samples": 741,
+    "windows": [
+      {
+        "name": "Direct loss: motion around adapter ACK",
+        "before_ack": {
+          "trigger_to_ack_ms": 9,
+          "pre_trigger_age_ms": 18.13623046875,
+          "pre_ack_age_ms": 5.264404296875,
+          "maximum_bracketing_gap_ms": 25.267822265625,
+          "start_sample_ms": 1796426076927.8638,
+          "last_pre_ack_sample_cm": 0.20709356703925028,
+          "issue": null
+        },
+        "across_ack": {
+          "bracketing_samples_ms": 25.267822265625,
+          "between_samples_cm": 0.3049106749947259,
+          "first_post_ack_sample_ms": 20.00341796875,
+          "from_first_post_ack_sample_to_end_cm": 0.2909679729780438
+        },
+        "sdk_from_ack": {
+          "callback_start_ms_from_ack": 16.9384765625,
+          "callback_wall_ms": 5.5380859375,
+          "first_target_ms_from_ack": 35.379638671875,
+          "post_callback_joint_writes_at_first_target": 0,
+          "all_joints_refreshed_target_ms_from_ack": 44.287353515625
+        },
+        "native_endpoint_cm": 0.22506922139666946,
+        "native_endpoint_passed": true,
+        "native_coverage_issue": null,
+        "sampled_peak_from_first_post_ack_cm": 0.431341633252105
+      },
+      {
+        "name": "Half-open transport: motion after observing a newer SDK stop count",
+        "before_ack": {
+          "trigger_to_ack_ms": 454,
+          "pre_trigger_age_ms": 7.67822265625,
+          "pre_ack_age_ms": 12.772705078125,
+          "maximum_bracketing_gap_ms": 32.998046875,
+          "start_sample_ms": 1796426078599.3218,
+          "last_pre_ack_sample_cm": 6.7962879259586675,
+          "issue": null
+        },
+        "across_ack": {
+          "bracketing_samples_ms": 16.73486328125,
+          "between_samples_cm": 0.3322745391260424,
+          "first_post_ack_sample_ms": 3.962158203125,
+          "from_first_post_ack_sample_to_end_cm": 0.9046099149596375
+        },
+        "sdk_from_ack": {
+          "callback_start_ms_from_ack": 15.100830078125,
+          "callback_wall_ms": 0.386962890625,
+          "first_target_ms_from_ack": 22.72216796875,
+          "post_callback_joint_writes_at_first_target": 0,
+          "all_joints_refreshed_target_ms_from_ack": 49.4697265625
+        },
+        "native_endpoint_cm": 1.2358085980484645,
+        "native_endpoint_passed": false,
+        "native_coverage_issue": null,
+        "sampled_peak_from_first_post_ack_cm": 1.1789871429949892
+      },
+      {
+        "name": "Explicit Stop: motion around adapter ACK",
+        "before_ack": {
+          "trigger_to_ack_ms": 39,
+          "pre_trigger_age_ms": 0.8662109375,
+          "pre_ack_age_ms": 11.220947265625,
+          "maximum_bracketing_gap_ms": 28.645263671875,
+          "start_sample_ms": 1796426081058.1338,
+          "last_pre_ack_sample_cm": 0.14004406484948975,
+          "issue": null
+        },
+        "across_ack": {
+          "bracketing_samples_ms": 12.504638671875,
+          "between_samples_cm": 0.06953700994756067,
+          "first_post_ack_sample_ms": 1.28369140625,
+          "from_first_post_ack_sample_to_end_cm": 0.19196876495000254
+        },
+        "sdk_from_ack": null,
+        "native_endpoint_cm": 0.2614985116362571,
+        "native_endpoint_passed": true,
+        "native_coverage_issue": null,
+        "sampled_peak_from_first_post_ack_cm": 0.326350938629692
+      },
+      {
+        "name": "Keyboard STOP while Forward was held",
+        "before_ack": {
+          "trigger_to_ack_ms": 16,
+          "pre_trigger_age_ms": 19.601806640625,
+          "pre_ack_age_ms": 4.273681640625,
+          "maximum_bracketing_gap_ms": 31.328125,
+          "start_sample_ms": 1796426082310.3982,
+          "last_pre_ack_sample_cm": 0.4476156609540037,
+          "issue": null
+        },
+        "across_ack": {
+          "bracketing_samples_ms": 12.290283203125,
+          "between_samples_cm": 0.18987944878895957,
+          "first_post_ack_sample_ms": 8.0166015625,
+          "from_first_post_ack_sample_to_end_cm": 0.12735361418177185
+        },
+        "sdk_from_ack": {
+          "callback_start_ms_from_ack": 30.005859375,
+          "callback_wall_ms": 3.81005859375,
+          "first_target_ms_from_ack": 42.9033203125,
+          "post_callback_joint_writes_at_first_target": 0,
+          "all_joints_refreshed_target_ms_from_ack": 62.3974609375
+        },
+        "native_endpoint_cm": 0.12909387373246178,
+        "native_endpoint_passed": true,
+        "native_coverage_issue": null,
+        "sampled_peak_from_first_post_ack_cm": 0.2560117108853651
+      },
+      {
+        "name": "Direct loss (+45 ms): motion around adapter ACK",
+        "before_ack": {
+          "trigger_to_ack_ms": 12,
+          "pre_trigger_age_ms": 2.721923828125,
+          "pre_ack_age_ms": 1.1279296875,
+          "maximum_bracketing_gap_ms": 26.787109375,
+          "start_sample_ms": 1796426084560.278,
+          "last_pre_ack_sample_cm": 0.3330038789658032,
+          "issue": null
+        },
+        "across_ack": {
+          "bracketing_samples_ms": 26.787109375,
+          "between_samples_cm": 0.8361803606449678,
+          "first_post_ack_sample_ms": 25.6591796875,
+          "from_first_post_ack_sample_to_end_cm": 0.5979307493532373
+        },
+        "sdk_from_ack": {
+          "callback_start_ms_from_ack": 15.337890625,
+          "callback_wall_ms": 0.330810546875,
+          "first_target_ms_from_ack": 20.348388671875,
+          "post_callback_joint_writes_at_first_target": 0,
+          "all_joints_refreshed_target_ms_from_ack": 44.898681640625
+        },
+        "native_endpoint_cm": 1.3115716573437657,
+        "native_endpoint_passed": false,
+        "native_coverage_issue": null,
+        "sampled_peak_from_first_post_ack_cm": 0.8359057897803741
+      },
+      {
+        "name": "Direct loss (+95 ms): motion around adapter ACK",
+        "before_ack": {
+          "trigger_to_ack_ms": 9,
+          "pre_trigger_age_ms": 12.236572265625,
+          "pre_ack_age_ms": 21.236572265625,
+          "maximum_bracketing_gap_ms": 27.60302734375,
+          "start_sample_ms": 1796426086381.7634,
+          "last_pre_ack_sample_cm": null,
+          "issue": "shared_endpoint_sample"
+        },
+        "across_ack": {
+          "bracketing_samples_ms": 27.60302734375,
+          "between_samples_cm": 0.5917238664750344,
+          "first_post_ack_sample_ms": 6.366455078125,
+          "from_first_post_ack_sample_to_end_cm": 1.0833468732686873
+        },
+        "sdk_from_ack": {
+          "callback_start_ms_from_ack": 3.259765625,
+          "callback_wall_ms": 0.436279296875,
+          "first_target_ms_from_ack": 7.989013671875,
+          "post_callback_joint_writes_at_first_target": 0,
+          "all_joints_refreshed_target_ms_from_ack": 35.50830078125
+        },
+        "native_endpoint_cm": 1.656386308750802,
+        "native_endpoint_passed": false,
+        "native_coverage_issue": null,
+        "sampled_peak_from_first_post_ack_cm": 1.3473438484792568
+      },
+      {
+        "name": "Direct loss (+170 ms): motion around adapter ACK",
+        "before_ack": {
+          "trigger_to_ack_ms": 11,
+          "pre_trigger_age_ms": 0.986083984375,
+          "pre_ack_age_ms": 11.986083984375,
+          "maximum_bracketing_gap_ms": 15.32958984375,
+          "start_sample_ms": 1796426088240.014,
+          "last_pre_ack_sample_cm": null,
+          "issue": "shared_endpoint_sample"
+        },
+        "across_ack": {
+          "bracketing_samples_ms": 15.32958984375,
+          "between_samples_cm": 0.3211440423551191,
+          "first_post_ack_sample_ms": 3.343505859375,
+          "from_first_post_ack_sample_to_end_cm": 1.1194356945299533
+        },
+        "sdk_from_ack": {
+          "callback_start_ms_from_ack": 9.23486328125,
+          "callback_wall_ms": 0.355224609375,
+          "first_target_ms_from_ack": 18.38818359375,
+          "post_callback_joint_writes_at_first_target": 0,
+          "all_joints_refreshed_target_ms_from_ack": 48.218017578125
+        },
+        "native_endpoint_cm": 1.4379780699624403,
+        "native_endpoint_passed": false,
+        "native_coverage_issue": null,
+        "sampled_peak_from_first_post_ack_cm": 1.4031091499562112
+      },
+      {
+        "name": "Direct loss (+240 ms): motion around adapter ACK",
+        "before_ack": {
+          "trigger_to_ack_ms": 9,
+          "pre_trigger_age_ms": 9.579833984375,
+          "pre_ack_age_ms": 4.8701171875,
+          "maximum_bracketing_gap_ms": 27.527099609375,
+          "start_sample_ms": 1796426090158.4202,
+          "last_pre_ack_sample_cm": 0.13111336349190744,
+          "issue": null
+        },
+        "across_ack": {
+          "bracketing_samples_ms": 27.527099609375,
+          "between_samples_cm": 0.36214102308051116,
+          "first_post_ack_sample_ms": 22.656982421875,
+          "from_first_post_ack_sample_to_end_cm": 0.31967210469100366
+        },
+        "sdk_from_ack": {
+          "callback_start_ms_from_ack": 1.55712890625,
+          "callback_wall_ms": 0.494384765625,
+          "first_target_ms_from_ack": 9.49658203125,
+          "post_callback_joint_writes_at_first_target": 0,
+          "all_joints_refreshed_target_ms_from_ack": 19.450927734375
+        },
+        "native_endpoint_cm": 0.1625290434179057,
+        "native_endpoint_passed": true,
+        "native_coverage_issue": null,
+        "sampled_peak_from_first_post_ack_cm": 0.4091910034182422
+      }
+    ]
+  }
+]

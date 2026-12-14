@@ -44,4 +44,4 @@ After that repair, `admin-ordering` and `checklists` passed from the
 same checkout. The consolidated receipt records all five browser
 results and the final scan of containers, networks, image tags,
 management sockets and listeners. That scan found no test-owned resources.
-[Verification receipt](../../../../runs/sdk-launch-acceptance-Hp0mEmsY/verification.json)
+[Verification receipt](../../../../docs/research/2026-12-15-evidence/acceptance/fleet/sdk-launch-acceptance-Hp0mEmsY/verification.json)

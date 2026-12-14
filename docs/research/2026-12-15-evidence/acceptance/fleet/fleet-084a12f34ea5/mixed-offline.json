@@ -1,0 +1,61 @@
+{
+  "physicalHardware": "unavailable",
+  "walk": [
+    {
+      "id": "pi-a",
+      "physical": {
+        "mode": "physical",
+        "connected": false,
+        "frame_id": null,
+        "control": {
+          "enabled": false,
+          "ready": false,
+          "armed": false,
+          "reason": "camera_disconnected"
+        }
+      },
+      "scopedFrameStatus": 409,
+      "continuingGazeboFrame": "63a14705-0bc5-4991-b9af-e53f30ca39f9:75"
+    },
+    {
+      "id": "pi-b",
+      "physical": {
+        "mode": "physical",
+        "connected": false,
+        "frame_id": null,
+        "control": {
+          "enabled": false,
+          "ready": false,
+          "armed": false,
+          "reason": "camera_disconnected"
+        }
+      },
+      "scopedFrameStatus": 409,
+      "continuingGazeboFrame": "63a14705-0bc5-4991-b9af-e53f30ca39f9:77"
+    }
+  ],
+  "relay": {
+    "configured": "lab-sim-camera",
+    "initial": [
+      "acceptance-fleet-084a12f34ea5-sim-gazebo-1",
+      "gazebo",
+      "lab-sim-camera"
+    ]
+  },
+  "physicalLifecycleStatus": 404,
+  "resumed": {
+    "mode": "simulation",
+    "connected": true,
+    "frame_id": "63a14705-0bc5-4991-b9af-e53f30ca39f9:81",
+    "control": {
+      "enabled": true,
+      "ready": true,
+      "armed": false,
+      "reason": "disarmed"
+    }
+  },
+  "failure": {
+    "step": "stop only Scout while Admin and the simulator supervisor remain running",
+    "error": "Error: expect(locator).toContainText(expected) failed\n\nLocator: getByRole('alert')\nExpected substring: \"Scout live service is unavailable\"\nReceived string:    \"Error: Scout live service unavailable (FileNotFoundError).\"\nTimeout: 5000ms\n\nCall log:\n  - Expect \"toContainText\" getByRole('alert') with timeout 5000ms\n  - waiting for getByRole('alert')\n    4 × locator resolved to <p role=\"alert\" class=\"host-admin-error\">Error: Scout live service unavailable (Connection…</p>\n      - unexpected value \"Error: Scout live service unavailable (ConnectionRefusedError).\"\n    10 × locator resolved to <p role=\"alert\" class=\"host-admin-error\">Error: Scout live service unavailable (FileNotFou…</p>\n       - unexpected value \"Error: Scout live service unavailable (FileNotFoundError).\"\n"
+  }
+}
