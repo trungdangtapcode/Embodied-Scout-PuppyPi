@@ -23,12 +23,13 @@ CONTAINER_DIR = "/home/ubuntu/share/src/scout-edge"
 FILES = ("puppypi_edge_relay.py", "puppypi_ros1_relay.py")
 
 
-def manager(action, allow_motion, wonderpi_normal=False, continuous_drive=False, robot_id=None):
+def manager(action, allow_motion, wonderpi_normal=False, continuous_drive=False, robot_id=None,
+            *, container_dir=None, port=18765):
     # Executed by the selected container's Python; no host ROS dependencies.
     return f'''
 import json,os,signal,subprocess,time
 from pathlib import Path
-directory=Path({CONTAINER_DIR!r})
+directory=Path({container_dir or CONTAINER_DIR!r})
 script=str(directory/'puppypi_ros1_relay.py')
 record_path=directory/'process.json'
 record=json.loads(record_path.read_text()) if record_path.is_file() else {{}}
@@ -56,7 +57,7 @@ elif action=='start':
     if alive():raise RuntimeError('Owned relay already running; stop explicitly before redeploying')
     directory.mkdir(parents=True,exist_ok=True)
     command='source /home/ubuntu/puppypi/devel/setup.bash; exec python3 -u '+script
-    command+=' --host 127.0.0.1 --port 18765'
+    command+=' --host 127.0.0.1 --port {int(port)}'
     if {robot_id!r}:command+=' --robot-id '+{robot_id!r}
     command+=' --continuous-drive' if {continuous_drive!r} else ' --max-burst-s 1'
     if {wonderpi_normal!r}:command+=' --wonderpi-normal'

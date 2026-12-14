@@ -8,6 +8,7 @@ import sys
 import time
 from types import SimpleNamespace
 
+import numpy as np
 import pytest
 
 
@@ -19,6 +20,56 @@ def controller_module(monkeypatch):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+def raw_info(ns=1000000000, frame="lens", fx=480.0):
+    return SimpleNamespace(
+        header=SimpleNamespace(stamp=SimpleNamespace(to_nsec=lambda: ns), frame_id=frame),
+        width=4, height=3, distortion_model="plumb_bob", binning_x=0, binning_y=0,
+        roi=SimpleNamespace(x_offset=0, y_offset=0, width=0, height=0, do_rectify=False),
+        K=[fx, 0, 2, 0, 480, 1, 0, 0, 1], D=[-.4, .2, .003, .001, 0],
+    )
+
+
+def test_mailbox_preserves_first_receipt_and_rejects_conflicting_data(controller_module):
+    camera = controller_module.CameraMailbox("/image", "/info", pair_wait_s=0)
+    pixels = np.zeros((3, 4, 3), np.uint8)
+    info = raw_info()
+    camera.receive_info(info)
+    camera.receive_image(pixels, info.header, 1.12)
+    _, original = camera.snapshot()
+    assert original["intrinsics"]["stamp_ns"] == original["ros_stamp_ns"] == "1000000000"
+    assert original["intrinsics"]["D"] == info.D
+    camera.receive_image(pixels.copy(), info.header, 1.)
+    _, repeat = camera.snapshot()
+    assert repeat["age_s"] >= original["age_s"] >= .12
+    assert repeat["sequence"] == original["sequence"]
+    camera.receive_image(pixels + 1, info.header, 1.5)
+    _, conflict = camera.snapshot()
+    assert conflict["sequence"] == original["sequence"]
+    assert not conflict["freshness_verified"]
+    assert conflict["calibration_error"] == "CONFLICTING_IMAGE_STAMP"
+    assert "intrinsics" not in conflict
+
+
+def test_mailbox_freezes_missing_pairs_bounds_info_and_detects_conflicts(controller_module):
+    camera = controller_module.CameraMailbox("/image", "/info", pair_wait_s=0)
+    pixels = np.zeros((3, 4, 3), np.uint8)
+    for offset in range(20):
+        camera.receive_info(raw_info(1000000000 + offset))
+    assert len(camera.info) == 8
+    camera.receive_info(raw_info(frame="different"))
+    camera.receive_image(pixels, raw_info().header, 1.)
+    assert camera.snapshot()[1]["calibration_error"] == "NO_MATCHING_CAMERA_INFO"
+    camera.receive_info(raw_info())
+    assert camera.snapshot()[1]["calibration_error"] == "NO_MATCHING_CAMERA_INFO"
+    for fx in (480., 490., 480.):
+        camera.receive_info(raw_info(2000000000, fx=fx))
+    camera.receive_image(pixels, raw_info(2000000000).header, 2.)
+    assert camera.snapshot()[1]["calibration_error"] == "CONFLICTING_CAMERA_INFO"
+    camera.receive_image(pixels, raw_info(3000000000).header, 3.)
+    camera.receive_info(raw_info(3000000000))
+    assert camera.snapshot()[1]["intrinsics"]["K"][0] == 480
 
 
 class Publisher:
