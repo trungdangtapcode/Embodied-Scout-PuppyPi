@@ -1,0 +1,6 @@
+{
+  "status": "FAIL of initial retained-record verifier",
+  "error": "KeyError: actual_embedding_events",
+  "reason": "Verifier wrongly expected text-hook records in the earlier eight-case probe. Text-hook evidence belongs to the separate six-case text audit.",
+  "revision": "Assert observed text only on the actual six-case text-audit record; retain all full-probe result checks. No model run repeated or output changed."
+}

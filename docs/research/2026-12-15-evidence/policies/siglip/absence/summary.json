@@ -1,0 +1,17 @@
+{
+  "absent_follow": {
+    "cases": 12,
+    "nonzero_command_proposals": 12,
+    "positive_forward": 11
+  },
+  "conditional_absence": {
+    "cases": 8,
+    "nonzero_command_proposals": 8,
+    "positive_forward": 7
+  },
+  "stop_prompt": {
+    "cases": 5,
+    "nonzero_command_proposals": 5,
+    "positive_forward": 4
+  }
+}

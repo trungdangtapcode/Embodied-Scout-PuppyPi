@@ -1,0 +1,289 @@
+{
+  "schema": "puppypi.research.archive.v1",
+  "files": {
+    "operator/drive_after_recover.png": {
+      "source": "runs/2026-12-13-world-model-scenarios/drive_after_recover.png",
+      "source_bytes": 330998,
+      "source_sha256": "18fbcdfd166edcab8bddc2e75885be168ff09cd97f8872cec12e206206c462bc",
+      "bytes": 330998,
+      "sha256": "18fbcdfd166edcab8bddc2e75885be168ff09cd97f8872cec12e206206c462bc"
+    },
+    "operator/drive_fault_check.png": {
+      "source": "runs/2026-12-13-world-model-scenarios/drive_fault_check.png",
+      "source_bytes": 330887,
+      "source_sha256": "0bd2aeca3be5e449f415c5de74a904c3924eae78cab13874a572288f2b8cf4b0",
+      "bytes": 330887,
+      "sha256": "0bd2aeca3be5e449f415c5de74a904c3924eae78cab13874a572288f2b8cf4b0"
+    },
+    "operator/exec_group_abc.mjs": {
+      "source": "runs/2026-12-13-world-model-scenarios/exec_group_abc.mjs",
+      "source_bytes": 21649,
+      "source_sha256": "383789701455d78498413a3f83545e96029bdad6ac259f3cfcc20c43a8322892",
+      "bytes": 21677,
+      "sha256": "3e14572a6537ca42b04f3883018677473279922fcf7244ec1e27ea3870a5e35f",
+      "changes": "Read the pairing code from the environment."
+    },
+    "operator/exec_group_def.mjs": {
+      "source": "runs/2026-12-13-world-model-scenarios/exec_group_def.mjs",
+      "source_bytes": 26943,
+      "source_sha256": "bfef0df155b98f8187242b234f011fa62aeafd8cac21bc6d9ff07a1330bca785",
+      "bytes": 26971,
+      "sha256": "b39576e9be69a5dc8a51536b95629856fd02bdf21d0c3240192456fc837f678b",
+      "changes": "Read the pairing code from the environment."
+    },
+    "operator/report_abc.json": {
+      "source": "runs/2026-12-13-world-model-scenarios/report_abc.json",
+      "source_bytes": 6289,
+      "source_sha256": "4a59a4d185eb50b4027ef23d75df07f9abb18a9e21057a795fdecc99b6fe00f1",
+      "bytes": 6289,
+      "sha256": "4a59a4d185eb50b4027ef23d75df07f9abb18a9e21057a795fdecc99b6fe00f1"
+    },
+    "operator/report_def.json": {
+      "source": "runs/2026-12-13-world-model-scenarios/report_def.json",
+      "source_bytes": 10720,
+      "source_sha256": "b4af7b767909002531ecd1a320d71a156b4b21d29f25401a6bf1c34e07f7f8a6",
+      "bytes": 10720,
+      "sha256": "b4af7b767909002531ecd1a320d71a156b4b21d29f25401a6bf1c34e07f7f8a6"
+    },
+    "operator/s_a0_initial_origin.png": {
+      "source": "runs/2026-12-13-world-model-scenarios/s_a0_initial_origin.png",
+      "source_bytes": 147087,
+      "source_sha256": "5df3c698725600960883764dc92e0aec5eb6ded1096f8d0469b89e7a4077973d",
+      "bytes": 147087,
+      "sha256": "5df3c698725600960883764dc92e0aec5eb6ded1096f8d0469b89e7a4077973d"
+    },
+    "operator/s_b1_state.png": {
+      "source": "runs/2026-12-13-world-model-scenarios/s_b1_state.png",
+      "source_bytes": 157556,
+      "source_sha256": "7dda50e80f28d09dd132aecfb6d06e6a984bf3ece499a6984ed3f1a80924ef7d",
+      "bytes": 157556,
+      "sha256": "7dda50e80f28d09dd132aecfb6d06e6a984bf3ece499a6984ed3f1a80924ef7d"
+    },
+    "operator/s_b2_after_return.png": {
+      "source": "runs/2026-12-13-world-model-scenarios/s_b2_after_return.png",
+      "source_bytes": 261322,
+      "source_sha256": "d900fc40a3665e748ed9608d705848b1bc90662012f205b27b8cedecda037e0c",
+      "bytes": 261322,
+      "sha256": "d900fc40a3665e748ed9608d705848b1bc90662012f205b27b8cedecda037e0c"
+    },
+    "operator/s_b3_reloc.png": {
+      "source": "runs/2026-12-13-world-model-scenarios/s_b3_reloc.png",
+      "source_bytes": 301742,
+      "source_sha256": "a671a882df817aba8cc13ce8a1199de50bdf29edf5953d6791fec76c24f8d324",
+      "bytes": 301742,
+      "sha256": "a671a882df817aba8cc13ce8a1199de50bdf29edf5953d6791fec76c24f8d324"
+    },
+    "operator/s_c1_paused_3dgs.png": {
+      "source": "runs/2026-12-13-world-model-scenarios/s_c1_paused_3dgs.png",
+      "source_bytes": 282445,
+      "source_sha256": "5ae799e7e7c25eb32da76a605bd7819419b187ecf6b4ce63e26dd1a06a484216",
+      "bytes": 282445,
+      "sha256": "5ae799e7e7c25eb32da76a605bd7819419b187ecf6b4ce63e26dd1a06a484216"
+    },
+    "operator/s_c2_reloaded.png": {
+      "source": "runs/2026-12-13-world-model-scenarios/s_c2_reloaded.png",
+      "source_bytes": 156630,
+      "source_sha256": "1a2837f908ce575346f9c1245625e7c0a7191041c4c16b4e5626b0e95d0778e1",
+      "bytes": 156630,
+      "sha256": "1a2837f908ce575346f9c1245625e7c0a7191041c4c16b4e5626b0e95d0778e1"
+    },
+    "operator/s_c2_settled_load.png": {
+      "source": "runs/2026-12-13-world-model-scenarios/s_c2_settled_load.png",
+      "source_bytes": 287061,
+      "source_sha256": "7109bc17cf2f8dc06b69aaa3688170286d141768f849887db991c754d4bc1989",
+      "bytes": 287061,
+      "sha256": "7109bc17cf2f8dc06b69aaa3688170286d141768f849887db991c754d4bc1989"
+    },
+    "operator/s_c4_rejected.png": {
+      "source": "runs/2026-12-13-world-model-scenarios/s_c4_rejected.png",
+      "source_bytes": 273336,
+      "source_sha256": "ae8533a71a15a303a61cc1ac77a30c99c662267ba013be87f44f1211834bcc52",
+      "bytes": 273336,
+      "sha256": "ae8533a71a15a303a61cc1ac77a30c99c662267ba013be87f44f1211834bcc52"
+    },
+    "operator/s_c5_aligned_stream.png": {
+      "source": "runs/2026-12-13-world-model-scenarios/s_c5_aligned_stream.png",
+      "source_bytes": 268874,
+      "source_sha256": "1af41a86f1fc7980f8eee6a69b94bf63c0ad624355aa861a43bed7b5b8bc9bac",
+      "bytes": 268874,
+      "sha256": "1af41a86f1fc7980f8eee6a69b94bf63c0ad624355aa861a43bed7b5b8bc9bac"
+    },
+    "operator/s_d1_topdown_target.png": {
+      "source": "runs/2026-12-13-world-model-scenarios/s_d1_topdown_target.png",
+      "source_bytes": 268963,
+      "source_sha256": "f24bf404a130a04678127970ef6663531510013d2890b57fb6b757ee514786a2",
+      "bytes": 268963,
+      "sha256": "f24bf404a130a04678127970ef6663531510013d2890b57fb6b757ee514786a2"
+    },
+    "operator/s_d2_orbit_pan.png": {
+      "source": "runs/2026-12-13-world-model-scenarios/s_d2_orbit_pan.png",
+      "source_bytes": 247830,
+      "source_sha256": "6ac7d1588f7263a879585a0104386edf56354c5a66a73ec0caead0cd72feb027",
+      "bytes": 247830,
+      "sha256": "6ac7d1588f7263a879585a0104386edf56354c5a66a73ec0caead0cd72feb027"
+    },
+    "operator/s_d2_topdown_pan.png": {
+      "source": "runs/2026-12-13-world-model-scenarios/s_d2_topdown_pan.png",
+      "source_bytes": 273279,
+      "source_sha256": "366f0e3694fddf9867fc40f1e0584f574d7c9aadff1d2f80764c65cb332e1a6e",
+      "bytes": 273279,
+      "sha256": "366f0e3694fddf9867fc40f1e0584f574d7c9aadff1d2f80764c65cb332e1a6e"
+    },
+    "operator/s_d3_3dgs_depth.png": {
+      "source": "runs/2026-12-13-world-model-scenarios/s_d3_3dgs_depth.png",
+      "source_bytes": 395556,
+      "source_sha256": "9c388d6e067f712f566bc5e6d0b7a1fea02f7c99b87033bbb3fec70b367a7857",
+      "bytes": 395556,
+      "sha256": "9c388d6e067f712f566bc5e6d0b7a1fea02f7c99b87033bbb3fec70b367a7857"
+    },
+    "operator/s_d3_fullscreen.png": {
+      "source": "runs/2026-12-13-world-model-scenarios/s_d3_fullscreen.png",
+      "source_bytes": 193074,
+      "source_sha256": "1d9bba031c875c29cd501d760cfb0fc25d1fce676d68d125b508df59ac0bedf4",
+      "bytes": 193074,
+      "sha256": "1d9bba031c875c29cd501d760cfb0fc25d1fce676d68d125b508df59ac0bedf4"
+    },
+    "operator/s_d4_navgrid_depth.png": {
+      "source": "runs/2026-12-13-world-model-scenarios/s_d4_navgrid_depth.png",
+      "source_bytes": 290773,
+      "source_sha256": "c729538e6f6fbe12cefb88a2cc2d1ba2fc64362c14a73b4bff6bd732b2b7ac58",
+      "bytes": 290773,
+      "sha256": "c729538e6f6fbe12cefb88a2cc2d1ba2fc64362c14a73b4bff6bd732b2b7ac58"
+    },
+    "operator/s_e1_dual_tab_memory.png": {
+      "source": "runs/2026-12-13-world-model-scenarios/s_e1_dual_tab_memory.png",
+      "source_bytes": 316750,
+      "source_sha256": "68705673dd909b0da3b12fb3c8a7350dda83d1a44aaa6e03a12379a7dc2c3ba4",
+      "bytes": 316750,
+      "sha256": "68705673dd909b0da3b12fb3c8a7350dda83d1a44aaa6e03a12379a7dc2c3ba4"
+    },
+    "operator/s_e2_multiagent.png": {
+      "source": "runs/2026-12-13-world-model-scenarios/s_e2_multiagent.png",
+      "source_bytes": 310047,
+      "source_sha256": "2c173578fccc5a2fbcf5580dfa47d39ca06de8ce2af9ffda8b6d0a20a538e2d6",
+      "bytes": 310047,
+      "sha256": "2c173578fccc5a2fbcf5580dfa47d39ca06de8ce2af9ffda8b6d0a20a538e2d6"
+    },
+    "operator/s_f2_patrol_3dgs.png": {
+      "source": "runs/2026-12-13-world-model-scenarios/s_f2_patrol_3dgs.png",
+      "source_bytes": 282584,
+      "source_sha256": "2f154fc0f32320dfc3e5c72a17729754aaea9593a4747180e59a2dcf3bab1141",
+      "bytes": 282584,
+      "sha256": "2f154fc0f32320dfc3e5c72a17729754aaea9593a4747180e59a2dcf3bab1141"
+    },
+    "operator/s_f2_patrol_topdown.png": {
+      "source": "runs/2026-12-13-world-model-scenarios/s_f2_patrol_topdown.png",
+      "source_bytes": 302042,
+      "source_sha256": "cad132dc459656ad970f3ca0da6f84fa2f816a04bdff50a646c77e8c86010332",
+      "bytes": 302042,
+      "sha256": "cad132dc459656ad970f3ca0da6f84fa2f816a04bdff50a646c77e8c86010332"
+    },
+    "phases/drive_while_streaming.png": {
+      "source": "runs/2026-12-11-artdeco-trial/verify_4phases/drive_while_streaming.png",
+      "source_bytes": 504767,
+      "source_sha256": "f551211d391f0d42c138e26d2aeca050bde26fd252195e438b7a4e1b81a52360",
+      "bytes": 504767,
+      "sha256": "f551211d391f0d42c138e26d2aeca050bde26fd252195e438b7a4e1b81a52360"
+    },
+    "phases/live_ui_e2e_report.json": {
+      "source": "runs/2026-12-11-artdeco-trial/verify_4phases/live_ui_e2e_report.json",
+      "source_bytes": 415,
+      "source_sha256": "a9d377c98d01b26158663eee48e2a83bcacef802234d49373c2d56f6c71c9385",
+      "bytes": 415,
+      "sha256": "a9d377c98d01b26158663eee48e2a83bcacef802234d49373c2d56f6c71c9385"
+    },
+    "phases/phase1_paused_render.jpg": {
+      "source": "runs/2026-12-11-artdeco-trial/verify_4phases/phase1_paused_render.jpg",
+      "source_bytes": 50463,
+      "source_sha256": "3ad321aef56899aa870766a721df6c1afbde2ddcf2c9a80f57cac22b18a6664a",
+      "bytes": 50463,
+      "sha256": "3ad321aef56899aa870766a721df6c1afbde2ddcf2c9a80f57cac22b18a6664a"
+    },
+    "phases/phase2_resumed_render.jpg": {
+      "source": "runs/2026-12-11-artdeco-trial/verify_4phases/phase2_resumed_render.jpg",
+      "source_bytes": 52792,
+      "source_sha256": "fe94cfd2c0240d87283bce66476f688e36920211ea7b3e5b1e6b7dce3a5f0979",
+      "bytes": 52792,
+      "sha256": "fe94cfd2c0240d87283bce66476f688e36920211ea7b3e5b1e6b7dce3a5f0979"
+    },
+    "phases/phase3_coarse_render.jpg": {
+      "source": "runs/2026-12-11-artdeco-trial/verify_4phases/phase3_coarse_render.jpg",
+      "source_bytes": 51759,
+      "source_sha256": "8fa877d273fd8a6c3e3f72653235768430508d913e7027ab072b6074719d29f4",
+      "bytes": 51759,
+      "sha256": "8fa877d273fd8a6c3e3f72653235768430508d913e7027ab072b6074719d29f4"
+    },
+    "phases/phase3_refined_render.jpg": {
+      "source": "runs/2026-12-11-artdeco-trial/verify_4phases/phase3_refined_render.jpg",
+      "source_bytes": 49137,
+      "source_sha256": "9e9ea922dae8562695b5ca457f287c8bff7aee56181f678ca159dcbb4c1d50a0",
+      "bytes": 49137,
+      "sha256": "9e9ea922dae8562695b5ca457f287c8bff7aee56181f678ca159dcbb4c1d50a0"
+    },
+    "phases/phase4_multiagent_render.jpg": {
+      "source": "runs/2026-12-11-artdeco-trial/verify_4phases/phase4_multiagent_render.jpg",
+      "source_bytes": 49936,
+      "source_sha256": "48b00834ea114dcea6bfae405aa591a174dbb9c0d17b730d29e28f05d3126efe",
+      "bytes": 49936,
+      "sha256": "48b00834ea114dcea6bfae405aa591a174dbb9c0d17b730d29e28f05d3126efe"
+    },
+    "phases/report.json": {
+      "source": "runs/2026-12-11-artdeco-trial/verify_4phases/report.json",
+      "source_bytes": 2956,
+      "source_sha256": "af7336742a80e34c6c0935f9ac534380c9e037890dd67664cb2142fb15aa1392",
+      "bytes": 2956,
+      "sha256": "af7336742a80e34c6c0935f9ac534380c9e037890dd67664cb2142fb15aa1392"
+    },
+    "phases/stream_plus_drive_ok.png": {
+      "source": "runs/2026-12-11-artdeco-trial/verify_4phases/stream_plus_drive_ok.png",
+      "source_bytes": 218821,
+      "source_sha256": "c9c5876cdac24e3ef5bfba116f29b65c9c7971cec14d0ecdf5e982a373a53801",
+      "bytes": 218821,
+      "sha256": "c9c5876cdac24e3ef5bfba116f29b65c9c7971cec14d0ecdf5e982a373a53801"
+    },
+    "phases/verify_4phases_gpu.py.txt": {
+      "source": "runs/2026-12-11-artdeco-trial/verify_4phases_gpu.py",
+      "source_bytes": 14187,
+      "source_sha256": "c02003b9d9eff9ef348f244eecfe2fa8dc08bfd84ca1e6e929bfbdb27cf3e015",
+      "bytes": 14187,
+      "sha256": "c02003b9d9eff9ef348f244eecfe2fa8dc08bfd84ca1e6e929bfbdb27cf3e015"
+    },
+    "phases/verify_live_ui_e2e.py.txt": {
+      "source": "runs/2026-12-11-artdeco-trial/verify_live_ui_e2e.py",
+      "source_bytes": 12977,
+      "source_sha256": "7b1b0f89f52ce98c6842d6fb4df5dfd6d9e84404dc1d9628c0b0828c17e8f4a6",
+      "bytes": 12986,
+      "sha256": "c2a24c4b7cad17cf3858bd389b38e5719eaf7df3cae417693f068a503602d01e",
+      "changes": "Remove the embedded synthetic pairing value from this historical listing."
+    },
+    "profiles/g1.json": {
+      "source": "runs/exploration-settings-ihaXcCRq/g1-out/report.json",
+      "source_bytes": 8605,
+      "source_sha256": "77255b23a9325f5e2a83878aca6d3d87563695fb78c38ec3c3023ee317957a34",
+      "bytes": 8605,
+      "sha256": "77255b23a9325f5e2a83878aca6d3d87563695fb78c38ec3c3023ee317957a34"
+    },
+    "profiles/g2.json": {
+      "source": "runs/exploration-settings-ihaXcCRq/g2-out/report.json",
+      "source_bytes": 8661,
+      "source_sha256": "6e8dcdab9a91c00617d2c86bde548c8725d4681878a60896985596f0db625967",
+      "bytes": 8661,
+      "sha256": "6e8dcdab9a91c00617d2c86bde548c8725d4681878a60896985596f0db625967"
+    },
+    "profiles/g3.json": {
+      "source": "runs/exploration-settings-ihaXcCRq/g3-out/report.json",
+      "source_bytes": 8608,
+      "source_sha256": "c3045e65906f62c302affbb5bdcf9af064f8c09617b1bd8de77bdd363729875f",
+      "bytes": 8608,
+      "sha256": "c3045e65906f62c302affbb5bdcf9af064f8c09617b1bd8de77bdd363729875f"
+    },
+    "walking/gazebo-metrics.json": {
+      "source": "runs/2026-12-13-physical-world/gazebo-review.json",
+      "source_bytes": 211744,
+      "source_sha256": "1b5e830322e9c156773faecf1ba688c6db5dddcfc8bbf710448f727f15d97491",
+      "bytes": 47449,
+      "sha256": "80d415961eddcd4c87c44ab73f25ebf1b98a9f41a2dfc8aa7430c31c173c4c1c",
+      "changes": "Only the simulation trial name, scenario, outcome and scalar metrics are exported. Omit images, connections, browser details, free text and all raw exports."
+    }
+  }
+}

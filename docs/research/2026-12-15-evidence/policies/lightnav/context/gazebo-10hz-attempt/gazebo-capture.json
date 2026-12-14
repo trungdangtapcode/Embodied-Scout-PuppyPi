@@ -1,0 +1,392 @@
+{
+  "source": "Gazebo ROS Image, disarmed Scout native session",
+  "topic": "/puppypi/rgb/image_raw",
+  "frames": [
+    {
+      "index": 0,
+      "stamp_ns": 1359000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "c2a0efc6ecb5647dabb0b1753d2fd68f4f3cfb019b57c3383268f85fb684d204"
+    },
+    {
+      "index": 1,
+      "stamp_ns": 1459000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "319d6a5353fe6c862b77f30c0be4f1cfa45a8b3dbf6c7eab23eecda3e2fdb087"
+    },
+    {
+      "index": 2,
+      "stamp_ns": 1559000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "ec9e8cc3801bc487f5b9ffd26b553e0009956fdef06c676e93a90d1be86f9355"
+    },
+    {
+      "index": 3,
+      "stamp_ns": 1659000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "77d989b9e2317743732037932dcdf296a4c460c79d482bd9e4a013883b7185f9"
+    },
+    {
+      "index": 4,
+      "stamp_ns": 1759000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "927913639ce995b9a3387059dbe61ed5a20a11fbdfd745b8f93a61be30a42a6c"
+    },
+    {
+      "index": 5,
+      "stamp_ns": 1859000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "2093c9691ca5fb03d54bcce1cd75897c174870da48022bcddea3322740eb2798"
+    },
+    {
+      "index": 6,
+      "stamp_ns": 1960000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "a983d2d4cfb33b820364a3257ce09cf7b76780dab480583e159fab14753c681e"
+    },
+    {
+      "index": 7,
+      "stamp_ns": 2060000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "1781d0fb6611b9b6bc37bd0569e57b86f40a35b70f42165e5521d6fec9afb616"
+    },
+    {
+      "index": 8,
+      "stamp_ns": 2159000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "2db11b5792c9861a69faa7314fbcc1a3b0e99c9ba98be82a6210712850745602"
+    },
+    {
+      "index": 9,
+      "stamp_ns": 2259000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "ca8056d1883f0b2f11b5e18e549e4d50f5beae3decc95fa68d33004728f62cb0"
+    },
+    {
+      "index": 10,
+      "stamp_ns": 2359000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "799f9970a75779cc28db8e41bb82884ca9d49fe4031483f3c7cb9864b0a8be97"
+    },
+    {
+      "index": 11,
+      "stamp_ns": 2459000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "2db11b5792c9861a69faa7314fbcc1a3b0e99c9ba98be82a6210712850745602"
+    },
+    {
+      "index": 12,
+      "stamp_ns": 2560000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "db92d8b20528b38f92ac114b74e3c871d70e68ef713c98439eb3590becd451e0"
+    },
+    {
+      "index": 13,
+      "stamp_ns": 2660000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "13cf622d8b456e078219d747f5d86859d250542e866876230c43e5a183a73d06"
+    },
+    {
+      "index": 14,
+      "stamp_ns": 2759000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "db92d8b20528b38f92ac114b74e3c871d70e68ef713c98439eb3590becd451e0"
+    },
+    {
+      "index": 15,
+      "stamp_ns": 2860000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "db2de606e5898c280f0a7ea449f7fb4a9a77f51d85e4cea27bbab3020cb69419"
+    },
+    {
+      "index": 16,
+      "stamp_ns": 2959000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "db2de606e5898c280f0a7ea449f7fb4a9a77f51d85e4cea27bbab3020cb69419"
+    },
+    {
+      "index": 17,
+      "stamp_ns": 3059000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "a618ec15c8b113efdaa9b4ca79ca1e5e272c9d007b32774a62b2dd5934b5a8c2"
+    },
+    {
+      "index": 18,
+      "stamp_ns": 3159000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "7b65a0ce68c6c178e1b041d7b1f3f5c5dbc2a2fab07e40ae6a32541607175dd5"
+    },
+    {
+      "index": 19,
+      "stamp_ns": 3260000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "7b65a0ce68c6c178e1b041d7b1f3f5c5dbc2a2fab07e40ae6a32541607175dd5"
+    },
+    {
+      "index": 20,
+      "stamp_ns": 3360000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "7b65a0ce68c6c178e1b041d7b1f3f5c5dbc2a2fab07e40ae6a32541607175dd5"
+    },
+    {
+      "index": 21,
+      "stamp_ns": 3460000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "7b65a0ce68c6c178e1b041d7b1f3f5c5dbc2a2fab07e40ae6a32541607175dd5"
+    },
+    {
+      "index": 22,
+      "stamp_ns": 3559000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "7b65a0ce68c6c178e1b041d7b1f3f5c5dbc2a2fab07e40ae6a32541607175dd5"
+    },
+    {
+      "index": 23,
+      "stamp_ns": 3659000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "6a95f3161e248c2169efe6d64daf9d151629153b1e1caa67cc5be456c64d9feb"
+    },
+    {
+      "index": 24,
+      "stamp_ns": 3759000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "6a95f3161e248c2169efe6d64daf9d151629153b1e1caa67cc5be456c64d9feb"
+    },
+    {
+      "index": 25,
+      "stamp_ns": 3859000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "739c9340f2c8abf65db1177ff2b53c57fd6608b722e9590c1793d65382a50a1a"
+    },
+    {
+      "index": 26,
+      "stamp_ns": 3959000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "494c11f539844b694cd64d64d70da57895923bb8f9541090316ee350e99bc2ba"
+    },
+    {
+      "index": 27,
+      "stamp_ns": 4060000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "494c11f539844b694cd64d64d70da57895923bb8f9541090316ee350e99bc2ba"
+    },
+    {
+      "index": 28,
+      "stamp_ns": 4159000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "77770dafcce96816f8fdb6caf5f9ce9dd2404263861ee4ea6b7c280483340234"
+    },
+    {
+      "index": 29,
+      "stamp_ns": 4259000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "77770dafcce96816f8fdb6caf5f9ce9dd2404263861ee4ea6b7c280483340234"
+    },
+    {
+      "index": 30,
+      "stamp_ns": 4359000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "77770dafcce96816f8fdb6caf5f9ce9dd2404263861ee4ea6b7c280483340234"
+    },
+    {
+      "index": 31,
+      "stamp_ns": 4459000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "77770dafcce96816f8fdb6caf5f9ce9dd2404263861ee4ea6b7c280483340234"
+    },
+    {
+      "index": 32,
+      "stamp_ns": 4559000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "77770dafcce96816f8fdb6caf5f9ce9dd2404263861ee4ea6b7c280483340234"
+    },
+    {
+      "index": 33,
+      "stamp_ns": 4659000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "0d325675d0dd1541b601752b876ae4a69ec256323853164b0b10c72efa84fa76"
+    },
+    {
+      "index": 34,
+      "stamp_ns": 4759000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "0d325675d0dd1541b601752b876ae4a69ec256323853164b0b10c72efa84fa76"
+    },
+    {
+      "index": 35,
+      "stamp_ns": 4859000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "0d325675d0dd1541b601752b876ae4a69ec256323853164b0b10c72efa84fa76"
+    },
+    {
+      "index": 36,
+      "stamp_ns": 4960000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "0d325675d0dd1541b601752b876ae4a69ec256323853164b0b10c72efa84fa76"
+    },
+    {
+      "index": 37,
+      "stamp_ns": 5059000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "9b86be7a23b4240c68e37630f839531659c83e89cab545801d6e683044a36877"
+    },
+    {
+      "index": 38,
+      "stamp_ns": 5160000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "9b86be7a23b4240c68e37630f839531659c83e89cab545801d6e683044a36877"
+    },
+    {
+      "index": 39,
+      "stamp_ns": 5259000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "11402a60d534ff4bce4dd87b43236ebe4ff9af04913a7ce696399156cd98e71f"
+    },
+    {
+      "index": 40,
+      "stamp_ns": 5359000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "e82555af9aab4cb5b2a5b931d10063d6b4cf5265d87f27dd2433cbc1071e0a53"
+    },
+    {
+      "index": 41,
+      "stamp_ns": 5459000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "e82555af9aab4cb5b2a5b931d10063d6b4cf5265d87f27dd2433cbc1071e0a53"
+    },
+    {
+      "index": 42,
+      "stamp_ns": 5560000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "e82555af9aab4cb5b2a5b931d10063d6b4cf5265d87f27dd2433cbc1071e0a53"
+    },
+    {
+      "index": 43,
+      "stamp_ns": 5659000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "e82555af9aab4cb5b2a5b931d10063d6b4cf5265d87f27dd2433cbc1071e0a53"
+    },
+    {
+      "index": 44,
+      "stamp_ns": 5759000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "e82555af9aab4cb5b2a5b931d10063d6b4cf5265d87f27dd2433cbc1071e0a53"
+    },
+    {
+      "index": 45,
+      "stamp_ns": 5859000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "e82555af9aab4cb5b2a5b931d10063d6b4cf5265d87f27dd2433cbc1071e0a53"
+    },
+    {
+      "index": 46,
+      "stamp_ns": 5959000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "4c9bd6797f3d8d4b8d03d60f042d04f5864c2912b22302cbb6049b2e4cece5d3"
+    },
+    {
+      "index": 47,
+      "stamp_ns": 6059000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "4c9bd6797f3d8d4b8d03d60f042d04f5864c2912b22302cbb6049b2e4cece5d3"
+    },
+    {
+      "index": 48,
+      "stamp_ns": 6160000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "4c9bd6797f3d8d4b8d03d60f042d04f5864c2912b22302cbb6049b2e4cece5d3"
+    },
+    {
+      "index": 49,
+      "stamp_ns": 6259000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "4c9bd6797f3d8d4b8d03d60f042d04f5864c2912b22302cbb6049b2e4cece5d3"
+    },
+    {
+      "index": 50,
+      "stamp_ns": 6359000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "4c9bd6797f3d8d4b8d03d60f042d04f5864c2912b22302cbb6049b2e4cece5d3"
+    },
+    {
+      "index": 51,
+      "stamp_ns": 6459000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "4c9bd6797f3d8d4b8d03d60f042d04f5864c2912b22302cbb6049b2e4cece5d3"
+    },
+    {
+      "index": 52,
+      "stamp_ns": 6559000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "62bf4e216c3d03b8d8676e023aa2fbeb9a8d7bb1e5eb3138e0da6af6292f8cd3"
+    },
+    {
+      "index": 53,
+      "stamp_ns": 6659000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "62bf4e216c3d03b8d8676e023aa2fbeb9a8d7bb1e5eb3138e0da6af6292f8cd3"
+    },
+    {
+      "index": 54,
+      "stamp_ns": 6759000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "62bf4e216c3d03b8d8676e023aa2fbeb9a8d7bb1e5eb3138e0da6af6292f8cd3"
+    },
+    {
+      "index": 55,
+      "stamp_ns": 6859000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "62bf4e216c3d03b8d8676e023aa2fbeb9a8d7bb1e5eb3138e0da6af6292f8cd3"
+    },
+    {
+      "index": 56,
+      "stamp_ns": 6960000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "4417d5e170bb4f1782fbb98e5a8fc90ea04163f31de5ba261e9abb860c6b91d6"
+    },
+    {
+      "index": 57,
+      "stamp_ns": 7059000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "b575501b14dcf22c9da8bcb656b54645aa75820693d36a11ce9b81def78acae6"
+    },
+    {
+      "index": 58,
+      "stamp_ns": 7159000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "b575501b14dcf22c9da8bcb656b54645aa75820693d36a11ce9b81def78acae6"
+    },
+    {
+      "index": 59,
+      "stamp_ns": 7260000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "b575501b14dcf22c9da8bcb656b54645aa75820693d36a11ce9b81def78acae6"
+    },
+    {
+      "index": 60,
+      "stamp_ns": 7360000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "70d46d101a4e78e9786db298da7523c2c7f1b6a73a733e599b65abd60ce1f46d"
+    },
+    {
+      "index": 61,
+      "stamp_ns": 7459000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "70d46d101a4e78e9786db298da7523c2c7f1b6a73a733e599b65abd60ce1f46d"
+    },
+    {
+      "index": 62,
+      "stamp_ns": 7560000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "70d46d101a4e78e9786db298da7523c2c7f1b6a73a733e599b65abd60ce1f46d"
+    },
+    {
+      "index": 63,
+      "stamp_ns": 7659000000,
+      "optical_frame": "virtual_camera_optical",
+      "sha256": "70d46d101a4e78e9786db298da7523c2c7f1b6a73a733e599b65abd60ce1f46d"
+    }
+  ],
+  "session": "runs/gazebo/20261208-174705-55dbd323",
+  "container": "puppypi-gazebo-20261208-174705-55dbd323"
+}

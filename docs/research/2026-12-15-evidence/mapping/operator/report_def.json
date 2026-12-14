@@ -1,0 +1,431 @@
+{
+  "started_at": "2026-12-13T11:51:56.372Z",
+  "scenarios": {
+    "S-D1": {
+      "desktop_1440x900": [
+        {
+          "label": "center",
+          "click": {
+            "x": 480.4,
+            "y": 346.5
+          },
+          "detected_orange": {
+            "cssX": 480.500424962174,
+            "cssY": 345.96476715686276,
+            "pixels": 102
+          },
+          "err_px": 0.53,
+          "pose": {
+            "x": 0.75,
+            "z": 0.6
+          }
+        },
+        {
+          "label": "top_left",
+          "click": {
+            "x": 257.3,
+            "y": 240.6
+          },
+          "detected_orange": {
+            "cssX": 261.183850772723,
+            "cssY": 240.81770833333331,
+            "pixels": 93
+          },
+          "err_px": 3.9,
+          "pose": {
+            "x": -8.44,
+            "z": 4.96
+          }
+        },
+        {
+          "label": "top_right",
+          "click": {
+            "x": 703.5,
+            "y": 240.6
+          },
+          "detected_orange": {
+            "cssX": 697.9818474766106,
+            "cssY": 241.03872282608694,
+            "pixels": 92
+          },
+          "err_px": 5.51,
+          "pose": {
+            "x": 9.93,
+            "z": 4.96
+          }
+        },
+        {
+          "label": "bottom_left",
+          "click": {
+            "x": 257.3,
+            "y": 452.3
+          },
+          "detected_orange": {
+            "cssX": 261.18642131157605,
+            "cssY": 447.90828804347825,
+            "pixels": 92
+          },
+          "err_px": 5.89,
+          "pose": {
+            "x": -8.44,
+            "z": -3.75
+          }
+        },
+        {
+          "label": "bottom_right",
+          "click": {
+            "x": 703.5,
+            "y": 452.3
+          },
+          "detected_orange": {
+            "cssX": 697.9299303812908,
+            "cssY": 447.9954861111111,
+            "pixels": 90
+          },
+          "err_px": 7.04,
+          "pose": {
+            "x": 9.93,
+            "z": -3.75
+          }
+        }
+      ],
+      "compact_900x620": [
+        {
+          "label": "compact_center",
+          "click": {
+            "x": 478,
+            "y": 342.5
+          },
+          "detected_orange": {
+            "cssX": 478.6082474226804,
+            "cssY": 341.30911726804123,
+            "pixels": 97
+          },
+          "err_px": 1.32,
+          "pose": {
+            "x": 0.75,
+            "z": 0.6
+          }
+        },
+        {
+          "label": "compact_top_right",
+          "click": {
+            "x": 678,
+            "y": 248
+          },
+          "detected_orange": {
+            "cssX": 694.2303664921466,
+            "cssY": 254.79851112565444,
+            "pixels": 191
+          },
+          "err_px": 17.6,
+          "pose": {
+            "x": 8.98,
+            "z": 4.49
+          }
+        }
+      ]
+    },
+    "S-D2": {
+      "topdown_zoom_changed": true,
+      "topdown_pan_changed": true,
+      "topdown_center_restored": true,
+      "orbit_rotate_changed": true,
+      "orbit_pan_changed": true,
+      "orbit_center_restored": false
+    },
+    "S-D3": {
+      "pose_snap": {
+        "x": -0.226,
+        "y": -0.003,
+        "z": -0.694,
+        "yaw_deg": 175.5,
+        "pitch_deg": 0.1
+      },
+      "snap_img_len": 25991,
+      "pose_after_look": {
+        "x": -0.226,
+        "y": -0.003,
+        "z": -0.694,
+        "yaw_deg": 160,
+        "pitch_deg": 4.6
+      },
+      "pose_after_mid_pan": {
+        "x": -0.378,
+        "y": -0.003,
+        "z": -0.75,
+        "yaw_deg": 160,
+        "pitch_deg": 4.6
+      },
+      "pose_after_keys": {
+        "x": -0.305,
+        "y": -0.053,
+        "z": -1.391,
+        "yaw_deg": 160,
+        "pitch_deg": 4.6
+      },
+      "pose_after_flypad": {
+        "x": -0.23,
+        "y": 0.049,
+        "z": -1.597,
+        "yaw_deg": 160,
+        "pitch_deg": 4.6
+      },
+      "depth_toggled_different_src": true,
+      "fullscreen_box": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "topdown_inside_fullscreen": true,
+      "native_fullscreen_cleared_after_esc": true,
+      "exited_fullscreen_height": 422.390625
+    },
+    "S-D4": {
+      "nav_grid": {
+        "width": 276,
+        "height": 352,
+        "free_cells": 8287,
+        "obstacle_cells": 2214,
+        "frontiers": 8
+      },
+      "depth_img": {
+        "complete": true,
+        "naturalWidth": 512,
+        "naturalHeight": 384
+      },
+      "depth_before_m": [
+        0.337,
+        3.516
+      ],
+      "depth_after_turn_m": [
+        0.336,
+        3.56
+      ],
+      "depth_after_forward_m": [
+        0.353,
+        3.618
+      ]
+    },
+    "S-E1": {
+      "drive_kept_arm_during_render": true,
+      "frames_before": 96,
+      "frames_after": 101,
+      "gaussians_before": 177620,
+      "gaussians_after": 184895,
+      "pose_before": {
+        "x": -0.1258450746536255,
+        "y": -0.002280645305290818,
+        "z": -0.8397805690765381,
+        "yaw_deg": 163.11345314690547,
+        "pitch_deg": -0.015941119738202305
+      },
+      "pose_after": {
+        "x": 0.015508919022977352,
+        "y": -0.002903578570112586,
+        "z": -1.1789324283599854,
+        "yaw_deg": 152.8216644332507,
+        "pitch_deg": 0.3762693860464201
+      },
+      "mem_tab_errors": [],
+      "mem_tab_failed_reqs": []
+    },
+    "S-E2": {
+      "sessions": {
+        "puppypi_1": {
+          "state": "ACTIVE",
+          "mode": "manual_align",
+          "pose": {
+            "x": 0.015508919022977352,
+            "y": -0.002903578570112586,
+            "z": -1.1789324283599854,
+            "yaw_deg": 152.8216644332507,
+            "pitch_deg": 0.3762693860464201
+          }
+        },
+        "puppypi_2": {
+          "state": "ACTIVE",
+          "mode": "auto_merge",
+          "pose": {
+            "x": -0.03186944127082825,
+            "y": -0.0029123772401362658,
+            "z": -1.072837471961975,
+            "yaw_deg": 152.58786010388448,
+            "pitch_deg": 0.18317547718101534
+          }
+        }
+      },
+      "nav_assignments": {
+        "puppypi_1": {
+          "x": 1.322,
+          "z": 0.029,
+          "yaw_deg": 0,
+          "size_cells": 2877
+        },
+        "puppypi_2": {
+          "x": 3.586,
+          "z": 1.316,
+          "yaw_deg": -23.5,
+          "size_cells": 116
+        }
+      },
+      "last_alignment": {
+        "agent_id": "puppypi_2",
+        "accepted": true,
+        "inlier_count": 3366,
+        "scale": 0.5528237223625183
+      }
+    },
+    "S-F1": {
+      "stream_before": "streaming",
+      "stream_after": "streaming",
+      "frames_before": 103,
+      "frames_after": 104,
+      "last_error": null
+    },
+    "S-F2": {
+      "legs": [
+        {
+          "leg": "Forward_1800ms",
+          "frames": 108,
+          "kfs": 36,
+          "gaussians": 192824,
+          "state": "ACTIVE",
+          "lost_count": 0,
+          "last_step_ms": 996.8,
+          "pose": {
+            "x": 0.16525237262248993,
+            "y": -0.0027506337501108646,
+            "z": -1.460686206817627,
+            "yaw_deg": 152.33776588204458,
+            "pitch_deg": -0.1295154992678997
+          }
+        },
+        {
+          "leg": "Turn right_800ms",
+          "frames": 111,
+          "kfs": 38,
+          "gaussians": 195033,
+          "state": "ACTIVE",
+          "lost_count": 0,
+          "last_step_ms": 967.1,
+          "pose": {
+            "x": 0.0988725870847702,
+            "y": -0.004611411597579718,
+            "z": -1.474304437637329,
+            "yaw_deg": 173.52976128504235,
+            "pitch_deg": 0.3028948649404324
+          }
+        },
+        {
+          "leg": "Forward_1500ms",
+          "frames": 114,
+          "kfs": 41,
+          "gaussians": 199902,
+          "state": "ACTIVE",
+          "lost_count": 0,
+          "last_step_ms": 1031.4,
+          "pose": {
+            "x": 0.14021874964237213,
+            "y": 0.00007918017217889428,
+            "z": -1.7647451162338257,
+            "yaw_deg": 172.8920191991023,
+            "pitch_deg": 0.41197542893272376
+          }
+        },
+        {
+          "leg": "Turn right_800ms",
+          "frames": 116,
+          "kfs": 43,
+          "gaussians": 202014,
+          "state": "ACTIVE",
+          "lost_count": 0,
+          "last_step_ms": 999,
+          "pose": {
+            "x": 0.10478556156158447,
+            "y": -0.002271838951855898,
+            "z": -1.7508026361465454,
+            "yaw_deg": -176.91461556135172,
+            "pitch_deg": 0.29795568602284334
+          }
+        },
+        {
+          "leg": "Forward_1200ms",
+          "frames": 120,
+          "kfs": 45,
+          "gaussians": 202897,
+          "state": "ACTIVE",
+          "lost_count": 2,
+          "last_step_ms": 998.9,
+          "pose": {
+            "x": 0.10494475811719894,
+            "y": -0.0035926818381994963,
+            "z": -1.7482523918151855,
+            "yaw_deg": -176.9237974314321,
+            "pitch_deg": 0.37577553084816007
+          }
+        }
+      ],
+      "final_frames": 120,
+      "final_kfs": 45,
+      "final_gaussians": 202897,
+      "blur_skipped": 0,
+      "lost_count": 2
+    },
+    "S-F3": {
+      "rapid_drag_moves": 15,
+      "renders_dispatched": 3,
+      "max_in_flight_renders": 1,
+      "empty_save_banner": "Visual tracking lost (2 unmatched frames — featureless wall or turn faster than overlap). Map paused updating here; back/turn toward mapped features or click Auto-relocalize (ASMK) / Align at UI pose.",
+      "checkpoints_after_empty_save": [
+        "gazebo_live_room",
+        "phase2_verify",
+        "phase4_multiagent_final",
+        "room_v1",
+        "room_v1_eval",
+        "room_v1_handoff",
+        "test_s_c2"
+      ]
+    },
+    "S-C2_settled": {
+      "saved": {
+        "frames": 120,
+        "kfs": 45,
+        "gaussians": 202897
+      },
+      "after_new": {
+        "frames": 0,
+        "kfs": 0,
+        "gaussians": 0
+      },
+      "after_load": {
+        "frames": 120,
+        "kfs": 45,
+        "gaussians": 202897,
+        "map_id": "room_v1_eval"
+      }
+    },
+    "S-C4_opposite_yaw": {
+      "true_pose": {
+        "x": 0.10494475811719894,
+        "y": -0.0035926818381994963,
+        "z": -1.7482523918151855,
+        "yaw_deg": -176.9237974314321,
+        "pitch_deg": 0.37577553084816007
+      },
+      "opposite_yaw_tested": 3.076202568567851,
+      "chip": "REJECTED · INSUFFICIENT_MATCHES",
+      "state": "UNALIGNED",
+      "alignment": {
+        "accepted": false,
+        "reason": "INSUFFICIENT_MATCHES"
+      }
+    }
+  },
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ],
+  "page_errors": [],
+  "failed_requests": []
+}

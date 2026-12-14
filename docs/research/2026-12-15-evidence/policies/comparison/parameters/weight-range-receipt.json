@@ -1,0 +1,89 @@
+{
+  "observed_utc": "2026-12-08T07:18:44.875415+00:00",
+  "files": [
+    {
+      "label": "lightnav0",
+      "model": "LightOriginsHQ/LightNav-0",
+      "revision": "d3234288c2cdb5598e612f471950e9bc27d7495a",
+      "filename": "model-00001-of-00001.safetensors",
+      "model_bytes": 9695744034,
+      "lfs_sha256": "ffc4a925378a881afa761865048eb8d07c55cacf5eaf66548b6641c39f67af18",
+      "http_status": 206,
+      "content_range": "bytes 0-63/9695744034",
+      "prefix_sha256": "70e0d231586c9d4e5db49072779ec6060e905f18d93a4ca26c586e380a7e6300",
+      "prefix_bytes": 64
+    },
+    {
+      "label": "lightnav05",
+      "model": "LightOriginsHQ/LightNav-0.5",
+      "revision": "1e850805d8a4512e06a01a2492b477ab88ff942c",
+      "filename": "model-00001-of-00001.safetensors",
+      "model_bytes": 9099796856,
+      "lfs_sha256": "4541b19ef10233a29d8ea48a38ec2761b64ef877c5bd0eff7aa480ee343bd988",
+      "http_status": 206,
+      "content_range": "bytes 0-63/9099796856",
+      "prefix_sha256": "0a86a4510bb69e3b86308fa58c350353515f532d1904dd5d9ee7ac60bcc7672e",
+      "prefix_bytes": 64
+    },
+    {
+      "label": "refertrack",
+      "model": "hjyeee/ReferTrack-Qwen3-4B",
+      "revision": "998f50e032aab64083fadf51e1cefa2663012b75",
+      "filename": "refertrack_qwen3_4b.pt",
+      "model_bytes": 8183138030,
+      "lfs_sha256": "4e8436cca67c685d6d08e58451b517f927657107fab8ba66e4ffea483d642b94",
+      "http_status": 206,
+      "content_range": "bytes 0-63/8183138030",
+      "prefix_sha256": "dd6a77e41b76d12b1a2b7f1b1bae364177d4dc941f84d517816302374338f5fb",
+      "prefix_bytes": 64
+    },
+    {
+      "label": "dobottrack",
+      "model": "dddsky/dobottrack",
+      "revision": "be81744253469fd8a17c8f485c5cfd8394f796e5",
+      "filename": "model.ckpt",
+      "model_bytes": 1048620279,
+      "lfs_sha256": "f812ee83b6ff217f16c2ad0c29531ffe59cf88c9c98d8560205e1fdf2d0ce59f",
+      "http_status": 206,
+      "content_range": "bytes 0-63/1048620279",
+      "prefix_sha256": "bdceee7d2401379f08d51a7c7e98a1d14419b96b7b176b686d61fb43ed86a962",
+      "prefix_bytes": 64
+    },
+    {
+      "label": "stopwatch-policy",
+      "model": "Amazon-FAR/stopwatch-policy-2b",
+      "revision": "8353f7257763bb36ed041413fc54c2b88bb4a3af",
+      "filename": "model.safetensors",
+      "model_bytes": 4255140312,
+      "lfs_sha256": "d15d68cb17bef976b645d1686cd57f83b50956db8bcc882f7c05412971764223",
+      "http_status": 206,
+      "content_range": "bytes 0-63/4255140312",
+      "prefix_sha256": "a7fbfb567c5dd1380ffb1272ebccc5686085a67450fa0add74a4526a0d2f59bd",
+      "prefix_bytes": 64
+    },
+    {
+      "label": "stopwatch-perception",
+      "model": "Amazon-FAR/stopwatch-perception-4b",
+      "revision": "64b59d386cd0bdd13ecf45c70694d7ad2cdae10f",
+      "filename": "model-00001-of-00002.safetensors",
+      "model_bytes": 4990497880,
+      "lfs_sha256": "ac86fba53004f042cc15823d046c85aef51bf9c09351be5a9a2a7030e039cb17",
+      "http_status": 206,
+      "content_range": "bytes 0-63/4990497880",
+      "prefix_sha256": "0298fc50ef61221539599f2e244e085518f53f01fded61cdbdd86c26e52acb36",
+      "prefix_bytes": 64
+    },
+    {
+      "label": "stopwatch-perception",
+      "model": "Amazon-FAR/stopwatch-perception-4b",
+      "revision": "64b59d386cd0bdd13ecf45c70694d7ad2cdae10f",
+      "filename": "model-00002-of-00002.safetensors",
+      "model_bytes": 3885221448,
+      "lfs_sha256": "972c79fea28175e1f72ec9f69b407fb614c7e44717a22f7ad41a673b7eb50547",
+      "http_status": 206,
+      "content_range": "bytes 0-63/3885221448",
+      "prefix_sha256": "07a0096f694b9bb977ad3b80d95ecb729fbee7355f77e2632cd5bbfc5a9dab82",
+      "prefix_bytes": 64
+    }
+  ]
+}

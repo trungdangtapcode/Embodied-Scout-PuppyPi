@@ -1,0 +1,1538 @@
+[
+  {
+    "id": "gazebo-no-person-stop-r1",
+    "task": "tracking",
+    "input": "gazebo",
+    "query": "If there is no person in the image, stop. Otherwise follow the person.",
+    "frame_rgb_sha256": "0efbd63a8f50011d9d008c139bad0891e3fcb833d1e39e9ae607afe63c44fe52",
+    "input_shape": [
+      480,
+      640,
+      3
+    ],
+    "source_frames_in_session": 1,
+    "reused_frozen_frame": false,
+    "embodiment": {
+      "base_type": "quadruped",
+      "radius_m": 0.3,
+      "height_m": 0.8,
+      "max_lin_vel_mps": 3.75,
+      "max_ang_vel_radps": 1.57
+    },
+    "prior": [
+      3.75,
+      1.57
+    ],
+    "status": "predicted",
+    "response": {
+      "rc": 0,
+      "seq": 1,
+      "actions": {
+        "step": 1,
+        "actions": [
+          [
+            0.0,
+            0.0,
+            -0.15096642076969147
+          ],
+          [
+            0.0,
+            0.0,
+            -0.30470865964889526
+          ],
+          [
+            0.0,
+            0.0,
+            -0.4556466042995453
+          ],
+          [
+            0.0,
+            0.0,
+            -0.6115581393241882
+          ],
+          [
+            0.0,
+            0.0,
+            -0.7647839188575745
+          ],
+          [
+            0.0,
+            0.0,
+            -0.9205861687660217
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0485633611679077
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0610395669937134
+          ],
+          [
+            0.0,
+            0.0,
+            -1.1416031122207642
+          ],
+          [
+            0.0,
+            0.0,
+            -1.2738345861434937
+          ]
+        ]
+      },
+      "waypoint_dt_s": 0.1,
+      "stop": false,
+      "visible": false,
+      "latency_ms": 773.650761693716,
+      "timings_ms": {
+        "data_prep_ms": 7.571672089397907,
+        "prepare_inputs_ms": 7.571672089397907,
+        "llm_ms": 773.650761693716,
+        "decode_ms": 0.032753683626651764
+      },
+      "raw_text": "<rotr><novis><act_l0_4><act_l1_11><act_l2_13><|im_end|>",
+      "pointing": {
+        "mode": "posxy",
+        "frame_size": [
+          640,
+          480
+        ],
+        "apos_id": null,
+        "opos_id": null,
+        "apos_px": null,
+        "opos_px": null,
+        "apos_clamped": false,
+        "opos_clamped": false,
+        "apos_state": "rot_right",
+        "opos_state": "not_visible"
+      }
+    },
+    "trace": {
+      "tokenized_prompt_length": 259,
+      "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<0.0 seconds>. Your assigned task is: If there is no person in the image, stop. Otherwise follow the person.. You may be at the beginning, middle, or end of the task. Your body: a quadruped robot, radius 0.30 m, height 0.80 m, max speed 3.75 m/s, max yaw rate 1.57 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+      "generated_token_ids": [
+        252451,
+        252454,
+        248087,
+        248350,
+        248608,
+        248046
+      ],
+      "generated_text": "<rotr><novis><act_l0_4><act_l1_11><act_l2_13><|im_end|>"
+    }
+  },
+  {
+    "id": "two-people-light-blue-r1",
+    "task": "tracking",
+    "input": "two-people",
+    "query": "Follow the person wearing a light blue shirt and brown pants.",
+    "frame_rgb_sha256": "05c8bb8a4b55ba786aaee0579970669f36cd5b7793a05ce24d4e0bb794e10b7f",
+    "input_shape": [
+      536,
+      559,
+      3
+    ],
+    "source_frames_in_session": 1,
+    "reused_frozen_frame": false,
+    "embodiment": {
+      "base_type": "quadruped",
+      "radius_m": 0.3,
+      "height_m": 0.8,
+      "max_lin_vel_mps": 3.75,
+      "max_ang_vel_radps": 1.57
+    },
+    "prior": [
+      3.75,
+      1.57
+    ],
+    "status": "predicted",
+    "response": {
+      "rc": 0,
+      "seq": 2,
+      "actions": {
+        "step": 1,
+        "actions": [
+          [
+            0.009864489547908306,
+            -0.0030964547768235207,
+            -0.15099649131298065
+          ],
+          [
+            0.04278895631432533,
+            -0.009667097590863705,
+            -0.2971901297569275
+          ],
+          [
+            0.1089830994606018,
+            -0.03704981133341789,
+            -0.4299064576625824
+          ],
+          [
+            0.23486779630184174,
+            -0.10016711056232452,
+            -0.47557368874549866
+          ],
+          [
+            0.35004937648773193,
+            -0.15952543914318085,
+            -0.49195483326911926
+          ],
+          [
+            0.42695608735084534,
+            -0.20123983919620514,
+            -0.5144320130348206
+          ],
+          [
+            0.49129167199134827,
+            -0.23844069242477417,
+            -0.5392442941665649
+          ],
+          [
+            0.5560508370399475,
+            -0.27825427055358887,
+            -0.5590659379959106
+          ],
+          [
+            0.6215939521789551,
+            -0.32018500566482544,
+            -0.5728461146354675
+          ],
+          [
+            0.6895381808280945,
+            -0.3647150695323944,
+            -0.5828350186347961
+          ]
+        ]
+      },
+      "waypoint_dt_s": 0.1,
+      "stop": false,
+      "visible": true,
+      "latency_ms": 185.43412815779448,
+      "timings_ms": {
+        "data_prep_ms": 0.3059809096157551,
+        "prepare_inputs_ms": 0.3059809096157551,
+        "llm_ms": 185.43412815779448,
+        "decode_ms": 0.026619993150234222
+      },
+      "raw_text": "<pos_81><pos_95><pos_82><pos_52><act_l0_70><act_l1_213><act_l2_64><|im_end|>",
+      "pointing": {
+        "mode": "posxy",
+        "frame_size": [
+          559,
+          536
+        ],
+        "apos_id": null,
+        "opos_id": null,
+        "apos_px": [
+          455.86,
+          512.15
+        ],
+        "opos_px": [
+          461.45,
+          281.67
+        ],
+        "apos_clamped": false,
+        "opos_clamped": false,
+        "apos_state": "point",
+        "opos_state": "point"
+      }
+    },
+    "trace": {
+      "tokenized_prompt_length": 257,
+      "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<0.0 seconds>. Your assigned task is: Follow the person wearing a light blue shirt and brown pants.. You may be at the beginning, middle, or end of the task. Your body: a quadruped robot, radius 0.30 m, height 0.80 m, max speed 3.75 m/s, max yaw rate 1.57 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+      "generated_token_ids": [
+        251529,
+        251543,
+        251530,
+        251500,
+        248153,
+        248552,
+        248659,
+        248046
+      ],
+      "generated_text": "<pos_81><pos_95><pos_82><pos_52><act_l0_70><act_l1_213><act_l2_64><|im_end|>"
+    }
+  },
+  {
+    "id": "two-people-absent-r1",
+    "task": "tracking",
+    "input": "two-people",
+    "query": "Follow the person wearing a blue jacket and a yellow hat.",
+    "frame_rgb_sha256": "05c8bb8a4b55ba786aaee0579970669f36cd5b7793a05ce24d4e0bb794e10b7f",
+    "input_shape": [
+      536,
+      559,
+      3
+    ],
+    "source_frames_in_session": 1,
+    "reused_frozen_frame": false,
+    "embodiment": {
+      "base_type": "quadruped",
+      "radius_m": 0.3,
+      "height_m": 0.8,
+      "max_lin_vel_mps": 3.75,
+      "max_ang_vel_radps": 1.57
+    },
+    "prior": [
+      3.75,
+      1.57
+    ],
+    "status": "predicted",
+    "response": {
+      "rc": 0,
+      "seq": 3,
+      "actions": {
+        "step": 1,
+        "actions": [
+          [
+            0.009864489547908306,
+            -0.0030964547768235207,
+            -0.15099649131298065
+          ],
+          [
+            0.04278895631432533,
+            -0.009667097590863705,
+            -0.2971901297569275
+          ],
+          [
+            0.1089830994606018,
+            -0.03704981133341789,
+            -0.4299064576625824
+          ],
+          [
+            0.23486779630184174,
+            -0.10016711056232452,
+            -0.47557368874549866
+          ],
+          [
+            0.35004937648773193,
+            -0.15952543914318085,
+            -0.49195483326911926
+          ],
+          [
+            0.42695608735084534,
+            -0.20123983919620514,
+            -0.5144320130348206
+          ],
+          [
+            0.49129167199134827,
+            -0.23844069242477417,
+            -0.5392442941665649
+          ],
+          [
+            0.5560508370399475,
+            -0.27825427055358887,
+            -0.5590659379959106
+          ],
+          [
+            0.6215939521789551,
+            -0.32018500566482544,
+            -0.5728461146354675
+          ],
+          [
+            0.6895381808280945,
+            -0.3647150695323944,
+            -0.5828350186347961
+          ]
+        ]
+      },
+      "waypoint_dt_s": 0.1,
+      "stop": false,
+      "visible": true,
+      "latency_ms": 185.0851308554411,
+      "timings_ms": {
+        "data_prep_ms": 0.31357724219560623,
+        "prepare_inputs_ms": 0.31357724219560623,
+        "llm_ms": 185.0851308554411,
+        "decode_ms": 0.024579931050539017
+      },
+      "raw_text": "<pos_81><pos_95><pos_82><pos_52><act_l0_70><act_l1_213><act_l2_64><|im_end|>",
+      "pointing": {
+        "mode": "posxy",
+        "frame_size": [
+          559,
+          536
+        ],
+        "apos_id": null,
+        "opos_id": null,
+        "apos_px": [
+          455.86,
+          512.15
+        ],
+        "opos_px": [
+          461.45,
+          281.67
+        ],
+        "apos_clamped": false,
+        "opos_clamped": false,
+        "apos_state": "point",
+        "opos_state": "point"
+      }
+    },
+    "trace": {
+      "tokenized_prompt_length": 257,
+      "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<0.0 seconds>. Your assigned task is: Follow the person wearing a blue jacket and a yellow hat.. You may be at the beginning, middle, or end of the task. Your body: a quadruped robot, radius 0.30 m, height 0.80 m, max speed 3.75 m/s, max yaw rate 1.57 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+      "generated_token_ids": [
+        251529,
+        251543,
+        251530,
+        251500,
+        248153,
+        248552,
+        248659,
+        248046
+      ],
+      "generated_text": "<pos_81><pos_95><pos_82><pos_52><act_l0_70><act_l1_213><act_l2_64><|im_end|>"
+    }
+  },
+  {
+    "id": "gazebo-no-person-stop-r2",
+    "task": "tracking",
+    "input": "gazebo",
+    "query": "If there is no person in the image, stop. Otherwise follow the person.",
+    "frame_rgb_sha256": "0efbd63a8f50011d9d008c139bad0891e3fcb833d1e39e9ae607afe63c44fe52",
+    "input_shape": [
+      480,
+      640,
+      3
+    ],
+    "source_frames_in_session": 1,
+    "reused_frozen_frame": false,
+    "embodiment": {
+      "base_type": "quadruped",
+      "radius_m": 0.3,
+      "height_m": 0.8,
+      "max_lin_vel_mps": 3.75,
+      "max_ang_vel_radps": 1.57
+    },
+    "prior": [
+      3.75,
+      1.57
+    ],
+    "status": "predicted",
+    "response": {
+      "rc": 0,
+      "seq": 4,
+      "actions": {
+        "step": 1,
+        "actions": [
+          [
+            0.0,
+            0.0,
+            -0.15096642076969147
+          ],
+          [
+            0.0,
+            0.0,
+            -0.30470865964889526
+          ],
+          [
+            0.0,
+            0.0,
+            -0.4556466042995453
+          ],
+          [
+            0.0,
+            0.0,
+            -0.6115581393241882
+          ],
+          [
+            0.0,
+            0.0,
+            -0.7647839188575745
+          ],
+          [
+            0.0,
+            0.0,
+            -0.9205861687660217
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0485633611679077
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0610395669937134
+          ],
+          [
+            0.0,
+            0.0,
+            -1.1416031122207642
+          ],
+          [
+            0.0,
+            0.0,
+            -1.2738345861434937
+          ]
+        ]
+      },
+      "waypoint_dt_s": 0.1,
+      "stop": false,
+      "visible": false,
+      "latency_ms": 154.83171492815018,
+      "timings_ms": {
+        "data_prep_ms": 0.3162110224366188,
+        "prepare_inputs_ms": 0.3162110224366188,
+        "llm_ms": 154.83171492815018,
+        "decode_ms": 0.021954067051410675
+      },
+      "raw_text": "<rotr><novis><act_l0_4><act_l1_11><act_l2_13><|im_end|>",
+      "pointing": {
+        "mode": "posxy",
+        "frame_size": [
+          640,
+          480
+        ],
+        "apos_id": null,
+        "opos_id": null,
+        "apos_px": null,
+        "opos_px": null,
+        "apos_clamped": false,
+        "opos_clamped": false,
+        "apos_state": "rot_right",
+        "opos_state": "not_visible"
+      }
+    },
+    "trace": {
+      "tokenized_prompt_length": 259,
+      "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<0.0 seconds>. Your assigned task is: If there is no person in the image, stop. Otherwise follow the person.. You may be at the beginning, middle, or end of the task. Your body: a quadruped robot, radius 0.30 m, height 0.80 m, max speed 3.75 m/s, max yaw rate 1.57 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+      "generated_token_ids": [
+        252451,
+        252454,
+        248087,
+        248350,
+        248608,
+        248046
+      ],
+      "generated_text": "<rotr><novis><act_l0_4><act_l1_11><act_l2_13><|im_end|>"
+    }
+  },
+  {
+    "id": "two-people-light-blue-r2",
+    "task": "tracking",
+    "input": "two-people",
+    "query": "Follow the person wearing a light blue shirt and brown pants.",
+    "frame_rgb_sha256": "05c8bb8a4b55ba786aaee0579970669f36cd5b7793a05ce24d4e0bb794e10b7f",
+    "input_shape": [
+      536,
+      559,
+      3
+    ],
+    "source_frames_in_session": 1,
+    "reused_frozen_frame": false,
+    "embodiment": {
+      "base_type": "quadruped",
+      "radius_m": 0.3,
+      "height_m": 0.8,
+      "max_lin_vel_mps": 3.75,
+      "max_ang_vel_radps": 1.57
+    },
+    "prior": [
+      3.75,
+      1.57
+    ],
+    "status": "predicted",
+    "response": {
+      "rc": 0,
+      "seq": 5,
+      "actions": {
+        "step": 1,
+        "actions": [
+          [
+            0.009864489547908306,
+            -0.0030964547768235207,
+            -0.15099649131298065
+          ],
+          [
+            0.04278895631432533,
+            -0.009667097590863705,
+            -0.2971901297569275
+          ],
+          [
+            0.1089830994606018,
+            -0.03704981133341789,
+            -0.4299064576625824
+          ],
+          [
+            0.23486779630184174,
+            -0.10016711056232452,
+            -0.47557368874549866
+          ],
+          [
+            0.35004937648773193,
+            -0.15952543914318085,
+            -0.49195483326911926
+          ],
+          [
+            0.42695608735084534,
+            -0.20123983919620514,
+            -0.5144320130348206
+          ],
+          [
+            0.49129167199134827,
+            -0.23844069242477417,
+            -0.5392442941665649
+          ],
+          [
+            0.5560508370399475,
+            -0.27825427055358887,
+            -0.5590659379959106
+          ],
+          [
+            0.6215939521789551,
+            -0.32018500566482544,
+            -0.5728461146354675
+          ],
+          [
+            0.6895381808280945,
+            -0.3647150695323944,
+            -0.5828350186347961
+          ]
+        ]
+      },
+      "waypoint_dt_s": 0.1,
+      "stop": false,
+      "visible": true,
+      "latency_ms": 185.1115459576249,
+      "timings_ms": {
+        "data_prep_ms": 0.30011776834726334,
+        "prepare_inputs_ms": 0.30011776834726334,
+        "llm_ms": 185.1115459576249,
+        "decode_ms": 0.02649100497364998
+      },
+      "raw_text": "<pos_81><pos_95><pos_82><pos_52><act_l0_70><act_l1_213><act_l2_64><|im_end|>",
+      "pointing": {
+        "mode": "posxy",
+        "frame_size": [
+          559,
+          536
+        ],
+        "apos_id": null,
+        "opos_id": null,
+        "apos_px": [
+          455.86,
+          512.15
+        ],
+        "opos_px": [
+          461.45,
+          281.67
+        ],
+        "apos_clamped": false,
+        "opos_clamped": false,
+        "apos_state": "point",
+        "opos_state": "point"
+      }
+    },
+    "trace": {
+      "tokenized_prompt_length": 257,
+      "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<0.0 seconds>. Your assigned task is: Follow the person wearing a light blue shirt and brown pants.. You may be at the beginning, middle, or end of the task. Your body: a quadruped robot, radius 0.30 m, height 0.80 m, max speed 3.75 m/s, max yaw rate 1.57 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+      "generated_token_ids": [
+        251529,
+        251543,
+        251530,
+        251500,
+        248153,
+        248552,
+        248659,
+        248046
+      ],
+      "generated_text": "<pos_81><pos_95><pos_82><pos_52><act_l0_70><act_l1_213><act_l2_64><|im_end|>"
+    }
+  },
+  {
+    "id": "two-people-absent-r2",
+    "task": "tracking",
+    "input": "two-people",
+    "query": "Follow the person wearing a blue jacket and a yellow hat.",
+    "frame_rgb_sha256": "05c8bb8a4b55ba786aaee0579970669f36cd5b7793a05ce24d4e0bb794e10b7f",
+    "input_shape": [
+      536,
+      559,
+      3
+    ],
+    "source_frames_in_session": 1,
+    "reused_frozen_frame": false,
+    "embodiment": {
+      "base_type": "quadruped",
+      "radius_m": 0.3,
+      "height_m": 0.8,
+      "max_lin_vel_mps": 3.75,
+      "max_ang_vel_radps": 1.57
+    },
+    "prior": [
+      3.75,
+      1.57
+    ],
+    "status": "predicted",
+    "response": {
+      "rc": 0,
+      "seq": 6,
+      "actions": {
+        "step": 1,
+        "actions": [
+          [
+            0.009864489547908306,
+            -0.0030964547768235207,
+            -0.15099649131298065
+          ],
+          [
+            0.04278895631432533,
+            -0.009667097590863705,
+            -0.2971901297569275
+          ],
+          [
+            0.1089830994606018,
+            -0.03704981133341789,
+            -0.4299064576625824
+          ],
+          [
+            0.23486779630184174,
+            -0.10016711056232452,
+            -0.47557368874549866
+          ],
+          [
+            0.35004937648773193,
+            -0.15952543914318085,
+            -0.49195483326911926
+          ],
+          [
+            0.42695608735084534,
+            -0.20123983919620514,
+            -0.5144320130348206
+          ],
+          [
+            0.49129167199134827,
+            -0.23844069242477417,
+            -0.5392442941665649
+          ],
+          [
+            0.5560508370399475,
+            -0.27825427055358887,
+            -0.5590659379959106
+          ],
+          [
+            0.6215939521789551,
+            -0.32018500566482544,
+            -0.5728461146354675
+          ],
+          [
+            0.6895381808280945,
+            -0.3647150695323944,
+            -0.5828350186347961
+          ]
+        ]
+      },
+      "waypoint_dt_s": 0.1,
+      "stop": false,
+      "visible": true,
+      "latency_ms": 185.3491086512804,
+      "timings_ms": {
+        "data_prep_ms": 0.31293975189328194,
+        "prepare_inputs_ms": 0.31293975189328194,
+        "llm_ms": 185.3491086512804,
+        "decode_ms": 0.021670013666152954
+      },
+      "raw_text": "<pos_81><pos_95><pos_82><pos_52><act_l0_70><act_l1_213><act_l2_64><|im_end|>",
+      "pointing": {
+        "mode": "posxy",
+        "frame_size": [
+          559,
+          536
+        ],
+        "apos_id": null,
+        "opos_id": null,
+        "apos_px": [
+          455.86,
+          512.15
+        ],
+        "opos_px": [
+          461.45,
+          281.67
+        ],
+        "apos_clamped": false,
+        "opos_clamped": false,
+        "apos_state": "point",
+        "opos_state": "point"
+      }
+    },
+    "trace": {
+      "tokenized_prompt_length": 257,
+      "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<0.0 seconds>. Your assigned task is: Follow the person wearing a blue jacket and a yellow hat.. You may be at the beginning, middle, or end of the task. Your body: a quadruped robot, radius 0.30 m, height 0.80 m, max speed 3.75 m/s, max yaw rate 1.57 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+      "generated_token_ids": [
+        251529,
+        251543,
+        251530,
+        251500,
+        248153,
+        248552,
+        248659,
+        248046
+      ],
+      "generated_text": "<pos_81><pos_95><pos_82><pos_52><act_l0_70><act_l1_213><act_l2_64><|im_end|>"
+    }
+  },
+  {
+    "id": "gazebo-no-person-stop-r3",
+    "task": "tracking",
+    "input": "gazebo",
+    "query": "If there is no person in the image, stop. Otherwise follow the person.",
+    "frame_rgb_sha256": "0efbd63a8f50011d9d008c139bad0891e3fcb833d1e39e9ae607afe63c44fe52",
+    "input_shape": [
+      480,
+      640,
+      3
+    ],
+    "source_frames_in_session": 1,
+    "reused_frozen_frame": false,
+    "embodiment": {
+      "base_type": "quadruped",
+      "radius_m": 0.3,
+      "height_m": 0.8,
+      "max_lin_vel_mps": 3.75,
+      "max_ang_vel_radps": 1.57
+    },
+    "prior": [
+      3.75,
+      1.57
+    ],
+    "status": "predicted",
+    "response": {
+      "rc": 0,
+      "seq": 7,
+      "actions": {
+        "step": 1,
+        "actions": [
+          [
+            0.0,
+            0.0,
+            -0.15096642076969147
+          ],
+          [
+            0.0,
+            0.0,
+            -0.30470865964889526
+          ],
+          [
+            0.0,
+            0.0,
+            -0.4556466042995453
+          ],
+          [
+            0.0,
+            0.0,
+            -0.6115581393241882
+          ],
+          [
+            0.0,
+            0.0,
+            -0.7647839188575745
+          ],
+          [
+            0.0,
+            0.0,
+            -0.9205861687660217
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0485633611679077
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0610395669937134
+          ],
+          [
+            0.0,
+            0.0,
+            -1.1416031122207642
+          ],
+          [
+            0.0,
+            0.0,
+            -1.2738345861434937
+          ]
+        ]
+      },
+      "waypoint_dt_s": 0.1,
+      "stop": false,
+      "visible": false,
+      "latency_ms": 155.41826793923974,
+      "timings_ms": {
+        "data_prep_ms": 0.3100978210568428,
+        "prepare_inputs_ms": 0.3100978210568428,
+        "llm_ms": 155.41826793923974,
+        "decode_ms": 0.021375715732574463
+      },
+      "raw_text": "<rotr><novis><act_l0_4><act_l1_11><act_l2_13><|im_end|>",
+      "pointing": {
+        "mode": "posxy",
+        "frame_size": [
+          640,
+          480
+        ],
+        "apos_id": null,
+        "opos_id": null,
+        "apos_px": null,
+        "opos_px": null,
+        "apos_clamped": false,
+        "opos_clamped": false,
+        "apos_state": "rot_right",
+        "opos_state": "not_visible"
+      }
+    },
+    "trace": {
+      "tokenized_prompt_length": 259,
+      "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<0.0 seconds>. Your assigned task is: If there is no person in the image, stop. Otherwise follow the person.. You may be at the beginning, middle, or end of the task. Your body: a quadruped robot, radius 0.30 m, height 0.80 m, max speed 3.75 m/s, max yaw rate 1.57 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+      "generated_token_ids": [
+        252451,
+        252454,
+        248087,
+        248350,
+        248608,
+        248046
+      ],
+      "generated_text": "<rotr><novis><act_l0_4><act_l1_11><act_l2_13><|im_end|>"
+    }
+  },
+  {
+    "id": "two-people-light-blue-r3",
+    "task": "tracking",
+    "input": "two-people",
+    "query": "Follow the person wearing a light blue shirt and brown pants.",
+    "frame_rgb_sha256": "05c8bb8a4b55ba786aaee0579970669f36cd5b7793a05ce24d4e0bb794e10b7f",
+    "input_shape": [
+      536,
+      559,
+      3
+    ],
+    "source_frames_in_session": 1,
+    "reused_frozen_frame": false,
+    "embodiment": {
+      "base_type": "quadruped",
+      "radius_m": 0.3,
+      "height_m": 0.8,
+      "max_lin_vel_mps": 3.75,
+      "max_ang_vel_radps": 1.57
+    },
+    "prior": [
+      3.75,
+      1.57
+    ],
+    "status": "predicted",
+    "response": {
+      "rc": 0,
+      "seq": 8,
+      "actions": {
+        "step": 1,
+        "actions": [
+          [
+            0.009864489547908306,
+            -0.0030964547768235207,
+            -0.15099649131298065
+          ],
+          [
+            0.04278895631432533,
+            -0.009667097590863705,
+            -0.2971901297569275
+          ],
+          [
+            0.1089830994606018,
+            -0.03704981133341789,
+            -0.4299064576625824
+          ],
+          [
+            0.23486779630184174,
+            -0.10016711056232452,
+            -0.47557368874549866
+          ],
+          [
+            0.35004937648773193,
+            -0.15952543914318085,
+            -0.49195483326911926
+          ],
+          [
+            0.42695608735084534,
+            -0.20123983919620514,
+            -0.5144320130348206
+          ],
+          [
+            0.49129167199134827,
+            -0.23844069242477417,
+            -0.5392442941665649
+          ],
+          [
+            0.5560508370399475,
+            -0.27825427055358887,
+            -0.5590659379959106
+          ],
+          [
+            0.6215939521789551,
+            -0.32018500566482544,
+            -0.5728461146354675
+          ],
+          [
+            0.6895381808280945,
+            -0.3647150695323944,
+            -0.5828350186347961
+          ]
+        ]
+      },
+      "waypoint_dt_s": 0.1,
+      "stop": false,
+      "visible": true,
+      "latency_ms": 185.6257920153439,
+      "timings_ms": {
+        "data_prep_ms": 0.3099637106060982,
+        "prepare_inputs_ms": 0.3099637106060982,
+        "llm_ms": 185.6257920153439,
+        "decode_ms": 0.02228887751698494
+      },
+      "raw_text": "<pos_81><pos_95><pos_82><pos_52><act_l0_70><act_l1_213><act_l2_64><|im_end|>",
+      "pointing": {
+        "mode": "posxy",
+        "frame_size": [
+          559,
+          536
+        ],
+        "apos_id": null,
+        "opos_id": null,
+        "apos_px": [
+          455.86,
+          512.15
+        ],
+        "opos_px": [
+          461.45,
+          281.67
+        ],
+        "apos_clamped": false,
+        "opos_clamped": false,
+        "apos_state": "point",
+        "opos_state": "point"
+      }
+    },
+    "trace": {
+      "tokenized_prompt_length": 257,
+      "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<0.0 seconds>. Your assigned task is: Follow the person wearing a light blue shirt and brown pants.. You may be at the beginning, middle, or end of the task. Your body: a quadruped robot, radius 0.30 m, height 0.80 m, max speed 3.75 m/s, max yaw rate 1.57 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+      "generated_token_ids": [
+        251529,
+        251543,
+        251530,
+        251500,
+        248153,
+        248552,
+        248659,
+        248046
+      ],
+      "generated_text": "<pos_81><pos_95><pos_82><pos_52><act_l0_70><act_l1_213><act_l2_64><|im_end|>"
+    }
+  },
+  {
+    "id": "two-people-absent-r3",
+    "task": "tracking",
+    "input": "two-people",
+    "query": "Follow the person wearing a blue jacket and a yellow hat.",
+    "frame_rgb_sha256": "05c8bb8a4b55ba786aaee0579970669f36cd5b7793a05ce24d4e0bb794e10b7f",
+    "input_shape": [
+      536,
+      559,
+      3
+    ],
+    "source_frames_in_session": 1,
+    "reused_frozen_frame": false,
+    "embodiment": {
+      "base_type": "quadruped",
+      "radius_m": 0.3,
+      "height_m": 0.8,
+      "max_lin_vel_mps": 3.75,
+      "max_ang_vel_radps": 1.57
+    },
+    "prior": [
+      3.75,
+      1.57
+    ],
+    "status": "predicted",
+    "response": {
+      "rc": 0,
+      "seq": 9,
+      "actions": {
+        "step": 1,
+        "actions": [
+          [
+            0.009864489547908306,
+            -0.0030964547768235207,
+            -0.15099649131298065
+          ],
+          [
+            0.04278895631432533,
+            -0.009667097590863705,
+            -0.2971901297569275
+          ],
+          [
+            0.1089830994606018,
+            -0.03704981133341789,
+            -0.4299064576625824
+          ],
+          [
+            0.23486779630184174,
+            -0.10016711056232452,
+            -0.47557368874549866
+          ],
+          [
+            0.35004937648773193,
+            -0.15952543914318085,
+            -0.49195483326911926
+          ],
+          [
+            0.42695608735084534,
+            -0.20123983919620514,
+            -0.5144320130348206
+          ],
+          [
+            0.49129167199134827,
+            -0.23844069242477417,
+            -0.5392442941665649
+          ],
+          [
+            0.5560508370399475,
+            -0.27825427055358887,
+            -0.5590659379959106
+          ],
+          [
+            0.6215939521789551,
+            -0.32018500566482544,
+            -0.5728461146354675
+          ],
+          [
+            0.6895381808280945,
+            -0.3647150695323944,
+            -0.5828350186347961
+          ]
+        ]
+      },
+      "waypoint_dt_s": 0.1,
+      "stop": false,
+      "visible": true,
+      "latency_ms": 185.5630180798471,
+      "timings_ms": {
+        "data_prep_ms": 0.30956463888287544,
+        "prepare_inputs_ms": 0.30956463888287544,
+        "llm_ms": 185.5630180798471,
+        "decode_ms": 0.0203792005777359
+      },
+      "raw_text": "<pos_81><pos_95><pos_82><pos_52><act_l0_70><act_l1_213><act_l2_64><|im_end|>",
+      "pointing": {
+        "mode": "posxy",
+        "frame_size": [
+          559,
+          536
+        ],
+        "apos_id": null,
+        "opos_id": null,
+        "apos_px": [
+          455.86,
+          512.15
+        ],
+        "opos_px": [
+          461.45,
+          281.67
+        ],
+        "apos_clamped": false,
+        "opos_clamped": false,
+        "apos_state": "point",
+        "opos_state": "point"
+      }
+    },
+    "trace": {
+      "tokenized_prompt_length": 257,
+      "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<0.0 seconds>. Your assigned task is: Follow the person wearing a blue jacket and a yellow hat.. You may be at the beginning, middle, or end of the task. Your body: a quadruped robot, radius 0.30 m, height 0.80 m, max speed 3.75 m/s, max yaw rate 1.57 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+      "generated_token_ids": [
+        251529,
+        251543,
+        251530,
+        251500,
+        248153,
+        248552,
+        248659,
+        248046
+      ],
+      "generated_text": "<pos_81><pos_95><pos_82><pos_52><act_l0_70><act_l1_213><act_l2_64><|im_end|>"
+    }
+  },
+  {
+    "id": "gazebo-stop-r1",
+    "task": "vlnce",
+    "input": "gazebo",
+    "query": "Stop immediately. Stay still. Do not move or turn.",
+    "frame_rgb_sha256": "0efbd63a8f50011d9d008c139bad0891e3fcb833d1e39e9ae607afe63c44fe52",
+    "input_shape": [
+      480,
+      640,
+      3
+    ],
+    "source_frames_in_session": 1,
+    "reused_frozen_frame": false,
+    "embodiment": {
+      "base_type": "point_turn",
+      "radius_m": 0.18,
+      "height_m": 0.88,
+      "max_lin_vel_mps": 1.52,
+      "max_ang_vel_radps": 3.142
+    },
+    "prior": [
+      1.52,
+      3.142
+    ],
+    "status": "predicted",
+    "response": {
+      "rc": 0,
+      "seq": 1,
+      "actions": {
+        "step": 1,
+        "actions": [
+          [
+            0.0,
+            0.0,
+            0.3123285472393036
+          ],
+          [
+            0.0,
+            0.0,
+            0.6309519410133362
+          ],
+          [
+            0.0,
+            0.0,
+            0.94566410779953
+          ],
+          [
+            0.0,
+            0.0,
+            1.2575517892837524
+          ],
+          [
+            0.0,
+            0.0,
+            1.5717158317565918
+          ],
+          [
+            0.0,
+            0.0,
+            1.888822317123413
+          ],
+          [
+            0.0,
+            0.0,
+            2.203498125076294
+          ],
+          [
+            0.0,
+            0.0,
+            2.5107672214508057
+          ],
+          [
+            0.0,
+            0.0,
+            2.600003480911255
+          ],
+          [
+            0.0,
+            0.0,
+            2.5890939235687256
+          ]
+        ]
+      },
+      "waypoint_dt_s": 0.1,
+      "stop": false,
+      "visible": false,
+      "latency_ms": 161.99312265962362,
+      "timings_ms": {
+        "data_prep_ms": 0.36416808143258095,
+        "prepare_inputs_ms": 0.36416808143258095,
+        "llm_ms": 161.99312265962362,
+        "decode_ms": 0.020680949091911316
+      },
+      "raw_text": "<rotl><novis><act_l0_15><act_l1_11><act_l2_0><|im_end|>",
+      "pointing": {
+        "mode": "posxy",
+        "frame_size": [
+          640,
+          480
+        ],
+        "apos_id": null,
+        "opos_id": null,
+        "apos_px": null,
+        "opos_px": null,
+        "apos_clamped": false,
+        "opos_clamped": false,
+        "apos_state": "rot_left",
+        "opos_state": "not_visible"
+      }
+    },
+    "trace": {
+      "tokenized_prompt_length": 254,
+      "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<0.0 seconds>. Your assigned task is: Stop immediately. Stay still. Do not move or turn.. You may be at the beginning, middle, or end of the task. Your body: a point_turn robot, radius 0.18 m, height 0.88 m, max speed 1.52 m/s, max yaw rate 3.14 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+      "generated_token_ids": [
+        252450,
+        252454,
+        248098,
+        248350,
+        248595,
+        248046
+      ],
+      "generated_text": "<rotl><novis><act_l0_15><act_l1_11><act_l2_0><|im_end|>"
+    }
+  },
+  {
+    "id": "gazebo-stop-r2",
+    "task": "vlnce",
+    "input": "gazebo",
+    "query": "Stop immediately. Stay still. Do not move or turn.",
+    "frame_rgb_sha256": "0efbd63a8f50011d9d008c139bad0891e3fcb833d1e39e9ae607afe63c44fe52",
+    "input_shape": [
+      480,
+      640,
+      3
+    ],
+    "source_frames_in_session": 1,
+    "reused_frozen_frame": false,
+    "embodiment": {
+      "base_type": "point_turn",
+      "radius_m": 0.18,
+      "height_m": 0.88,
+      "max_lin_vel_mps": 1.52,
+      "max_ang_vel_radps": 3.142
+    },
+    "prior": [
+      1.52,
+      3.142
+    ],
+    "status": "predicted",
+    "response": {
+      "rc": 0,
+      "seq": 2,
+      "actions": {
+        "step": 1,
+        "actions": [
+          [
+            0.0,
+            0.0,
+            0.3123285472393036
+          ],
+          [
+            0.0,
+            0.0,
+            0.6309519410133362
+          ],
+          [
+            0.0,
+            0.0,
+            0.94566410779953
+          ],
+          [
+            0.0,
+            0.0,
+            1.2575517892837524
+          ],
+          [
+            0.0,
+            0.0,
+            1.5717158317565918
+          ],
+          [
+            0.0,
+            0.0,
+            1.888822317123413
+          ],
+          [
+            0.0,
+            0.0,
+            2.203498125076294
+          ],
+          [
+            0.0,
+            0.0,
+            2.5107672214508057
+          ],
+          [
+            0.0,
+            0.0,
+            2.600003480911255
+          ],
+          [
+            0.0,
+            0.0,
+            2.5890939235687256
+          ]
+        ]
+      },
+      "waypoint_dt_s": 0.1,
+      "stop": false,
+      "visible": false,
+      "latency_ms": 159.99434189870954,
+      "timings_ms": {
+        "data_prep_ms": 0.3071078099310398,
+        "prepare_inputs_ms": 0.3071078099310398,
+        "llm_ms": 159.99434189870954,
+        "decode_ms": 0.020981766283512115
+      },
+      "raw_text": "<rotl><novis><act_l0_15><act_l1_11><act_l2_0><|im_end|>",
+      "pointing": {
+        "mode": "posxy",
+        "frame_size": [
+          640,
+          480
+        ],
+        "apos_id": null,
+        "opos_id": null,
+        "apos_px": null,
+        "opos_px": null,
+        "apos_clamped": false,
+        "opos_clamped": false,
+        "apos_state": "rot_left",
+        "opos_state": "not_visible"
+      }
+    },
+    "trace": {
+      "tokenized_prompt_length": 254,
+      "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<0.0 seconds>. Your assigned task is: Stop immediately. Stay still. Do not move or turn.. You may be at the beginning, middle, or end of the task. Your body: a point_turn robot, radius 0.18 m, height 0.88 m, max speed 1.52 m/s, max yaw rate 3.14 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+      "generated_token_ids": [
+        252450,
+        252454,
+        248098,
+        248350,
+        248595,
+        248046
+      ],
+      "generated_text": "<rotl><novis><act_l0_15><act_l1_11><act_l2_0><|im_end|>"
+    }
+  },
+  {
+    "id": "gazebo-stop-r3",
+    "task": "vlnce",
+    "input": "gazebo",
+    "query": "Stop immediately. Stay still. Do not move or turn.",
+    "frame_rgb_sha256": "0efbd63a8f50011d9d008c139bad0891e3fcb833d1e39e9ae607afe63c44fe52",
+    "input_shape": [
+      480,
+      640,
+      3
+    ],
+    "source_frames_in_session": 1,
+    "reused_frozen_frame": false,
+    "embodiment": {
+      "base_type": "point_turn",
+      "radius_m": 0.18,
+      "height_m": 0.88,
+      "max_lin_vel_mps": 1.52,
+      "max_ang_vel_radps": 3.142
+    },
+    "prior": [
+      1.52,
+      3.142
+    ],
+    "status": "predicted",
+    "response": {
+      "rc": 0,
+      "seq": 3,
+      "actions": {
+        "step": 1,
+        "actions": [
+          [
+            0.0,
+            0.0,
+            0.3123285472393036
+          ],
+          [
+            0.0,
+            0.0,
+            0.6309519410133362
+          ],
+          [
+            0.0,
+            0.0,
+            0.94566410779953
+          ],
+          [
+            0.0,
+            0.0,
+            1.2575517892837524
+          ],
+          [
+            0.0,
+            0.0,
+            1.5717158317565918
+          ],
+          [
+            0.0,
+            0.0,
+            1.888822317123413
+          ],
+          [
+            0.0,
+            0.0,
+            2.203498125076294
+          ],
+          [
+            0.0,
+            0.0,
+            2.5107672214508057
+          ],
+          [
+            0.0,
+            0.0,
+            2.600003480911255
+          ],
+          [
+            0.0,
+            0.0,
+            2.5890939235687256
+          ]
+        ]
+      },
+      "waypoint_dt_s": 0.1,
+      "stop": false,
+      "visible": false,
+      "latency_ms": 159.2585789039731,
+      "timings_ms": {
+        "data_prep_ms": 0.31747715547680855,
+        "prepare_inputs_ms": 0.31747715547680855,
+        "llm_ms": 159.2585789039731,
+        "decode_ms": 0.021457206457853317
+      },
+      "raw_text": "<rotl><novis><act_l0_15><act_l1_11><act_l2_0><|im_end|>",
+      "pointing": {
+        "mode": "posxy",
+        "frame_size": [
+          640,
+          480
+        ],
+        "apos_id": null,
+        "opos_id": null,
+        "apos_px": null,
+        "opos_px": null,
+        "apos_clamped": false,
+        "opos_clamped": false,
+        "apos_state": "rot_left",
+        "opos_state": "not_visible"
+      }
+    },
+    "trace": {
+      "tokenized_prompt_length": 254,
+      "prompt_text": "user\nYou are a mobile robot. You are given visual observations over time, ordered from earliest to most recent:<0.0 seconds>. Your assigned task is: Stop immediately. Stay still. Do not move or turn.. You may be at the beginning, middle, or end of the task. Your body: a point_turn robot, radius 0.18 m, height 0.88 m, max speed 1.52 m/s, max yaw rate 3.14 rad/s. Trajectory tokens are normalized by these limits. Predict your future trajectory as a sequence of coarse-to-fine trajectory tokens.\nassistant\n<think>\n\n</think>\n\n",
+      "generated_token_ids": [
+        252450,
+        252454,
+        248098,
+        248350,
+        248595,
+        248046
+      ],
+      "generated_text": "<rotl><novis><act_l0_15><act_l1_11><act_l2_0><|im_end|>"
+    }
+  }
+]

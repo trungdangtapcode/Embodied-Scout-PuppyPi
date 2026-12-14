@@ -1,0 +1,17 @@
+{
+  "scope": "Unmodified original ViSP Pioneer numeric simulation; synthetic fixed point and original known simulated depth, no images, learned models, PuppyPi, ROS, GPU or physical motion",
+  "command": [
+    "/home/nguyentnt/PDWAIA/ecus/hi/runs/2026-11-06-target-following/visp-build/tutorial/robot/pioneer/tutorial-simu-pioneer"
+  ],
+  "returncode": 0,
+  "wall_s": 0.07179582212120295,
+  "source_revision": "7ba10de1217603b0593f6aa8346fdbad738c7c4c",
+  "source_path": ".upstream/follow-visp/tutorial/robot/pioneer/tutorial-simu-pioneer.cpp",
+  "source_sha256": "f73fa54d5f67b9c69f63692e6353bfd15272155f32007f1f1f7cf5eaa0291784",
+  "binary_sha256": "1e6fb9a3b5c32dbd26a790ead02c13059fb881a24c0d151fa01585989052e162",
+  "reported_small_error": true,
+  "stdout": "runs/2026-11-06-target-following/visp-original-example.stdout",
+  "stderr": "runs/2026-11-06-target-following/visp-original-example.stderr",
+  "integration_state": "not integrated into PuppyPi",
+  "configuration_warning": "USE_REALSENSE was unused by upstream CMake; recorded. CPU numeric simulation uses no hardware camera."
+}

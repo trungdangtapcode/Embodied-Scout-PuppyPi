@@ -1,0 +1,233 @@
+{
+  "started_at": "2026-12-13T11:44:45.605Z",
+  "scenarios": {
+    "S-A1": {
+      "samples": [
+        {
+          "t_s": 0,
+          "submitted": 50,
+          "skips": 83109,
+          "frames": 2,
+          "busy": false,
+          "state": "ACTIVE"
+        },
+        {
+          "t_s": 3,
+          "submitted": 51,
+          "skips": 83136,
+          "frames": 2,
+          "busy": false,
+          "state": "ACTIVE"
+        },
+        {
+          "t_s": 6,
+          "submitted": 51,
+          "skips": 83165,
+          "frames": 2,
+          "busy": false,
+          "state": "ACTIVE"
+        },
+        {
+          "t_s": 9,
+          "submitted": 51,
+          "skips": 83195,
+          "frames": 2,
+          "busy": false,
+          "state": "ACTIVE"
+        },
+        {
+          "t_s": 12,
+          "submitted": 51,
+          "skips": 83224,
+          "frames": 2,
+          "busy": false,
+          "state": "ACTIVE"
+        },
+        {
+          "t_s": 15,
+          "submitted": 51,
+          "skips": 83252,
+          "frames": 2,
+          "busy": false,
+          "state": "ACTIVE"
+        }
+      ],
+      "delta_submitted": 1,
+      "delta_skips": 143,
+      "delta_worker_frames": 0
+    },
+    "S-A2": {
+      "before_submitted": 51,
+      "after_submitted": 56,
+      "before_skips": 83263,
+      "after_skips": 83278,
+      "before_pose": {
+        "x": -0.000002227796585430042,
+        "y": -0.00000794677089288598,
+        "z": 0.000009849203706835397,
+        "yaw_deg": 0.000005856507899825714,
+        "pitch_deg": -0.0008718007557260312
+      },
+      "after_pose": {
+        "x": -0.01526040118187666,
+        "y": 0.0015460050199180841,
+        "z": 0.30478766560554504,
+        "yaw_deg": -1.660824509687657,
+        "pitch_deg": -0.260164109685609
+      },
+      "after_state": "ACTIVE",
+      "lost_count": 0,
+      "last_step_ms": 525.9
+    },
+    "S-A3": {
+      "start_pose": {
+        "x": -0.01526040118187666,
+        "y": 0.0015460050199180841,
+        "z": 0.30478766560554504,
+        "yaw_deg": -1.660824509687657,
+        "pitch_deg": -0.260164109685609
+      },
+      "mid_pose": {
+        "x": -0.043288085609674454,
+        "y": 0.004999205470085144,
+        "z": 0.6307658553123474,
+        "yaw_deg": -3.036700887708395,
+        "pitch_deg": -0.20425461267119743
+      },
+      "end_pose": {
+        "x": -0.016830293461680412,
+        "y": -0.0003211554139852524,
+        "z": 0.227250337600708,
+        "yaw_deg": -2.5819623355185,
+        "pitch_deg": 0.004768061024362767
+      },
+      "frames_delta": 12,
+      "kfs_delta": 1,
+      "gaussians_before": 33175,
+      "gaussians_after": 40884,
+      "depth_mid": [
+        0.373,
+        5.584
+      ],
+      "depth_end": [
+        0.402,
+        5.387
+      ],
+      "lost_delta": 0,
+      "last_step_ms": 412.9
+    },
+    "S-A4": {
+      "yaw_start": -2.5819623355185,
+      "yaw_after_right_500": 3.109525596648021,
+      "state_after_right_500": "ACTIVE",
+      "yaw_after_left_500": 0.9509516009862016,
+      "state_after_left_500": "ACTIVE",
+      "after_sweep_2200": {
+        "state": "ACTIVE",
+        "lost_count": 0,
+        "consecutive_lost": 0,
+        "yaw_deg": 50.39136155714184,
+        "frames": 36,
+        "kfs": 4
+      }
+    },
+    "S-B1": {
+      "attempts_to_induce_lost": 4,
+      "state": "ACTIVE",
+      "lost_count": 0,
+      "consecutive_lost": 0,
+      "banner_visible": false,
+      "gaussians_stayed_stable": true,
+      "gaussians_before": 155159,
+      "gaussians_after_3s": 155159,
+      "stream_state": "streaming"
+    },
+    "S-B2": {
+      "state": "ACTIVE",
+      "lost_count": 0,
+      "consecutive_lost": 0,
+      "frames": 73,
+      "gaussians": 162803
+    },
+    "S-B3": {
+      "chip_text": "ACCEPTED · inliers=2775 · scale=0.593",
+      "state": "ACTIVE",
+      "last_alignment": {
+        "accepted": true,
+        "inlier_count": 2775,
+        "inlier_ratio": 0.9012666450146152,
+        "scale": 0.5931463837623596
+      }
+    },
+    "S-C1": {
+      "paused_stream_state": "paused",
+      "paused_session_state": "PAUSED",
+      "frames_at_pause": 77,
+      "frames_during_inspect": 77,
+      "resumed_stream_state": "streaming",
+      "resumed_session_state": "ACTIVE"
+    },
+    "S-C2": {
+      "saved_frames": 81,
+      "saved_kfs": 20,
+      "saved_gaussians": 163160,
+      "after_new_frames": 81,
+      "after_new_gaussians": 163160,
+      "after_load_frames": 0,
+      "after_load_kfs": 0,
+      "after_load_gaussians": 0,
+      "sessions_after_load": []
+    },
+    "S-C3": {
+      "ui_banner": "Session is UNALIGNED: click Auto-relocalize (ASMK), or place Target and click Align at UI pose (or click New map for a fresh room).",
+      "stream_state_after_ui": "idle",
+      "direct_api_status": 422,
+      "direct_api_body": {
+        "error": {
+          "code": "SESSION_UNALIGNED",
+          "message": "Session is UNALIGNED — click Auto-relocalize (ASMK) or place Target and click Align at UI pose first."
+        }
+      }
+    },
+    "S-C4": {
+      "out_of_bounds_chip": "REJECTED · NO_3DGS_COVERAGE_AT_POSE",
+      "out_of_bounds_state": "UNALIGNED",
+      "wrong_yaw_chip": "ACCEPTED · inliers=1634 · scale=1.146",
+      "wrong_yaw_state": "ACTIVE"
+    },
+    "S-C5": {
+      "probe_pose": {
+        "x": -0.25741705298423767,
+        "y": 0.0006780480034649372,
+        "z": -0.5869890451431274,
+        "yaw_deg": 175.3737635252569,
+        "pitch_deg": 0.17155470167201106
+      },
+      "coarse_input": {
+        "x": -0.14,
+        "y": 0,
+        "z": -0.69,
+        "yaw_deg": 183.4
+      },
+      "chip_text": "ACCEPTED · inliers=2012 · scale=0.874",
+      "aligned_state": "ACTIVE",
+      "refined_pose": {
+        "x": -0.2323695421218872,
+        "y": -0.0033633154816925526,
+        "z": -0.5946943759918213,
+        "yaw_deg": 175.61532248169743,
+        "pitch_deg": 0.07109103191372965
+      },
+      "inliers": 2012,
+      "stream_after_align": "streaming",
+      "frames_after_drive": 89,
+      "lost_after_drive": 0
+    }
+  },
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)"
+  ],
+  "page_errors": [],
+  "failed_requests": []
+}

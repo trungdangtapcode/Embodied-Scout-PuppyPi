@@ -1,0 +1,136 @@
+{
+  "phase1": {
+    "frames": 30,
+    "world_keyframes": 3,
+    "gaussians": 98510,
+    "fps": 9.002,
+    "paused_render_coverage": 1.0
+  },
+  "phase2": {
+    "saved_gaussians": 98510,
+    "loaded_gaussians": 98510,
+    "loaded_world_kfs": 3,
+    "post_load_render_coverage": 1.0
+  },
+  "phase3": {
+    "bad_align_rejected_reason": "NO_3DGS_COVERAGE_AT_POSE",
+    "good_align_inliers": 1626,
+    "good_align_scale": 0.8099664449691772,
+    "coarse_pose": {
+      "x": 0.5090821933746338,
+      "y": -0.026995481923222542,
+      "z": 0.801860773563385,
+      "yaw_deg": -10.823481970208807,
+      "pitch_deg": -2.106274843956763
+    },
+    "refined_pose": {
+      "x": -0.03386408090591431,
+      "y": -0.03341035917401314,
+      "z": 0.9026073813438416,
+      "yaw_deg": -6.979258097954811,
+      "pitch_deg": -0.544518515704689
+    },
+    "post_resume_frames": 40,
+    "post_resume_gaussians": 134906
+  },
+  "phase4": {
+    "merged_at_frame_idx": 55,
+    "merge_trace": [
+      {
+        "frame_idx": 55,
+        "state": "ACTIVE",
+        "merged": true,
+        "buffered": 0
+      },
+      {
+        "frame_idx": 52,
+        "state": "ACTIVE",
+        "merged": null,
+        "buffered": 0
+      },
+      {
+        "frame_idx": 49,
+        "state": "ACTIVE",
+        "merged": null,
+        "buffered": 0
+      },
+      {
+        "frame_idx": 46,
+        "state": "ACTIVE",
+        "merged": null,
+        "buffered": 0
+      },
+      {
+        "frame_idx": 43,
+        "state": "ACTIVE",
+        "merged": null,
+        "buffered": 0
+      },
+      {
+        "frame_idx": 40,
+        "state": "ACTIVE",
+        "merged": null,
+        "buffered": 0
+      },
+      {
+        "frame_idx": 38,
+        "state": "ACTIVE",
+        "merged": null,
+        "buffered": 0
+      },
+      {
+        "frame_idx": 37,
+        "state": "ACTIVE",
+        "merged": null,
+        "buffered": 0
+      },
+      {
+        "frame_idx": 36,
+        "state": "ACTIVE",
+        "merged": null,
+        "buffered": 0
+      }
+    ],
+    "final_frames": 49,
+    "final_world_kfs": 7,
+    "final_gaussians": 178031,
+    "final_render_coverage": 1.0,
+    "final_checkpoint": "phase4_multiagent_final"
+  },
+  "nav_grid": {
+    "width": 161,
+    "height": 149,
+    "y_floor": 0.1237,
+    "metric_scale_est": 0.788,
+    "floor_gaussians": 45422,
+    "obstacle_gaussians": 21191,
+    "num_frontiers": 2,
+    "assignments": {
+      "puppypi_2": {
+        "x": 0.038,
+        "z": 0.803,
+        "yaw_deg": 0.0,
+        "size_cells": 116
+      },
+      "puppypi_resume": {
+        "x": 0.025,
+        "z": 0.025,
+        "yaw_deg": 0.0,
+        "size_cells": 12
+      }
+    }
+  },
+  "physical_camera": {
+    "rectified_calibration": [
+      416.8590842684161,
+      416.8590842684161,
+      320.0,
+      240.0
+    ],
+    "blur_rejected_reason": "MOTION_BLUR",
+    "blur_rejected_sharpness": 1.5447102203263177,
+    "accepted_frames": 8,
+    "gaussians": 36355,
+    "fps": 26.437
+  }
+}

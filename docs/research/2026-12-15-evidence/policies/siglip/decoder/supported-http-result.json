@@ -1,0 +1,144 @@
+{
+  "worker_health": {
+    "checkpoint_manifest_sha256": "57291b6fa2a10eb7bc77d11e79f651b86bc6407dbb7c97d89b2e27744f7f1043",
+    "dam_enabled": false,
+    "device": "cuda:0",
+    "history_mode": "reset_each_snapshot_31_padded_slots",
+    "model_revision": "80d32d0b091c3b340a1e4a6c78d441e8af19590e",
+    "profile": "minicpm_manual_query_snapshot_v1",
+    "ready": true,
+    "source_revision": "f666593066641d2c0cef06bc17bfb1e954547674"
+  },
+  "input_sha256": "335788d77b0b8815c1853f755938c64f0850c124668e3d5b257087c4dfa48f1d",
+  "response": {
+    "base_velocity": [
+      0.5728163719177246,
+      0.0,
+      0.21640212833881378
+    ],
+    "client_control_mode": "shadow_no_actuation",
+    "client_exec_velocity": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "client_send_timestamp": null,
+    "control_dt": 0.1,
+    "controller": {
+      "mode": "direct",
+      "used_wp_idx": 1
+    },
+    "e2e_ms": 1130.5032335221767,
+    "history_pack_ms": 9.311011992394924,
+    "infer_time": 1.1306638717651367,
+    "instruction": "Follow the target person and keep a safe distance.",
+    "latency_note": "Client timestamp missing; network latency unavailable.",
+    "network_upload_latency": null,
+    "noninfer_delay": 0.014700889587402344,
+    "overall_latency": null,
+    "policy_forward_ms": 519.2434163764119,
+    "request_time": 1.145364761352539,
+    "server_decode_ms": 14.600090682506561,
+    "server_inference_latency": 1.1306638717651367,
+    "server_overhead_latency": 0.014700889587402344,
+    "server_payload_parse_ms": 0.02889428287744522,
+    "server_pre_infer_ms": 14.688253402709961,
+    "server_receive_timestamp": 1794419110.0247362,
+    "server_request_latency": 1.145364761352539,
+    "server_response_prepare_ms": 0.043235719203948975,
+    "server_response_ready_timestamp": 1794419111.1701155,
+    "server_route_total_ms": 1145.4006377607584,
+    "step": 1,
+    "trajectory": [
+      [
+        -0.0001131775788962841,
+        -0.00025174696929752827,
+        -5.360692739486694e-06
+      ],
+      [
+        0.05728163570165634,
+        0.0071401409804821014,
+        0.021640213206410408
+      ],
+      [
+        0.09273670613765717,
+        0.013570720329880714,
+        0.03864021971821785
+      ],
+      [
+        0.12706537544727325,
+        0.018971463665366173,
+        0.05198277533054352
+      ],
+      [
+        0.17765390872955322,
+        0.025204552337527275,
+        0.06893941015005112
+      ],
+      [
+        0.20069445669651031,
+        0.027273617684841156,
+        0.07460571080446243
+      ],
+      [
+        0.2266714721918106,
+        0.028812352567911148,
+        0.08009427040815353
+      ],
+      [
+        0.25190067291259766,
+        0.03172439709305763,
+        0.0842725858092308
+      ]
+    ],
+    "transport": "jpeg",
+    "vision_dino_ms": 347.91276045143604,
+    "vision_encode_ms": 601.4353781938553,
+    "vision_pool_ms": 2.416485920548439,
+    "vision_preprocess_ms": 47.62525949627161,
+    "vision_siglip_ms": 203.33785936236382,
+    "waypoints": [
+      [
+        -0.0001131775788962841,
+        -0.00025174696929752827,
+        -5.360692739486694e-06
+      ],
+      [
+        0.05728163570165634,
+        0.0071401409804821014,
+        0.021640213206410408
+      ],
+      [
+        0.09273670613765717,
+        0.013570720329880714,
+        0.03864021971821785
+      ],
+      [
+        0.12706537544727325,
+        0.018971463665366173,
+        0.05198277533054352
+      ],
+      [
+        0.17765390872955322,
+        0.025204552337527275,
+        0.06893941015005112
+      ],
+      [
+        0.20069445669651031,
+        0.027273617684841156,
+        0.07460571080446243
+      ],
+      [
+        0.2266714721918106,
+        0.028812352567911148,
+        0.08009427040815353
+      ],
+      [
+        0.25190067291259766,
+        0.03172439709305763,
+        0.0842725858092308
+      ]
+    ]
+  },
+  "http_roundtrip_ms": 1161.296141333878
+}

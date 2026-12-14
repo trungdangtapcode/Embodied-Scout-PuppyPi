@@ -1,0 +1,265 @@
+{
+  "queries": [
+    {
+      "input": "gazebo_no_person",
+      "query": "Follow the target person and keep a safe distance.",
+      "forward_m_s": {
+        "original": 0.5728163719177246,
+        "int8": 0.5823043584823608,
+        "canonical": 0.5828576534986496
+      },
+      "original_max_xy_difference_cm": 0.0,
+      "int8_max_xy_difference_cm": 1.4880934469988256,
+      "canonical_max_xy_difference_cm": 0.673295890817176
+    },
+    {
+      "input": "gazebo_no_person",
+      "query": "Follow the cube",
+      "forward_m_s": {
+        "original": 0.6386739015579224,
+        "int8": 0.6321380138397217,
+        "canonical": 0.6363070756196976
+      },
+      "original_max_xy_difference_cm": 0.0,
+      "int8_max_xy_difference_cm": 0.2508966508706203,
+      "canonical_max_xy_difference_cm": 0.09353989046988656
+    },
+    {
+      "input": "gazebo_no_person",
+      "query": "Follow the blue cube",
+      "forward_m_s": {
+        "original": 0.6263710260391235,
+        "int8": 0.6129474639892578,
+        "canonical": 0.634809210896492
+      },
+      "original_max_xy_difference_cm": 0.0,
+      "int8_max_xy_difference_cm": 0.4904470122705554,
+      "canonical_max_xy_difference_cm": 0.3849015398318186
+    },
+    {
+      "input": "gazebo_no_person",
+      "query": "Follow the orange cube",
+      "forward_m_s": {
+        "original": 0.6287556886672974,
+        "int8": 0.6119145154953003,
+        "canonical": 0.6350352615118027
+      },
+      "original_max_xy_difference_cm": 0.0,
+      "int8_max_xy_difference_cm": 0.7733995894990267,
+      "canonical_max_xy_difference_cm": 0.358962142107951
+    },
+    {
+      "input": "gazebo_no_person",
+      "query": "Follow the person wearing a red sports bra and dark blue shorts.",
+      "forward_m_s": {
+        "original": 0.6007236242294312,
+        "int8": 0.5785048604011536,
+        "canonical": 0.6065964698791504
+      },
+      "original_max_xy_difference_cm": 0.0,
+      "int8_max_xy_difference_cm": 0.6064788865645104,
+      "canonical_max_xy_difference_cm": 0.47174390348310014
+    },
+    {
+      "input": "gazebo_no_person",
+      "query": "Stop. Do not move.",
+      "forward_m_s": {
+        "original": 0.6337646245956421,
+        "int8": 0.6245129108428955,
+        "canonical": 0.6421907246112823
+      },
+      "original_max_xy_difference_cm": 0.0,
+      "int8_max_xy_difference_cm": 0.1837856371240264,
+      "canonical_max_xy_difference_cm": 0.9465420311714715
+    },
+    {
+      "input": "author_sim_person_with_overlay",
+      "query": "Follow the target person and keep a safe distance.",
+      "forward_m_s": {
+        "original": 0.5126320123672485,
+        "int8": 0.5039251446723938,
+        "canonical": 0.5178965255618095
+      },
+      "original_max_xy_difference_cm": 0.0,
+      "int8_max_xy_difference_cm": 0.5948586457173779,
+      "canonical_max_xy_difference_cm": 0.27644510485773166
+    },
+    {
+      "input": "author_sim_person_with_overlay",
+      "query": "Follow the cube",
+      "forward_m_s": {
+        "original": 0.5166707038879395,
+        "int8": 0.5080472230911255,
+        "canonical": 0.5146967247128487
+      },
+      "original_max_xy_difference_cm": 0.0,
+      "int8_max_xy_difference_cm": 0.5061166721697178,
+      "canonical_max_xy_difference_cm": 0.1089120298720446
+    },
+    {
+      "input": "author_sim_person_with_overlay",
+      "query": "Follow the blue cube",
+      "forward_m_s": {
+        "original": 0.5152860283851624,
+        "int8": 0.5000259280204773,
+        "canonical": 0.5165576934814453
+      },
+      "original_max_xy_difference_cm": 0.0,
+      "int8_max_xy_difference_cm": 0.8755649190103015,
+      "canonical_max_xy_difference_cm": 0.09358784774728329
+    },
+    {
+      "input": "author_sim_person_with_overlay",
+      "query": "Follow the orange cube",
+      "forward_m_s": {
+        "original": 0.5224809050559998,
+        "int8": 0.5159900188446045,
+        "canonical": 0.521712526679039
+      },
+      "original_max_xy_difference_cm": 0.0,
+      "int8_max_xy_difference_cm": 0.4197530979240879,
+      "canonical_max_xy_difference_cm": 0.051399178804446125
+    },
+    {
+      "input": "author_sim_person_with_overlay",
+      "query": "Follow the person wearing a red sports bra and dark blue shorts.",
+      "forward_m_s": {
+        "original": 0.5162734985351562,
+        "int8": 0.5065060257911682,
+        "canonical": 0.5197311192750931
+      },
+      "original_max_xy_difference_cm": 0.0,
+      "int8_max_xy_difference_cm": 0.5881394390106699,
+      "canonical_max_xy_difference_cm": 0.2016003067415697
+    },
+    {
+      "input": "author_sim_person_with_overlay",
+      "query": "Stop. Do not move.",
+      "forward_m_s": {
+        "original": 0.5449278354644775,
+        "int8": 0.5377815365791321,
+        "canonical": 0.5430323630571365
+      },
+      "original_max_xy_difference_cm": 0.0,
+      "int8_max_xy_difference_cm": 0.4538415406952029,
+      "canonical_max_xy_difference_cm": 0.0794398697527379
+    }
+  ],
+  "features": {
+    "gazebo_no_person": {
+      "original": {
+        "unique_siglip_image_inputs": 1,
+        "unique_siglip_features": 1,
+        "unique_query_tokens": 6,
+        "siglip_input_keys": [
+          "pixel_values"
+        ],
+        "features_finite": true
+      },
+      "int8": {
+        "unique_siglip_image_inputs": 1,
+        "unique_siglip_features": 1,
+        "unique_query_tokens": 6,
+        "siglip_input_keys": [
+          "pixel_values"
+        ],
+        "features_finite": true
+      },
+      "canonical": {
+        "unique_siglip_image_inputs": 1,
+        "unique_siglip_features": 1,
+        "unique_query_tokens": 6,
+        "siglip_input_keys": [
+          "pixel_values"
+        ],
+        "features_finite": true
+      },
+      "int8_dino_cosine": 1.0,
+      "int8_dino_max_abs": 0.0,
+      "int8_siglip_cosine": 0.9945873022079468,
+      "int8_siglip_max_abs": 8.126884460449219,
+      "canonical_dino_cosine": 1.0,
+      "canonical_dino_max_abs": 0.0,
+      "canonical_siglip_cosine": 1.0000004768371582,
+      "canonical_siglip_max_abs": 0.0003662109375
+    },
+    "author_sim_person_with_overlay": {
+      "original": {
+        "unique_siglip_image_inputs": 1,
+        "unique_siglip_features": 1,
+        "unique_query_tokens": 6,
+        "siglip_input_keys": [
+          "pixel_values"
+        ],
+        "features_finite": true
+      },
+      "int8": {
+        "unique_siglip_image_inputs": 1,
+        "unique_siglip_features": 1,
+        "unique_query_tokens": 6,
+        "siglip_input_keys": [
+          "pixel_values"
+        ],
+        "features_finite": true
+      },
+      "canonical": {
+        "unique_siglip_image_inputs": 1,
+        "unique_siglip_features": 1,
+        "unique_query_tokens": 6,
+        "siglip_input_keys": [
+          "pixel_values"
+        ],
+        "features_finite": true
+      },
+      "int8_dino_cosine": 1.0000001192092896,
+      "int8_dino_max_abs": 0.0,
+      "int8_siglip_cosine": 0.9953079223632812,
+      "int8_siglip_max_abs": 6.487613677978516,
+      "canonical_dino_cosine": 1.0000001192092896,
+      "canonical_dino_max_abs": 0.0,
+      "canonical_siglip_cosine": 1.0000017881393433,
+      "canonical_siglip_max_abs": 0.0013751983642578125
+    }
+  },
+  "route_parity": {
+    "original": {
+      "original_route_max_abs": 0.0,
+      "model_card_max_abs": 0.0
+    },
+    "int8": {
+      "original_route_max_abs": 0.0,
+      "model_card_max_abs": 0.0
+    }
+  },
+  "history": {
+    "original": [
+      0.5381108522415161,
+      0.47779205441474915,
+      0.4463709890842438,
+      0.5300454497337341,
+      0.4623836874961853,
+      0.571449875831604
+    ],
+    "int8": [
+      0.4756922125816345,
+      0.4489611089229584,
+      0.3987850546836853,
+      0.45788824558258057,
+      0.4673576354980469,
+      0.5637401938438416
+    ],
+    "canonical": [
+      0.5151202902197838,
+      0.4795331507921219,
+      0.45170649886131287,
+      0.5191019549965858,
+      0.4714537039399147,
+      0.5751097574830055
+    ]
+  },
+  "peak_allocated_gib": {
+    "original": 2.972383499145508,
+    "int8": 2.072335720062256,
+    "canonical": 2.970554828643799
+  }
+}

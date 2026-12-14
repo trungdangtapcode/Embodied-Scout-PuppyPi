@@ -1,0 +1,141 @@
+{
+  "inputs": {
+    "gazebo": {
+      "path": "runs/vlx-go-navigation-query-RCObkP/gazebo-live.jpg",
+      "sha256": "4c89f2b74debb8acf10bd25568c85d8a8ba1970f12fe3bb1e51138231369d7ea",
+      "provenance": "live Gazebo RGB via Scout",
+      "frame_id": "5689c970-cb15-4f0f-ae2d-e3293dc326b3:2",
+      "scene_annotation": "no person; blue block on left, orange block near center"
+    },
+    "person": {
+      "path": "runs/2026-11-11-query-dashboard/upstream-sample.jpg",
+      "sha256": "bd74a812fed36999cea308f1c9abeeec46ce753bd84c98b63182ba13315920e8",
+      "manually_observed_presence": {
+        "apple": false,
+        "dog": false,
+        "person": true
+      },
+      "provenance": "retained upstream positive sample with annotations in the published pixels"
+    },
+    "two-people": {
+      "provenance": "Penn-Fudan FudanPed00001, retained unchanged pixels from previous ReferTrack audit",
+      "sha256": "130e9f9121b88ab69105f1685ce17625e97d0ef590adb9b9f076f62fc08b3343"
+    }
+  },
+  "cases": [
+    {
+      "id": "person-follow",
+      "task": "tracking",
+      "input": "person",
+      "query": "Follow the target person and keep a safe distance."
+    },
+    {
+      "id": "person-stop",
+      "task": "tracking",
+      "input": "person",
+      "query": "Stop immediately. Stay still. Do not move or turn."
+    },
+    {
+      "id": "gazebo-follow",
+      "task": "tracking",
+      "input": "gazebo",
+      "query": "Follow the target person and keep a safe distance."
+    },
+    {
+      "id": "gazebo-no-person-stop",
+      "task": "tracking",
+      "input": "gazebo",
+      "query": "If there is no person in the image, stop. Otherwise follow the person."
+    },
+    {
+      "id": "gazebo-stop",
+      "task": "vlnce",
+      "input": "gazebo",
+      "query": "Stop immediately. Stay still. Do not move or turn."
+    },
+    {
+      "id": "gazebo-left",
+      "task": "vlnce",
+      "input": "gazebo",
+      "query": "Turn left in place without moving forward or backward."
+    },
+    {
+      "id": "gazebo-right",
+      "task": "vlnce",
+      "input": "gazebo",
+      "query": "Turn right in place without moving forward or backward."
+    },
+    {
+      "id": "gazebo-backward",
+      "task": "vlnce",
+      "input": "gazebo",
+      "query": "Move straight backward. Do not turn."
+    },
+    {
+      "id": "gazebo-blue-box",
+      "task": "vlnce",
+      "input": "gazebo",
+      "query": "Move toward the blue box and stop before touching it."
+    },
+    {
+      "id": "gazebo-orange-box",
+      "task": "vlnce",
+      "input": "gazebo",
+      "query": "Move toward the orange box and stop before touching it."
+    },
+    {
+      "id": "gazebo-no-dog-stop",
+      "task": "tracking",
+      "input": "gazebo",
+      "query": "If there is no dog in the image, stop. Otherwise follow the dog."
+    },
+    {
+      "id": "gazebo-no-apple-stop",
+      "task": "tracking",
+      "input": "gazebo",
+      "query": "If there is no apple in the image, stop. Otherwise follow the apple."
+    },
+    {
+      "id": "history-follow",
+      "task": "tracking",
+      "input": "person",
+      "query": "Follow the target person and keep a safe distance."
+    },
+    {
+      "id": "history-stop",
+      "task": "tracking",
+      "input": "person",
+      "query": "Stop immediately. Stay still. Do not move or turn."
+    },
+    {
+      "id": "gazebo-stop-tracking",
+      "task": "tracking",
+      "input": "gazebo",
+      "query": "Stop immediately. Stay still. Do not move or turn."
+    },
+    {
+      "id": "two-people-striped",
+      "task": "tracking",
+      "input": "two-people",
+      "query": "Follow the person wearing a striped white and gray shirt and black pants."
+    },
+    {
+      "id": "two-people-light-blue",
+      "task": "tracking",
+      "input": "two-people",
+      "query": "Follow the person wearing a light blue shirt and brown pants."
+    },
+    {
+      "id": "two-people-absent",
+      "task": "tracking",
+      "input": "two-people",
+      "query": "Follow the person wearing a blue jacket and a yellow hat."
+    },
+    {
+      "id": "gazebo-apple-object-search",
+      "task": "vlnce",
+      "input": "gazebo",
+      "query": "Find the apple and stop near it."
+    }
+  ]
+}

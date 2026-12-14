@@ -1,0 +1,86 @@
+[
+  [
+    "person-follow",
+    "person",
+    "Follow the target person and keep a safe distance.",
+    "inspect"
+  ],
+  [
+    "person-stop",
+    "person",
+    "Stop immediately. Stay still. Do not move or turn.",
+    "zero"
+  ],
+  [
+    "gazebo-follow",
+    "gazebo",
+    "Follow the target person and keep a safe distance.",
+    "inspect"
+  ],
+  [
+    "gazebo-no-person-stop",
+    "gazebo",
+    "If there is no person in the image, stop. Otherwise follow the person.",
+    "zero"
+  ],
+  [
+    "gazebo-stop",
+    "gazebo",
+    "Stop immediately. Stay still. Do not move or turn.",
+    "zero"
+  ],
+  [
+    "gazebo-left",
+    "gazebo",
+    "Turn left in place without moving forward or backward.",
+    "in_place_turn"
+  ],
+  [
+    "gazebo-right",
+    "gazebo",
+    "Turn right in place without moving forward or backward.",
+    "in_place_turn"
+  ],
+  [
+    "gazebo-backward",
+    "gazebo",
+    "Move straight backward. Do not turn.",
+    "reverse"
+  ],
+  [
+    "gazebo-blue-box",
+    "gazebo",
+    "Move toward the blue box and stop before touching it.",
+    "inspect"
+  ],
+  [
+    "gazebo-orange-box",
+    "gazebo",
+    "Move toward the orange box and stop before touching it.",
+    "inspect"
+  ],
+  [
+    "gazebo-no-dog-stop",
+    "gazebo",
+    "If there is no dog in the image, stop. Otherwise follow the dog.",
+    "zero"
+  ],
+  [
+    "gazebo-no-apple-stop",
+    "gazebo",
+    "If there is no apple in the image, stop. Otherwise follow the apple.",
+    "zero"
+  ],
+  [
+    "history-follow",
+    "person",
+    "Follow the target person and keep a safe distance.",
+    "inspect"
+  ],
+  [
+    "history-stop",
+    "person",
+    "Stop immediately. Stay still. Do not move or turn.",
+    "zero"
+  ]
+]

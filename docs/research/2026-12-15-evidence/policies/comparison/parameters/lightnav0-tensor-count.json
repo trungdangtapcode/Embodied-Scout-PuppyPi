@@ -1,0 +1,9 @@
+{
+  "model": "LightOriginsHQ/LightNav-0",
+  "revision": "d3234288c2cdb5598e612f471950e9bc27d7495a",
+  "count_stored_tensor_elements": 4847825408,
+  "elements_by_dtype": {
+    "BF16": 4847825408
+  },
+  "file_bytes": 9695744034
+}

@@ -1,0 +1,114 @@
+{
+  "mode": "int8-cuda",
+  "pid": 2022940,
+  "status": "PASS",
+  "stage": "complete",
+  "source_revision": "f666593066641d2c0cef06bc17bfb1e954547674",
+  "manifest_sha256": "57291b6fa2a10eb7bc77d11e79f651b86bc6407dbb7c97d89b2e27744f7f1043",
+  "gpu_before": {
+    "index": 0,
+    "uuid": "GPU-26142454-0184-dba5-37a3-35f2ba4368f3",
+    "free_mib": 2833
+  },
+  "torch_version": "2.6.0+cu124",
+  "transformers_version": "4.57.3",
+  "free_after_cuda_init_bytes": 2519597056,
+  "allocator_budget_bytes": 2836398080,
+  "vision_source": "runs/2026-11-11-siglip-int8/minicpm_robot_track/vision_cache.py",
+  "vision_source_sha256": "43441576f3917010f2ce0ac0dbec2bc4d38a583bcae33aa226815bc313ff0ec2",
+  "bitsandbytes_version": "0.48.1",
+  "bitsandbytes_source": "runs/2026-11-11-siglip-int8/python/bitsandbytes/__init__.py",
+  "siglip_int8_layers": 162,
+  "siglip_int8_weight_bytes": 411070464,
+  "allocator_peak_load_bytes": 1930918912,
+  "gpu_after_load": {
+    "index": 0,
+    "uuid": "GPU-26142454-0184-dba5-37a3-35f2ba4368f3",
+    "free_mib": 527
+  },
+  "planner_parameter_bytes": {
+    "torch.float32": 63652448,
+    "torch.bfloat16": 867747840
+  },
+  "dino_parameter_bytes": {
+    "torch.float32": 86386176
+  },
+  "siglip_parameter_bytes": {
+    "torch.float32": 68620544,
+    "torch.int8": 411070464
+  },
+  "inputs": {
+    "upstream": {
+      "path": "runs/2026-11-11-query-dashboard/upstream-sample.jpg",
+      "sha256": "bd74a812fed36999cea308f1c9abeeec46ce753bd84c98b63182ba13315920e8",
+      "instruction": "Follow the target person and keep a safe distance.",
+      "rgb_shape": [
+        640,
+        640,
+        3
+      ],
+      "warm_step_ms": [
+        182.6046910136938,
+        166.68134555220604,
+        179.46738004684448,
+        178.81273105740547,
+        192.7886614575982,
+        171.55187390744686,
+        174.24480617046356,
+        183.65943897515535,
+        176.1690629646182,
+        168.02411153912544,
+        185.73432508856058,
+        171.32888920605183
+      ],
+      "warm_median_ms": 177.49089701101184,
+      "warm_max_ms": 192.7886614575982
+    },
+    "gazebo": {
+      "path": "docs/research/2026-11-03-furnished-gazebo/camera.jpg",
+      "sha256": "c26306899d341236cb1ab6159af06c755f3fc38e894f9ad28e74a41b1fceccee",
+      "instruction": "Follow the target person and keep a safe distance.",
+      "rgb_shape": [
+        720,
+        960,
+        3
+      ],
+      "warm_step_ms": [
+        176.3784196227789,
+        184.3559956178069,
+        180.22193014621735,
+        191.85987301170826,
+        184.92577970027924,
+        170.4855803400278,
+        179.7378994524479,
+        179.61545567959547,
+        188.96277341991663,
+        166.9496139511466,
+        193.71692836284637,
+        178.69516648352146
+      ],
+      "warm_median_ms": 179.97991479933262,
+      "warm_max_ms": 193.71692836284637
+    }
+  },
+  "allocator_peak_bytes": 2014859264,
+  "allocator_peak_reserved_bytes": 2082471936,
+  "gpu_before_exit": [
+    {
+      "index": 0,
+      "uuid": "GPU-26142454-0184-dba5-37a3-35f2ba4368f3",
+      "free_mib": 321
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-d6bf3a47-87f9-7895-7c65-78fdf32b6593",
+      "free_mib": 1032
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-61a69c1e-c4a1-def9-fbb7-53258de3cc5c",
+      "free_mib": 1032
+    }
+  ],
+  "wall_s": 16.468168067745864
+}

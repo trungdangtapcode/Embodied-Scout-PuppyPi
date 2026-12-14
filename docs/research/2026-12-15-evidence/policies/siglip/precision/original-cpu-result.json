@@ -1,0 +1,45 @@
+{
+  "mode": "original-cpu",
+  "pid": 2027414,
+  "status": "PASS",
+  "stage": "complete",
+  "source_revision": "f666593066641d2c0cef06bc17bfb1e954547674",
+  "manifest_sha256": "57291b6fa2a10eb7bc77d11e79f651b86bc6407dbb7c97d89b2e27744f7f1043",
+  "torch_version": "2.6.0+cu124",
+  "transformers_version": "4.57.3",
+  "vision_source": ".upstream/follow-minicpm-robot/MiniCPM-RobotTrack/minicpm_robot_track/vision_cache.py",
+  "vision_source_sha256": "f609c7112035b5a0aba4088f66337b12445d16339e6d26c33d1f80876b40edde",
+  "planner_parameter_bytes": {
+    "torch.float32": 63652448,
+    "torch.bfloat16": 867747840
+  },
+  "dino_parameter_bytes": {
+    "torch.float32": 86386176
+  },
+  "siglip_parameter_bytes": {
+    "torch.float32": 1712902400
+  },
+  "inputs": {
+    "upstream": {
+      "path": "runs/2026-11-11-query-dashboard/upstream-sample.jpg",
+      "sha256": "bd74a812fed36999cea308f1c9abeeec46ce753bd84c98b63182ba13315920e8",
+      "instruction": "Follow the target person and keep a safe distance.",
+      "rgb_shape": [
+        640,
+        640,
+        3
+      ]
+    },
+    "gazebo": {
+      "path": "docs/research/2026-11-03-furnished-gazebo/camera.jpg",
+      "sha256": "c26306899d341236cb1ab6159af06c755f3fc38e894f9ad28e74a41b1fceccee",
+      "instruction": "Follow the target person and keep a safe distance.",
+      "rgb_shape": [
+        720,
+        960,
+        3
+      ]
+    }
+  },
+  "wall_s": 12.02964225038886
+}

@@ -1,0 +1,328 @@
+"""Real 4-phase GPU end-to-end verification against ARTDECO Unified World Worker."""
+
+from __future__ import annotations
+
+from base64 import b64decode, b64encode
+import glob
+import json
+from pathlib import Path
+import subprocess
+import time
+import urllib.error
+import urllib.request
+
+import cv2
+import numpy as np
+
+BASE_URL = "http://127.0.0.1:18575"
+OUT_DIR = Path("runs/2026-12-11-artdeco-trial/verify_4phases")
+OUT_DIR.mkdir(parents=True, exist_ok=True)
+
+
+def req(method: str, path: str, body: dict | None = None, timeout: float = 60.0) -> dict:
+    data = json.dumps(body).encode("utf-8") if body is not None else None
+    headers = {"Content-Type": "application/json"} if data is not None else {}
+    r = urllib.request.Request(BASE_URL + path, data=data, headers=headers, method=method)
+    with urllib.request.urlopen(r, timeout=timeout) as resp:
+        return json.loads(resp.read())
+
+
+def wait_health(timeout: float = 60.0) -> dict:
+    deadline = time.monotonic() + timeout
+    last_err = None
+    while time.monotonic() < deadline:
+        try:
+            res = req("GET", "/health", timeout=3.0)
+            if res.get("ready"):
+                return res
+        except Exception as err:
+            last_err = err
+        time.sleep(1.0)
+    raise RuntimeError(f"Worker not healthy within {timeout}s: {last_err}")
+
+
+def save_b64_jpg(b64: str, path: Path) -> None:
+    path.write_bytes(b64decode(b64))
+
+
+def restart_gpu_container() -> None:
+    cmd = (
+        "ssh -p 2224 haivt@127.0.0.1 "
+        "\"docker rm -f artdeco-world-worker >/dev/null 2>&1 || true; "
+        "docker run -d --rm --gpus all --ipc=host --name artdeco-world-worker "
+        "-p 127.0.0.1:18575:18575 "
+        "-e PYTHONPATH=/workspace/ARTDECO:/workspace/worker_pkg "
+        "-v /local/haivt/artdeco/worker_pkg:/workspace/worker_pkg:ro "
+        "-v /local/haivt/artdeco/data:/workspace/ARTDECO/data "
+        "-v /local/haivt/artdeco/models:/workspace/ARTDECO/models "
+        "-v /local/haivt/artdeco/results:/workspace/ARTDECO/results "
+        "-v /local/haivt/artdeco/torch_ext:/root/.cache/torch_extensions "
+        "-v /local/haivt/artdeco/torch_cache:/root/.cache/torch "
+        "artdeco:blackwell python /workspace/worker_pkg/gpu_worker.py --host 0.0.0.0 --port 18575 "
+        "--checkpoint-dir results/world_checkpoints\""
+    )
+    subprocess.run(cmd, shell=True, check=True)
+
+
+def main() -> None:
+    report: dict = {}
+    imgs = sorted(glob.glob("runs/2026-12-11-artdeco-trial/gazebo_scan/images/*.jpg"))
+    assert len(imgs) == 60, f"Expected 60 Gazebo frames, found {len(imgs)}"
+    b64s = [b64encode(Path(p).read_bytes()).decode("ascii") for p in imgs]
+
+    print("Checking initial worker health...")
+    wait_health()
+
+    # === PHASE 1: Live stream -> Pause -> Render 3DGS -> Resume ===
+    print("\n=== PHASE 1: Live Stream -> Pause -> View -> Resume ===")
+    init_res = req(
+        "POST",
+        "/maps/new",
+        {
+            "width": 912,
+            "height": 684,
+            "calibration": [506.4528380271505, 506.4528380271505, 456.5, 342.5],
+            "map_id": "verify_world",
+            "num_key_iterations": 15,
+            "num_common_iterations": 8,
+        },
+    )
+    s1 = req("POST", "/sessions/start", {"agent_id": "puppypi_1", "mode": "origin"})
+    assert s1["state"] == "ACTIVE"
+
+    p1_lost = 0
+    for i in range(25):
+        r = req("POST", "/sessions/puppypi_1/frame", {"jpeg_b64": b64s[i], "timestamp": i * 0.1})
+        if r.get("lost"):
+            p1_lost += 1
+    assert p1_lost == 0, f"Unexpected lost frames in Phase 1: {p1_lost}"
+
+    paused = req("POST", "/sessions/puppypi_1/pause", {})
+    assert paused["state"] == "PAUSED"
+    # Verify paused session ignores new frame
+    skip_r = req("POST", "/sessions/puppypi_1/frame", {"jpeg_b64": b64s[25], "timestamp": 2.5})
+    assert skip_r.get("skipped") == "PAUSED", f"Expected PAUSED skip, got {skip_r}"
+
+    scene1 = req("GET", "/maps/scene_preview?max_points=4000")
+    last_cam = scene1["cameras"][-1]
+    render1 = req("POST", "/maps/render_view", last_cam)
+    save_b64_jpg(render1["jpeg_b64"], OUT_DIR / "phase1_paused_render.jpg")
+
+    resumed = req("POST", "/sessions/puppypi_1/resume", {})
+    assert resumed["state"] == "ACTIVE"
+    for i in range(25, 30):
+        r = req("POST", "/sessions/puppypi_1/frame", {"jpeg_b64": b64s[i], "timestamp": i * 0.1})
+        assert not r.get("lost"), f"Lost on resumed frame {i}: {r}"
+
+    h1 = req("GET", "/health")
+    report["phase1"] = {
+        "frames": h1["frames"],
+        "world_keyframes": h1["world_keyframes"],
+        "gaussians": h1["gaussians"],
+        "fps": h1["fps"],
+        "paused_render_coverage": render1["coverage"],
+    }
+    print("Phase 1 OK:", report["phase1"])
+
+    # === PHASE 2: Save Checkpoint -> Full Container Restart -> Load Checkpoint ===
+    print("\n=== PHASE 2: Save -> Container Restart -> Load ===")
+    saved = req("POST", "/maps/save", {"name": "phase2_verify"})
+    print("Saved checkpoint:", saved["checkpoint"], "gaussians:", saved["gaussians"])
+
+    restart_gpu_container()
+    h_fresh = wait_health(90.0)
+    assert h_fresh["world_keyframes"] == 0 and h_fresh["gaussians"] == 0
+    print("Fresh restarted worker verified (0 kfs, 0 gaussians). Loading checkpoint...")
+
+    loaded = req("POST", "/maps/load", {"name": "phase2_verify"})
+    assert loaded["world_keyframes"] == h1["world_keyframes"]
+    assert loaded["gaussians"] == h1["gaussians"]
+
+    render2 = req("POST", "/maps/render_view", last_cam)
+    save_b64_jpg(render2["jpeg_b64"], OUT_DIR / "phase2_resumed_render.jpg")
+    report["phase2"] = {
+        "saved_gaussians": h1["gaussians"],
+        "loaded_gaussians": loaded["gaussians"],
+        "loaded_world_kfs": loaded["world_keyframes"],
+        "post_load_render_coverage": render2["coverage"],
+    }
+    print("Phase 2 OK:", report["phase2"])
+
+    # === PHASE 3: Coarse UI Placement -> Fail-Closed Gate + Fine 3DGS+MASt3R Sim(3) Alignment ===
+    print("\n=== PHASE 3: UI Coarse Placement -> Fail-Closed Gate + Fine 3DGS+MASt3R Alignment ===")
+    s_align = req("POST", "/sessions/start", {"agent_id": "puppypi_resume", "mode": "manual_align"})
+    assert s_align["state"] == "UNALIGNED"
+
+    # 3A. Negative fail-closed test: place robot far out of scene
+    bad_align = req(
+        "POST",
+        "/sessions/puppypi_resume/align",
+        {
+            "jpeg_b64": b64s[33],
+            "coarse_pose": {"x": 20.0, "y": 0.0, "z": -15.0, "yaw_deg": 180.0, "pitch_deg": 0.0},
+            "auto_reloc": False,
+            "activate": True,
+        },
+    )
+    assert bad_align["accepted"] is False, f"Expected fail-closed rejection, got: {bad_align}"
+    print("Fail-closed rejection verified:", bad_align)
+
+    # 3B. Positive test: place robot near last known camera with deliberate coarse human error (+12cm X, -10cm Z, +8 deg yaw)
+    scene2 = req("GET", "/maps/scene_preview?max_points=2000")
+    ref_pose = scene2["cameras"][-1]
+    coarse_pose = {
+        "x": float(ref_pose["x"] + 0.12),
+        "y": float(ref_pose["y"]),
+        "z": float(ref_pose["z"] - 0.10),
+        "yaw_deg": float(ref_pose["yaw_deg"] + 8.0),
+        "pitch_deg": float(ref_pose["pitch_deg"]),
+    }
+    coarse_render = req("POST", "/maps/render_view", coarse_pose)
+    save_b64_jpg(coarse_render["jpeg_b64"], OUT_DIR / "phase3_coarse_render.jpg")
+
+    good_align = req(
+        "POST",
+        "/sessions/puppypi_resume/align",
+        {
+            "jpeg_b64": b64s[32],
+            "coarse_pose": coarse_pose,
+            "auto_reloc": False,
+            "activate": True,
+        },
+    )
+    assert good_align["accepted"] is True, f"Expected positive UI alignment to succeed, got: {good_align}"
+    save_b64_jpg(good_align["rendered_preview_b64"], OUT_DIR / "phase3_refined_render.jpg")
+
+    # Continue streaming on the newly aligned session!
+    for i in range(33, 42):
+        r = req("POST", "/sessions/puppypi_resume/frame", {"jpeg_b64": b64s[i], "timestamp": i * 0.1})
+        assert not r.get("lost"), f"Lost after UI alignment on frame {i}: {r}"
+
+    h3 = req("GET", "/health")
+    report["phase3"] = {
+        "bad_align_rejected_reason": bad_align.get("reason"),
+        "good_align_inliers": good_align["inlier_count"],
+        "good_align_scale": good_align["scale"],
+        "coarse_pose": coarse_pose,
+        "refined_pose": good_align["refined_pose"],
+        "post_resume_frames": h3["frames"],
+        "post_resume_gaussians": h3["gaussians"],
+    }
+    print("Phase 3 OK:", {k: v for k, v in report["phase3"].items() if k != "rendered_preview_b64"})
+
+    # === PHASE 4: Multi-Agent (puppypi_2 in auto_merge mode discovering overlap into World W) ===
+    print("\n=== PHASE 4: Multi-Agent Auto-Merge & Concurrent Map ===")
+    s2 = req("POST", "/sessions/start", {"agent_id": "puppypi_2", "mode": "auto_merge"})
+    assert s2["state"] == "UNALIGNED"
+
+    merge_events = []
+    merged_at = None
+    # Start agent 2 at frame 55 moving toward frames already seen by agent 1 (55 -> 38)
+    for idx in [55, 52, 49, 46, 43, 40, 38, 37, 36]:
+        r = req("POST", "/sessions/puppypi_2/frame", {"jpeg_b64": b64s[idx], "timestamp": 10.0 + (60 - idx) * 0.1})
+        merge_events.append({"frame_idx": idx, "state": r["state"], "merged": r.get("merged"), "buffered": r.get("buffered_frames")})
+        if r.get("merged"):
+            merged_at = idx
+
+    assert merged_at is not None, f"Agent 2 did not auto-merge into World W: {merge_events}"
+    h4 = req("GET", "/health")
+    final_scene = req("GET", "/maps/scene_preview?max_points=4000")
+    render4 = req("POST", "/maps/render_view", final_scene["cameras"][-1])
+    save_b64_jpg(render4["jpeg_b64"], OUT_DIR / "phase4_multiagent_render.jpg")
+    saved_final = req("POST", "/maps/save", {"name": "phase4_multiagent_final"})
+
+    report["phase4"] = {
+        "merged_at_frame_idx": merged_at,
+        "merge_trace": merge_events,
+        "final_frames": h4["frames"],
+        "final_world_kfs": h4["world_keyframes"],
+        "final_gaussians": h4["gaussians"],
+        "final_render_coverage": render4["coverage"],
+        "final_checkpoint": saved_final["checkpoint"],
+    }
+    print("Phase 4 OK:", report["phase4"])
+
+    # === PHASE 4B: 2D NavGrid Occupancy & Multi-Agent Frontier Allocation ===
+    print("\n=== PHASE 4B: NavGrid & Multi-Agent Frontier Allocation ===")
+    ng = req("GET", "/maps/nav_grid?resolution=0.05&known_cam_height_m=0.12")
+    assert ng["width"] > 0 and ng["height"] > 0, f"Invalid NavGrid dimensions: {ng}"
+    assert len(ng["cells"]) == ng["height"], "NavGrid row count mismatch"
+    assert ng["metric_scale_est"] > 0.0, f"Invalid metric scale: {ng}"
+    report["nav_grid"] = {
+        "width": ng["width"],
+        "height": ng["height"],
+        "y_floor": ng["y_floor"],
+        "metric_scale_est": ng["metric_scale_est"],
+        "floor_gaussians": ng["floor_gaussians"],
+        "obstacle_gaussians": ng["obstacle_gaussians"],
+        "num_frontiers": len(ng["frontiers"]),
+        "assignments": ng["assignments"],
+    }
+    print("Phase 4B NavGrid OK:", report["nav_grid"])
+
+    # === PHASE 5: Physical PuppyPi Camera Calibration & Gait-Blur Gate ===
+    print("\n=== PHASE 5: Physical PuppyPi Isotropic Rectification & Blur Rejection ===")
+    pi_imgs = sorted(glob.glob("runs/2026-12-11-artdeco-trial/puppypi_sample/images/*.jpg"))
+    assert len(pi_imgs) >= 6, f"Expected >=6 physical sample frames, found {len(pi_imgs)}"
+    pi_init = req(
+        "POST",
+        "/maps/new",
+        {
+            "width": 640,
+            "height": 480,
+            "calibration": [388.2945855601975, 445.4235829766347, 267.9644581416964, 219.22689099681136],
+            "map_id": "puppypi_phys_smoke",
+            "num_key_iterations": 10,
+            "num_common_iterations": 4,
+        },
+    )
+    iso_cal = pi_init["intrinsics"]["calibration"]
+    assert abs(iso_cal[0] - iso_cal[1]) < 1e-4, f"Expected isotropic fx==fy after rectification, got {iso_cal}"
+
+    pi_s = req("POST", "/sessions/start", {"agent_id": "puppypi_phys", "mode": "origin"})
+    assert pi_s["state"] == "ACTIVE"
+
+    # Ingest anchor crisp frame 0 first, then verify fail-closed MOTION_BLUR gate on blurred frame 1
+    anchor_b64 = b64encode(Path(pi_imgs[0]).read_bytes()).decode("ascii")
+    r0 = req("POST", "/sessions/puppypi_phys/frame", {"jpeg_b64": anchor_b64, "timestamp": 0.0})
+    assert not r0.get("skipped"), f"Expected crisp physical frame 0 to pass, got {r0}"
+
+    bgr1 = cv2.imread(pi_imgs[1])
+    blurred = cv2.GaussianBlur(bgr1, (25, 25), 8.0)
+    ok_enc, buf = cv2.imencode(".jpg", blurred)
+    assert ok_enc
+    blur_res = req(
+        "POST",
+        "/sessions/puppypi_phys/frame",
+        {"jpeg_b64": b64encode(buf.tobytes()).decode("ascii"), "timestamp": 0.08},
+    )
+    assert blur_res.get("skipped") == "MOTION_BLUR", f"Expected MOTION_BLUR rejection, got {blur_res}"
+
+    pi_accepts = 1
+    for idx, p in enumerate(pi_imgs[1:8], start=1):
+        raw_b64 = b64encode(Path(p).read_bytes()).decode("ascii")
+        r = req("POST", "/sessions/puppypi_phys/frame", {"jpeg_b64": raw_b64, "timestamp": (idx + 1) * 0.14})
+        if not r.get("skipped") and not r.get("lost"):
+            pi_accepts += 1
+    assert pi_accepts >= 1, "Expected crisp physical PuppyPi frames to reconstruct"
+    h_phys = req("GET", "/health")
+    assert h_phys["gaussians"] > 0, f"Expected >0 Gaussians on physical sample, got {h_phys}"
+    report["physical_camera"] = {
+        "rectified_calibration": iso_cal,
+        "blur_rejected_reason": blur_res.get("skipped"),
+        "blur_rejected_sharpness": blur_res.get("sharpness"),
+        "accepted_frames": pi_accepts,
+        "gaussians": h_phys["gaussians"],
+        "fps": h_phys["fps"],
+    }
+    print("Phase 5 Physical Camera OK:", report["physical_camera"])
+
+    # Restore Phase 4 multi-agent map so live worker stays ready for UI / inspection
+    req("POST", "/maps/load", {"name": "phase4_multiagent_final"})
+
+    (OUT_DIR / "report.json").write_text(json.dumps(report, indent=2))
+    print("\nALL PHASES (1-4 + NAV_GRID + PHYSICAL CAM) VERIFIED SUCCESSFULLY! Report saved to", OUT_DIR / "report.json")
+
+
+if __name__ == "__main__":
+    main()

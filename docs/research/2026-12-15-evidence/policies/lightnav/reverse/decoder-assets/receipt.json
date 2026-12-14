@@ -1,0 +1,57 @@
+[
+  {
+    "path": "action_tokenizer/trackvla/codebook_l0.npy",
+    "sha256": "00af69455f2a178c82fe202a1706066cb97b9f5d543533ec9eea1bd21b15c039",
+    "bytes": 30848
+  },
+  {
+    "path": "action_tokenizer/trackvla/codebook_l1.npy",
+    "sha256": "750a59ba6de04686b1e49d74c4410ae86a5909f9cd4d073df9f2defbec44cfdb",
+    "bytes": 30848
+  },
+  {
+    "path": "action_tokenizer/trackvla/codebook_l2.npy",
+    "sha256": "3ec4028a098c9f817586a8a10213a85f612c82da3c07ebc59d3f027fd2c03772",
+    "bytes": 30848
+  },
+  {
+    "path": "action_tokenizer/trackvla/jacobian_weights.npy",
+    "sha256": "dc26150aa0b5db974fc633adc01299945f6a692699b2a19d996baf440ee17db7",
+    "bytes": 248
+  },
+  {
+    "path": "action_tokenizer/trackvla/manifest.json",
+    "sha256": "0d97e03d7ff50184080a6e578821c8e1664810f6203dd3b6a1732bfa74e687ac",
+    "bytes": 1017
+  },
+  {
+    "path": "action_tokenizer/vlnce/codebook_l0.npy",
+    "sha256": "00af69455f2a178c82fe202a1706066cb97b9f5d543533ec9eea1bd21b15c039",
+    "bytes": 30848
+  },
+  {
+    "path": "action_tokenizer/vlnce/codebook_l1.npy",
+    "sha256": "750a59ba6de04686b1e49d74c4410ae86a5909f9cd4d073df9f2defbec44cfdb",
+    "bytes": 30848
+  },
+  {
+    "path": "action_tokenizer/vlnce/codebook_l2.npy",
+    "sha256": "3ec4028a098c9f817586a8a10213a85f612c82da3c07ebc59d3f027fd2c03772",
+    "bytes": 30848
+  },
+  {
+    "path": "action_tokenizer/vlnce/jacobian_weights.npy",
+    "sha256": "dc26150aa0b5db974fc633adc01299945f6a692699b2a19d996baf440ee17db7",
+    "bytes": 248
+  },
+  {
+    "path": "action_tokenizer/vlnce/manifest.json",
+    "sha256": "c7d46b7486c6d07ba57674df66fc6584584b4b57c89c501d399f6f670427b08f",
+    "bytes": 1019
+  },
+  {
+    "path": "eval_config.json",
+    "sha256": "ce514cd216cd3ceb5ad41ddd1d9fe81ade2da1a5549cdc97fdc4c1598a3dd540",
+    "bytes": 3430
+  }
+]

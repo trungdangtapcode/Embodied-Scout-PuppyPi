@@ -1,0 +1,17 @@
+{
+  "metricsText": "Gaussians: 178031\nKeyframes: 7\nFPS: 7.113\nStream: idle\nMap: verify_world",
+  "renderedPreviewSize": {
+    "w": 912,
+    "h": 684
+  },
+  "mockRejectText": "REJECTED · INSUFFICIENT_MATCHES",
+  "alignResp": {
+    "startStatus": 200,
+    "alignStatus": 200,
+    "accepted": true,
+    "inlier_count": 2000,
+    "scale": 1.0033403635025024
+  },
+  "mobileHorizontalOverflowPx": 0,
+  "errors": []
+}

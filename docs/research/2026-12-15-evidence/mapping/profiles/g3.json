@@ -1,0 +1,398 @@
+{
+  "passed": true,
+  "url": "http://127.0.0.1:18091",
+  "backend": "hiwonder_sdk_qemu_v1",
+  "camera_hz": 1.5,
+  "camera_drop_every": 5,
+  "container": "puppypi-gazebo-20261214-220216-c4e12ec0",
+  "errors": [],
+  "writes": [
+    "PUT /api/exploration/settings",
+    "PUT /api/exploration/settings"
+  ],
+  "transitions": [
+    {
+      "frame": "3f083aee-6468-415e-aa40-84cfcee16c94:7",
+      "armed": false,
+      "source": "gazebo_classic_rgb_original_ros_camera_with_clock_wrapper"
+    },
+    {
+      "frame": "3f083aee-6468-415e-aa40-84cfcee16c94:8",
+      "armed": false,
+      "source": "gazebo_classic_rgb_original_ros_camera_with_clock_wrapper"
+    },
+    {
+      "frame": "3f083aee-6468-415e-aa40-84cfcee16c94:8",
+      "armed": false,
+      "source": "gazebo_classic_rgb_original_ros_camera_with_clock_wrapper"
+    }
+  ],
+  "before": {
+    "schema_version": 1,
+    "revision": 4,
+    "settings": {
+      "exploration": {
+        "max_duration_s": 600,
+        "target_coverage": 0.95,
+        "max_frontiers": 50,
+        "max_no_progress_s": 30,
+        "return_to_origin": true
+      },
+      "vla": {
+        "model": "lightnav-0.5",
+        "max_loops": 500,
+        "max_loops_per_target": 30,
+        "inference_hz": 2,
+        "preserve_history": true,
+        "max_retries": 3
+      },
+      "mapping": {
+        "backend": "artdeco",
+        "stream_hz": 4,
+        "auto_save_interval_s": 30
+      },
+      "multi_agent": {
+        "enabled": true,
+        "max_agents": 2,
+        "shared_map": true
+      }
+    },
+    "defaults": {
+      "exploration": {
+        "max_duration_s": 600,
+        "target_coverage": 0.95,
+        "max_frontiers": 50,
+        "max_no_progress_s": 30,
+        "return_to_origin": true
+      },
+      "vla": {
+        "model": "lightnav-0.5",
+        "max_loops": 500,
+        "max_loops_per_target": 30,
+        "inference_hz": 2,
+        "preserve_history": true,
+        "max_retries": 3
+      },
+      "mapping": {
+        "backend": "artdeco",
+        "stream_hz": 4,
+        "auto_save_interval_s": 30
+      },
+      "multi_agent": {
+        "enabled": true,
+        "max_agents": 2,
+        "shared_map": true
+      }
+    },
+    "limits": {
+      "max_duration_s": {
+        "min": 1,
+        "max": 86400,
+        "step": 1
+      },
+      "target_coverage": {
+        "min": 0.01,
+        "max": 1,
+        "step": 0.01
+      },
+      "max_frontiers": {
+        "min": 1,
+        "max": 1000,
+        "step": 1
+      },
+      "max_no_progress_s": {
+        "min": 1,
+        "max": 3600,
+        "step": 1
+      },
+      "max_loops": {
+        "min": 1,
+        "max": 100000,
+        "step": 1
+      },
+      "max_loops_per_target": {
+        "min": 1,
+        "max": 100000,
+        "step": 1
+      },
+      "inference_hz": {
+        "min": 0.1,
+        "max": 10,
+        "step": 0.1
+      },
+      "max_retries": {
+        "min": 0,
+        "max": 10,
+        "step": 1
+      },
+      "stream_hz": {
+        "min": 0.01,
+        "max": 120,
+        "step": 0.01
+      },
+      "auto_save_interval_s": {
+        "min": 1,
+        "max": 86400,
+        "step": 1
+      },
+      "max_agents": {
+        "min": 2,
+        "max": 16,
+        "step": 1
+      }
+    },
+    "host": {
+      "vla_enabled": false,
+      "vla_backend": "minicpm",
+      "follow_enabled": false,
+      "mapping_enabled": false
+    }
+  },
+  "saved": {
+    "schema_version": 1,
+    "revision": 5,
+    "settings": {
+      "exploration": {
+        "max_duration_s": 10,
+        "target_coverage": 0.88,
+        "max_frontiers": 50,
+        "max_no_progress_s": 30,
+        "return_to_origin": true
+      },
+      "vla": {
+        "model": "lightnav-0.5",
+        "max_loops": 84,
+        "max_loops_per_target": 22,
+        "inference_hz": 1.5,
+        "preserve_history": true,
+        "max_retries": 3
+      },
+      "mapping": {
+        "backend": "artdeco",
+        "stream_hz": 2.5,
+        "auto_save_interval_s": 30
+      },
+      "multi_agent": {
+        "enabled": true,
+        "max_agents": 3,
+        "shared_map": true
+      }
+    },
+    "defaults": {
+      "exploration": {
+        "max_duration_s": 600,
+        "target_coverage": 0.95,
+        "max_frontiers": 50,
+        "max_no_progress_s": 30,
+        "return_to_origin": true
+      },
+      "vla": {
+        "model": "lightnav-0.5",
+        "max_loops": 500,
+        "max_loops_per_target": 30,
+        "inference_hz": 2,
+        "preserve_history": true,
+        "max_retries": 3
+      },
+      "mapping": {
+        "backend": "artdeco",
+        "stream_hz": 4,
+        "auto_save_interval_s": 30
+      },
+      "multi_agent": {
+        "enabled": true,
+        "max_agents": 2,
+        "shared_map": true
+      }
+    },
+    "limits": {
+      "max_duration_s": {
+        "min": 1,
+        "max": 86400,
+        "step": 1
+      },
+      "target_coverage": {
+        "min": 0.01,
+        "max": 1,
+        "step": 0.01
+      },
+      "max_frontiers": {
+        "min": 1,
+        "max": 1000,
+        "step": 1
+      },
+      "max_no_progress_s": {
+        "min": 1,
+        "max": 3600,
+        "step": 1
+      },
+      "max_loops": {
+        "min": 1,
+        "max": 100000,
+        "step": 1
+      },
+      "max_loops_per_target": {
+        "min": 1,
+        "max": 100000,
+        "step": 1
+      },
+      "inference_hz": {
+        "min": 0.1,
+        "max": 10,
+        "step": 0.1
+      },
+      "max_retries": {
+        "min": 0,
+        "max": 10,
+        "step": 1
+      },
+      "stream_hz": {
+        "min": 0.01,
+        "max": 120,
+        "step": 0.01
+      },
+      "auto_save_interval_s": {
+        "min": 1,
+        "max": 86400,
+        "step": 1
+      },
+      "max_agents": {
+        "min": 2,
+        "max": 16,
+        "step": 1
+      }
+    },
+    "host": {
+      "vla_enabled": false,
+      "vla_backend": "minicpm",
+      "follow_enabled": false,
+      "mapping_enabled": false
+    }
+  },
+  "painted": [
+    "3f083aee-6468-415e-aa40-84cfcee16c94:6",
+    "3f083aee-6468-415e-aa40-84cfcee16c94:7",
+    "3f083aee-6468-415e-aa40-84cfcee16c94:8"
+  ],
+  "restored": {
+    "schema_version": 1,
+    "revision": 6,
+    "settings": {
+      "exploration": {
+        "max_duration_s": 600,
+        "target_coverage": 0.95,
+        "max_frontiers": 50,
+        "max_no_progress_s": 30,
+        "return_to_origin": true
+      },
+      "vla": {
+        "model": "lightnav-0.5",
+        "max_loops": 500,
+        "max_loops_per_target": 30,
+        "inference_hz": 2,
+        "preserve_history": true,
+        "max_retries": 3
+      },
+      "mapping": {
+        "backend": "artdeco",
+        "stream_hz": 4,
+        "auto_save_interval_s": 30
+      },
+      "multi_agent": {
+        "enabled": true,
+        "max_agents": 2,
+        "shared_map": true
+      }
+    },
+    "defaults": {
+      "exploration": {
+        "max_duration_s": 600,
+        "target_coverage": 0.95,
+        "max_frontiers": 50,
+        "max_no_progress_s": 30,
+        "return_to_origin": true
+      },
+      "vla": {
+        "model": "lightnav-0.5",
+        "max_loops": 500,
+        "max_loops_per_target": 30,
+        "inference_hz": 2,
+        "preserve_history": true,
+        "max_retries": 3
+      },
+      "mapping": {
+        "backend": "artdeco",
+        "stream_hz": 4,
+        "auto_save_interval_s": 30
+      },
+      "multi_agent": {
+        "enabled": true,
+        "max_agents": 2,
+        "shared_map": true
+      }
+    },
+    "limits": {
+      "max_duration_s": {
+        "min": 1,
+        "max": 86400,
+        "step": 1
+      },
+      "target_coverage": {
+        "min": 0.01,
+        "max": 1,
+        "step": 0.01
+      },
+      "max_frontiers": {
+        "min": 1,
+        "max": 1000,
+        "step": 1
+      },
+      "max_no_progress_s": {
+        "min": 1,
+        "max": 3600,
+        "step": 1
+      },
+      "max_loops": {
+        "min": 1,
+        "max": 100000,
+        "step": 1
+      },
+      "max_loops_per_target": {
+        "min": 1,
+        "max": 100000,
+        "step": 1
+      },
+      "inference_hz": {
+        "min": 0.1,
+        "max": 10,
+        "step": 0.1
+      },
+      "max_retries": {
+        "min": 0,
+        "max": 10,
+        "step": 1
+      },
+      "stream_hz": {
+        "min": 0.01,
+        "max": 120,
+        "step": 0.01
+      },
+      "auto_save_interval_s": {
+        "min": 1,
+        "max": 86400,
+        "step": 1
+      },
+      "max_agents": {
+        "min": 2,
+        "max": 16,
+        "step": 1
+      }
+    },
+    "host": {
+      "vla_enabled": false,
+      "vla_backend": "minicpm",
+      "follow_enabled": false,
+      "mapping_enabled": false
+    }
+  }
+}

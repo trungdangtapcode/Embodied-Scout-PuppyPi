@@ -1,0 +1,94 @@
+{
+  "status": "mechanical_codec_check_without_policy_inference",
+  "checkpoint_stop_codes": [
+    69,
+    178,
+    56
+  ],
+  "horizon": 10,
+  "alternate_tuple_with_same_coarse_code": [
+    69,
+    179,
+    56
+  ],
+  "manifest_dt_s": 0.1,
+  "checkpoint_profile_embodiment": {
+    "base_type": "quadruped",
+    "radius_m": 0.3,
+    "height_m": 0.8,
+    "max_lin_vel_mps": 3.75,
+    "max_ang_vel_radps": 1.57
+  },
+  "decodes_shape": [
+    10,
+    3
+  ],
+  "prediction_parser_blocker": "No module named 'torch'",
+  "original_prediction_decoder_stop_returns_zeros": true,
+  "wire_payload": {
+    "rc": 0,
+    "seq": 1,
+    "actions": {
+      "step": 1,
+      "actions": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "waypoint_dt_s": 0.1,
+    "stop": true,
+    "visible": null,
+    "latency_ms": 0.0,
+    "timings_ms": {},
+    "raw_text": "<act_l0_69><act_l1_178><act_l2_56>"
+  },
+  "parser_probe_input": "Published stop-token tuple passed directly to the original decoder"
+}

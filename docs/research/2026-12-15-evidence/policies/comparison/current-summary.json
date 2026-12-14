@@ -1,0 +1,11 @@
+{
+  "policy_inference_calls": 25,
+  "refertrack_policy_calls": 17,
+  "minicpm_policy_calls": 4,
+  "vlx_policy_calls": 4,
+  "refertrack_llm_forward_passes": 34,
+  "scope": "Original CPU diagnostic calls; no model output actuates motion",
+  "clean_input_sha256": "130e9f9121b88ab69105f1685ce17625e97d0ef590adb9b9f076f62fc08b3343",
+  "clean_grounding_evaluation": "penn-fudan/evaluation.json",
+  "source_tail_is_not_model_inference": true
+}
