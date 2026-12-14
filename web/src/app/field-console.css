@@ -301,6 +301,12 @@
 .field-mode .direction:disabled {
   opacity: 0.5;
 }
+.field-mode .is-armed .direction:disabled {
+  opacity: 1;
+}
+.field-mode .is-armed .direction:disabled svg {
+  opacity: 0.45;
+}
 .field-mode .direction:not(:disabled):hover {
   border-color: var(--instrument-amber);
 }
@@ -343,11 +349,11 @@
 .field-mode .command-state {
   display: none;
 }
-.field-mode .control-panel > .button {
+.field-mode .drive-arm-actions > .button {
   min-height: 48px;
   font-size: 12px;
 }
-.field-mode .control-panel > .hint {
+.field-mode .drive-arm-actions > .hint {
   margin: 0;
   font-size: 10px;
   line-height: 1.5;
@@ -476,10 +482,7 @@
   .field-mode .control-panel .command-readout strong {
     font-size: 18px;
   }
-  .field-mode .control-panel > .hint {
-    display: none;
-  }
-  .field-mode .control-panel > .button {
+  .field-mode .drive-arm-actions > .button {
     min-height: 44px;
   }
   .control-mode .content {
@@ -508,9 +511,6 @@
 }
 @media (orientation: landscape) and (max-height: 400px) {
   .field-mode .control-panel .section-title {
-    display: none;
-  }
-  .field-mode .control-panel > .hint {
     display: none;
   }
   .field-mode .control-panel {
@@ -650,12 +650,9 @@
     display: block;
     text-align: left;
   }
-  .field-mode .control-panel > .button {
+  .field-mode .control-panel > .drive-arm-actions {
     grid-column: 2;
     grid-row: 5;
-  }
-  .field-mode .control-panel > .hint {
-    grid-column: 1 / -1;
   }
   .field-mode .session-panel {
     border-left: 0;

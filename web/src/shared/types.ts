@@ -55,6 +55,7 @@ export interface State {
     owned: boolean;
     reason: string;
     challenge: string;
+    challenge_issued_host_monotonic_ms?: number | null;
     command: { vx_cm_s: number; yaw_rate_rad_s: number };
     last_ack_at: string | null;
     lease_s: number;

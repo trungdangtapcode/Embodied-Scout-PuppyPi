@@ -43,6 +43,8 @@ class MotionGrant:
 
 
 class OperatorRuntime:
+    keep_neutral_heartbeat = False
+
     def __init__(self, settings: Settings, device: RobotDevice | None = None):
         self.settings = settings
         if device is not None:
@@ -230,9 +232,12 @@ class OperatorRuntime:
                         self.motion_generation = str(uuid4())
                         self.event("control_stopped", self.gate.reason)
                     # Monitoring alone never opens a command socket.
-                    active = bool(self.gate.expires_at) if continuous else self.gate.owner is not None
+                    keepalive = self.gate.owner is not None and (
+                        not continuous or self.keep_neutral_heartbeat
+                    )
                     should_send = self.motion_enabled and (
-                        active or release is not None or attempted or self.zero_requested.is_set()
+                        self.gate.expires_at or keepalive or release is not None or attempted
+                        or self.zero_requested.is_set()
                     )
                 if should_send:
                     try:
@@ -270,7 +275,7 @@ class OperatorRuntime:
                             command.vx_cm_s
                             or command.vy_cm_s
                             or command.yaw_rate_rad_s
-                            or (not continuous and self.gate.owner)
+                            or keepalive
                         )
                     except MotionDispatchRevoked:
                         # The command never went to the transport. The next tick
@@ -406,7 +411,11 @@ class OperatorRuntime:
                 self.motion_stopped.clear()
             self.event("control_armed", "Manual control session acquired.")
             self.wake_control.set()
-            return {"epoch": epoch, "lease_s": self.settings.mobile.command_lease_s}
+            return {
+                "epoch": epoch,
+                "lease_s": self.settings.mobile.command_lease_s,
+                "ack_host_monotonic_ms": self.gate.clock() * 1000,
+            }
 
     def _delegation_expired(self, owner: str) -> bool:
         grant = self.last_motion_grant
@@ -540,6 +549,8 @@ class OperatorRuntime:
         with self.lock:
             frame = self.latest
             maintenance = self._maintenance_active()
+            challenge = self.gate.challenge() if issue_challenge else None
+            challenge_issued_ms = self.gate.challenges[-1][1] * 1000 if challenge else None
             return {
                 "schema_version": 1,
                 "server_time": utc_now(),
@@ -568,7 +579,8 @@ class OperatorRuntime:
                     "armed": self.gate.owner is not None,
                     "owned": self.gate.owner == owner and owner is not None,
                     "reason": self.gate.reason,
-                    "challenge": self.gate.challenge() if issue_challenge else None,
+                    "challenge": challenge,
+                    "challenge_issued_host_monotonic_ms": challenge_issued_ms,
                     "command": asdict(self.gate.command),
                     "last_ack_at": self.last_ack_at,
                     "stop_acknowledged": self.motion_stopped.is_set(),

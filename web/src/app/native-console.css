@@ -237,10 +237,6 @@
   min-height: 0;
   background: var(--optical-black);
 }
-.workspace-camera.with-camera-notice {
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-}
 .workspace-task {
   min-width: 0;
   min-height: 0;
@@ -374,6 +370,18 @@
   flex-shrink: 0;
   padding: 8px 4px;
   font-size: 12px;
+}
+.native-console .drive-arm-actions {
+  flex-shrink: 0;
+}
+.native-console .drive-arm-actions .hint {
+  block-size: 2.8em;
+  margin: 4px 0 0;
+  font-size: 10px;
+  line-height: 1.4;
+}
+.native-console .drive-arm-actions .hint[aria-hidden="true"] {
+  visibility: hidden;
 }
 .native-console .drive-limit {
   display: block;
@@ -612,6 +620,17 @@
   .native-console .camera-head {
     flex-wrap: wrap;
     gap: 0 4px;
+  }
+  /* The longer acknowledgement after STOP must not resize the image. */
+  .native-console .task-drive .camera-head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 28px;
+    padding-block: 2px;
+    line-height: 12px;
+  }
+  .native-console .task-drive .drive-camera-authority {
+    font-size: 11px;
   }
   .native-console .inspect-grid {
     grid-template-columns: minmax(0, 1fr) minmax(220px, 45%);
@@ -855,6 +874,35 @@
 .native-pair .pair-form > p {
   font-size: 12px;
 }
+/* Keep guidance in the same 44px target when a separate row would push
+   Disarm below the screen. The whole surface still belongs to the button. */
+@media (orientation: landscape) and (max-height: 460px) {
+  .native-console .drive-arm-actions {
+    display: grid;
+  }
+  .native-console .drive-arm-actions > * {
+    grid-area: 1 / 1;
+  }
+  .native-console .drive-arm-actions .button:has(+ .hint[aria-hidden="false"]) {
+    block-size: 44px;
+    padding: 0 4px 24px;
+    line-height: 16px;
+  }
+  .native-console .drive-arm-actions .button:disabled {
+    background: var(--secondary);
+    opacity: 1;
+  }
+  .native-console .control-panel .drive-arm-actions .hint {
+    align-self: end;
+    margin: 0 3px 2px;
+    color: var(--optical-black);
+    font-size: 10px;
+    line-height: 1.1;
+    block-size: 2.2em;
+    text-align: center;
+    pointer-events: none;
+  }
+}
 @media (orientation: landscape) and (max-height: 400px) {
   .native-console .task-drive .workspace-task {
     padding: 4px 8px;
@@ -914,6 +962,9 @@
   margin-left: auto;
   color: var(--secondary);
   font-variant-numeric: tabular-nums;
+  min-inline-size: 15ch;
+  text-align: end;
+  white-space: nowrap;
 }
 .drive-body-motion {
   color: var(--secondary);
@@ -1033,10 +1084,39 @@
     position: static;
   }
 }
-.native-console .camera > .drive-failure {
-  max-height: 30%;
+/* Keep the original video rectangle and STOP available even while an
+   operator inspects a controller fault on a short landscape display. */
+.native-console .control-panel:has(> .drive-failure) {
+  height: 100%;
+  min-height: 0;
+}
+.native-console .control-panel:has(> .drive-failure) > :is(.drive-mode, .speed-cap) {
+  display: none;
+}
+.native-console .control-panel > .drive-failure {
+  flex: 1 1 0;
+  min-height: 80px;
   overflow-y: auto;
   overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.control-panel .drive-copy-error {
+  min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
+}
+.control-panel .drive-copy-error > span {
+  display: none;
+}
+.control-panel .drive-failure summary {
+  cursor: pointer;
+  min-height: 44px;
+  line-height: 44px;
+}
+@media (max-height: 540px), (orientation: portrait) {
+  .native-console .control-panel:has(> .drive-failure) > .command-readout {
+    display: none;
+  }
 }
 .native-console .drive-failure .control-recover {
   display: inline-flex;

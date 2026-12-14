@@ -7,27 +7,38 @@ import logging
 import time
 from uuid import uuid4
 
-from fastapi import APIRouter, Depends, Response, WebSocket, WebSocketDisconnect
+from fastapi import APIRouter, Depends, Header, Response, WebSocket, WebSocketDisconnect
 from pydantic import ValidationError
 from starlette.concurrency import run_in_threadpool
 
 from teach_and_find.errors import SearchOwnerSessionEnded
 from teach_and_find.library import utc_now
+from teach_and_find.mobile.media.camera_frames import ConcurrentFrameReads
 from teach_and_find.mobile.requests import ArmRequest, ControlObservation, DriveReleaseRequest, DriveRequest
+from teach_and_find.mobile.routes.live_status import LiveStatusWindow
 from teach_and_find.mobile.sessions import same_origin
 from teach_and_find.storage import AssistantError, EvidenceStore, owner_key
 
 
 def control_router(cfg, robot, sessions, authorized, cancel_search, telemetry, *, prefix="/api", scope=None):
     router = APIRouter(prefix=prefix)
+    reads = ConcurrentFrameReads()
 
     @router.get("/state")
     def state(session=Depends(authorized)):
         return robot.status()
 
     @router.get("/frame.jpg")
-    def frame(id: str | None = None, session=Depends(authorized)):
+    def frame(
+        id: str | None = None, after: str | None = None, session=Depends(authorized),
+        x_frame_read: str | None = Header(None, pattern="^[0-9a-f]{32}$"),
+        x_frame_peer: str | None = Header(None, pattern="^[0-9a-f]{32}$"),
+    ):
         sample, payload = robot.frame(id)
+        if id is None and after == sample.frame_id:
+            return Response(status_code=204, headers={"Cache-Control": "no-store"})
+        if id is None and x_frame_read and reads.overlaps(session, x_frame_read, x_frame_peer, sample.frame_id):
+            return Response(status_code=204, headers={"Cache-Control": "no-store", "X-Frame-Skip": "concurrent"})
         return Response(
             payload,
             media_type="image/jpeg",
@@ -174,15 +185,17 @@ def control_router(cfg, robot, sessions, authorized, cancel_search, telemetry, *
             return True
 
         await socket.accept()
+        window = LiveStatusWindow(cfg.mobile.control_tick_s)
         try:
             while sessions.valid(session):
-                status = (await run_in_threadpool(scoped_status) if scope is not None
-                          else robot.status(owner))
-                await socket.send_json({"type": "status", **status})
+                delay = window.delay(time.monotonic())
+                if not delay:
+                    status = (await run_in_threadpool(scoped_status) if scope is not None
+                              else robot.status(owner))
+                    await socket.send_json(window.snapshot(status, time.monotonic()))
+                    delay = cfg.mobile.control_tick_s
                 try:
-                    message = await asyncio.wait_for(
-                        socket.receive_json(), timeout=cfg.mobile.control_tick_s
-                    )
+                    message = await asyncio.wait_for(socket.receive_json(), timeout=delay)
                 except asyncio.TimeoutError:
                     continue
                 try:
@@ -190,6 +203,12 @@ def control_router(cfg, robot, sessions, authorized, cancel_search, telemetry, *
                         raise AssistantError(
                             "INVALID_MESSAGE", "Expected a control object."
                         )
+                    if message.get("type") == "status_seen" and message.keys() == {"type", "status_seq"}:
+                        window.accept(message["status_seq"], time.monotonic())
+                        continue
+                    # A command may need an immediate status. A delivery
+                    # receipt alone must never cause a send/echo loop.
+                    window.due = 0.0
                     if message.get("type") == "arm":
                         parsed = ArmRequest.model_validate(message)
                         result = await run_in_threadpool(

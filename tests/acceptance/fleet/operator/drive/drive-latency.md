@@ -16,6 +16,11 @@ changing its messages or generating control input outside the browser.
    the timing samples and any rejection, even if the browser can subsequently
    recover. Keep the deployed 450 ms host bounds. Record injection timing
    separately from challenge age measured on the host.
+   After release, delay new status messages by 1,400 ms and delay new JPEG
+   requests by 850 ms. While neutral, require the same Arm, zero motion, a
+   displayed image, unchanged Arm button bounds and a visible delayed-control
+   status. New directional input is disabled during the status gap. Restore
+   delivery and require directional input to become available without rearming.
 2. With the normal path restored, Arm and hold Forward again. Temporarily
    lengthen the uplink delay for new drive messages while keeping real
    status and video flowing. Verify that authority expires and the host
@@ -86,3 +91,56 @@ Stop. The configured lease and challenge both remained 450 ms.
 ```bash
 python3 tests/acceptance/fleet/matrix.py drive-latency
 ```
+
+## December 10 neutral-delay regression
+
+The extended journey reproduced an unexpected re-lock in
+`runs/acceptance-fleet-477c26c6b232/`. The vendor joystick simulator
+still used browser zero commands to renew a lease after release. The real
+SDK acknowledged zero at 400 ms of injected round-trip delay, but the
+browser lost Arm before the new neutral-gap test could begin.
+
+The Hiwonder joystick Gazebo profile now uses Scout's continuous Drive
+policy. Scout sends the bridge's existing zero heartbeat while the operator
+is armed and idle. A new nonzero command still requires a recent host
+challenge, and the 450 ms command lease and the bridge watchdog stay
+independent of browser liveness. The console stays visible during a brief
+status gap, with a delayed-control label in Drive. An interrupted hold or
+a closed connection ends authority. The Drive panel reserves space for
+the freshness hint and keeps the Arm button in place across transitions.
+
+The first continuous-profile run
+(`runs/acceptance-fleet-a1f07a0a0770/`) failed at the first held
+Forward. At the proxy, the first command's challenge was 458.9 ms old,
+including about 59 ms beyond the two configured 200 ms delays. The host
+logged 464.7 ms and revoked the command. Later requests were too late to
+retain authority. The operator now sends held motion in response to a
+newly received status, with the existing 80 ms lower bound on send spacing.
+Release retains its independent ordered zero path.
+
+The follow-up in `runs/acceptance-fleet-034362511280/` held Forward
+successfully at 400 ms. It preserved the Arm during the neutral pause,
+then failed immediately after the pause because the WebSocket delivered
+buffered statuses. A recent browser receipt does not establish a recent
+host challenge. Scout now includes its challenge issuance time and the
+Arm acknowledgement time from the host monotonic clock. The client uses
+the existing JPEG request timing to bound the offset between the clocks.
+It leaves headroom from the observed Arm uplink and skips expired
+statuses. The host still authorizes every command independently.
+
+The hosted run `runs/acceptance-fleet-e0d5f68dbde3/` passed all four
+phases on the Hiwonder joystick/QEMU backend. The 400 ms phase produced
+28.4 cm of forward travel before release. Proxy challenge ages for its
+held motion were in the 401–404 ms range. The neutral pause preserved the
+Arm, camera, button rectangle and SDK command count. A fresh Forward
+press after recovery moved 2.0 cm before the motion poll returned.
+At 650 ms uplink, the active lease expired, the original SDK stop count
+advanced, and queued commands failed to restart motion. A new Arm later
+succeeded after receiving the preceding epoch's error.
+
+The final build repeated the four-phase pass in
+`runs/acceptance-fleet-a36af5f0ec3b/`, with Alpha's configured CPU
+period of 20 ms. Measured forward travel during the 400 ms phase was
+28.95 cm. The fresh press after the neutral pause advanced 2.69 cm
+before the motion poll returned. The route closed after the test and
+launcher teardown removed the scoped Compose containers and listeners.

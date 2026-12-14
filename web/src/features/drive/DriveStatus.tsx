@@ -34,7 +34,9 @@ export function driveFeedback(robot: Robot): string {
     return robot.state.mode === "simulation" ? "Simulator disconnected" : "Robot disconnected";
   if (robot.state?.control.fault) return "Physical control fault";
   if (robot.state?.simulation?.fault) return "Simulation control fault";
+  if (robot.state?.control.enabled === false) return "Drive disabled for this session";
   if (robot.arming) return "Arming…";
+  if (robot.controlUpdatesDelayed) return "Control updates delayed";
   if (robot.armed) {
     if (robot.heldInput[0] > 0) return "Forward held";
     if (robot.heldInput[0] < 0) return "Reverse held";
@@ -42,7 +44,8 @@ export function driveFeedback(robot: Robot): string {
     if (robot.heldInput[1] < 0) return "Turn right held";
     return "Control armed";
   }
-  if (robot.state?.control.armed) return "Another operator has control";
+  if (robot.state?.control.armed)
+    return robot.state.control.owned ? "Waiting for stop confirmation" : "Another operator has control";
   const notice = simulatorReadinessNotice(robot);
   if (notice) return notice.label;
   if (!robot.imageReady || !robot.displayedFresh) return "Waiting for fresh camera";
@@ -81,7 +84,8 @@ function DriveIssue({ summary, lines = [], copyDetails = [], label, advisory, ch
           <strong>{summary}</strong>
           {lines.map((line, index) => <span key={index}>{line}</span>)}
         </div>
-        <button class="drive-copy-error" type="button" onClick={async () => {
+        <button class="drive-copy-error" type="button" aria-label={t(copied === report ? "Copied" : "Copy error")}
+          title={t(copied === report ? "Copied" : "Copy error")} onClick={async () => {
           try {
             await navigator.clipboard.writeText(report);
             setManual(null);
@@ -96,7 +100,7 @@ function DriveIssue({ summary, lines = [], copyDetails = [], label, advisory, ch
           }
         }}>
           {copied === report ? <Check size={14} /> : <Copy size={14} />}
-          {t(copied === report ? "Copied" : "Copy error")}
+          <span>{t(copied === report ? "Copied" : "Copy error")}</span>
         </button>
       </div>
       {manualText && <textarea ref={text} class="drive-error-text"
@@ -210,6 +214,15 @@ export function DriveFailure({ robot }: { robot: Robot }) {
     return <DriveIssue advisory label={t(notice.label)} summary={t(notice.reason)}
       copyDetails={notice.code ? [notice.code] : []} />;
   }
+  return null;
+}
+
+function TransferIssue({ robot }: { robot: Robot }) {
+  if (!robot.online) {
+    const reason = [robot.controlErrorCode, robot.controlFailure].filter(Boolean).join(": ");
+    return <DriveIssue summary={t("Host disconnected. Controls are locked; reconnecting.")}
+      copyDetails={reason ? [reason] : []} />;
+  }
   if (!robot.controlFailure) return null;
   const code = robot.controlErrorCode;
   if (code === "commissioning_burst_ended") {
@@ -233,9 +246,11 @@ export function DriveFailure({ robot }: { robot: Robot }) {
 export function DriveStatus({
   robot,
   onDiagnostics,
+  notice,
 }: {
   robot: Robot;
   onDiagnostics?: () => void;
+  notice?: ComponentChildren;
 }) {
   const trace = robot.state?.control.trace;
   const current = !!trace && trace.intent_id === robot.diagnostics.intentId;
@@ -246,86 +261,99 @@ export function DriveStatus({
   const motion = useCurrentGazeboMotion(robot);
   const motionFresh = simulation ? motion !== null : robot.state?.telemetry?.measured_pose?.fresh;
   const displacement = current && motionFresh ? trace.measured_shift_cm : null;
+  // A transient interruption uses the existing status row. Persistent
+  // controller faults retain their own recovery controls in the Drive panel.
+  const interrupted = !robot.online || (!!robot.controlFailure && !robot.state?.control.fault &&
+    !robot.state?.control.profile_mismatch && !robot.state?.simulation?.fault &&
+    !simulatorReadinessNotice(robot));
+  const hasMessage = interrupted || !!notice;
   return (
-    <details class="drive-stages" aria-label={t("Command delivery stages")}>
-      <summary class="drive-status-summary">
-        <span>
-          {!linked ? t("No live link")
-            : acked ? t(robot.armed ? "ACK #{sequence}" : "Last ACK #{sequence}", { sequence: trace.last_sequence })
-            : t(accepted ? "Accepted" : "No input")}
-        </span>
-        {simulation && <GazeboBodyMotion motion={motion} />}
-        <span class="drive-stream-stats">
-          {linked ? robot.diagnostics.displayFps.toFixed(1) : "—"} FPS ·{" "}
-          {robot.displayedAgeBoundMs?.toFixed(0) ?? "—"} ms
-        </span>
-        <ChevronRight size={16} />
-      </summary>
-      <div class="drive-stage-details">
-        <div class={`drive-stage ${accepted && robot.armed ? "stage-confirmed" : ""}`}>
-          <span>{t(robot.armed ? "HOST" : "LAST HOST")}</span>
-          <strong>
-            {accepted ? (
-              <>
-                <Check size={12} />
-                {t("Accepted")} #{trace.last_sequence}
-              </>
-            ) : (
-              <>
-                <Clock3 size={12} />
-                {t(robot.moving ? "Waiting" : "No input")}
-              </>
-            )}
-          </strong>
+    <div class="drive-readout">
+      {interrupted ? <TransferIssue robot={robot} /> : notice}
+      <details class="drive-stages" aria-label={t("Command delivery stages")}>
+        <summary class="drive-status-summary" aria-label={hasMessage ? t("Command delivery stages") : undefined}>
+          {!hasMessage && <>
+            <span>
+              {!linked ? t("No live link")
+                : acked ? t(robot.armed ? "ACK #{sequence}" : "Last ACK #{sequence}", { sequence: trace.last_sequence })
+                : t(accepted ? "Accepted" : "No input")}
+            </span>
+            {simulation && <GazeboBodyMotion motion={motion} />}
+            <span class="drive-stream-stats" title={robot.displayedAgeBoundMs == null
+              ? undefined : `${Math.ceil(robot.displayedAgeBoundMs)} ms`}>
+              {linked ? robot.diagnostics.displayFps.toFixed(1) : "—"} FPS ·{" "}
+              {robot.displayedAgeBoundMs == null
+                ? "—" : (Math.ceil(robot.displayedAgeBoundMs / 100) / 10).toFixed(1)} s
+            </span>
+          </>}
+          <ChevronRight size={16} />
+        </summary>
+        <div class="drive-stage-details">
+          <div class={`drive-stage ${accepted && robot.armed ? "stage-confirmed" : ""}`}>
+            <span>{t(robot.armed ? "HOST" : "LAST HOST")}</span>
+            <strong>
+              {accepted ? (
+                <>
+                  <Check size={12} />
+                  {t("Accepted")} #{trace.last_sequence}
+                </>
+              ) : (
+                <>
+                  <Clock3 size={12} />
+                  {t(robot.moving ? "Waiting" : "No input")}
+                </>
+              )}
+            </strong>
+          </div>
+          <div class={`drive-stage ${acked && robot.armed ? "stage-confirmed" : ""}`}>
+            <span>{t(robot.armed ? "ADAPTER" : "LAST ADAPTER")}</span>
+            <strong>
+              {current && trace.last_ack_sequence !== null
+                ? `ACK #${trace.last_ack_sequence}${acked ? "" : " · " + t(robot.armed ? "Pending" : "Last command unacknowledged")}`
+                : t("No matching ACK")}
+            </strong>
+          </div>
+          <div class="drive-stage">
+            <span>
+              {t(
+                robot.state?.mode === "physical"
+                  ? robot.armed
+                    ? "MEASURED MOTION"
+                    : "LAST MEASURED SHIFT"
+                  : robot.armed
+                    ? "SIMULATED MOTION"
+                    : "LAST SIM SHIFT",
+              )}
+            </span>
+            <strong>
+              {displacement !== null
+                ? `${displacement.toFixed(1)} cm · ${(trace?.measured_yaw_delta_deg ?? 0).toFixed(1)}°`
+                : t("Unavailable")}
+            </strong>
+          </div>
+          <div class="drive-cadence">
+            <span>
+              {linked ? robot.diagnostics.displayFps.toFixed(1) : "—"} {t("display FPS")}
+            </span>
+            <span>
+              {t("Image age bound")}: {robot.displayedAgeBoundMs?.toFixed(0) ?? "—"} ms
+            </span>
+            <span>
+              {t("Input → ACK reply")}: {robot.diagnostics.inputToAdapterReplyMs?.toFixed(0) ?? "—"}{" "}
+              ms
+            </span>
+          </div>
+          <button
+            class="drive-diagnostics-button"
+            aria-label={t("Control diagnostics")}
+            title={t("Control diagnostics")}
+            onClick={onDiagnostics}
+          >
+            <Activity size={18} />
+          </button>
         </div>
-        <div class={`drive-stage ${acked && robot.armed ? "stage-confirmed" : ""}`}>
-          <span>{t(robot.armed ? "ADAPTER" : "LAST ADAPTER")}</span>
-          <strong>
-            {current && trace.last_ack_sequence !== null
-              ? `ACK #${trace.last_ack_sequence}${acked ? "" : " · " + t(robot.armed ? "Pending" : "Last command unacknowledged")}`
-              : t("No matching ACK")}
-          </strong>
-        </div>
-        <div class="drive-stage">
-          <span>
-            {t(
-              robot.state?.mode === "physical"
-                ? robot.armed
-                  ? "MEASURED MOTION"
-                  : "LAST MEASURED SHIFT"
-                : robot.armed
-                  ? "SIMULATED MOTION"
-                  : "LAST SIM SHIFT",
-            )}
-          </span>
-          <strong>
-            {displacement !== null
-              ? `${displacement.toFixed(1)} cm · ${(trace?.measured_yaw_delta_deg ?? 0).toFixed(1)}°`
-              : t("Unavailable")}
-          </strong>
-        </div>
-        <div class="drive-cadence">
-          <span>
-            {linked ? robot.diagnostics.displayFps.toFixed(1) : "—"} {t("display FPS")}
-          </span>
-          <span>
-            {t("Image age bound")}: {robot.displayedAgeBoundMs?.toFixed(0) ?? "—"} ms
-          </span>
-          <span>
-            {t("Input → ACK reply")}: {robot.diagnostics.inputToAdapterReplyMs?.toFixed(0) ?? "—"}{" "}
-            ms
-          </span>
-        </div>
-        <button
-          class="drive-diagnostics-button"
-          aria-label={t("Control diagnostics")}
-          title={t("Control diagnostics")}
-          onClick={onDiagnostics}
-        >
-          <Activity size={18} />
-        </button>
-      </div>
-    </details>
+      </details>
+    </div>
   );
 }
 

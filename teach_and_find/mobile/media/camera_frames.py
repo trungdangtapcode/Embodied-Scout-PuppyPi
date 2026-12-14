@@ -6,6 +6,7 @@ from _thread import RLock
 from collections import OrderedDict
 from dataclasses import replace
 import logging
+import math
 
 import cv2
 import numpy as np
@@ -15,12 +16,38 @@ from teach_and_find.config import MobileSettings
 from teach_and_find.errors import AssistantError
 
 
+class ConcurrentFrameReads:
+    """Suppress an overlapping request only for the same authenticated viewer and exposure."""
+
+    def __init__(self):
+        self._sent: OrderedDict[tuple[str, str], str] = OrderedDict()
+        self._lock = RLock()
+
+    def overlaps(self, session: str, token: str, peer: str | None, frame_id: str) -> bool:
+        current = (session, token)
+        with self._lock:
+            if self._sent.get(current) == frame_id or (peer and self._sent.get((session, peer)) == frame_id):
+                return True
+            self._sent[current] = frame_id
+            if peer:
+                # The second read can arrive first. Only reserve this exposure
+                # for that specific in-flight peer. A retry has a fresh token.
+                self._sent.setdefault((session, peer), frame_id)
+            while len(self._sent) > 256:
+                self._sent.popitem(last=False)
+        return False
+
+
 class CameraFrameBuffer:
     """One camera producer. Publication shares the runtime's authority lock."""
 
     def __init__(self, settings: MobileSettings, lock: RLock):
         self._settings = settings
         self._lock = lock
+        # Drive sends the ID of the painted image. Retain that exact evidence
+        # across its full acceptance window even when capture is much faster
+        # than the browser. The producer admits at most one image per poll.
+        self.capacity = max(settings.frame_buffer_size, 1 + math.ceil(settings.max_frame_age_s / settings.frame_poll_s))
         self._frames: OrderedDict[str, tuple[CameraFrame, bytes]] = OrderedDict()
         self._conflicted: set[str] = set()
         self.latest: CameraFrame | None = None
@@ -37,6 +64,8 @@ class CameraFrameBuffer:
                     or original.freshness_verified != sample.freshness_verified
                     or camera_identity(original.provenance) != camera_identity(sample.provenance)
                     or source_clock_tokens(original.provenance) != source_clock_tokens(sample.provenance)
+                    or original.provenance.get("intrinsics") != sample.provenance.get("intrinsics")
+                    or original.provenance.get("ros_stamp_ns") != sample.provenance.get("ros_stamp_ns")
                     or not np.array_equal(original.image, sample.image)):
                 with self._lock:
                     self._conflicted.add(sample.frame_id)
@@ -58,7 +87,7 @@ class CameraFrameBuffer:
     def publish(self, sample: CameraFrame, jpeg: bytes) -> None:
         with self._lock:
             self._frames[sample.frame_id] = (sample, jpeg)
-            while len(self._frames) > self._settings.frame_buffer_size:
+            while len(self._frames) > self.capacity:
                 evicted, _ = self._frames.popitem(last=False)
                 self._conflicted.discard(evicted)
             self.latest = sample

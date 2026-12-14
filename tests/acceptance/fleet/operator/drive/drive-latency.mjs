@@ -44,11 +44,17 @@ let step = "open Scout and select Alpha";
 let held = false;
 let uplinkMs = 200;
 let downlinkMs = 200;
+let cameraHoldMs = 0;
 let holdRecoveryReply = false;
 let heldRecoveryReply;
 let releaseRecoveryReply;
 const start = performance.now();
 const timers = new Set();
+await page.route("**/api/robots/alpha/frame.jpg?*", async route => {
+  const delay = cameraHoldMs;
+  if (delay) await wait(delay);
+  await route.continue().catch(() => {}); // The browser can expire its own JPEG request.
+});
 await page.routeWebSocket("**/api/robots/alpha/live", client => {
   const host = client.connectToServer();
   const challenges = new Map();
@@ -154,11 +160,7 @@ async function waitForZero(previous, { disarmed }) {
   return current;
 }
 
-async function beginMotion(onArmClick) {
-  const initial = await read();
-  await expect(arm).toBeEnabled();
-  await arm.click();
-  await onArmClick?.();
+async function pressForward(initial) {
   await expect(forward).toBeEnabled();
   await forward.hover();
   await page.mouse.down();
@@ -169,7 +171,15 @@ async function beginMotion(onArmClick) {
     return moving.control.command.vx_cm_s > 0 && sdk(moving)?.command_count > sdk(initial)?.command_count &&
       !!pose(initial) && !!pose(moving) && forwardTravelCm(pose(initial), pose(moving)) > 0.5;
   }, { intervals: [40, 80, 120], timeout: 3500 }).toBe(true);
-  return { initial, moving };
+  return moving;
+}
+
+async function beginMotion(onArmClick) {
+  const initial = await read();
+  await expect(arm).toBeEnabled();
+  await arm.click();
+  await onArmClick?.();
+  return { initial, moving: await pressForward(initial) };
 }
 
 async function releaseInput() {
@@ -205,9 +215,42 @@ try {
   expect(forwardTravelCm(pose(delayed.moving), pose(stillMoving))).toBeGreaterThan(0.5);
   await releaseInput();
   const returned = await waitForZero(stillMoving, { disarmed: false });
+  await stage(step, { before: summary(delayed.initial), sustained: summary(stillMoving), released: summary(returned) });
+
+  step = "pause status and JPEG delivery while armed at zero";
+  const disarm = button(page, "Disarm and stop");
+  await expect(disarm).toBeVisible();
+  const neutralBounds = await disarm.boundingBox();
+  const camera = page.getByAltText("Robot camera view");
+  const beforeGap = await read();
+  downlinkMs = 1400;
+  cameraHoldMs = 850;
+  await expect(page.getByText("Control updates delayed", { exact: true }).first()).toBeVisible();
+  await expect(forward).toBeDisabled();
+  await expect(disarm).toBeVisible();
+  await expect(camera).toBeVisible();
+  expect(await disarm.boundingBox()).toEqual(neutralBounds);
+  await expect(page.getByText(/host disconnected/i)).toHaveCount(0);
+  const duringGap = await read();
+  expect(duringGap.control.armed).toBe(true);
+  expect(duringGap.control.command.vx_cm_s).toBe(0);
+  expect(sdk(duringGap).command_count).toBe(sdk(beforeGap).command_count);
+  await capture("drive-latency-neutral-gap");
+  downlinkMs = 0;
+  cameraHoldMs = 0;
+  await expect(forward).toBeEnabled();
+  const afterGap = await read();
+  expect(afterGap.control.armed).toBe(true);
+  const resumed = await pressForward(afterGap);
+  await releaseInput();
+  const resumedZero = await waitForZero(resumed, { disarmed: false });
+  await stage(step, {
+    before: summary(beforeGap), during: summary(duringGap), after: summary(afterGap),
+    fresh_press: summary(resumed), released: summary(resumedZero),
+  });
+
   await button(page, "STOP").click();
   await expect(arm).toBeEnabled();
-  await stage(step, { before: summary(delayed.initial), sustained: summary(stillMoving), released: summary(returned) });
 
   step = "increase uplink delay during an established Forward hold";
   downlinkMs = 0;

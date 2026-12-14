@@ -78,6 +78,32 @@
   align-self: center;
   user-select: text;
 }
+.drive-readout {
+  position: relative;
+  min-width: 0;
+  flex-shrink: 0;
+}
+.control-mode .drive-readout > :is(.drive-failure, .console-notice) {
+  position: absolute;
+  inset: 1px 44px auto 0;
+  height: 44px;
+  margin: 0;
+  padding: 0 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.drive-readout .drive-issue-heading {
+  min-height: 44px;
+}
+.drive-readout .drive-copy-error {
+  min-height: 44px;
+}
+.drive-readout :is(.drive-failure, .console-notice) + .drive-stages .drive-status-summary {
+  width: 44px;
+  margin-inline-start: auto;
+  justify-content: center;
+  padding: 0;
+}
 .drive-copy-error {
   flex: none;
   display: inline-flex;

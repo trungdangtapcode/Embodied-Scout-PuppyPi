@@ -1,12 +1,22 @@
-import { useEffect, useRef, useState } from "preact/hooks";
+import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { ArrowUp, ArrowDown, ArrowLeft, ArrowRight, LockKeyhole, Square } from "lucide-preact";
 import { t } from "../../shared/i18n";
 import type { Robot } from "./useRobot";
-import { driveFeedback } from "./DriveStatus";
+import { DriveFailure, driveFeedback } from "./DriveStatus";
 
 export function DrivePad({ robot }: { robot: Robot }) {
   // The original Hiwonder joystick sends fixed turns and 5..25 cm/s forward speeds.
   const control = robot.state?.control;
+  const driveDisabled = control?.enabled === false;
+  const cameraExpired = robot.online && !control?.fault && !robot.state?.simulation?.fault &&
+    robot.imageReady && !robot.displayedFresh;
+  const waitingForFrame = robot.armed && !robot.moving && !robot.driveFrameReady;
+  // A short wait for the next exposure may end and return within one
+  // second. Keep the explanation steady while the controls change state.
+  const continuous = robot.armed && control?.continuous_drive;
+  const showArmHint = driveDisabled || cameraExpired || waitingForFrame || continuous;
+  const canSteer = robot.armed && robot.online && robot.displayedFresh &&
+    !waitingForFrame && (!robot.controlUpdatesDelayed || robot.moving);
   const wonderPi = control?.profile === "ros1_wonderpi_normal_v1";
   const maxCap = wonderPi ? 1 : 0.6;
   const [selectedCap, setCap] = useState<number | null>(null);
@@ -26,14 +36,13 @@ export function DrivePad({ robot }: { robot: Robot }) {
     setOffset([0, 0]);
     robot.hold(0, 0);
   };
-  useEffect(() => {
-    if (!robot.armed) {
-      pointer.current = null;
-      setOffset([0, 0]);
-    }
-  }, [robot.armed]);
+  // Revoke an expired hold during commit. A deferred neutral effect could
+  // otherwise run after the next JPEG loaded and submitted the old input.
+  useLayoutEffect(() => {
+    if (!canSteer) neutral();
+  }, [canSteer]);
   useEffect(() => () => robot.hold(0, 0), []);
-  const update = (event: PointerEvent, element: HTMLElement, immediate: boolean) => {
+  const update = (event: PointerEvent, element: HTMLElement) => {
     if (event.pointerId !== pointer.current) return;
     const r = element.getBoundingClientRect(),
       radius = r.width / 2;
@@ -45,9 +54,9 @@ export function DrivePad({ robot }: { robot: Robot }) {
     setOffset([x, y]);
     if (vendor) {
       const axis = (value: number) => (Math.abs(value) > 0.35 ? Math.sign(value) : 0);
-      robot.hold(-axis(y) * forwardScale, -axis(x) * turnScale, immediate);
+      robot.hold(-axis(y) * forwardScale, -axis(x) * turnScale);
     } else {
-      robot.hold(-y * cap, -x * cap, immediate);
+      robot.hold(-y * cap, -x * cap);
     }
   };
   const acceptedMotion = !!(
@@ -66,6 +75,7 @@ export function DrivePad({ robot }: { robot: Robot }) {
   ];
   return (
     <div class={`panel control-panel ${robot.armed ? "is-armed" : "is-locked"}`}>
+      <DriveFailure robot={robot} />
       <div class="drive-mode" aria-label={t("Input mode")}>
         {(["buttons", "stick"] as const).map((value) => (
           <button
@@ -84,16 +94,17 @@ export function DrivePad({ robot }: { robot: Robot }) {
           class="drive-stick"
           role="group"
           aria-label={t("Proportional joystick")}
-          aria-disabled={!robot.armed}
+          aria-disabled={!canSteer}
+          aria-describedby={continuous && !canSteer ? "drive-arm-hint" : undefined}
           style={{ touchAction: "none" }}
           onPointerDown={(e) => {
-            if (!robot.armed || pointer.current !== null) return;
+            if (!canSteer || pointer.current !== null) return;
             e.preventDefault();
             pointer.current = e.pointerId;
             e.currentTarget.setPointerCapture(e.pointerId);
-            update(e, e.currentTarget, true);
+            update(e, e.currentTarget);
           }}
-          onPointerMove={(e) => update(e, e.currentTarget, false)}
+          onPointerMove={(e) => update(e, e.currentTarget)}
           onPointerUp={(e) => {
             if (pointer.current === e.pointerId) neutral();
           }}
@@ -118,13 +129,14 @@ export function DrivePad({ robot }: { robot: Robot }) {
             <button
               class={`direction ${d.key}`}
               aria-label={t(d.title)}
+              aria-describedby={continuous && !canSteer ? "drive-arm-hint" : undefined}
               aria-pressed={
                 robot.armed &&
                 (d.f !== 0
                   ? Math.sign(robot.heldInput[0]) === d.f
                   : Math.sign(robot.heldInput[1]) === d.turn)
               }
-              disabled={!robot.armed || !robot.online}
+              disabled={!canSteer}
               onPointerDown={(e) => {
                 if (pointer.current !== null) return;
                 e.preventDefault();
@@ -201,19 +213,26 @@ export function DrivePad({ robot }: { robot: Robot }) {
           {t("Turn")} {robot.state?.control.command.yaw_rate_rad_s.toFixed(2) ?? "—"} rad/s
         </span>
       </div>
-      <button
-        class="button primary wide"
-        disabled={!robot.armed && !robot.canArm}
-        onClick={() => (robot.armed ? robot.disarm() : robot.arm())}
-      >
-        {robot.armed ? <Square size={16} /> : <LockKeyhole size={16} />}{" "}
-        {t(robot.arming ? "Arming…" : robot.armed ? "Disarm and stop" : "Arm controls")}
-      </button>
-      {robot.online && !robot.state?.simulation?.fault && robot.imageReady && !robot.displayedFresh && (
-        <p role="status" class="hint">
-          {t("Displayed image is too old. Waiting for a fresh frame.")}
+      <div class="drive-arm-actions">
+        <button
+          class="button primary wide"
+          aria-describedby={showArmHint ? "drive-arm-hint" : undefined}
+          disabled={!robot.armed && !robot.canArm}
+          onClick={() => (robot.armed ? robot.disarm() : robot.arm())}
+        >
+          {robot.armed ? <Square size={16} /> : <LockKeyhole size={16} />}{" "}
+          {t(robot.arming ? "Arming…" : robot.armed ? "Disarm and stop" : "Arm controls")}
+        </button>
+        <p id="drive-arm-hint" class="hint" aria-hidden={!showArmHint}>
+          {t(driveDisabled
+            ? "Drive disabled for this session"
+            : continuous
+            ? "Dimmed controls need a fresh image or status update."
+            : waitingForFrame
+            ? "Armed. Waiting for the next camera image."
+            : "Displayed image is too old. Waiting for a fresh frame.")}
         </p>
-      )}
+      </div>
     </div>
   );
 }

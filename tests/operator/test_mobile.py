@@ -124,6 +124,59 @@ def pair(client):
     )
 
 
+def test_latest_poll_does_not_reissue_or_retime_a_painted_frame(configured, tmp_path):
+    static = tmp_path / "static"
+    static.mkdir()
+    script = b"window.operator = true;\n" * 100
+    (static / "app.js").write_bytes(script)
+    (static / "index.html").write_text("<html></html>")
+    cfg = replace(configured, mobile=replace(configured.mobile, static_dir=str(static)))
+    device = Device()
+    frozen = device.read_frame()
+    device.read_frame = lambda: frozen
+    runtime = OperatorRuntime(cfg, device)
+    with TestClient(create_app(cfg, runtime=runtime)) as browser:
+        wait_until(lambda: runtime.connected)
+        pair(browser)
+        for encoding in ("gzip", "identity"):
+            bundle = browser.get("/app.js", headers={"Accept-Encoding": encoding})
+            assert bundle.content == script
+            assert bundle.headers.get("Content-Encoding", "identity") == encoding
+        url = "/api/frame.jpg"
+        first = browser.get(url)
+        assert first.status_code == 200 and "Content-Encoding" not in first.headers
+        painted = first.headers["X-Frame-Id"]
+        empty = browser.get(url, params={"after": painted})
+        assert empty.status_code == 204 and not empty.content
+        assert "X-Frame-Id" not in empty.headers and empty.headers["Cache-Control"] == "no-store"
+        exact = browser.get(url, params={"id": painted, "after": painted})
+        assert exact.status_code == 200 and exact.content == first.content
+        assert exact.headers["X-Captured-At"] == first.headers["X-Captured-At"]
+        # Two in-flight reads may arrive in either order. Only the same
+        # exposure from the same viewer may be omitted.
+        for earlier, later, reverse in [("a", "b", False), ("c", "d", True)]:
+            requests = [{"X-Frame-Read": earlier * 32},
+                        {"X-Frame-Read": later * 32, "X-Frame-Peer": earlier * 32}]
+            if reverse:
+                requests.reverse()
+            assert browser.get(url, headers=requests[0]).content == first.content
+            skip = browser.get(url, headers=requests[1])
+            assert skip.status_code == 204 and skip.headers["X-Frame-Skip"] == "concurrent"
+            assert not skip.content and "X-Captured-At" not in skip.headers
+            assert browser.get(url, params={"id": painted}, headers=requests[1]).content == first.content
+        assert browser.get(url, headers={"X-Frame-Read": "e" * 32}).content == first.content
+        original_cookies = browser.cookies
+        browser.cookies = {}
+        pair(browser)
+        assert browser.get(url, headers={"X-Frame-Read": "a" * 32}).content == first.content
+        browser.cookies = original_cookies
+        frozen = replace(frozen, frame_id="next", captured_at=utc_now(), received_monotonic=time.monotonic())
+        wait_until(lambda: runtime.latest.frame_id != painted)
+        newer = browser.get(url, params={"after": painted},
+                            headers={"X-Frame-Read": "f" * 32, "X-Frame-Peer": "e" * 32})
+        assert newer.status_code == 200 and newer.headers["X-Frame-Id"] != painted
+
+
 def next_message(ws, kind, predicate=lambda message: True):
     for _ in range(100):
         result = ws.receive_json()
@@ -707,3 +760,36 @@ def test_expiry_inside_drive_preserves_cause_and_revokes_search_authority(client
         assert runtime.control_trace.rejections[-1]["control_reason"] == "command_expired"
         assert runtime.motion_generation != previous_generation
         assert any(e["kind"] == "control_stopped" and e["message"] == "command_expired" for e in runtime.events)
+
+
+def test_slow_console_coalesces_snapshots_without_renewing_a_lease(client):
+    browser, runtime, _ = client
+    pair(browser)
+    with browser.websocket_connect("/api/live") as ws:
+        first = next_message(ws, "status")
+        assert "sequence" in first["camera"]["provenance"]
+        assert first["status_rtt_ms"] is None
+        ws.send_json({"type": "status_seen", "status_seq": first["status_seq"]})
+        status = next_message(ws, "status", lambda item: "sequence" not in item["camera"]["provenance"])
+        assert status["status_rtt_ms"] > 0
+        ws.send_json({"type": "arm", "challenge": status["control"]["challenge"],
+                      "frame_id": status["camera"]["frame_id"]})
+        ack = next_message(ws, "armed")
+        assert ack["lease_s"] > 0
+        deadline = runtime.gate.expires_at
+        for _ in range(3):
+            status = next_message(ws, "status")
+            ws.send_json({"type": "status_seen", "status_seq": status["status_seq"]})
+            assert runtime.gate.expires_at == deadline
+        # Fill the bounded window. Neither an old receipt nor a number
+        # from the future can create a lease or make a queued state fresh.
+        full = [next_message(ws, "status") for _ in range(3)]
+        ws.send_json({"type": "status_seen", "status_seq": first["status_seq"]})
+        ws.send_json({"type": "status_seen", "status_seq": full[-1]["status_seq"] + 20})
+        wait_until(lambda: runtime.gate.owner is None)
+        assert runtime.gate.reason == "command_expired"
+        ws.send_json({"type": "status_seen", "status_seq": full[-1]["status_seq"]})
+        current = next_message(ws, "status")
+        assert current["control"]["armed"] is False
+        assert current["camera"]["frame_id"] != full[-1]["camera"]["frame_id"]
+        assert "sequence" in browser.get("/api/state").json()["camera"]["provenance"]

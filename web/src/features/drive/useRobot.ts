@@ -3,16 +3,17 @@ import { api, ApiError, apiPath, post } from "../../shared/api";
 import { t } from "../../shared/i18n";
 import type { State } from "../../shared/types";
 import { frameAgeBound, frameSession, latestFrameReader } from "../../shared/latestFrame";
-import { CameraImageDecodeError, decodeCameraImage } from "../camera/decodeCameraImage";
+import { CameraImageDecodeError } from "../camera/decodeCameraImage";
+import { operatorFrameSource } from "../camera/operatorFrameSource";
 import { DriveDiagnostics } from "./driveDiagnostics";
+import { useBeforeDeadline } from "./useBeforeDeadline";
 
-// Preserve the existing one-second browser liveness contract for image transfer.
+// Fallback only. The current operator window sets the longer image and Arm budgets.
 const LIVE_TIMEOUT_MS = 1000;
-// Configured explicitly by the host profile; no browser-specific safety default.
-// Motion goes stale at one second. A monitor socket gets time to recover
-// without forcing a reconnect loop on every mobile-network pause.
+// Transport liveness is separate from the shorter host control deadlines.
 const RECONNECT_TIMEOUT_MS = 5000;
-const DRIVE_REPEAT_MS = 80;
+const MIN_CONTINUOUS_DRIVE_INTERVAL_MS = 80;
+const CAMERA_POLL_MS = 300;
 const STOP_REASONS: Record<string, string> = {
   commissioning_burst_ended: "Drive limit reached. Release the input, then arm again.",
   command_expired: "Control lease expired.",
@@ -41,6 +42,7 @@ export function useRobot(
 ) {
   const [state, setState] = useState<State | null>(null);
   const [online, setOnline] = useState(false);
+  const [controlUpdatesDelayed, setControlUpdatesDelayed] = useState(false);
   const [armed, setArmed] = useState(false);
   const [arming, setArming] = useState(false);
   const [heldInput, setHeldInput] = useState([0, 0]);
@@ -58,15 +60,28 @@ export function useRobot(
   const socket = useRef<WebSocket | null>(null);
   const latest = useRef<State | null>(null);
   const statusReceivedAt = useRef(0);
+  const hostClockOffset = useRef({ earliest: -Infinity, latest: Infinity });
+  const armUplinkMs = useRef(0);
   const displayed = useRef("");
   const cameraSession = useRef("");
   const previewPaused = useRef(false);
   const controlWindowMs = () => (latest.current?.control.challenge_window_s ?? LIVE_TIMEOUT_MS / 1000) * 1000;
+  const statusDeadline = () => {
+    const control = latest.current?.control;
+    if (!control?.continuous_drive) return statusReceivedAt.current + controlWindowMs();
+    const issued = control.challenge_issued_host_monotonic_ms;
+    if (typeof issued !== "number" || !Number.isFinite(issued)) return -Infinity;
+    const windowMs = (control.drive_challenge_window_s ?? 0) * 1000;
+    return Math.min(statusReceivedAt.current, issued + hostClockOffset.current.earliest - armUplinkMs.current) +
+      windowMs;
+  };
+  const motionStatusCurrent = (now: number) => now < statusDeadline();
   const epoch = useRef("");
   const pendingArm = useRef(false);
   const armSentAt = useRef<number | null>(null);
   const armRequestedAt = useRef(0);
   const lastDriveAt = useRef(-Infinity);
+  const sentForHold = useRef("");
   const sequence = useRef(0);
   const direction = useRef([0, 0]);
   const readyImage = useRef(false);
@@ -75,6 +90,7 @@ export function useRobot(
   };
   const clear = () => {
     epoch.current = "";
+    armUplinkMs.current = 0;
     pendingArm.current = false;
     armSentAt.current = null;
     direction.current = [0, 0];
@@ -100,36 +116,62 @@ export function useRobot(
       onError(t("Connection lost: the stop request could not be confirmed.")),
     );
   };
-  // Host capture clocks only: phone wall-clock skew must never select freshness.
-  // Request duration conservatively bounds response transit; the host remains
-  // authoritative at action receipt, including any later uplink delay.
-  const displayedAge = () => {
+  // Phone wall-clock skew must never select freshness. The host validates
+  // the same frame again at action receipt, including the actual uplink.
+  const displayedAge = (now = performance.now()) => {
     const frame = images.current.get(displayed.current);
-    // Same-host response/capture clocks plus a conservative full-request
-    // duration. No phone wall clock, and no newer status substitutes its age.
-    const age =
-      frameAgeBound(frame?.hostAgeAtResponseMs, frame?.transferMs, frame?.bodyReadyAt) / 1000;
-    return Number.isFinite(age) ? Math.max(0, age) : Infinity;
+    return frameAgeBound(frame?.hostAgeAtResponseMs, frame?.transferMs, frame?.bodyReadyAt, now) / 1000;
   };
-  const displayedFresh = () =>
-    !!latest.current?.camera.fresh && frameSession(displayed.current) === cameraSession.current &&
-    displayedAge() < (latest.current?.camera.max_age_s ?? 0);
+  const imageDeadline = (now: number) => {
+    if (!latest.current?.camera.fresh || frameSession(displayed.current) !== cameraSession.current)
+      return -Infinity;
+    return now + (latest.current.camera.max_age_s - displayedAge(now)) * 1000;
+  };
+  const displayedFresh = (now = performance.now()) => now < imageDeadline(now);
+  // Use the send path's existing budget for the first press too. An Arm
+  // reply can arrive when the painted ID has almost expired on the uplink.
+  const frameSendDeadline = (now: number) =>
+    imageDeadline(now) - (latest.current?.control.continuous_drive ? armUplinkMs.current : 0);
+  // A failed browser GET can outlive a release. Only retain an existing
+  // session when the adapter has acknowledged zero for this exact input.
+  // A fresh paint is still required for the next press.
+  const confirmedNeutral = () => {
+    const control = latest.current?.control;
+    if (!epoch.current || direction.current.some(Boolean) || !control?.continuous_drive ||
+        !control.owned || !control.ready || !latest.current?.camera.fresh ||
+        !motionStatusCurrent(performance.now()) || !control.stop_acknowledged ||
+        control.command.vx_cm_s !== 0 || control.command.yaw_rate_rad_s !== 0) return false;
+    return sequence.current === 0 || (
+      control.trace?.last_ack_sequence === sequence.current &&
+      control.trace.intent_id === diagnostics.current!.intent?.id
+    );
+  };
   const drive = () => {
     const control = latest.current?.control;
     if (!epoch.current || !control?.owned || socket.current?.readyState !== WebSocket.OPEN ||
         socket.current.bufferedAmount || document.hidden) return;
     const now = performance.now();
     if (control.continuous_drive) {
-      if (!direction.current.some(Boolean) ||
-          now - statusReceivedAt.current >= (control.drive_challenge_window_s ?? 0) * 1000) return;
+      if (!direction.current.some(Boolean) || !motionStatusCurrent(now) ||
+          now - lastDriveAt.current < MIN_CONTINUOUS_DRIVE_INTERVAL_MS)
+        return;
     } else if (now - lastDriveAt.current < 120) return;
-    if (!displayed.current || !readyImage.current || !displayedFresh()) {
+    if (!displayed.current || !readyImage.current || !displayedFresh(now)) {
       setControlErrorCode("DISPLAYED_FRAME_EXPIRED");
       setControlFailure(t("Displayed image expired. Controls locked; wait for a fresh image."));
       disarm();
       return;
     }
+    // The frame can expire on the same uplink as the challenge. Skip this
+    // sample if the measured trip would outlive it. Nothing is queued.
+    if (now >= frameSendDeadline(now)) return;
+    // An accepted command already lasts beyond this image when the lease
+    // covers its full lifetime. Repeating the same input and image on every
+    // status can leave expired copies ahead of a fresh frame on a slow link.
+    if (control.continuous_drive && sentForHold.current === displayed.current &&
+        control.lease_s >= (latest.current?.camera.max_age_s ?? Infinity)) return;
     lastDriveAt.current = now;
+    sentForHold.current = displayed.current;
     diagnostics.current!.sent();
     send({
       type: "drive",
@@ -142,17 +184,27 @@ export function useRobot(
       intent_id: diagnostics.current!.intent?.id,
     });
   };
-  const hold = (forward: number, turn: number, immediate = true) => {
+  const hold = (forward: number, turn: number) => {
     if (!epoch.current) return;
     if (direction.current[0] === forward && direction.current[1] === turn) return;
-    const wasMoving = direction.current.some(Boolean);
     const movingNow = !!(forward || turn);
+    const control = latest.current?.control;
+    const now = performance.now();
+    if (movingNow && control?.continuous_drive && (
+      !motionStatusCurrent(now) ||
+      (!direction.current.some(Boolean) && (!readyImage.current || now >= frameSendDeadline(now)))
+    )) return;
     diagnostics.current!.begin();
+    sentForHold.current = "";
     direction.current = [forward, turn];
     setMoving(movingNow);
     setHeldInput([forward, turn]);
     if (latest.current?.control.continuous_drive) {
-      if (!movingNow) {
+      if (movingNow) {
+        // A fresh owned challenge is already available on most presses.
+        // Use it now instead of losing short holds between two status packets.
+        drive();
+      } else {
         // Send zero in order with any already submitted command. No camera or
         // status freshness checks may block a release.
         diagnostics.current!.sent();
@@ -160,7 +212,7 @@ export function useRobot(
           type: "release", epoch: epoch.current, sequence: ++sequence.current,
           intent_id: diagnostics.current!.intent?.id,
         });
-      } else if (!wasMoving && immediate) drive();
+      }
     }
   };
   const arm = () => {
@@ -188,24 +240,34 @@ export function useRobot(
     if (!paired) return;
     let disposed = false;
     let reconnect: ReturnType<typeof setTimeout>;
-    let lastStatus = Date.now();
+    let lastStatus = performance.now();
     function connect() {
-      lastStatus = Date.now();
+      lastStatus = performance.now();
+      hostClockOffset.current = { earliest: -Infinity, latest: Infinity };
+      armUplinkMs.current = 0;
       let receivedStatus = false;
       const ws = new WebSocket(
         `${location.protocol === "https:" ? "wss" : "ws"}://${location.host}${apiPath("/live")}`,
       );
       socket.current = ws;
       ws.onopen = () => {
-        lastStatus = Date.now();
+        lastStatus = performance.now();
       };
       ws.onmessage = (event) => {
         if (disposed || socket.current !== ws) return;
         const message = JSON.parse(event.data);
         if (message.type === "status") {
+          // Let the same event's Arm, drive or release go out first. This
+          // receipt only frees a status slot on this particular connection.
+          if (Number.isSafeInteger(message.status_seq)) {
+            queueMicrotask(() => {
+              if (!disposed && socket.current === ws && ws.readyState === WebSocket.OPEN)
+                ws.send(JSON.stringify({ type: "status_seen", status_seq: message.status_seq }));
+            });
+          }
           receivedStatus = true;
-          lastStatus = Date.now();
-          statusReceivedAt.current = performance.now();
+          lastStatus = performance.now();
+          statusReceivedAt.current = lastStatus;
           const source = message.camera.available && message.camera.frame_id
             ? frameSession(message.camera.frame_id) : "";
           if (source && source !== cameraSession.current) {
@@ -218,6 +280,7 @@ export function useRobot(
           latest.current = message;
           setState(message);
           setOnline(true);
+          setControlUpdatesDelayed(!motionStatusCurrent(lastStatus));
           diagnostics.current!.status(message.control.trace);
           if (message.simulation?.fault) {
             if (epoch.current || pendingArm.current) clear();
@@ -227,8 +290,14 @@ export function useRobot(
             pendingArm.current &&
             armSentAt.current === null &&
             message.control.ready &&
+            motionStatusCurrent(lastStatus) &&
             readyImage.current &&
-            displayedFresh()
+            displayedFresh() &&
+            // Reserve the last measured socket trip for this one unsent Arm.
+            // A better image can arrive while the request is pending. Never
+            // retry a sent request or substitute the latest notification ID.
+            (!message.control.continuous_drive || !Number.isFinite(message.status_rtt_ms) ||
+              displayedAge() * 1000 + message.status_rtt_ms < message.camera.max_age_s * 1000)
           ) {
             armSentAt.current = performance.now();
             send({
@@ -248,7 +317,9 @@ export function useRobot(
           } else if (epoch.current && message.control.owned) {
             setArming(false);
             setArmed(true);
-            if (!message.control.continuous_drive) drive();
+            // Use the challenge just received, without waiting for a
+            // separate timer or spending the remainder of an older tick.
+            drive();
           }
         } else if (message.type === "armed") {
           if (!pendingArm.current || document.hidden) {
@@ -256,6 +327,12 @@ export function useRobot(
             return;
           }
           epoch.current = message.epoch;
+          if (armSentAt.current !== null && Number.isFinite(message.ack_host_monotonic_ms) &&
+              Number.isFinite(hostClockOffset.current.latest)) {
+            armUplinkMs.current = Math.max(
+              0, message.ack_host_monotonic_ms + hostClockOffset.current.latest - armSentAt.current,
+            );
+          }
           diagnostics.current!.armReply = performance.now() - armRequestedAt.current;
           sequence.current = 0;
           pendingArm.current = false;
@@ -311,17 +388,25 @@ export function useRobot(
       };
     }
     connect();
-    const driveRepeat = setInterval(() => {
-      if (latest.current?.control.continuous_drive) drive();
-    }, DRIVE_REPEAT_MS);
     const heartbeat = setInterval(() => {
-      if (
-        Date.now() - lastStatus > controlWindowMs() &&
-        socket.current?.readyState === WebSocket.OPEN
-      ) {
-        if (epoch.current || pendingArm.current || direction.current.some(Boolean)) clear();
-        setOnline(false);
-        if (Date.now() - lastStatus > RECONNECT_TIMEOUT_MS) socket.current.close();
+      const ageMs = performance.now() - statusReceivedAt.current;
+      const control = latest.current?.control;
+      if (performance.now() - lastStatus > RECONNECT_TIMEOUT_MS &&
+          socket.current?.readyState === WebSocket.OPEN) {
+        socket.current.close();
+      }
+      if (ageMs > controlWindowMs()) setControlUpdatesDelayed(true);
+      if (epoch.current) {
+        // An idle continuous session may survive a short status gap. New
+        // input waits for current status, and an interrupted hold is revoked.
+        const expired = control?.continuous_drive
+          ? direction.current.some(Boolean) && ageMs >= (control.drive_challenge_window_s ?? 0) * 1000
+          : ageMs > controlWindowMs();
+        if (expired) {
+          setControlErrorCode("CONTROL_UPDATES_DELAYED");
+          setControlFailure(t("Control updates were delayed. Release the input and arm again."));
+          disarm();
+        }
       }
       // Time spent waiting locally for fresh status cannot consume the Arm
       // reply budget. The host still validates the challenge, frame and lease.
@@ -338,15 +423,17 @@ export function useRobot(
     const visibility = () => {
       if (document.hidden) blur();
     };
+    const offline = () => socket.current?.close();
     window.addEventListener("blur", blur);
+    window.addEventListener("offline", offline);
     window.addEventListener("pagehide", blur);
     document.addEventListener("visibilitychange", visibility);
     return () => {
       disposed = true;
       clearTimeout(reconnect);
-      clearInterval(driveRepeat);
       clearInterval(heartbeat);
       window.removeEventListener("blur", blur);
+      window.removeEventListener("offline", offline);
       window.removeEventListener("pagehide", blur);
       document.removeEventListener("visibilitychange", visibility);
       clear();
@@ -415,45 +502,25 @@ export function useRobot(
   const frameId = online && state?.camera.available ? state.camera.frame_id : null;
   useEffect(() => {
     if (!paired) return;
+    let lastRead = -Infinity;
+    const read = operatorFrameSource();
     const stream = latestFrameReader(
-      async (id, signal) => {
-        const requestStarted = performance.now();
-        const response = await fetch(apiPath("/frame.jpg?trigger=" + encodeURIComponent(id)), {
-          signal, cache: "no-store",
-        });
-        const frameId = response.headers.get("X-Frame-Id");
-        const capturedAt = response.headers.get("X-Captured-At");
-        const hostSent = response.headers.get("X-Host-Sent-Unix-Ms");
-        const hostMonotonic = response.headers.get("X-Host-Sent-Monotonic-Ms");
-        if (!response.ok || !frameId || !capturedAt)
-          throw new Error("Camera frame unavailable or missing source identity/timestamp");
-        const hostAgeAtResponseMs =
-          hostSent === null ? NaN : Number(hostSent) - Date.parse(capturedAt);
-        if (!Number.isFinite(hostAgeAtResponseMs) || hostAgeAtResponseMs < 0)
-          throw new Error("Camera host response/capture clock is unavailable or inconsistent");
-        // MockRobot and RemotePuppyPiClient both construct this project-owned
-        // identity as source-session:source-sequence, independent of HTTP order.
-        const split = frameId.lastIndexOf(":");
-        const session = frameId.slice(0, split);
-        const sequenceText = frameId.slice(split + 1);
-        if (split < 1 || !/^\d+$/.test(sequenceText) || !Number.isSafeInteger(Number(sequenceText)))
-          throw new Error("Camera source identity is invalid");
-        const blob = await response.blob();
-        const bodyReadyAt = performance.now();
-        return {
-          blob,
-          ...await decodeCameraImage(blob, frameId, signal),
-          hostAgeAtResponseMs,
-          bodyReadyAt,
-          transferMs: bodyReadyAt - requestStarted,
-          hostClock: hostMonotonic !== null && Number.isFinite(Number(hostMonotonic))
-            ? { sentAtMs: Number(hostMonotonic), requestStartedAtMs: requestStarted } : undefined,
-          capturedAt,
-          frameId,
-          order: { session, sequence: Number(sequenceText) },
-        };
+      async (id, signal, identify) => {
+        lastRead = performance.now();
+        return read(id, displayed.current, signal, identify);
       },
       (frame) => {
+        if (frame.hostClock) {
+          // Request start precedes the host timestamp, body receipt follows it.
+          // Intersect recent bounds on the two monotonic clocks. The server
+          // still validates every command and its actual challenge age.
+          const { sentAtMs, requestStartedAtMs } = frame.hostClock;
+          const earliest = Math.max(hostClockOffset.current.earliest, requestStartedAtMs - sentAtMs);
+          const latest = Math.min(hostClockOffset.current.latest, frame.bodyReadyAt - sentAtMs);
+          hostClockOffset.current = earliest <= latest
+            ? { earliest, latest }
+            : { earliest: requestStartedAtMs - sentAtMs, latest: frame.bodyReadyAt - sentAtMs };
+        }
         // Keep the painted URL alive until its replacement actually decodes.
         for (const [id, old] of images.current) {
           if (id !== displayed.current) {
@@ -486,7 +553,9 @@ export function useRobot(
         }
         // Retain the last complete image and its original age. A failed
         // replacement is not evidence that the painted image disappeared.
-        if (epoch.current || pendingArm.current) {
+        // The other HTTP read may already have painted a newer, usable image.
+        if ((epoch.current || pendingArm.current) && (!readyImage.current || !displayedFresh()) &&
+            !confirmedNeutral()) {
           setControlErrorCode("CAMERA_TRANSFER_FAILED");
           setControlFailure(t("Camera transfer failed. Controls locked; wait for a fresh image."));
           disarm();
@@ -497,7 +566,15 @@ export function useRobot(
     );
     if (cameraSession.current) stream.selectSession(cameraSession.current);
     reader.current = stream;
+    // Status and camera travel over independent connections. A stalled
+    // WebSocket must not leave the camera idle when HTTP is still usable.
+    const poll = window.setInterval(() => {
+      if (!document.hidden && !previewPaused.current && socket.current?.readyState === WebSocket.OPEN &&
+          latest.current?.camera.available && performance.now() - lastRead >= CAMERA_POLL_MS)
+        stream.pollLatest();
+    }, CAMERA_POLL_MS / 2);
     return () => {
+      window.clearInterval(poll);
       stream.close();
       reader.current = null;
       cameraSession.current = "";
@@ -519,12 +596,18 @@ export function useRobot(
     hostReason && hostReason !== "operator_stop" && hostReason !== "operator_disconnected"
     ? STOP_REASONS[hostReason] : undefined;
   const imageReady = paintedImage !== null && readyImage.current;
-  const currentImageFresh = imageReady && displayedFresh();
-  const canArm = !armed && !arming && online && !state?.simulation?.fault &&
+  const now = performance.now();
+  const withinImageAge = useBeforeDeadline(imageDeadline(now));
+  const starting = armed && !moving && state?.control.continuous_drive;
+  const withinSendBudget = useBeforeDeadline(starting ? frameSendDeadline(now) : Infinity);
+  const withinStatusBudget = useBeforeDeadline(starting ? statusDeadline() : Infinity);
+  const currentImageFresh = imageReady && withinImageAge;
+  const canArm = !armed && !arming && online && !controlUpdatesDelayed && !state?.simulation?.fault &&
     !!state?.control.ready && currentImageFresh && !state.control.armed;
   return {
     state,
     online,
+    controlUpdatesDelayed: controlUpdatesDelayed || !withinStatusBudget,
     armed,
     arming,
     canArm,
@@ -536,14 +619,18 @@ export function useRobot(
     diagnostics: diagnostics.current.snapshot(),
     displayedAgeBoundMs: Number.isFinite(displayedAge()) ? displayedAge() * 1000 : null,
     imagePainted: (id: string) => {
-      if (id === displayed.current)
-        diagnostics.current!.painted(id, images.current.get(id)?.capturedAt);
+      if (id !== displayed.current) return;
+      diagnostics.current!.painted(id, images.current.get(id)?.capturedAt);
+      // Resample after the browser's paint callback. Never replay a gesture
+      // cleared by release, loss of freshness or a navigation change.
+      if (latest.current?.control.continuous_drive && direction.current.some(Boolean)) drive();
     },
     moving,
     image,
     paintedImage,
     imageReady,
     displayedFresh: currentImageFresh,
+    driveFrameReady: currentImageFresh && withinSendBudget,
     cameraTransfer: reader.current?.metrics() ?? null,
     displayed,
     arm,

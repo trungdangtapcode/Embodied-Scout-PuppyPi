@@ -16,6 +16,7 @@ from fastapi import (
     Request,
 )
 from fastapi.responses import JSONResponse
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 
@@ -287,7 +288,10 @@ def create_app(
 
     static = Path(cfg.mobile.static_dir).resolve() if cfg.mobile.static_dir else Path(__file__).parent / "static"
     if static.is_dir():
-        app.mount("/", StaticFiles(directory=static, html=True), name="mobile")
+        # Compress the cold-start JS and CSS only on the static mount. Live
+        # camera responses, streams and control receipts never go through it.
+        assets = StaticFiles(directory=static, html=True)
+        app.mount("/", GZipMiddleware(assets, minimum_size=1024, compresslevel=3), name="mobile")
     else:
 
         @app.get("/")

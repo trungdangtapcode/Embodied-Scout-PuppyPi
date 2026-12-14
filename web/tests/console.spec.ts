@@ -244,8 +244,11 @@ test("hold to drive, release to zero, blur disarms and reconnect stays locked", 
   await expect(forward).toBeEnabled();
   await page.getByRole("button", { name: "STOP", exact: true }).click();
   await expect(forward).toBeDisabled();
+  const liveCamera = page.locator(".camera-image");
+  const frameArea = await liveCamera.boundingBox();
   await page.context().setOffline(true);
   await expect(page.getByText("Host disconnected.", { exact: false })).toBeVisible();
+  expect(await liveCamera.boundingBox()).toEqual(frameArea);
   await page.context().setOffline(false);
   await expect(page.getByRole("button", { name: "Arm controls" })).toBeEnabled();
   await expect(forward).toBeDisabled();
@@ -827,13 +830,15 @@ test("stale metadata cannot force selection of a stale camera image", async ({ p
 });
 
 test("fresh host camera cannot enable controls for a stale displayed image", async ({ page }) => {
+  let stale = false;
   await page.route("**/api/frame.jpg?*", async (route) => {
     const response = await route.fetch();
-    const headers = response.headers();
     // Explicit transport fixture: preserve bytes but report an old capture time.
     await route.fulfill({
       response,
-      headers: { ...headers, "x-captured-at": new Date(Date.now() - 10000).toISOString() },
+      headers: stale
+        ? { ...response.headers(), "x-captured-at": new Date(Date.now() - 10000).toISOString() }
+        : response.headers(),
     });
   });
   await page.goto("/");
@@ -841,16 +846,27 @@ test("fresh host camera cannot enable controls for a stale displayed image", asy
   await page.getByRole("button", { name: "Open Field Console" }).click();
   await page.getByAltText("Robot camera view").waitFor();
   await page.getByRole("button", { name: "Drive", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Arm controls", exact: true })).toBeDisabled();
+  const arm = page.getByRole("button", { name: "Arm controls", exact: true });
+  await expect(arm).toBeEnabled();
+  const initialArmBounds = await arm.boundingBox();
+  const camera = page.getByAltText("Robot camera view");
+  stale = true;
+  await expect(arm).toBeDisabled();
+  await expect(
+    page.getByText("Displayed image is too old. Waiting for a fresh frame."),
+  ).toBeVisible();
+  await expect(camera).toBeVisible();
+  expect(await arm.boundingBox()).toEqual(initialArmBounds);
   await page.getByRole("button", { name: "Camera tools", exact: true }).click();
   await expect(
     page
       .getByRole("dialog", { name: "Camera tools", exact: true })
       .getByRole("button", { name: "Capture", exact: true }),
   ).toBeDisabled();
-  await expect(
-    page.getByText("Displayed image is too old. Waiting for a fresh frame."),
-  ).toBeVisible();
+  await page.keyboard.press("Escape");
+  stale = false;
+  await expect(arm).toBeEnabled();
+  expect(await arm.boundingBox()).toEqual(initialArmBounds);
 });
 
 test("control replies use fresh status under 400 ms control round trips", async ({ page }) => {

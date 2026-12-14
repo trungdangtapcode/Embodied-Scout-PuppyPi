@@ -30,6 +30,8 @@ def main():
     parser.add_argument("--manual-yaw-rad-s", type=float, default=cfg.mobile.manual_yaw_rate_rad_s)
     parser.add_argument("--control-window-s", type=float, default=cfg.mobile.control_challenge_s,
                         help="Explicit control challenge acceptance window; does not change motion lease")
+    parser.add_argument("--command-lease-s", type=float, default=cfg.mobile.command_lease_s,
+                        help="Explicit active motion lease duration in seconds")
     parser.add_argument("--frame-max-age-s", type=float, default=cfg.mobile.max_frame_age_s)
     parser.add_argument("--manual-pitch-deg", type=float,
                         help="Explicit body pitch for manual control; physical Stand uses zero")
@@ -62,8 +64,8 @@ def main():
         parser.error("Manual speed must be positive and within configured motion limits")
     if not 0 <= args.manual_yaw_rad_s <= cfg.motion.max_yaw_rate_rad_s:
         parser.error("Manual yaw rate must be within configured motion limits")
-    if not 0 < args.control_window_s <= 3 or not 0 < args.frame_max_age_s <= 3:
-        parser.error("Control and displayed-frame acceptance windows must be within (0, 3] seconds")
+    if not 0 < args.control_window_s <= 10 or not 0 < args.command_lease_s <= 10 or not 0 < args.frame_max_age_s <= 10:
+        parser.error("Control, lease, and displayed-frame acceptance windows must be within (0, 10] seconds")
     import math
     if args.manual_pitch_deg is not None and not (
         math.isfinite(args.manual_pitch_deg)
@@ -77,6 +79,7 @@ def main():
             manual_speed_cm_s=args.manual_speed_cm_s,
             manual_yaw_rate_rad_s=args.manual_yaw_rad_s,
             control_challenge_s=args.control_window_s,
+            command_lease_s=args.command_lease_s,
             continuous_drive=args.continuous_drive,
             max_frame_age_s=args.frame_max_age_s,
             manual_pitch_rad=(cfg.mobile.manual_pitch_rad if args.manual_pitch_deg is None

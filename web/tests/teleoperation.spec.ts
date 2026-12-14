@@ -1,5 +1,22 @@
 import { test, expect } from "@playwright/test";
 
+test("a console notice can be dismissed without moving the Drive camera", async ({ page }) => {
+  await page.setViewportSize({ width: 896, height: 414 });
+  await enter(page);
+  const camera = page.getByAltText("Robot camera view");
+  const original = await camera.boundingBox();
+  expect(original).toBeTruthy();
+  await page.route("**/api/stop", (route) => route.abort("failed"));
+  await page.getByRole("button", { name: "STOP", exact: true }).click();
+  const dismiss = page.getByLabel("Dismiss notification");
+  await expect(dismiss).toBeInViewport({ ratio: 1 });
+  await expect(page.getByText(/stop request could not be confirmed/)).toBeVisible();
+  expect(await camera.boundingBox()).toEqual(original);
+  await dismiss.click();
+  await expect(dismiss).toHaveCount(0);
+  expect(await camera.boundingBox()).toEqual(original);
+});
+
 async function enter(page: import("@playwright/test").Page) {
   await page.goto("/");
   await page.getByLabel("Pairing code").fill("synthetic-browser-test");
@@ -49,10 +66,16 @@ for (const clipboardAllowed of [true, false]) {
     await page.getByRole("button", {name: "Arm controls", exact: true}).click();
     const forward = page.getByRole("button", {name: "Forward", exact: true});
     await expect(forward).toBeEnabled();
+    const camera = page.locator(".camera-image");
+    const before = await camera.boundingBox();
+    expect(before?.height).toBeGreaterThan(150);
     await forward.hover();
     await page.mouse.down();
     const banner = page.locator(".drive-failure");
     await expect(banner).toContainText("STALE_CONTROL: Motion arrived after its deadline.");
+    expect(await camera.boundingBox()).toEqual(before);
+    await expect(banner).toBeInViewport({ ratio: 1 });
+    await expect(banner.getByRole("button", { name: "Copy error" })).toBeInViewport({ ratio: 1 });
     await page.mouse.up();
     await expect(banner).not.toContainText("NOT_CONTROLLER");
     await expect(forward).toBeDisabled();
@@ -374,3 +397,55 @@ test("slow diagnostics reporting cannot hold a motion lease or block Stop", asyn
     .toBe(true);
   await expect(forward).toBeDisabled();
 });
+
+for (const [width, height] of [[667, 375], [900, 420], [1440, 990]]) {
+  test(`a recovery action leaves the camera stationary at ${width}`, async ({ page }, info) => {
+    await page.setViewportSize({ width, height });
+    // Presentation injection only. The Gazebo suite measures the actual SDK separately.
+    let phase = "healthy";
+    await page.routeWebSocket("**/api/live", (socket) => {
+      const server = socket.connectToServer();
+      socket.onMessage((message) => server.send(message));
+      server.onMessage((message) => {
+        const value = JSON.parse(String(message));
+        if (value.type === "status" && phase !== "healthy") {
+          value.control.ready = false;
+          if (phase === "stopping") {
+            value.control.armed = true;
+            value.control.owned = true;
+          } else {
+            value.mode = "simulation";
+            value.simulation = {
+              fault: "LOCOMOTION_FAILED: ORIGINAL_SDK_FAILED: timed out",
+              backend_status: { last_rpc_timeout: { elapsed_s: 0.05017, limit_s: 0.05, stage: "response_received_late" } },
+              recovery: { available: true, state: "idle" },
+            };
+          }
+        }
+        socket.send(JSON.stringify(value));
+      });
+    });
+    await enter(page);
+    const camera = page.getByAltText("Robot camera view");
+    await expect(camera).toBeVisible();
+    const before = await camera.boundingBox();
+    phase = "stopping";
+    await expect(page.locator(".drive-camera-authority")).toContainText("Waiting for stop confirmation");
+    phase = "fault";
+    const alert = page.getByRole("alert", { name: "Simulation control fault" });
+    const recover = alert.getByRole("button", { name: "Recover controller" });
+    await expect(recover).toBeInViewport({ ratio: 1 });
+    await expect(alert.getByRole("button", { name: "Copy error" })).toBeInViewport({ ratio: 1 });
+    expect(await camera.boundingBox()).toEqual(before);
+    await page.screenshot({ path: info.outputPath("recovery.png") });
+    await alert.getByText("Fault timing", { exact: true }).click();
+    await expect(alert).toContainText("50.2 ms");
+    expect(await camera.boundingBox()).toEqual(before);
+    for (const name of ["Arm controls", "STOP", "Forward", "Reverse"]) {
+      await expect(page.getByRole("button", { name, exact: true })).toBeInViewport({ ratio: 1 });
+    }
+    phase = "healthy";
+    await expect(alert).toHaveCount(0);
+    expect(await camera.boundingBox()).toEqual(before);
+  });
+}

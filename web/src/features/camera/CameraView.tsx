@@ -1,13 +1,15 @@
 import type { ComponentChildren } from "preact";
 import { Camera, Fingerprint } from "lucide-preact";
 import { t } from "../../shared/i18n";
-import { DriveFailure, DriveStatus, driveFeedback } from "../drive/DriveStatus";
+import { frameAgeBound } from "../../shared/latestFrame";
+import { DriveStatus, driveFeedback } from "../drive/DriveStatus";
 import type { Robot } from "../drive/useRobot";
 
 export function CameraView({
   robot,
   compact = false,
   driving = false,
+  driveNotice,
   onDiagnostics,
   onFramePainted,
   cameraAction,
@@ -15,6 +17,7 @@ export function CameraView({
   robot: Robot;
   compact?: boolean;
   driving?: boolean;
+  driveNotice?: ComponentChildren;
   onDiagnostics?: () => void;
   onFramePainted?: (frameId: string) => void;
   cameraAction?: ComponentChildren;
@@ -60,7 +63,6 @@ export function CameraView({
         </span>
         {cameraAction}
       </div>
-      {driving && <DriveFailure robot={robot} />}
       <div class="camera-image">
         {image ? (
           <img
@@ -79,6 +81,8 @@ export function CameraView({
                       detail: {
                         frame_id: image.id,
                         captured_at: image.capturedAt,
+                        age_bound_ms: frameAgeBound(image.hostAgeAtResponseMs, image.transferMs, image.bodyReadyAt),
+                        superseded_reads: robot.cameraTransfer?.supersededReads,
                         painted_client_unix_ms: performance.timeOrigin + performance.now(),
                       },
                     }),
@@ -113,7 +117,7 @@ export function CameraView({
         </div>
       </div>
       {driving ? (
-        <DriveStatus robot={robot} onDiagnostics={onDiagnostics} />
+        <DriveStatus robot={robot} onDiagnostics={onDiagnostics} notice={driveNotice} />
       ) : (
         <div class="frame-strip">
           <span>

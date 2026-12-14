@@ -380,7 +380,7 @@ export function OperatorConsole({
           </div>
         </header>
         <main class="content" data-tab={tab}>
-          {!robot.online && (
+          {!robot.online && tab !== "control" && (
             <div class="banner">
               <WifiOff size={18} />
               {t("Host disconnected. Controls are locked; reconnecting.")}
@@ -438,11 +438,11 @@ export function OperatorConsole({
           {((tab === "monitor" && monitorView === "live") || tab === "control") && (
             <WorkspaceShell
               kind={tab === "control" ? "drive" : "observe"}
-              cameraNotice={tab === "control" ? operatorNotice : null}
               camera={
                 <CameraView
                   robot={robot}
                   driving={tab === "control"}
+                  driveNotice={tab === "control" ? operatorNotice : null}
                   onDiagnostics={openTelemetry}
                 />
               }

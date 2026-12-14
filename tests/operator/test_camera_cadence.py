@@ -123,3 +123,26 @@ def test_camera_window_rejects_conflicts_inside_its_selected_suffix():
         runtime.frame_window(current.frame_id)
     assert rejected.value.code == "CAPTURE_CONFLICT"
     assert [frame.frame_id for frame in frames.window(current.frame_id, 1)] == [current.frame_id]
+
+
+@pytest.mark.parametrize("period", [0.10, 0.20, 1 / 3])
+def test_displayed_evidence_covers_operator_window_without_extending_age(period):
+    cfg = Settings()
+    cfg = replace(cfg, mobile=replace(cfg.mobile, max_frame_age_s=4, frame_poll_s=period))
+    runtime = OperatorRuntime(cfg, SimpleNamespace(mode="synthetic"))
+    store = runtime.camera_frames
+    now = time.monotonic()
+    pixels = np.zeros((32, 32, 3), dtype=np.uint8)
+    for i in range(store.capacity + 2):
+        receipt = now - (store.capacity + 1 - i) * period
+        sample = CameraFrame(pixels, f"fixture:{i}", utc_now(), receipt, 0, True,
+                             {"session_id": "fixture", "sequence": i})
+        store.publish(*store.prepare(sample))
+    assert store.jpeg("fixture:1") is None
+    with pytest.raises(AssistantError) as err:
+        store.frame("fixture:2", require_fresh=True)
+    assert err.value.code == "STALE_FRAME"
+    # This is the actual JPEG and source requested, not the newest one.
+    previous, jpeg = store.frame("fixture:3", require_fresh=True)
+    assert previous.frame_id == "fixture:3" and jpeg
+    assert store.latest is not previous
