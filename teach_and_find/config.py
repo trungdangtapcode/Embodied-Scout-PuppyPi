@@ -696,13 +696,33 @@ class GazeboSettings:
     startup_rpc_timeout_s: float = 5.0
 
 
+def exploration_defaults(stream_hz: float = 4.0) -> dict:
+    """Operator-editable planning preferences. No deployment or motion authority."""
+    return {
+        "exploration": {
+            "max_duration_s": 600, "target_coverage": 0.95, "max_frontiers": 50,
+            "max_no_progress_s": 30, "return_to_origin": True,
+        },
+        "vla": {
+            "model": "lightnav-0.5", "max_loops": 500, "max_loops_per_target": 30,
+            "inference_hz": 2.0, "preserve_history": True, "max_retries": 3,
+        },
+        "mapping": {
+            "backend": "artdeco", "stream_hz": stream_hz, "auto_save_interval_s": 30,
+        },
+        "multi_agent": {"enabled": True, "max_agents": 2, "shared_map": True},
+    }
+
+
 @dataclass(frozen=True)
 class WaypointSettings:
     """Explicit manual-query probes; no captioning or model-generated actuation."""
 
     enabled: bool = field(default_factory=lambda: os.getenv("PUPPYPI_WAYPOINT_ENABLED", "0") == "1")
+    actuation_enabled: bool = field(default_factory=lambda: os.getenv("PUPPYPI_WAYPOINT_ACTUATION_ENABLED", "0") == "1")
     backend: str = field(default_factory=lambda: os.getenv("PUPPYPI_WAYPOINT_BACKEND", "minicpm"))
     worker_url: str = field(default_factory=lambda: os.getenv("PUPPYPI_WAYPOINT_URL", "http://127.0.0.1:18881"))
+    tracking_worker_url: str = field(default_factory=lambda: os.getenv("PUPPYPI_WAYPOINT_TRACKING_URL", ""))
     source_dir: str = field(default_factory=lambda: os.getenv("PUPPYPI_WAYPOINT_SOURCE", ".upstream/follow-minicpm-robot"))
     model_dir: str = field(default_factory=lambda: os.getenv("PUPPYPI_WAYPOINT_MODEL_DIR", "data/models/manual-waypoints"))
     startup_file: str = field(default_factory=lambda: os.getenv("PUPPYPI_WAYPOINT_STARTUP", "runs/waypoint-worker/startup.json"))
@@ -714,6 +734,24 @@ class WaypointSettings:
     max_image_bytes: int = 2 * 1024 * 1024
     max_response_bytes: int = 1024 * 1024
     retained_jobs: int = 8
+
+
+@dataclass(frozen=True)
+class WorldModelSettings:
+    """Opt-in ARTDECO Unified World 3DGS mapping worker configuration."""
+
+    enabled: bool = field(default_factory=lambda: os.getenv("PUPPYPI_WORLD_MODEL_ENABLED", "0") == "1")
+    worker_url: str = field(default_factory=lambda: os.getenv("PUPPYPI_WORLD_MODEL_URL", "http://127.0.0.1:18575"))
+    default_agent_id: str = field(default_factory=lambda: os.getenv("PUPPYPI_WORLD_MODEL_AGENT_ID", "puppypi_1"))
+    calib_width: int = field(default_factory=lambda: int(os.getenv("PUPPYPI_WORLD_MODEL_WIDTH", "912")))
+    calib_height: int = field(default_factory=lambda: int(os.getenv("PUPPYPI_WORLD_MODEL_HEIGHT", "684")))
+    calib_fx: float = field(default_factory=lambda: float(os.getenv("PUPPYPI_WORLD_MODEL_FX", "506.4528380271505")))
+    calib_fy: float = field(default_factory=lambda: float(os.getenv("PUPPYPI_WORLD_MODEL_FY", "506.4528380271505")))
+    calib_cx: float = field(default_factory=lambda: float(os.getenv("PUPPYPI_WORLD_MODEL_CX", "456.5")))
+    calib_cy: float = field(default_factory=lambda: float(os.getenv("PUPPYPI_WORLD_MODEL_CY", "342.5")))
+    stream_hz: float = field(default_factory=lambda: float(os.getenv("PUPPYPI_WORLD_MODEL_STREAM_HZ", "4.0")))
+    request_timeout_s: float = 30.0
+    max_response_bytes: int = 8 * 1024 * 1024
 
 
 @dataclass(frozen=True)
@@ -741,3 +779,4 @@ class Settings:
     phone: PhoneSessionSettings = field(default_factory=PhoneSessionSettings)
     gazebo: GazeboSettings = field(default_factory=GazeboSettings)
     waypoints: WaypointSettings = field(default_factory=WaypointSettings)
+    world_model: WorldModelSettings = field(default_factory=WorldModelSettings)

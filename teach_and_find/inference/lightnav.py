@@ -17,9 +17,10 @@ WAYPOINT_DT_S = 0.1
 class LightNavWebSocket:
     """Reset an isolated upstream episode, then submit the exact captured JPEG."""
 
-    def __init__(self, settings):
+    def __init__(self, settings, worker_url=None):
         self.settings = settings
-        url = urlsplit(settings.worker_url)
+        self.worker_url = worker_url or settings.worker_url
+        url = urlsplit(self.worker_url)
         if (
             url.scheme != "ws"
             or url.hostname not in {"127.0.0.1", "localhost"}
@@ -33,7 +34,7 @@ class LightNavWebSocket:
             raise ValueError("LightNav must use an explicit loopback WebSocket origin")
 
     def health(self):
-        login = self._exchange(1.0)
+        login = self._exchange(max(3.0, min(5.0, self.settings.request_timeout_s)))
         return {
             "ready": True,
             "profile": PROFILE,
@@ -85,7 +86,7 @@ class LightNavWebSocket:
         deadline = time.monotonic() + timeout
         try:
             with connect(
-                self.settings.worker_url,
+                self.worker_url,
                 open_timeout=timeout,
                 close_timeout=0.25,
                 max_size=self.settings.max_response_bytes,
@@ -93,13 +94,13 @@ class LightNavWebSocket:
             ) as connection:
                 login = _request(connection, "login", {"clientId": "scout-waypoints"}, deadline)
                 if (
-                    login.get("task") != "vlnce"
+                    login.get("task") not in {"vlnce", "tracking"}
                     or login.get("horizon") != HORIZON
                     or login.get("waypoint_dt_s") != WAYPOINT_DT_S
                 ):
                     raise AssistantError(
                         "WAYPOINT_SOURCE_MISMATCH",
-                        "LightNav must report the navigation task, ten waypoints, and a 0.1 s interval.",
+                        "LightNav must report vlnce or tracking, ten waypoints, and a 0.1 s interval.",
                     )
                 if jpeg is None:
                     return login

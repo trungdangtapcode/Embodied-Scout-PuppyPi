@@ -1,6 +1,7 @@
 """Bounded snapshot orchestration and original model transports.
 
-This module never imports Torch, captions a target or sends robot commands.
+Snapshot previews have no motion authority. A separate, opt-in Follow run
+uses the operator runtime and a fixed per-run budget.
 """
 
 from __future__ import annotations
@@ -10,6 +11,8 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import shutil
+import subprocess
 import threading
 import time
 from urllib.parse import urlsplit
@@ -18,6 +21,7 @@ import urllib.request
 from uuid import uuid4
 
 from teach_and_find.errors import AssistantError
+from teach_and_find.inference.follow_budget import FollowBudget
 from teach_and_find.inference.lightnav import LightNavWebSocket, PROFILE as LIGHTNAV_PROFILE
 
 
@@ -180,11 +184,39 @@ def validate_prediction(value, instruction):
     return value
 
 
+def waypoints_to_drive(waypoints: list[list[float]], stop_flag: bool) -> tuple[float, float]:
+    """Convert robot-local waypoints [[x_m, y_m, yaw_rad], ...] into normalized (forward, turn)."""
+    if stop_flag or not waypoints:
+        return 0.0, 0.0
+    idx = min(6, len(waypoints) - 1)
+    dx, dy, dyaw = waypoints[idx]
+    end_dx, end_dy, _ = waypoints[-1]
+    dist = math.hypot(dx, dy)
+    end_dist = math.hypot(end_dx, end_dy)
+    if dist < 0.04 and end_dist < 0.05 and abs(dyaw) < 0.12:
+        return 0.0, 0.0
+    heading = math.atan2(dy, dx) if dist >= 0.05 else (math.atan2(end_dy, end_dx) if end_dist >= 0.05 else dyaw)
+    if abs(heading) < 0.12:
+        turn = 0.0
+    else:
+        turn = max(-1.0, min(1.0, heading / 1.2))
+    if end_dx > 0.05 and abs(heading) <= 0.75:
+        forward = min(1.0, max(0.35, end_dist / 0.6)) * max(0.3, 1.0 - abs(turn) * 0.5)
+    elif dx > 0.03 and abs(heading) <= 0.75:
+        forward = min(1.0, max(0.3, dist / 0.45)) * max(0.3, 1.0 - abs(turn) * 0.5)
+    elif end_dx < -0.08:
+        forward = max(-0.8, -end_dist / 0.6)
+    else:
+        forward = 0.0
+    return round(forward, 3), round(turn, 3)
+
+
 class WaypointProbes:
     """One in-flight call, no queue; immutable source/result records owned by session."""
 
-    def __init__(self, settings, runtime, transport=None):
+    def __init__(self, settings, runtime, transport=None, *, profiles=None):
         self.settings, self.runtime = settings, runtime
+        self.profiles = profiles
         self.is_lightnav = settings.backend == "lightnav05"
         if settings.backend not in {"minicpm", "lightnav05"}:
             raise ValueError(f"Unknown waypoint backend: {settings.backend}")
@@ -192,11 +224,49 @@ class WaypointProbes:
         self.transport = transport or (
             LightNavWebSocket(settings) if self.is_lightnav else MiniCPMHTTP(settings)
         )
+        tracking_url = getattr(settings, "tracking_worker_url", "")
+        self.tracking_transport = (
+            LightNavWebSocket(settings, tracking_url)
+            if (self.is_lightnav and tracking_url)
+            else None
+        )
         self.lock = threading.RLock()
         self.jobs = OrderedDict()
         self.inflight = None
         self.closed = False
         self.fault = None
+        self._follow_lock = threading.RLock()
+        self._follow_generation = 0
+        self._follow_owner = None
+        self._follow_stop = threading.Event()
+        self._follow_thread: threading.Thread | None = None
+        self._follow_state = {
+            "active": False,
+            "owner": None,
+            "task": "vlnce",
+            "instruction": "",
+            "step": 0,
+            "last_command": [0.0, 0.0],
+            "stop_flag": False,
+            "reason": None,
+            "error": None,
+            "updated_at": None,
+        }
+        self._vendor_state = {
+            "active": False,
+            "target": None,
+            "error": None,
+        }
+
+    def _transport_for(self, task: str = "vlnce"):
+        if task == "tracking":
+            if self.tracking_transport is None:
+                raise AssistantError(
+                    "WAYPOINT_TRACKING_DISABLED",
+                    "Tracking worker is not configured (PUPPYPI_WAYPOINT_TRACKING_URL).",
+                )
+            return self.tracking_transport
+        return self.transport
 
     @property
     def busy(self):
@@ -218,15 +288,19 @@ class WaypointProbes:
         return {
             "profile": self.profile,
             "enabled": self.settings.enabled,
+            "actuation_enabled": self.settings.actuation_enabled,
+            "tracking_available": self.tracking_transport is not None,
             "dam_enabled": False,
             "input_mode": "operator_query",
-            "motion_mode": "shadow_no_actuation",
+            "motion_mode": "vla_closed_loop" if self.settings.actuation_enabled else "shadow_no_actuation",
             "busy": busy,
             "fault": fault,
             "latest": latest,
+            "follow": self.follow_status(owner),
+            "vendor_follow": self.vendor_follow_status(),
         }
 
-    def backend(self):
+    def backend(self, task: str = "vlnce"):
         if not self.settings.enabled:
             return {
                 "ready": False,
@@ -234,7 +308,7 @@ class WaypointProbes:
                 "message": "Enable the manual-query profile and start its dedicated model worker.",
             }
         try:
-            return self.transport.health()
+            return self._transport_for(task).health()
         except AssistantError as error:
             result = {"ready": False, "code": error.code, "message": str(error)}
             if self.is_lightnav:
@@ -247,12 +321,13 @@ class WaypointProbes:
                     pass
             return result
 
-    def submit(self, owner, frame_id, instruction, request_key):
+    def submit(self, owner, frame_id, instruction, request_key, *, task: str = "vlnce"):
         if not self.settings.enabled:
             raise AssistantError(
                 "WAYPOINT_DISABLED",
                 "The manual-query waypoint profile is disabled. DAM is not required.",
             )
+        self._transport_for(task)
         if not instruction.strip() or len(instruction) > 2000:
             raise AssistantError(
                 "WAYPOINT_QUERY_INVALID",
@@ -313,6 +388,7 @@ class WaypointProbes:
                 "owner": owner,
                 "request_key": request_key,
                 "instruction": instruction,
+                "task": task,
                 "frame_id": frame_id,
                 "captured_at": frame.captured_at,
                 "source_mode": self.runtime.device.mode,
@@ -381,7 +457,7 @@ class WaypointProbes:
         result, error = None, None
         timer.start()
         try:
-            result = self.transport.infer(job["jpeg"], job["instruction"])
+            result = self._transport_for(job.get("task", "vlnce")).infer(job["jpeg"], job["instruction"])
             if not self.is_lightnav:
                 result = validate_prediction(result, job["instruction"])
         except AssistantError as failure:
@@ -456,7 +532,331 @@ class WaypointProbes:
         )
         return record
 
+    def follow_status(self, owner=None):
+        with self._follow_lock:
+            state = dict(self._follow_state)
+            state.pop("owner", None)
+            return state
+
+    def start_follow(self, owner, instruction, *, task: str = "vlnce"):
+        if not self.settings.enabled:
+            raise AssistantError(
+                "WAYPOINT_DISABLED",
+                "The manual-query waypoint profile is disabled.",
+            )
+        if not self.settings.actuation_enabled:
+            raise AssistantError(
+                "WAYPOINT_ACTUATION_DISABLED",
+                "Closed-loop VLA actuation is disabled by default. Enable PUPPYPI_WAYPOINT_ACTUATION_ENABLED=1 to run.",
+            )
+        self._transport_for(task)
+        clean = instruction.strip()
+        if not clean or len(instruction) > 2000:
+            raise AssistantError(
+                "WAYPOINT_QUERY_INVALID",
+                "Enter a nonempty instruction of at most 2,000 characters.",
+            )
+        generation = self._retire_follow("replaced")
+        with self._follow_lock:
+            if self._follow_thread and self._follow_thread.is_alive():
+                raise AssistantError("WAYPOINT_BUSY", "The previous VLA request is still finishing.")
+        with self.runtime.lock:
+            motion_gen = self.runtime.motion_generation
+        # Disk access must never hold a motion lock or undo a concurrent Stop.
+        budget = FollowBudget.capture(self.profiles)
+        vla_owner = f"vla:{owner}:{uuid4().hex[:8]}"
+        status = self.runtime.status(issue_challenge=True)
+        frame_id = (status.get("camera") or {}).get("frame_id")
+        challenge = (status.get("control") or {}).get("challenge")
+        if not frame_id or not challenge:
+            raise AssistantError("CAMERA_UNAVAILABLE", "Wait for a fresh displayed camera frame before starting VLA.")
+        with self._follow_lock:
+            if self.closed or generation != self._follow_generation:
+                raise AssistantError("WAYPOINT_CONTEXT_CHANGED", "Follow was cancelled before startup.")
+            arm_info = self.runtime.arm(
+                vla_owner,
+                challenge,
+                frame_id,
+                motion_generation=motion_gen,
+                session=owner,
+            )
+            epoch = arm_info["epoch"]
+            self._follow_owner = vla_owner
+            self._follow_stop = threading.Event()
+            stop_event = self._follow_stop
+            self._follow_state = {
+                "active": True,
+                "owner": owner,
+                "task": task,
+                "instruction": clean,
+                "profile_revision": budget.revision,
+                "loop_limit": budget.possible_calls,
+                "max_duration_s": budget.max_duration_s,
+                "inference_hz": budget.inference_hz,
+                "step": 0,
+                "last_command": [0.0, 0.0],
+                "stop_flag": False,
+                "reason": None,
+                "error": None,
+                "updated_at": time.time(),
+            }
+            thread = threading.Thread(
+                target=self._follow_loop,
+                args=(owner, vla_owner, clean, task, epoch, motion_gen, stop_event, budget),
+                daemon=True,
+                name="vla-waypoint-follow",
+            )
+            self._follow_thread = thread
+            thread.start()
+        return self.follow_status(owner)
+
+    def _signal_follow_stop(self, reason, expected=None):
+        with self._follow_lock:
+            if not self._follow_state["active"] or (expected and expected is not self._follow_stop):
+                return
+            owner = self._follow_owner
+            self._follow_stop.set()
+            self._follow_state.update(
+                active=False, reason=reason, last_command=[0.0, 0.0], updated_at=time.time(),
+            )
+        # A slow model may still be working. Revoke only this run's grant now.
+        self.runtime.stop_owned(owner, reason)
+
+    def _retire_follow(self, reason):
+        with self._follow_lock:
+            self._follow_generation += 1
+            generation = self._follow_generation
+            thread, event = self._follow_thread, self._follow_stop
+        self._signal_follow_stop(reason, event)
+        if thread is not None and thread is not threading.current_thread():
+            thread.join(timeout=2.0)
+        return generation
+
+    def stop_follow(self, owner=None, reason="operator_stop"):
+        self._retire_follow(reason)
+        return self.follow_status(owner)
+
+    def _follow_loop(self, owner, vla_owner, instruction, task, epoch, motion_gen, stop_event, budget):
+        seq = 0
+        previous_frame = None
+        next_call = time.monotonic()
+        deadline = next_call + budget.max_duration_s
+        expiry = threading.Timer(
+            budget.max_duration_s, self._signal_follow_stop, args=("vla_time_limit", stop_event),
+        )
+        end_reason = "operator_stop"
+        end_error = None
+        transport = self._transport_for(task)
+        try:
+            expiry.start()
+            while not stop_event.is_set() and not self.closed:
+                if seq >= budget.limit:
+                    end_reason = budget.limit_reason
+                    break
+                if stop_event.wait(max(0.0, min(next_call, deadline) - time.monotonic())):
+                    break
+                if time.monotonic() >= deadline:
+                    end_reason = "vla_time_limit"
+                    break
+                with self.runtime.lock:
+                    current_gen = self.runtime.motion_generation
+                if current_gen != motion_gen:
+                    end_reason = "stop_revoked"
+                    break
+                status = self.runtime.status(issue_challenge=False)
+                frame_id = (status.get("camera") or {}).get("frame_id")
+                if not frame_id or frame_id == previous_frame:
+                    stop_event.wait(0.05)
+                    continue
+                try:
+                    frame, jpeg = self.runtime.frame(
+                        frame_id, require_fresh=True
+                    )
+                    captured_at = frame.captured_at
+                    source_age = frame.age()
+                    source_mode = getattr(frame, "source_mode", None) or (
+                        frame.provenance.get("source_mode") if isinstance(frame.provenance, dict) else None
+                    ) or "camera"
+                except AssistantError:
+                    stop_event.wait(0.05)
+                    continue
+                if len(jpeg) > self.settings.max_image_bytes:
+                    end_reason = "image_too_large"
+                    break
+                start = time.monotonic()
+                if start >= deadline:
+                    end_reason = "vla_time_limit"
+                    break
+                with self._follow_lock:
+                    if stop_event.is_set() or self.closed:
+                        break
+                    # Charge every admitted call, including a failed transport.
+                    seq += 1
+                    self._follow_state.update(step=seq, updated_at=time.time())
+                next_call = start + 1.0 / budget.inference_hz
+                previous_frame = frame_id
+                result = transport.infer(jpeg, instruction)
+                roundtrip_ms = (time.monotonic() - start) * 1000
+                if stop_event.is_set() or self.closed:
+                    break
+                if time.monotonic() >= deadline:
+                    end_reason = "vla_time_limit"
+                    break
+                stop_flag = bool(result.get("stop"))
+                waypoints = result.get("waypoints") or []
+                forward, turn = waypoints_to_drive(waypoints, stop_flag)
+                print(
+                    f"[VLA step={seq} task={task}] instr={instruction!r} stop={stop_flag} visible={result.get('visible')} "
+                    f"wp3={waypoints[min(3, len(waypoints)-1)] if waypoints else None} "
+                    f"wp_end={waypoints[-1] if waypoints else None} "
+                    f"-> forward={forward} turn={turn} ({roundtrip_ms:.0f}ms)",
+                    flush=True,
+                )
+                job_id = uuid4().hex[:12]
+                with self.lock:
+                    self.jobs[job_id] = {
+                        "id": job_id,
+                        "owner": owner,
+                        "request_key": f"vla-{job_id}",
+                        "generation": motion_gen,
+                        "admitted_at": time.monotonic(),
+                        "admission_age": source_age,
+                        "jpeg": jpeg,
+                        "instruction": instruction,
+                        "task": task,
+                        "frame_id": frame_id,
+                        "captured_at": captured_at,
+                        "source_mode": source_mode,
+                        "source_age_s": source_age,
+                        "status": "completed",
+                        "error": None,
+                        "result": result,
+                        "roundtrip_ms": roundtrip_ms,
+                    }
+                    while len(self.jobs) > self.settings.retained_jobs:
+                        self.jobs.popitem(last=False)
+                if stop_flag:
+                    with self._follow_lock:
+                        self._follow_state.update(
+                            step=seq,
+                            last_command=[0.0, 0.0],
+                            stop_flag=True,
+                            updated_at=time.time(),
+                        )
+                    end_reason = "model_stop"
+                    break
+                cmd_status = self.runtime.status(issue_challenge=True)
+                if stop_event.is_set() or self.closed:
+                    break
+                if time.monotonic() >= deadline:
+                    end_reason = "vla_time_limit"
+                    break
+                with self.runtime.lock:
+                    current_gen = self.runtime.motion_generation
+                if current_gen != motion_gen:
+                    end_reason = "stop_revoked"
+                    break
+                cmd_frame = (cmd_status.get("camera") or {}).get("frame_id")
+                cmd_challenge = (cmd_status.get("control") or {}).get("challenge")
+                if not cmd_frame or not cmd_challenge:
+                    end_reason = "control_unavailable"
+                    break
+                self.runtime.drive(
+                    vla_owner,
+                    {
+                        "epoch": epoch,
+                        "sequence": seq,
+                        "challenge": cmd_challenge,
+                        "frame_id": cmd_frame,
+                        "forward": forward,
+                        "turn": turn,
+                    },
+                )
+                with self._follow_lock:
+                    self._follow_state.update(
+                        step=seq,
+                        last_command=[forward, turn],
+                        stop_flag=False,
+                        updated_at=time.time(),
+                    )
+        except AssistantError as exc:
+            end_reason = exc.code
+            end_error = {"code": exc.code, "message": str(exc)}
+        except Exception as exc:
+            end_reason = "vla_loop_failed"
+            end_error = {"code": "WAYPOINT_FOLLOW_FAILED", "message": str(exc)}
+        finally:
+            expiry.cancel()
+            try:
+                self.runtime.stop_owned(vla_owner, end_reason)
+            except Exception:
+                pass
+            with self._follow_lock:
+                self._follow_state.update(
+                    active=False,
+                    last_command=[0.0, 0.0],
+                    reason=self._follow_state.get("reason") or end_reason,
+                    error=None if stop_event.is_set() else end_error,
+                    updated_at=time.time(),
+                )
+
+    def vendor_follow_status(self):
+        with self._follow_lock:
+            return dict(self._vendor_state)
+
+    def start_vendor_follow(self, owner, target: str):
+        if not self.settings.actuation_enabled:
+            raise AssistantError(
+                "WAYPOINT_ACTUATION_DISABLED",
+                "Actuation is disabled by default. Enable PUPPYPI_WAYPOINT_ACTUATION_ENABLED=1 to run.",
+            )
+        if target not in {"red", "green", "blue", "apriltag"}:
+            raise AssistantError("INVALID_VENDOR_TARGET", f"Unsupported target: {target}")
+        if shutil.which("docker") is None:
+            raise AssistantError("VENDOR_UNAVAILABLE", "Docker is not available on this host.")
+        self.stop_follow(reason="vendor_follow")
+        self.runtime.stop("vendor_follow")
+        self.stop_vendor_follow()
+        inner = (
+            "source /opt/ros/noetic/setup.bash && "
+            "source /home/ubuntu/puppypi/devel/setup.bash && "
+            f"exec python3 /tmp/kit_follow_runner.py --target {target}"
+        )
+        proc = subprocess.run(
+            ["docker", "exec", "-d", "puppypi", "bash", "-c", f"{inner} > /tmp/puppypi-vendor-follow.log 2>&1"],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+        if proc.returncode != 0:
+            err = proc.stderr.strip() or proc.stdout.strip() or "Failed to start vendor tracking."
+            with self._follow_lock:
+                self._vendor_state = {"active": False, "target": None, "error": err}
+            raise AssistantError("VENDOR_START_FAILED", err)
+        with self._follow_lock:
+            self._vendor_state = {"active": True, "target": target, "error": None}
+        return self.vendor_follow_status()
+
+    def stop_vendor_follow(self):
+        if shutil.which("docker") is not None:
+            subprocess.run(
+                [
+                    "docker", "exec", "puppypi", "bash", "-c",
+                    "pkill -INT -f 'kit_follow_runner.py|color_tracking_demo.py|apriltag_tracking_demo.py' || true; "
+                    "source /opt/ros/noetic/setup.bash && source /home/ubuntu/puppypi/devel/setup.bash && "
+                    "rostopic pub -1 /puppy_control/velocity/autogait puppy_control/Velocity '{x: 0.0, y: 0.0, yaw_rate: 0.0}' >/dev/null 2>&1 || true",
+                ],
+                capture_output=True,
+                timeout=10,
+            )
+        with self._follow_lock:
+            self._vendor_state = {"active": False, "target": None, "error": None}
+        return self.vendor_follow_status()
+
     def close(self):
+        self.stop_follow(reason="server_shutdown")
+        if self.vendor_follow_status()["active"]:
+            self.stop_vendor_follow()
         with self.lock:
             self.closed = True
             self._invalidate()

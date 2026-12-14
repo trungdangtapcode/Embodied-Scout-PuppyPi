@@ -1,0 +1,48 @@
+# Run on the selected GPU node. Each Scout launch stages an immutable worker directory.
+services:
+  artdeco:
+    image: ${ARTDECO_IMAGE:?Choose a locally installed ARTDECO image}
+    pull_policy: never
+    init: true
+    restart: "no"
+    cpus: 6
+    mem_limit: 24g
+    pids_limit: 512
+    labels:
+      org.puppypi.owner: ${COMPOSE_PROJECT_NAME}
+      org.puppypi.feature: world-model
+    ports:
+      - "127.0.0.1:${ARTDECO_PORT:?Choose a private worker port}:18575"
+    environment:
+      PYTHONPATH: /workspace/ARTDECO:/workspace/worker_pkg
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      MAX_JOBS: "2"
+      HF_HUB_OFFLINE: "1"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["${ARTDECO_GPU:-0}"]
+              capabilities: [gpu]
+    volumes:
+      - ./worker_pkg:/workspace/worker_pkg:ro
+      - ${ARTDECO_ROOT}/torch_cache:/root/.cache/torch:ro
+      - ${ARTDECO_ROOT}/torch_ext:/opt/seed-extensions:ro
+      - ${ARTDECO_ROOT}/models:/workspace/ARTDECO/models:ro
+      - ${ARTDECO_RESULTS}:/workspace/ARTDECO/results
+    command:
+      - bash
+      - -ec
+      - |
+        mkdir -p /root/.cache/torch_extensions
+        cp -a /opt/seed-extensions/. /root/.cache/torch_extensions/
+        exec python -u /workspace/worker_pkg/gpu_worker.py --host 0.0.0.0 --port 18575 --checkpoint-dir results/world_checkpoints
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:18575/health', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 5
+      start_period: 120s

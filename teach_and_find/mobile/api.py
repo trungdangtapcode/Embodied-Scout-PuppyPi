@@ -22,7 +22,9 @@ from starlette.concurrency import run_in_threadpool
 
 from teach_and_find.config import Settings
 from teach_and_find.library import build_library
+from teach_and_find.mobile.exploration_settings import ProfileStore
 from teach_and_find.mobile.routes.control import control_router
+from teach_and_find.mobile.routes.exploration import exploration_router
 from teach_and_find.mobile.routes.inspection import inspection_router
 from teach_and_find.mobile.routes.library import library_router
 from teach_and_find.mobile.routes.room import room_router
@@ -54,7 +56,11 @@ def create_app(
     recordings = Recordings(cfg, robot)
     from teach_and_find.waypoints import WaypointProbes
     from teach_and_find.mobile.routes.waypoints import waypoint_router
-    waypoint_probes = WaypointProbes(cfg.waypoints, robot)
+    from teach_and_find.world_model.service import WorldModelService
+    from teach_and_find.mobile.routes.world_model import world_model_router
+    profiles = ProfileStore(cfg.assistant.data_dir, cfg.world_model.stream_hz)
+    waypoint_probes = WaypointProbes(cfg.waypoints, robot, profiles=profiles)
+    world_model = WorldModelService(cfg.world_model, robot, profiles=profiles)
     observer = PhoneObserver(cfg, sessions.valid)
     robot.audit_sink = recordings.offer
     from teach_and_find.telemetry.service import Telemetry
@@ -86,7 +92,10 @@ def create_app(
                 finally:
                     try:
                         waypoint_probes.close()
-                        await run_in_threadpool(robot.close)
+                        try:
+                            await run_in_threadpool(robot.close)
+                        finally:
+                            await run_in_threadpool(world_model.close)
                         robot.telemetry_sink = None
                         if telemetry:
                             await run_in_threadpool(telemetry.close)
@@ -104,6 +113,7 @@ def create_app(
     )
     app.state.runtime = robot
     app.state.waypoints = waypoint_probes
+    app.state.world_model = world_model
     app.state.sessions = sessions
     app.state.recordings = recordings
     app.state.observer = observer
@@ -130,11 +140,13 @@ def create_app(
     authorized = sessions.authorized
 
     app.include_router(console_router(recordings, observer, authorized, prefix=prefix))
+    app.include_router(exploration_router(profiles, authorized, cfg, prefix=prefix))
     app.include_router(inspection_router(robot, open_library, authorized, prefix=prefix))
     app.include_router(library_router(cfg, robot, open_library, authorized, prefix=prefix))
     app.include_router(room_router(robot, open_library, authorized, prefix=prefix))
     app.include_router(vision_router(cfg, robot, authorized, managed_vision, prefix=prefix))
     app.include_router(waypoint_router(waypoint_probes, authorized, prefix=prefix))
+    app.include_router(world_model_router(world_model, authorized, prefix=prefix))
     app.include_router(telemetry_router(telemetry, authorized, telemetry_error, prefix=prefix))
     from teach_and_find.mobile.routes.memory import memory_router
     app.include_router(memory_router(cfg, robot, recordings, authorized, managed_memory, prefix=prefix))
@@ -177,10 +189,16 @@ def create_app(
             if error.code == "RECORDING_FILESYSTEM_FULL"
             else 503
             if error.code in {
+                "EXPLORATION_DEFAULTS",
+                "EXPLORATION_STORAGE",
+                "EXPLORATION_VERSION",
                 "TRACKING_CAMERA_UNAVAILABLE",
                 "TRACKING_WORKER_UNAVAILABLE",
                 "ENROLLMENT_WORKER_UNAVAILABLE",
                 "WAYPOINT_DISABLED",
+                "WORLD_MODEL_DISABLED",
+                "WORLD_MODEL_UNAVAILABLE",
+                "CAMERA_UNAVAILABLE",
             }
             else 403
             if error.code in {"TRACKING_OWNERSHIP", "ENROLLMENT_OWNERSHIP"}
@@ -188,6 +206,7 @@ def create_app(
             if error.code
             in {
                 "CONTROL_BUSY",
+                "EXPLORATION_CONFLICT",
                 "TRACKING_CAPACITY",
                 "TRACKING_REVISION_CONFLICT",
                 "CAMERA_SESSION_CHANGED",
@@ -196,6 +215,7 @@ def create_app(
                 "WAYPOINT_REQUEST_CONFLICT",
                 "WAYPOINT_DISARM_REQUIRED",
                 "WAYPOINT_RESTART_REQUIRED",
+                "WORLD_MODEL_REJECTED",
             }
             else 404
             if error.code.endswith("NOT_FOUND")
