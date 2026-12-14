@@ -15,3 +15,5 @@ Makefile text eol=lf
 # Preserve the acquired vendor source bytes, including original CRLF/whitespace.
 robot_runtime/vendor/puppy_description/** -text -whitespace
 robot_runtime/vendor/room_assets/** -text -whitespace
+# Exact file digests must survive checkout even with core.autocrlf enabled.
+docs/research/2026-12-15-evidence/** -text

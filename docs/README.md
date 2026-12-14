@@ -71,6 +71,7 @@ Python versus native code, and venv versus Docker/ROS before the research plans.
   · [Four-page PDF](research/2026-12-15-room-navigation-study/brief.pdf)
   · [Measurements](research/2026-12-15-room-navigation-study/evidence.json)
 - [Original Gazebo mission and rejected command](research/2026-12-15-room-signal/report.md)
+- [Experiment inputs, results, protocols and source revisions](research/2026-12-15-evidence/README.md)
 
 - [Released alternatives to VLX-Go for Scout](research/2026-12-08-vla-replacement/report.md)
 - [VLX-Go input/output and Blackwell reproducibility audit](research/2026-12-07-vlx-go-io-audit/report.md)

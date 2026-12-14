@@ -31,6 +31,8 @@ models/
 checkpoints/
 data/
 recordings/
+# Raw working copies stay local. Keep durable protocols in scripts/experiments/
+# and reviewed inputs, outputs and source receipts in docs/research/.
 runs/
 .upstream/
 *.pt

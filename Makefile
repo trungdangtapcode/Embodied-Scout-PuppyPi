@@ -42,6 +42,7 @@ phone-gazebo-register:
 check:
 	$(UV_RUN) ruff check teach_and_find scripts tests robot_runtime deployment
 	$(UV_RUN) python scripts/check_docs.py
+	$(UV_RUN) python -m scripts.experiments.evidence.verify --check-index
 	$(UV_RUN) python scripts/check_commit_message.py --history
 	git diff --check
 	git diff --cached --check

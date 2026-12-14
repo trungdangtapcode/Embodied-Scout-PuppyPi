@@ -17,8 +17,9 @@ make test
 make build
 ```
 
-`make check` runs focused Ruff correctness rules, local Markdown target checks,
-commit-title validation, and Git whitespace checks on current changes. It is not
+`make check` runs focused Ruff correctness rules, checks local Markdown links
+for missing or ignored targets, verifies the portable research archive, validates
+commit titles and checks Git whitespace on current changes. It is not
 a type checker or a full style audit. `make test` runs the synthetic and mock
 relay suite. `make build` creates a wheel and source distribution under ignored
 `dist/`. For ad hoc project commands, explicitly prefix
@@ -152,3 +153,17 @@ also need comparable baselines and a reproducible run manifest as described in
 Preserve original handoffs and baseline artifacts. New physical recordings stay
 in ignored directories until selected evidence is intentionally prepared for
 sharing. Record third-party provenance before importing new assets or code.
+
+### Keep experiments usable after checkout
+
+Git ignores every file below `runs/` and `.upstream/`, including scripts written
+there. Keep reusable entry points in `scripts/experiments/<area>/` and user
+scenarios in `tests/acceptance/<area>/`. Publish reviewed inputs, measurements,
+failures and conclusions under `docs/research/<study>/`. Link to the committed
+copy from the report. Preserve original run paths, hashes, any export changes
+and the command needed to verify the files. For third-party material record
+the source, revision and license status. Keep credentials, full private streams,
+downloaded weights and local checkouts out of the export.
+
+See the [portable experiment archive](docs/research/2026-12-15-evidence/README.md)
+for an example that can be checked without the original lab machine.

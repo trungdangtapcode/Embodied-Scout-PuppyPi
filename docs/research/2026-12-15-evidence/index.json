@@ -1,0 +1,136 @@
+{
+  "schema": "puppypi.research.index.v1",
+  "groups": [
+    "acceptance",
+    "mapping",
+    "policies",
+    "room",
+    "studies"
+  ],
+  "references": {
+    "docs/research/2026-12-15-evidence/acceptance/manifest.json": {
+      "sha256": "36f2703f73c462f2d85c70d021cd704e3322afeeb8076ff859b133eda7e78632",
+      "bytes": 52495
+    },
+    "docs/research/2026-12-15-evidence/mapping/manifest.json": {
+      "sha256": "7c0e0179ac29bb4256e9bd11f1559d30676103f2dec3e50a88669903ce1aa318",
+      "bytes": 14459
+    },
+    "docs/research/2026-12-15-evidence/policies/manifest.json": {
+      "sha256": "ed037bdd194d6f853d5dd53d0c69d2cf4cdfcd9ad6dc94e4d5708861d9daeee5",
+      "bytes": 33773
+    },
+    "docs/research/2026-12-15-evidence/room/manifest.json": {
+      "sha256": "b7480eec594353b0144bdc13784a48f3de453984ad2ce7183004bff2313037d7",
+      "bytes": 225868
+    },
+    "docs/research/2026-12-15-evidence/sources/checkouts.json": {
+      "sha256": "78d20f3bc3174dd0287fff438c9d3331a8f1e2b4e5dca44cb58f8a544667e755",
+      "bytes": 26417
+    },
+    "docs/research/2026-12-15-evidence/sources/documents.json": {
+      "sha256": "3399212cbcb9a378a411484a915f0a80b91541ee7aa64c41b417946795b5b677",
+      "bytes": 10486
+    },
+    "docs/research/2026-12-15-evidence/studies/manifest.json": {
+      "sha256": "888e4bc8bb810235d684beda0aa2d4af86c4042a88ad9d571681a0d37c5996e7",
+      "bytes": 65473
+    },
+    "docs/research/2026-12-15-room-navigation-study/after-stop.png": {
+      "sha256": "195722b7b77eaa2568da79f49d8ec4d96ea2adccea6411a408b2cb571d818262",
+      "bytes": 570977
+    },
+    "docs/research/2026-12-15-room-navigation-study/brief.pdf": {
+      "sha256": "efd59c96efa0fe7eb348abfc75c409ecc69f88b5697be7b7aa680d3825996120",
+      "bytes": 1850507
+    },
+    "docs/research/2026-12-15-room-navigation-study/during-follow.png": {
+      "sha256": "bcaec9be1e82eeffd2b00d8c33e80955e1b51cf6b13dbaf9aa4511ca900efadb",
+      "bytes": 543901
+    },
+    "docs/research/2026-12-15-room-navigation-study/evidence.json": {
+      "sha256": "fc976fc963289a604e98e86f14a09869b8845735291cceb34251afbda1623e4a",
+      "bytes": 285574
+    },
+    "docs/research/2026-12-15-room-navigation-study/grid-audit.png": {
+      "sha256": "a8362b2c7a96af974c0950051d4ca3c5a809312ca3c5afd6eaf387395f3b6ac2",
+      "bytes": 92505
+    },
+    "docs/research/2026-12-15-room-navigation-study/motion-and-age.png": {
+      "sha256": "e420c1e1e9bb296966876fda6bd45d389f892e379f38ba1379e317a79a1acbf0",
+      "bytes": 127067
+    },
+    "docs/research/2026-12-15-room-navigation-study/report.md": {
+      "sha256": "02a1b40ddcc075967eeb77bef6377e75ade99b557651a41bbff44f29b7236e95",
+      "bytes": 23935
+    },
+    "docs/research/2026-12-15-room-navigation-study/stand-off.json": {
+      "sha256": "80d48d39e48cd1c656018b119f18497bc9332268e059592afd6735616de34063",
+      "bytes": 25002
+    },
+    "docs/research/2026-12-15-room-navigation-study/stationary-render.png": {
+      "sha256": "9a294a4342a32c0278a9a3aa489b4aa327fda730750c794fe183620b81dbf914",
+      "bytes": 361539
+    },
+    "docs/research/2026-12-15-room-navigation-study/turn-geometry.png": {
+      "sha256": "1dd5c3fd82322f3dd0f82b5a519bd04a9fe4a777f1fd980eb22bcfd9c796a17f",
+      "bytes": 109932
+    },
+    "docs/research/2026-12-15-room-signal/acknowledged.png": {
+      "sha256": "978c5a3ab7495906c6c12580e48282799ccf4ae7eb5c1ea1b71b3b12809c1ba7",
+      "bytes": 395855
+    },
+    "docs/research/2026-12-15-room-signal/end.png": {
+      "sha256": "6dc375c67c7db6e02e4536e124b2da911a579f199398a3eb0b3ad9ebc6b09c1f",
+      "bytes": 379793
+    },
+    "docs/research/2026-12-15-room-signal/evidence.json": {
+      "sha256": "bca324b69e8a18f618cbbbbd7886dedb847d819d59bea5aa19f396a48d50fddf",
+      "bytes": 13654
+    },
+    "docs/research/2026-12-15-room-signal/instruction.png": {
+      "sha256": "043fb9e0cd7c487535493cf2be787621d02f8e39ce08f0de963a780907cde5c2",
+      "bytes": 553755
+    },
+    "docs/research/2026-12-15-room-signal/manual.png": {
+      "sha256": "3f0511207b3cba19983a788ddeecdb74c4e565366e4a58b9df4fd55b95c2fb06",
+      "bytes": 616432
+    },
+    "docs/research/2026-12-15-room-signal/map.png": {
+      "sha256": "4e5da9608fecb35e19c59d66c289ebbda85528d9d5789766e43131b4f91d9fda",
+      "bytes": 247027
+    },
+    "docs/research/2026-12-15-room-signal/mission.png": {
+      "sha256": "e6d05337369e8c879f34aeea08ceb2a7b93a1d84c4145c722b3cd65b45378610",
+      "bytes": 125615
+    },
+    "docs/research/2026-12-15-room-signal/orbit.png": {
+      "sha256": "6355d9c1d05249705daccf2db2ee2ad00b6ddfc1b8b6721aab760bd43425abda",
+      "bytes": 266948
+    },
+    "docs/research/2026-12-15-room-signal/rejected.png": {
+      "sha256": "c4ae85f0e381e0ae512df14182c6f449aa563209ca919c674c7ec6e51cdb1fac",
+      "bytes": 564905
+    },
+    "docs/research/2026-12-15-room-signal/render.png": {
+      "sha256": "0f823e9f502617d0bb20af485ce5287c23ce997174107d7821a67aeadb76e6ba",
+      "bytes": 281591
+    },
+    "docs/research/2026-12-15-room-signal/report.md": {
+      "sha256": "450da444df26e9ccb53cc0fcc1a0464fe5ea67ada83fcee1fc71960e654c35e1",
+      "bytes": 8540
+    },
+    "docs/research/2026-12-15-room-signal/slow-map.png": {
+      "sha256": "cf91d4ff4e27ae2ede8bdf11c75b62956cf5d736d8f5a5293a0d48872ff2ab2d",
+      "bytes": 262234
+    },
+    "docs/research/2026-12-15-room-signal/stopped.png": {
+      "sha256": "9ee253796a15f7e426765b5967f09cd72d3a5863d42b8908cd1271b55377f6ea",
+      "bytes": 610560
+    },
+    "docs/research/2026-12-15-room-signal/turning.png": {
+      "sha256": "8360bc9639d156afc901225daf5c8825b7d1f0e67373313abe0a0d9d151039b9",
+      "bytes": 447390
+    }
+  }
+}

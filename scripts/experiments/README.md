@@ -7,6 +7,7 @@ For current execution use the paths below.
 
 | Area | Current entry points |
 | --- | --- |
+| Evidence verification | From the repository root run `python3 -m scripts.experiments.evidence.verify` to check the [archived studies](../../docs/research/2026-12-15-evidence/README.md) offline. Use `--sources` only on the machine with the original lab files. |
 | Calibrated Search | `search/app.py` pairs a browser with a disposable host. `search/server.py` serves the camera and application. `search/qualification.py` freezes and audits cases. `search/protocol.py` runs them. `search/publication.py` reproduces a qualified sighting or reviews saved evidence. See [the charter](../../tests/acceptance/search/README.md). |
 | Object comparison | `vision/app.py` orchestrates the original YOLOE, DINOv2 and ByteTrack experiment. `vision/evaluation.py` audits results. `vision/report.py` renders a saved run. See [the execution record](../../docs/research/2026-11-01-dual-vision-app/report.md). |
 | Identity diagnostics | `identity/` holds appearance calibration, independent contradiction probes and the geometry repeat. See [the geometry execution record](../../docs/research/2026-11-02-geometry-fix/report.md). |
