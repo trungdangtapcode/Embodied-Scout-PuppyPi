@@ -49,12 +49,28 @@ Python versus native code, and venv versus Docker/ROS before the research plans.
 | [Current code-integrity audit](review/2026-11-01-code-integrity-audit.md) | Silent substitutes, scripted labels, custom-method disclosures, source-call probe and explicit unresolved gaps |
 | [Contributor guide](../CONTRIBUTING.md) | Setup, checks, commit conventions, review and evidence workflow |
 | [Agent instructions](../AGENTS.md) | Repository-specific instructions for coding agents |
+| [2026-12-13 handoff](handoffs/2026-12-13-handoff.md) | Full context: ARTDECO 3DGS architecture, 18 test scenarios, fullscreen/SDK fixes, and live cluster state |
+| [2026-12-11 handoff](handoffs/2026-12-11-handoff.md) | Drive latency verification, physical PuppyPi retest, and LightNav preview limits |
+| [3DGS world-model selection](81-3dgs-world-model-selection.md) | Camera provenance measurement and candidate 3DGS selection for PuppyPi |
+| [Unified 3DGS design](82-unified-world-3dgs-design.md) | Shared World frame, coarse-to-fine alignment, checkpoints, and multi-agent contract |
+| [Physical readiness & nav grid](83-world-model-physical-readiness-and-nav-research.md) | `IsotropicRectifier`, blur gate, `NavGrid` frontiers, GPU `sm_120` kernels, and 4-phase run |
+| [3DGS operator architecture & fixes](84-world-model-operator-architecture-and-fixes.md) | Cyan vs. Target markers, 2D/3DGS/Fullscreen UI, streaming `FPS`/single-frame input, and live fixes |
+| [3DGS operator test scenarios](85-world-model-test-scenarios-and-execution.md) | 18 behavioral test scenarios (Groups A–G) and live Gazebo/Blackwell execution records |
+| [Walking maps and network tests](86-physical-world-mapping.md) | Raw camera calibration, packaged ROS replay, Gazebo, impaired links and the outstanding physical walk |
+| [Exploration settings](87-exploration-settings.md) | Editing per-robot VLA limits, mapping cadence, plan-only preferences and the Gazebo browser run |
+| [2026-12-14 handoff](handoffs/2026-12-14-handoff.md) | Operator settings, test evidence and remaining exploration work |
 | [Simulation calibration](72-simulation-calibration.md) | Original SDK pulse policy, source camera model and offline measurement/fit tools; geometry/physical gates remain open |
 | [SDK transmission calibration proposal](73-sdk-transmission-calibration-proposal.md) | Actual conversion/saturation diagnostics, original SciPy candidate, figures/PDF; not integrated or physically qualified |
 | [2026-11-16 handoff](handoffs/2026-11-16-handoff.md) | Claude continuation, measured SDK/Gazebo results, failures and next physical-data requirements |
 | [2026-10-31 handoff](handoffs/2026-10-31-handoff.md) | Repository bootstrap, verification, and next implementation steps |
 
 ## Navigation policy research
+
+- [15 December handoff](handoffs/2026-12-15-handoff.md)
+- [LightNav and room exploration](research/2026-12-15-room-navigation-study/report.md)
+  · [Four-page PDF](research/2026-12-15-room-navigation-study/brief.pdf)
+  · [Measurements](research/2026-12-15-room-navigation-study/evidence.json)
+- [Original Gazebo mission and rejected command](research/2026-12-15-room-signal/report.md)
 
 - [Released alternatives to VLX-Go for Scout](research/2026-12-08-vla-replacement/report.md)
 - [VLX-Go input/output and Blackwell reproducibility audit](research/2026-12-07-vlx-go-io-audit/report.md)

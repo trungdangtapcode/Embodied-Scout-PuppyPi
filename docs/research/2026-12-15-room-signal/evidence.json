@@ -1,0 +1,423 @@
+{
+  "head_before_uncommitted_changes": "9036b958ee68086e7f9c903de5a7f7135a9a45cc",
+  "artifacts": "runs/room-signal-UK0cyYhU",
+  "scene": "robot_runtime/scenes/furnished_room_v1.world",
+  "scene_sha256": "14597f1643e4f31092400202704e29700fd55ca0f08aadb65f92726e5b09ff94",
+  "application_sha256": {
+    "teach_and_find/waypoints.py": "195ab4d657fd3f6eb2e1af2cd183a5f2c645e5404d6b8d23f10df742ef90eb5d",
+    "teach_and_find/inference/lightnav.py": "ebfc995ef59055b4730263cda92e5b50031f987442ca31eb8832158040f1d15c",
+    "teach_and_find/world_model/live_stream.py": "f055616b516d862733929fed6263183cfc7835f5698023adff7105305d524653",
+    "teach_and_find/world_model/service.py": "822f2724bbb6ea03c1a2108d78b8d45be70fd7b0f78d20f102cc5edf7cc0564f",
+    "teach_and_find/world_model/gpu_worker.py": "88afe6e239aade15c538ef178c235b3792dd172e8d4dd4f900d5ed5f176819de",
+    "teach_and_find/control.py": "9bb1ea6b7dabc500d450a3a3c30c691cf2bb7e6f7901cbc01c69718d7a50d938",
+    "teach_and_find/sim/gazebo_device.py": "c677c13c678b0dd6420e1f4cd7eda4bfbdefb34c6eb8fa05f4a03e88215ef12f",
+    "teach_and_find/inference/follow_budget.py": "63167346b00b7fd9a6d1d3ae66a24f7e4f64795aaa07f6c9769b144cf4d3c257"
+  },
+  "backend": "hiwonder_sdk_qemu_v1",
+  "vendor_sdk_profile": "joystick-autogait",
+  "room_coverage": null,
+  "runs": {
+    "slow": {
+      "artifacts": "trial1",
+      "gazebo_session": "20261215-012637-dfe7d1d1",
+      "started_utc": "2026-12-14T16:28:18.225+00:00",
+      "settled_utc": "2026-12-14T16:29:02.059+00:00",
+      "motion": {
+        "source": "gazebo_model_states_world_diagnostic_only",
+        "samples": 369,
+        "first": {
+          "x_m": 0.003618101328682067,
+          "y_m": 7.079437170521735e-05,
+          "z_m": -0.023635943876168464,
+          "yaw_rad": 0.00018492058774814224
+        },
+        "settled": {
+          "x_m": -0.43106952002480026,
+          "y_m": -0.16542043007989818,
+          "z_m": -0.023671045272829247,
+          "yaw_rad": 1.3715892491153219
+        },
+        "delta_xy_cm": [
+          -43.469,
+          -16.549
+        ],
+        "displacement_cm": 46.51244,
+        "max_observed_radius_cm": 47.951,
+        "heading_change_deg": 78.576,
+        "sdk_command_counter_delta": 502,
+        "stop_acknowledged": true,
+        "armed_at_end": false,
+        "max_sample_gap_ms": 1157
+      },
+      "state_log_sha256": "a9f56d8c3ebeaf7914aa320b185eb27a863bcb3cada9df5aa5600b86201a0f6d",
+      "render_valid_depth_fraction": 1,
+      "configured_camera_hz": 1.5,
+      "drop_every_nth": 5,
+      "camera_callbacks": 66,
+      "camera_omissions": 13,
+      "instruction": "Explore the entire room. Look around, visit all accessible areas, and stop when you have seen the whole room.",
+      "task": "vlnce",
+      "response": 200,
+      "signal_to_observed_end_ms": 41554,
+      "call_limit": 30,
+      "steps": 30,
+      "distinct_source_frames": 30,
+      "waypoint_count": 300,
+      "model_stop_count": 0,
+      "reason": "vla_target_limit",
+      "error": null,
+      "model_median_server_ms": 175.63,
+      "median_request_ms": 1377.49,
+      "proposed_normalized_drive": [
+        {
+          "forward": 0.0,
+          "turn": -1.0,
+          "count": 14
+        },
+        {
+          "forward": 0.0,
+          "turn": 1.0,
+          "count": 16
+        }
+      ],
+      "sampled_host_velocity_cm_s": [
+        0
+      ],
+      "sampled_host_yaw_rad_s": [
+        -0.3490658503988659,
+        0,
+        0.3490658503988659
+      ],
+      "mapping": {
+        "id": "8ef8e430ee",
+        "stream_cap_hz": 4,
+        "submitted": 49,
+        "integrated": 40,
+        "final_lost": 9,
+        "initial_tracking_misses": 10,
+        "keyframes": 22,
+        "gaussians": 138252
+      },
+      "waypoint_job_ids": [
+        "ded963ea1a06",
+        "668cdaee69f9",
+        "a2d70b7ab394",
+        "251e7ccacf8b",
+        "97fced2ef953",
+        "8a79b0aa09de",
+        "afd0a1286759",
+        "c21f39ac59b5",
+        "272199edadf1",
+        "df595fd61232",
+        "e17d3021fa83",
+        "66b483105378",
+        "ae17a1b61dd9",
+        "889b5c6bdd61",
+        "8e29d02efaf9",
+        "ce0b3abdef84",
+        "0a2661396c4c",
+        "a1bc99604c14",
+        "218bcc4ccb8a",
+        "f7cadca3ecb8",
+        "971b7a26bb18",
+        "097bf1c9d970",
+        "0fcedee30a13",
+        "61281ac91923",
+        "d3ce52f554b2",
+        "efde6f3e8d18",
+        "a11b6e7bb8ae",
+        "176f3820ac2c",
+        "98e5108dc1b0",
+        "7cbffa73c88a"
+      ],
+      "command_log_sha256": "a4dd4c81c6ff1beac9fda155309db84d3b24d3661a6f79f5bde29e76defc32be",
+      "receipts_sha256": "1dec2da00885aa07741c5389c1df4c1713bb6eb2f6cf5aa72c1433a8e5faae8b"
+    },
+    "normal": {
+      "artifacts": "trial3",
+      "gazebo_session": "20261215-013033-9397cf5d",
+      "started_utc": "2026-12-14T16:31:18.470+00:00",
+      "settled_utc": "2026-12-14T16:32:03.567+00:00",
+      "motion": {
+        "source": "gazebo_model_states_world_diagnostic_only",
+        "samples": 385,
+        "first": {
+          "x_m": 0.003419596004096995,
+          "y_m": 0.00013017345900524153,
+          "z_m": -0.023635402865687924,
+          "yaw_rad": 0.0009168836523258369
+        },
+        "settled": {
+          "x_m": -0.49962962556339624,
+          "y_m": -0.14123882049113284,
+          "z_m": -0.023647770282353972,
+          "yaw_rad": 1.9548887255290481
+        },
+        "delta_xy_cm": [
+          -50.305,
+          -14.137
+        ],
+        "displacement_cm": 52.25358,
+        "max_observed_radius_cm": 52.28,
+        "heading_change_deg": 111.954,
+        "sdk_command_counter_delta": 520,
+        "stop_acknowledged": true,
+        "armed_at_end": false,
+        "max_sample_gap_ms": 1165
+      },
+      "state_log_sha256": "c4b1f3984f9cc09f73cf7bb0dbd139ab8f2be54166c5194c7bf2f53f23872d09",
+      "render_valid_depth_fraction": 1,
+      "configured_camera_hz": 10,
+      "drop_every_nth": 0,
+      "camera_callbacks": 339,
+      "camera_omissions": 0,
+      "instruction": "Explore the entire room. Look around, visit all accessible areas, and stop when you have seen the whole room.",
+      "task": "vlnce",
+      "response": 200,
+      "signal_to_observed_end_ms": 42811,
+      "call_limit": 30,
+      "steps": 30,
+      "distinct_source_frames": 30,
+      "waypoint_count": 300,
+      "model_stop_count": 0,
+      "reason": "vla_target_limit",
+      "error": null,
+      "model_median_server_ms": 182.4,
+      "median_request_ms": 1437.92,
+      "proposed_normalized_drive": [
+        {
+          "forward": 0.0,
+          "turn": -1.0,
+          "count": 13
+        },
+        {
+          "forward": 0.0,
+          "turn": 1.0,
+          "count": 17
+        }
+      ],
+      "sampled_host_velocity_cm_s": [
+        0
+      ],
+      "sampled_host_yaw_rad_s": [
+        -0.3490658503988659,
+        0,
+        0.3490658503988659
+      ],
+      "mapping": {
+        "id": "565d0acd41",
+        "stream_cap_hz": 4,
+        "submitted": 60,
+        "integrated": 60,
+        "final_lost": 0,
+        "initial_tracking_misses": 1,
+        "keyframes": 30,
+        "gaussians": 187956
+      },
+      "waypoint_job_ids": [
+        "7ddbf46711e2",
+        "633ff2832b4e",
+        "71f2ebbf44b2",
+        "401704b01330",
+        "1a3d1ae630da",
+        "4973c2b9918b",
+        "76eab139f6c0",
+        "86fd8151b7e6",
+        "563699171f81",
+        "6c0056b795c9",
+        "0d0cf2db0b54",
+        "fbf71458e723",
+        "e62746e5eda7",
+        "e12973ac990e",
+        "1c7e34f20824",
+        "be0c00557e95",
+        "90a0be3c5d1c",
+        "9b9f510216ee",
+        "9e05d45b4500",
+        "871e9c2ae640",
+        "4dc25ffe62f8",
+        "a71bb4051280",
+        "0f463682ba55",
+        "31b9dce2a9b5",
+        "1d7491ea4dbd",
+        "1ce809585bb7",
+        "84fc52582cba",
+        "df1efe5eb386",
+        "40b6ffa31480",
+        "f1558c92a5d2"
+      ],
+      "command_log_sha256": "12b8f74ed4c7dd95031fa288e931fd704f6464353bd19f4d7e6aa4c515281c04",
+      "receipts_sha256": "9b281095ff39c010202a057ad8d8489c2629df08f67b0a8d42ac2fd2f02ef3b8"
+    },
+    "direct": {
+      "artifacts": "forward",
+      "gazebo_session": "20261215-013446-eb7b2f3b",
+      "started_utc": "2026-12-14T16:35:09.966+00:00",
+      "settled_utc": "2026-12-14T16:35:14.142+00:00",
+      "motion": {
+        "source": "gazebo_model_states_world_diagnostic_only",
+        "samples": 18,
+        "first": {
+          "x_m": -0.004092375068302864,
+          "y_m": -0.000275983398967103,
+          "z_m": -0.023632478584474134,
+          "yaw_rad": -0.0031724256260026095
+        },
+        "settled": {
+          "x_m": -0.004092503806085645,
+          "y_m": -0.00027571366239675607,
+          "z_m": -0.02363247794183654,
+          "yaw_rad": -0.0031725955173051443
+        },
+        "delta_xy_cm": [
+          -0.0,
+          0.0
+        ],
+        "displacement_cm": 3e-05,
+        "max_observed_radius_cm": 0.0,
+        "heading_change_deg": -0.0,
+        "sdk_command_counter_delta": 0,
+        "stop_acknowledged": true,
+        "armed_at_end": false,
+        "max_sample_gap_ms": 1446
+      },
+      "state_log_sha256": "6e13d28d1b27a1d61ada333af0b1c67638f5574486d2d8167e0c0b4e51027750",
+      "configured_camera_hz": 10,
+      "drop_every_nth": 0,
+      "camera_callbacks": 27,
+      "camera_omissions": 0,
+      "instruction": "Move straight forward. Do not turn.",
+      "task": "vlnce",
+      "response": 200,
+      "signal_to_observed_end_ms": 1832,
+      "call_limit": 3,
+      "steps": 1,
+      "distinct_source_frames": 1,
+      "waypoint_count": 10,
+      "model_stop_count": 0,
+      "reason": "INVALID_MOTION",
+      "error": {
+        "code": "INVALID_MOTION",
+        "message": "Motion is outside the original joystick envelope."
+      },
+      "model_median_server_ms": 190.82,
+      "median_request_ms": 1387.56,
+      "proposed_normalized_drive": [
+        {
+          "forward": 0.803,
+          "turn": 0.394,
+          "count": 1
+        }
+      ],
+      "sampled_host_velocity_cm_s": [
+        0
+      ],
+      "sampled_host_yaw_rad_s": [
+        0
+      ],
+      "mapping": {
+        "id": "66b5eb66e6",
+        "stream_cap_hz": 4,
+        "submitted": 2,
+        "integrated": 2,
+        "final_lost": 0,
+        "initial_tracking_misses": 0,
+        "keyframes": 1,
+        "gaussians": 30971
+      },
+      "waypoint_job_ids": [
+        "808ff1c015f2"
+      ],
+      "command_log_sha256": "be3b1b13c4f878593ea741bbefc7c2cb463b37f1ad733c77bc8c52f9d4a8814f",
+      "receipts_sha256": "0061a61cbcf2785dcdc6950d2042141f1dd64b3b09bd43c33a342d4764893061"
+    },
+    "manual": {
+      "artifacts": "manual",
+      "gazebo_session": "20261215-013446-eb7b2f3b",
+      "started_utc": "2026-12-14T16:36:32.079+00:00",
+      "settled_utc": "2026-12-14T16:36:34.875+00:00",
+      "motion": {
+        "source": "gazebo_model_states_world_diagnostic_only",
+        "samples": 21,
+        "first": {
+          "x_m": -0.004094879509798227,
+          "y_m": -0.00027072139543925493,
+          "z_m": -0.023632469079733542,
+          "yaw_rad": -0.0031757268975299
+        },
+        "settled": {
+          "x_m": 0.1875736476615437,
+          "y_m": 0.0018807581019426518,
+          "z_m": -0.02364162763153768,
+          "yaw_rad": -0.007227111124088153
+        },
+        "delta_xy_cm": [
+          19.167,
+          0.215
+        ],
+        "displacement_cm": 19.16806,
+        "max_observed_radius_cm": 19.56,
+        "heading_change_deg": -0.232,
+        "sdk_command_counter_delta": 22,
+        "stop_acknowledged": true,
+        "armed_at_end": false,
+        "max_sample_gap_ms": 1213
+      },
+      "state_log_sha256": "8d74d490a81ec5b45fc93daa9fce8dbe8fb8b8d646517d6adb853ec6403f09dd",
+      "held_ms": 1486,
+      "velocity_cm_s": 15,
+      "forward_cm": 19.166,
+      "map_state": "paused"
+    }
+  },
+  "screenshots": {
+    "acknowledged.png": {
+      "source": "trial3/12-after.png",
+      "sha256": "978c5a3ab7495906c6c12580e48282799ccf4ae7eb5c1ea1b71b3b12809c1ba7"
+    },
+    "instruction.png": {
+      "source": "trial3/05-query.png",
+      "sha256": "043fb9e0cd7c487535493cf2be787621d02f8e39ce08f0de963a780907cde5c2"
+    },
+    "turning.png": {
+      "source": "trial3/06-follow-04.png",
+      "sha256": "8360bc9639d156afc901225daf5c8825b7d1f0e67373313abe0a0d9d151039b9"
+    },
+    "end.png": {
+      "source": "trial3/07-result.png",
+      "sha256": "6dc375c67c7db6e02e4536e124b2da911a579f199398a3eb0b3ad9ebc6b09c1f"
+    },
+    "map.png": {
+      "source": "trial3/10-map.png",
+      "sha256": "4e5da9608fecb35e19c59d66c289ebbda85528d9d5789766e43131b4f91d9fda"
+    },
+    "orbit.png": {
+      "source": "review3/10-orbit.png",
+      "sha256": "6355d9c1d05249705daccf2db2ee2ad00b6ddfc1b8b6721aab760bd43425abda"
+    },
+    "render.png": {
+      "source": "trial3/11-render.png",
+      "sha256": "0f823e9f502617d0bb20af485ce5287c23ce997174107d7821a67aeadb76e6ba"
+    },
+    "slow-map.png": {
+      "source": "review1/10-map.png",
+      "sha256": "cf91d4ff4e27ae2ede8bdf11c75b62956cf5d736d8f5a5293a0d48872ff2ab2d"
+    },
+    "rejected.png": {
+      "source": "forward/07-result.png",
+      "sha256": "c4ae85f0e381e0ae512df14182c6f449aa563209ca919c674c7ec6e51cdb1fac"
+    },
+    "manual.png": {
+      "source": "manual/02-held.png",
+      "sha256": "3f0511207b3cba19983a788ddeecdb74c4e565366e4a58b9df4fd55b95c2fb06"
+    },
+    "stopped.png": {
+      "source": "manual/03-stopped.png",
+      "sha256": "9ee253796a15f7e426765b5967f09cd72d3a5863d42b8908cd1271b55377f6ea"
+    },
+    "mission.png": {
+      "source": "trial3/03-mission.png",
+      "sha256": "e6d05337369e8c879f34aeea08ceb2a7b93a1d84c4145c722b3cd65b45378610"
+    }
+  }
+}

@@ -1,0 +1,1273 @@
+{
+  "kind": "offline sensitivity only, prior adjacent proxies, no 3D visibility or motion",
+  "offset_m": 0.10118636762808478,
+  "ranges_m": [
+    0.3,
+    0.6,
+    1.0
+  ],
+  "lower_m": 0.14,
+  "inputs": {
+    "robot_runtime/vendor/puppy_description/urdf/puppy.urdf.xacro": "03fea84be33bed8bc15a339a3d927f3fe2788c92fa816d34e1d6c660012d92de",
+    "robot_runtime/puppypi_sim/scene.py": "ca249c9491c3b684095f591e3029bd80282b6186e06403ef414dee8228c5c929",
+    "runs/room-improvement-SqJstbG1/probes/stand_off.py": "7ada35ba13037e01f6bd5f030d9e55ba1bc6aa802f7091ac75f23c84f24677b5",
+    "runs/room-improvement-SqJstbG1/probes/corners.py": "6205e605fb10ae61a48e8c9083d2c3f60e61ca986686549da4dba9490bef6d9e",
+    "runs/room-improvement-SqJstbG1/validated.json": "88704cfb1bc9ea8a479fce52925fd0b924235ad1d78ca6a260af103c1ae8f246",
+    "runs/room-improvement-SqJstbG1/research-plan.md": "701d7251c33edd7bfa277ccbf573e8ea5a70fb057b8981fcbbaf4ac8d27ab762"
+  },
+  "results": [
+    {
+      "case": "trial1",
+      "units": "nominal",
+      "grid_sha256": "fb00b1f757ec34fbcba00f5a1a03331d61a1279b17bc5ad9d4b726e2ae1fcb52",
+      "radius_cells": 3,
+      "upstream_targets": 9,
+      "camera": {
+        "seed_xz": [
+          105,
+          44
+        ],
+        "cost": 0,
+        "full_disc": false,
+        "eligible_clusters_by_range": [
+          0,
+          0,
+          0
+        ],
+        "connected": 0,
+        "targets": []
+      },
+      "planar_base": {
+        "seed_xz": [
+          107,
+          44
+        ],
+        "cost": 255,
+        "full_disc": false,
+        "eligible_clusters_by_range": [
+          0,
+          0,
+          0
+        ],
+        "connected": 0,
+        "targets": []
+      }
+    },
+    {
+      "case": "trial1",
+      "units": "scale",
+      "grid_sha256": "fb00b1f757ec34fbcba00f5a1a03331d61a1279b17bc5ad9d4b726e2ae1fcb52",
+      "radius_cells": 5,
+      "upstream_targets": 6,
+      "camera": {
+        "seed_xz": [
+          105,
+          44
+        ],
+        "cost": 0,
+        "full_disc": false,
+        "eligible_clusters_by_range": [
+          0,
+          0,
+          0
+        ],
+        "connected": 0,
+        "targets": []
+      },
+      "planar_base": {
+        "seed_xz": [
+          108,
+          44
+        ],
+        "cost": 255,
+        "full_disc": false,
+        "eligible_clusters_by_range": [
+          0,
+          0,
+          0
+        ],
+        "connected": 0,
+        "targets": []
+      }
+    },
+    {
+      "case": "trial3",
+      "units": "nominal",
+      "grid_sha256": "693d05c902b4cd626dcfe00c7278f7ce2bd23fdb5aae91b2ee6483bd9822151b",
+      "radius_cells": 3,
+      "upstream_targets": 1,
+      "camera": {
+        "seed_xz": [
+          104,
+          47
+        ],
+        "cost": 0,
+        "full_disc": false,
+        "eligible_clusters_by_range": [
+          0,
+          0,
+          0
+        ],
+        "connected": 0,
+        "targets": []
+      },
+      "planar_base": {
+        "seed_xz": [
+          106,
+          48
+        ],
+        "cost": 0,
+        "full_disc": false,
+        "eligible_clusters_by_range": [
+          0,
+          0,
+          0
+        ],
+        "connected": 0,
+        "targets": []
+      }
+    },
+    {
+      "case": "trial3",
+      "units": "scale",
+      "grid_sha256": "693d05c902b4cd626dcfe00c7278f7ce2bd23fdb5aae91b2ee6483bd9822151b",
+      "radius_cells": 5,
+      "upstream_targets": 1,
+      "camera": {
+        "seed_xz": [
+          104,
+          47
+        ],
+        "cost": 0,
+        "full_disc": false,
+        "eligible_clusters_by_range": [
+          0,
+          0,
+          0
+        ],
+        "connected": 0,
+        "targets": []
+      },
+      "planar_base": {
+        "seed_xz": [
+          107,
+          48
+        ],
+        "cost": 255,
+        "full_disc": false,
+        "eligible_clusters_by_range": [
+          0,
+          0,
+          0
+        ],
+        "connected": 0,
+        "targets": []
+      }
+    },
+    {
+      "case": "both1",
+      "units": "nominal",
+      "grid_sha256": "01d272fc75c436f5b14e5c8d8687eabd899dc88d3b2f9a456e2d1676b6dcfd6b",
+      "radius_cells": 3,
+      "upstream_targets": 1,
+      "camera": {
+        "seed_xz": [
+          48,
+          10
+        ],
+        "cost": 0,
+        "full_disc": false,
+        "eligible_clusters_by_range": [
+          0,
+          0,
+          0
+        ],
+        "connected": 0,
+        "targets": []
+      },
+      "planar_base": {
+        "seed_xz": [
+          48,
+          7
+        ],
+        "cost": 255,
+        "full_disc": false,
+        "eligible_clusters_by_range": [
+          0,
+          0,
+          0
+        ],
+        "connected": 0,
+        "targets": []
+      }
+    },
+    {
+      "case": "both1",
+      "units": "scale",
+      "grid_sha256": "01d272fc75c436f5b14e5c8d8687eabd899dc88d3b2f9a456e2d1676b6dcfd6b",
+      "radius_cells": 5,
+      "upstream_targets": 0,
+      "camera": {
+        "seed_xz": [
+          48,
+          10
+        ],
+        "cost": 0,
+        "full_disc": false,
+        "eligible_clusters_by_range": [
+          0,
+          0,
+          0
+        ],
+        "connected": 0,
+        "targets": []
+      },
+      "planar_base": {
+        "seed_xz": [
+          48,
+          6
+        ],
+        "cost": 255,
+        "full_disc": false,
+        "eligible_clusters_by_range": [
+          0,
+          0,
+          0
+        ],
+        "connected": 0,
+        "targets": []
+      }
+    },
+    {
+      "case": "both2",
+      "units": "nominal",
+      "grid_sha256": "925551b042ea4f01810f192c9c58c8ef380524d8dfb78db0da913e9c29208a7c",
+      "radius_cells": 3,
+      "upstream_targets": 5,
+      "camera": {
+        "seed_xz": [
+          78,
+          22
+        ],
+        "cost": 0,
+        "full_disc": true,
+        "eligible_clusters_by_range": [
+          1,
+          1,
+          1
+        ],
+        "connected": 266,
+        "targets": [
+          {
+            "target": [
+              89,
+              51
+            ]
+          },
+          {
+            "target": [
+              70,
+              60
+            ]
+          },
+          {
+            "target": [
+              73,
+              49
+            ]
+          },
+          {
+            "target": [
+              88,
+              45
+            ]
+          },
+          {
+            "target": [
+              80,
+              45
+            ],
+            "nearest_xz": [
+              80,
+              40
+            ],
+            "standoff_m": 0.25,
+            "route_cells": [
+              [
+                78,
+                22
+              ],
+              [
+                78,
+                23
+              ],
+              [
+                78,
+                24
+              ],
+              [
+                78,
+                25
+              ],
+              [
+                78,
+                26
+              ],
+              [
+                78,
+                27
+              ],
+              [
+                78,
+                28
+              ],
+              [
+                78,
+                29
+              ],
+              [
+                78,
+                30
+              ],
+              [
+                78,
+                31
+              ],
+              [
+                78,
+                32
+              ],
+              [
+                78,
+                33
+              ],
+              [
+                78,
+                34
+              ],
+              [
+                78,
+                35
+              ],
+              [
+                78,
+                36
+              ],
+              [
+                79,
+                36
+              ],
+              [
+                79,
+                37
+              ],
+              [
+                80,
+                37
+              ],
+              [
+                80,
+                38
+              ],
+              [
+                80,
+                39
+              ],
+              [
+                80,
+                40
+              ]
+            ],
+            "edges": 20
+          }
+        ]
+      },
+      "planar_base": {
+        "seed_xz": [
+          78,
+          20
+        ],
+        "cost": 0,
+        "full_disc": true,
+        "eligible_clusters_by_range": [
+          1,
+          1,
+          1
+        ],
+        "connected": 266,
+        "targets": [
+          {
+            "target": [
+              89,
+              51
+            ]
+          },
+          {
+            "target": [
+              70,
+              60
+            ]
+          },
+          {
+            "target": [
+              73,
+              49
+            ]
+          },
+          {
+            "target": [
+              88,
+              45
+            ]
+          },
+          {
+            "target": [
+              80,
+              45
+            ],
+            "nearest_xz": [
+              80,
+              40
+            ],
+            "standoff_m": 0.25,
+            "route_cells": [
+              [
+                78,
+                20
+              ],
+              [
+                78,
+                21
+              ],
+              [
+                78,
+                22
+              ],
+              [
+                78,
+                23
+              ],
+              [
+                78,
+                24
+              ],
+              [
+                78,
+                25
+              ],
+              [
+                78,
+                26
+              ],
+              [
+                78,
+                27
+              ],
+              [
+                78,
+                28
+              ],
+              [
+                78,
+                29
+              ],
+              [
+                78,
+                30
+              ],
+              [
+                78,
+                31
+              ],
+              [
+                78,
+                32
+              ],
+              [
+                78,
+                33
+              ],
+              [
+                78,
+                34
+              ],
+              [
+                78,
+                35
+              ],
+              [
+                78,
+                36
+              ],
+              [
+                79,
+                36
+              ],
+              [
+                79,
+                37
+              ],
+              [
+                80,
+                37
+              ],
+              [
+                80,
+                38
+              ],
+              [
+                80,
+                39
+              ],
+              [
+                80,
+                40
+              ]
+            ],
+            "edges": 22
+          }
+        ]
+      }
+    },
+    {
+      "case": "both2",
+      "units": "scale",
+      "grid_sha256": "925551b042ea4f01810f192c9c58c8ef380524d8dfb78db0da913e9c29208a7c",
+      "radius_cells": 5,
+      "upstream_targets": 3,
+      "camera": {
+        "seed_xz": [
+          78,
+          22
+        ],
+        "cost": 0,
+        "full_disc": true,
+        "eligible_clusters_by_range": [
+          0,
+          0,
+          0
+        ],
+        "connected": 138,
+        "targets": [
+          {
+            "target": [
+              89,
+              51
+            ]
+          },
+          {
+            "target": [
+              70,
+              56
+            ]
+          },
+          {
+            "target": [
+              73,
+              49
+            ]
+          }
+        ]
+      },
+      "planar_base": {
+        "seed_xz": [
+          78,
+          19
+        ],
+        "cost": 0,
+        "full_disc": false,
+        "eligible_clusters_by_range": [
+          0,
+          0,
+          0
+        ],
+        "connected": 0,
+        "targets": []
+      }
+    },
+    {
+      "case": "both3",
+      "units": "nominal",
+      "grid_sha256": "c62781399b84940359a89bba297bd98990b16a29765927e8328e951f7491023c",
+      "radius_cells": 3,
+      "upstream_targets": 0,
+      "camera": {
+        "seed_xz": [
+          81,
+          17
+        ],
+        "cost": 255,
+        "full_disc": false,
+        "eligible_clusters_by_range": [
+          0,
+          0,
+          0
+        ],
+        "connected": 0,
+        "targets": []
+      },
+      "planar_base": {
+        "seed_xz": [
+          81,
+          15
+        ],
+        "cost": 255,
+        "full_disc": false,
+        "eligible_clusters_by_range": [
+          0,
+          0,
+          0
+        ],
+        "connected": 0,
+        "targets": []
+      }
+    },
+    {
+      "case": "both3",
+      "units": "scale",
+      "grid_sha256": "c62781399b84940359a89bba297bd98990b16a29765927e8328e951f7491023c",
+      "radius_cells": 5,
+      "upstream_targets": 0,
+      "camera": {
+        "seed_xz": [
+          81,
+          17
+        ],
+        "cost": 255,
+        "full_disc": false,
+        "eligible_clusters_by_range": [
+          0,
+          0,
+          0
+        ],
+        "connected": 0,
+        "targets": []
+      },
+      "planar_base": {
+        "seed_xz": [
+          81,
+          13
+        ],
+        "cost": 255,
+        "full_disc": false,
+        "eligible_clusters_by_range": [
+          0,
+          0,
+          0
+        ],
+        "connected": 0,
+        "targets": []
+      }
+    },
+    {
+      "case": "both4",
+      "units": "nominal",
+      "grid_sha256": "317062c19b7b9f2862ad797ea8ee71ac5b3985c13ab218f29f8baf276dfa30ad",
+      "radius_cells": 3,
+      "upstream_targets": 0,
+      "camera": {
+        "seed_xz": [
+          82,
+          16
+        ],
+        "cost": 255,
+        "full_disc": false,
+        "eligible_clusters_by_range": [
+          0,
+          0,
+          0
+        ],
+        "connected": 0,
+        "targets": []
+      },
+      "planar_base": {
+        "seed_xz": [
+          82,
+          14
+        ],
+        "cost": 255,
+        "full_disc": false,
+        "eligible_clusters_by_range": [
+          0,
+          0,
+          0
+        ],
+        "connected": 0,
+        "targets": []
+      }
+    },
+    {
+      "case": "both4",
+      "units": "scale",
+      "grid_sha256": "317062c19b7b9f2862ad797ea8ee71ac5b3985c13ab218f29f8baf276dfa30ad",
+      "radius_cells": 5,
+      "upstream_targets": 0,
+      "camera": {
+        "seed_xz": [
+          82,
+          16
+        ],
+        "cost": 255,
+        "full_disc": false,
+        "eligible_clusters_by_range": [
+          0,
+          0,
+          0
+        ],
+        "connected": 0,
+        "targets": []
+      },
+      "planar_base": {
+        "seed_xz": [
+          82,
+          13
+        ],
+        "cost": 255,
+        "full_disc": false,
+        "eligible_clusters_by_range": [
+          0,
+          0,
+          0
+        ],
+        "connected": 0,
+        "targets": []
+      }
+    },
+    {
+      "case": "livebase",
+      "units": "nominal",
+      "grid_sha256": "456253233f30b38a9e727fb9d401a3aadbc83006cd949745e1df1cd3601576bd",
+      "radius_cells": 3,
+      "upstream_targets": 1,
+      "camera": {
+        "seed_xz": [
+          41,
+          10
+        ],
+        "cost": 0,
+        "full_disc": false,
+        "eligible_clusters_by_range": [
+          0,
+          0,
+          0
+        ],
+        "connected": 0,
+        "targets": []
+      },
+      "planar_base": {
+        "seed_xz": [
+          41,
+          7
+        ],
+        "cost": 255,
+        "full_disc": false,
+        "eligible_clusters_by_range": [
+          0,
+          0,
+          0
+        ],
+        "connected": 0,
+        "targets": []
+      }
+    },
+    {
+      "case": "livebase",
+      "units": "scale",
+      "grid_sha256": "456253233f30b38a9e727fb9d401a3aadbc83006cd949745e1df1cd3601576bd",
+      "radius_cells": 5,
+      "upstream_targets": 0,
+      "camera": {
+        "seed_xz": [
+          41,
+          10
+        ],
+        "cost": 0,
+        "full_disc": false,
+        "eligible_clusters_by_range": [
+          0,
+          0,
+          0
+        ],
+        "connected": 0,
+        "targets": []
+      },
+      "planar_base": {
+        "seed_xz": [
+          41,
+          6
+        ],
+        "cost": 255,
+        "full_disc": false,
+        "eligible_clusters_by_range": [
+          0,
+          0,
+          0
+        ],
+        "connected": 0,
+        "targets": []
+      }
+    },
+    {
+      "case": "turn1",
+      "units": "nominal",
+      "grid_sha256": "46799a157a223bea8bcd201c0ae1fc42c9cb09fed9055f4fbd45e0528f3325fc",
+      "radius_cells": 3,
+      "upstream_targets": 3,
+      "camera": {
+        "seed_xz": [
+          78,
+          29
+        ],
+        "cost": 0,
+        "full_disc": true,
+        "eligible_clusters_by_range": [
+          0,
+          1,
+          1
+        ],
+        "connected": 335,
+        "targets": [
+          {
+            "target": [
+              93,
+              48
+            ]
+          },
+          {
+            "target": [
+              67,
+              64
+            ]
+          },
+          {
+            "target": [
+              79,
+              52
+            ],
+            "nearest_xz": [
+              77,
+              46
+            ],
+            "standoff_m": 0.316227766016838,
+            "route_cells": [
+              [
+                78,
+                29
+              ],
+              [
+                78,
+                30
+              ],
+              [
+                78,
+                31
+              ],
+              [
+                78,
+                32
+              ],
+              [
+                78,
+                33
+              ],
+              [
+                78,
+                34
+              ],
+              [
+                78,
+                35
+              ],
+              [
+                78,
+                36
+              ],
+              [
+                78,
+                37
+              ],
+              [
+                78,
+                38
+              ],
+              [
+                78,
+                39
+              ],
+              [
+                78,
+                40
+              ],
+              [
+                78,
+                41
+              ],
+              [
+                78,
+                42
+              ],
+              [
+                78,
+                43
+              ],
+              [
+                78,
+                44
+              ],
+              [
+                78,
+                45
+              ],
+              [
+                77,
+                45
+              ],
+              [
+                77,
+                46
+              ]
+            ],
+            "edges": 18
+          }
+        ]
+      },
+      "planar_base": {
+        "seed_xz": [
+          78,
+          27
+        ],
+        "cost": 0,
+        "full_disc": true,
+        "eligible_clusters_by_range": [
+          0,
+          1,
+          1
+        ],
+        "connected": 335,
+        "targets": [
+          {
+            "target": [
+              93,
+              48
+            ]
+          },
+          {
+            "target": [
+              67,
+              64
+            ]
+          },
+          {
+            "target": [
+              79,
+              52
+            ],
+            "nearest_xz": [
+              77,
+              46
+            ],
+            "standoff_m": 0.316227766016838,
+            "route_cells": [
+              [
+                78,
+                27
+              ],
+              [
+                78,
+                28
+              ],
+              [
+                78,
+                29
+              ],
+              [
+                78,
+                30
+              ],
+              [
+                78,
+                31
+              ],
+              [
+                78,
+                32
+              ],
+              [
+                78,
+                33
+              ],
+              [
+                78,
+                34
+              ],
+              [
+                78,
+                35
+              ],
+              [
+                78,
+                36
+              ],
+              [
+                78,
+                37
+              ],
+              [
+                78,
+                38
+              ],
+              [
+                78,
+                39
+              ],
+              [
+                78,
+                40
+              ],
+              [
+                78,
+                41
+              ],
+              [
+                78,
+                42
+              ],
+              [
+                78,
+                43
+              ],
+              [
+                78,
+                44
+              ],
+              [
+                78,
+                45
+              ],
+              [
+                77,
+                45
+              ],
+              [
+                77,
+                46
+              ]
+            ],
+            "edges": 20
+          }
+        ]
+      }
+    },
+    {
+      "case": "turn1",
+      "units": "scale",
+      "grid_sha256": "46799a157a223bea8bcd201c0ae1fc42c9cb09fed9055f4fbd45e0528f3325fc",
+      "radius_cells": 5,
+      "upstream_targets": 2,
+      "camera": {
+        "seed_xz": [
+          78,
+          29
+        ],
+        "cost": 0,
+        "full_disc": true,
+        "eligible_clusters_by_range": [
+          0,
+          0,
+          0
+        ],
+        "connected": 171,
+        "targets": [
+          {
+            "target": [
+              91,
+              47
+            ]
+          },
+          {
+            "target": [
+              72,
+              56
+            ]
+          }
+        ]
+      },
+      "planar_base": {
+        "seed_xz": [
+          78,
+          26
+        ],
+        "cost": 0,
+        "full_disc": true,
+        "eligible_clusters_by_range": [
+          0,
+          0,
+          0
+        ],
+        "connected": 171,
+        "targets": [
+          {
+            "target": [
+              91,
+              47
+            ]
+          },
+          {
+            "target": [
+              72,
+              56
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case": "turn2",
+      "units": "nominal",
+      "grid_sha256": "8d9c0010f62cfe381e8c82ed4ccd196b764fcb1fdc7507c1da3a354e59dacd15",
+      "radius_cells": 3,
+      "upstream_targets": 2,
+      "camera": {
+        "seed_xz": [
+          81,
+          20
+        ],
+        "cost": 0,
+        "full_disc": false,
+        "eligible_clusters_by_range": [
+          0,
+          0,
+          0
+        ],
+        "connected": 0,
+        "targets": []
+      },
+      "planar_base": {
+        "seed_xz": [
+          82,
+          18
+        ],
+        "cost": 0,
+        "full_disc": false,
+        "eligible_clusters_by_range": [
+          0,
+          0,
+          0
+        ],
+        "connected": 0,
+        "targets": []
+      }
+    },
+    {
+      "case": "turn2",
+      "units": "scale",
+      "grid_sha256": "8d9c0010f62cfe381e8c82ed4ccd196b764fcb1fdc7507c1da3a354e59dacd15",
+      "radius_cells": 5,
+      "upstream_targets": 2,
+      "camera": {
+        "seed_xz": [
+          81,
+          20
+        ],
+        "cost": 0,
+        "full_disc": false,
+        "eligible_clusters_by_range": [
+          0,
+          0,
+          0
+        ],
+        "connected": 0,
+        "targets": []
+      },
+      "planar_base": {
+        "seed_xz": [
+          82,
+          17
+        ],
+        "cost": 0,
+        "full_disc": false,
+        "eligible_clusters_by_range": [
+          0,
+          0,
+          0
+        ],
+        "connected": 0,
+        "targets": []
+      }
+    },
+    {
+      "case": "turn3",
+      "units": "nominal",
+      "grid_sha256": "bc03064723c4717ef1d37c8faddc1a8d1b0b32e4122c9e83f87aa0f9caa34734",
+      "radius_cells": 3,
+      "upstream_targets": 1,
+      "camera": {
+        "seed_xz": [
+          88,
+          19
+        ],
+        "cost": 0,
+        "full_disc": false,
+        "eligible_clusters_by_range": [
+          0,
+          0,
+          0
+        ],
+        "connected": 0,
+        "targets": []
+      },
+      "planar_base": {
+        "seed_xz": [
+          88,
+          17
+        ],
+        "cost": 255,
+        "full_disc": false,
+        "eligible_clusters_by_range": [
+          0,
+          0,
+          0
+        ],
+        "connected": 0,
+        "targets": []
+      }
+    },
+    {
+      "case": "turn3",
+      "units": "scale",
+      "grid_sha256": "bc03064723c4717ef1d37c8faddc1a8d1b0b32e4122c9e83f87aa0f9caa34734",
+      "radius_cells": 5,
+      "upstream_targets": 1,
+      "camera": {
+        "seed_xz": [
+          88,
+          19
+        ],
+        "cost": 0,
+        "full_disc": false,
+        "eligible_clusters_by_range": [
+          0,
+          0,
+          0
+        ],
+        "connected": 0,
+        "targets": []
+      },
+      "planar_base": {
+        "seed_xz": [
+          88,
+          16
+        ],
+        "cost": 255,
+        "full_disc": false,
+        "eligible_clusters_by_range": [
+          0,
+          0,
+          0
+        ],
+        "connected": 0,
+        "targets": []
+      }
+    }
+  ]
+}
