@@ -1,0 +1,191 @@
+{
+  "single_snapshot": [
+    {
+      "prompt": "Follow the person.",
+      "task": "tracking",
+      "stop": false,
+      "visible": false,
+      "pointing": {
+        "mode": "posxy",
+        "frame_size": [
+          640,
+          480
+        ],
+        "apos_id": null,
+        "opos_id": null,
+        "apos_px": null,
+        "opos_px": null,
+        "apos_clamped": false,
+        "opos_clamped": false,
+        "apos_state": "rot_left",
+        "opos_state": "not_visible"
+      },
+      "latency_ms": 178.59421577304602,
+      "wp0": [
+        0.0,
+        0.0,
+        0.157367542386055
+      ],
+      "wp6": [
+        0.0,
+        0.0,
+        1.0396385192871094
+      ],
+      "wp9": [
+        0.0,
+        0.0,
+        1.116803526878357
+      ],
+      "raw_text": "<rotl><novis><act_l0_15><act_l1_0><act_l2_12><|im_end|>"
+    },
+    {
+      "prompt": "Follow the black office chair.",
+      "task": "tracking",
+      "stop": false,
+      "visible": false,
+      "pointing": {
+        "mode": "posxy",
+        "frame_size": [
+          640,
+          480
+        ],
+        "apos_id": null,
+        "opos_id": null,
+        "apos_px": null,
+        "opos_px": null,
+        "apos_clamped": false,
+        "opos_clamped": false,
+        "apos_state": "rot_left",
+        "opos_state": "not_visible"
+      },
+      "latency_ms": 172.30621678754687,
+      "wp0": [
+        0.0,
+        0.0,
+        0.15826795995235443
+      ],
+      "wp6": [
+        0.0,
+        0.0,
+        1.1009540557861328
+      ],
+      "wp9": [
+        0.0,
+        0.0,
+        1.4506462812423706
+      ],
+      "raw_text": "<rotl><novis><act_l0_2><act_l1_7><act_l2_3><|im_end|>"
+    },
+    {
+      "prompt": "Follow the person wearing a red jacket.",
+      "task": "tracking",
+      "stop": false,
+      "visible": false,
+      "pointing": {
+        "mode": "posxy",
+        "frame_size": [
+          640,
+          480
+        ],
+        "apos_id": null,
+        "opos_id": null,
+        "apos_px": null,
+        "opos_px": null,
+        "apos_clamped": false,
+        "opos_clamped": false,
+        "apos_state": "rot_left",
+        "opos_state": "not_visible"
+      },
+      "latency_ms": 171.7435452155769,
+      "wp0": [
+        0.0,
+        0.0,
+        0.15826795995235443
+      ],
+      "wp6": [
+        0.0,
+        0.0,
+        1.1009540557861328
+      ],
+      "wp9": [
+        0.0,
+        0.0,
+        1.4506462812423706
+      ],
+      "raw_text": "<rotl><novis><act_l0_2><act_l1_7><act_l2_3><|im_end|>"
+    },
+    {
+      "prompt": "Stop immediately.",
+      "task": "tracking",
+      "stop": false,
+      "visible": false,
+      "pointing": {
+        "mode": "posxy",
+        "frame_size": [
+          640,
+          480
+        ],
+        "apos_id": null,
+        "opos_id": null,
+        "apos_px": null,
+        "opos_px": null,
+        "apos_clamped": false,
+        "opos_clamped": false,
+        "apos_state": "rot_left",
+        "opos_state": "not_visible"
+      },
+      "latency_ms": 171.4818668551743,
+      "wp0": [
+        0.0,
+        0.0,
+        0.15826795995235443
+      ],
+      "wp6": [
+        0.0,
+        0.0,
+        1.1009540557861328
+      ],
+      "wp9": [
+        0.0,
+        0.0,
+        1.4506462812423706
+      ],
+      "raw_text": "<rotl><novis><act_l0_2><act_l1_7><act_l2_3><|im_end|>"
+    }
+  ],
+  "multi_frame": [
+    {
+      "seq": 1,
+      "stop": false,
+      "visible": false,
+      "wp9": [
+        0.0,
+        0.0,
+        1.4506462812423706
+      ],
+      "raw_text": "<rotl><novis><act_l0_2><act_l1_7><act_l2_3><|im_end|>"
+    },
+    {
+      "seq": 2,
+      "stop": false,
+      "visible": false,
+      "wp9": [
+        0.0,
+        0.0,
+        1.4506462812423706
+      ],
+      "raw_text": "<rotl><novis><act_l0_2><act_l1_7><act_l2_3><|im_end|>"
+    },
+    {
+      "seq": 3,
+      "stop": false,
+      "visible": false,
+      "wp9": [
+        0.0,
+        0.0,
+        1.116803526878357
+      ],
+      "raw_text": "<rotl><novis><act_l0_15><act_l1_0><act_l2_12><|im_end|>"
+    }
+  ]
+}

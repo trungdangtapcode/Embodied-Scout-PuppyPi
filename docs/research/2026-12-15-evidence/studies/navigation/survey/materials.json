@@ -1,0 +1,58 @@
+[
+  {
+    "name": "lightnav",
+    "url": "https://arxiv.org/html/2608.30935v2",
+    "path": "runs/2026-11-06-follow-sota/lightnav.html",
+    "sha256": "de9f07801772cdc842f4b886ef87c22200a127616487370e17b60ed12ec268ee",
+    "bytes": 652345,
+    "status": "fetched"
+  },
+  {
+    "name": "refertrack",
+    "url": "https://arxiv.org/html/2607.20061v1",
+    "path": "runs/2026-11-06-follow-sota/refertrack.html",
+    "sha256": "e8c70f07cf7a43e8ece606c8ddde1c5ccbe9068360b660b1297cdd6ac8894195",
+    "bytes": 221466,
+    "status": "fetched"
+  },
+  {
+    "name": "comatrack",
+    "url": "https://arxiv.org/html/2603.22846",
+    "path": "runs/2026-11-06-follow-sota/comatrack.html",
+    "sha256": "82e108a53fb4062e89021d5ae4e4915231ccf5af488dc7c22e10dcd77ac073e8",
+    "bytes": 225350,
+    "status": "fetched"
+  },
+  {
+    "name": "cstwm",
+    "url": "https://arxiv.org/html/2609.06302v2",
+    "path": "runs/2026-11-06-follow-sota/cstwm.html",
+    "sha256": "73c28c7bc83ca222c0a707ea96d7b4f84bc64e538818c8f4b93ef57d7cf5772a",
+    "bytes": 410876,
+    "status": "fetched"
+  },
+  {
+    "name": "trace",
+    "url": "https://arxiv.org/html/2610.41275v2",
+    "path": "runs/2026-11-06-follow-sota/trace.html",
+    "sha256": "ff8ca10d928b61f3f111bbb573377709bcaaea54259e4f7cde4a48e02529391d",
+    "bytes": 762873,
+    "status": "fetched"
+  },
+  {
+    "name": "vpevt",
+    "url": "https://arxiv.org/html/2610.21999",
+    "path": "runs/2026-11-06-follow-sota/vpevt.html",
+    "sha256": "cfa4e22f44c0426f8a85e46afdb90f80ec7658fec44f2d6edc04817c379150e7",
+    "bytes": 213129,
+    "status": "fetched"
+  },
+  {
+    "name": "trackvlapp",
+    "url": "https://arxiv.org/html/2510.07134",
+    "path": "runs/2026-11-06-follow-sota/trackvlapp.html",
+    "sha256": "7223df6d52105dae8459182e7375df4716b241acfa4cf3cd6deb261e1b73476f",
+    "bytes": 175432,
+    "status": "fetched"
+  }
+]

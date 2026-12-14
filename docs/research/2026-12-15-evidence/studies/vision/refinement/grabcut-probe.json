@@ -1,0 +1,31 @@
+{
+  "scope": "Separate explicit classical diagnostic, original OpenCV 4.13 example/correction operations; no app changes or fallback",
+  "results": {
+    "official_rect_example": {
+      "pixels": 39220,
+      "elapsed_s": 1.6325077759101987,
+      "rectangle_xywh": [
+        241,
+        236,
+        293,
+        199
+      ],
+      "brush_radius": null,
+      "original_entrypoint": "cv2.grabCut",
+      "method": "classical foreground/background GMM + graph cuts; not a neural model or SAM"
+    },
+    "original_touchup_brush": {
+      "pixels": 23135,
+      "elapsed_s": 3.2363714994862676,
+      "rectangle_xywh": [
+        241,
+        236,
+        293,
+        199
+      ],
+      "brush_radius": 3,
+      "original_entrypoint": "cv2.grabCut",
+      "method": "classical foreground/background GMM + graph cuts; not a neural model or SAM"
+    }
+  }
+}

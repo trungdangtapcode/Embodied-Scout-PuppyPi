@@ -1,0 +1,14 @@
+[
+  {
+    "opencv_threads": 64,
+    "render_p50_s": 0.11918529216200113,
+    "render_p95_s": 0.12730635539628565,
+    "pixel_sha256": "92a4924d64de340801d920f6fc7612380b4b467da7c4a9c0ceb4043f20b6b93d"
+  },
+  {
+    "opencv_threads": 1,
+    "render_p50_s": 0.17769769066944718,
+    "render_p95_s": 0.22502034446224567,
+    "pixel_sha256": "92a4924d64de340801d920f6fc7612380b4b467da7c4a9c0ceb4043f20b6b93d"
+  }
+]

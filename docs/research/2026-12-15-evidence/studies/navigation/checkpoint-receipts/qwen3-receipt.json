@@ -1,0 +1,72 @@
+{
+  "name": "qwen3",
+  "repo": "Qwen/Qwen3-4B",
+  "receipts": [
+    {
+      "url": "https://huggingface.co/api/models/Qwen/Qwen3-4B?blobs=true",
+      "checked_utc": "2026-11-06T04:50:06.268172+00:00",
+      "status": 200,
+      "content_range": null,
+      "path": "runs/2026-11-06-follow-resources/qwen3-manifest.json",
+      "bytes": 10578,
+      "sha256": "9378b1479afbb3829ddc67b58654471358fca8c610a956ae94cfb672a02201f8"
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen3-4B/resolve/1cfa9a7208912126459214e8b04321603b3df60c/config.json",
+      "checked_utc": "2026-11-06T04:50:25.121122+00:00",
+      "status": 200,
+      "content_range": null,
+      "path": "runs/2026-11-06-follow-resources/qwen3-config.json",
+      "bytes": 726,
+      "sha256": "8ba006f74fecfaaeb392872a60f4a480e7ec9860153d2e1b769ec81f9a147f8a"
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen3-4B/resolve/1cfa9a7208912126459214e8b04321603b3df60c/README.md",
+      "checked_utc": "2026-11-06T04:51:16.480779+00:00",
+      "status": 200,
+      "content_range": null,
+      "path": "runs/2026-11-06-follow-resources/qwen3-README.md",
+      "bytes": 16857,
+      "sha256": "71add1cd091c309b1cb1a6b943f2476eb2b004124b3bd1d32dcd0b24cc1abc47"
+    }
+  ],
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "gated": false,
+  "license": "apache-2.0",
+  "safetensors": {
+    "parameters": {
+      "BF16": 4022468096
+    },
+    "total": 4022468096
+  },
+  "tensor_files": [
+    {
+      "rfilename": "model-00001-of-00003.safetensors",
+      "size": 3957900840,
+      "lfs": {
+        "sha256": "328a91d3122359d5547f9d79521205bc0a46e1f79a792dfe650e99fc2d651223",
+        "size": 3957900840,
+        "pointerSize": 135
+      }
+    },
+    {
+      "rfilename": "model-00002-of-00003.safetensors",
+      "size": 3987450520,
+      "lfs": {
+        "sha256": "6cd087b316306a68c562436b5492edbcf6e16c6dba3a1308279caa5a58e21ca5",
+        "size": 3987450520,
+        "pointerSize": 135
+      }
+    },
+    {
+      "rfilename": "model-00003-of-00003.safetensors",
+      "size": 99630640,
+      "lfs": {
+        "sha256": "e4bf436957184f4eeb86a80e9db394503f1f56446b2e6b7edeac5b81470f4ca1",
+        "size": 99630640,
+        "pointerSize": 133
+      }
+    }
+  ],
+  "single_safetensors_bytes": 8044982000
+}

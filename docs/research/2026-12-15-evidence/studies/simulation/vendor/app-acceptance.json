@@ -1,0 +1,84 @@
+{
+  "scope": "Complete app gesture including release/Stop; separate from the raw harness held-direction flags",
+  "raw_harness_pass": true,
+  "trials": [
+    {
+      "label": "forward-0.2",
+      "held_forward_cm": 0.31199655272788723,
+      "net_after_release_cm": -0.5725191213930303,
+      "held_yaw_deg": -0.7164673480705649,
+      "held_direction_flag": true,
+      "forward_full_cycle_pass": false
+    },
+    {
+      "label": "forward-0.3",
+      "held_forward_cm": 3.6922090302035824,
+      "net_after_release_cm": 2.760064277538307,
+      "held_yaw_deg": -3.6158757266705273,
+      "held_direction_flag": true,
+      "forward_full_cycle_pass": true
+    },
+    {
+      "label": "forward-0.4",
+      "held_forward_cm": 4.569814774475719,
+      "net_after_release_cm": 3.997605958920927,
+      "held_yaw_deg": -1.1155766957227864,
+      "held_direction_flag": true,
+      "forward_full_cycle_pass": true
+    },
+    {
+      "label": "forward-0.5",
+      "held_forward_cm": 4.4387310911219835,
+      "net_after_release_cm": 4.302850460285905,
+      "held_yaw_deg": -2.464807157022253,
+      "held_direction_flag": true,
+      "forward_full_cycle_pass": true
+    },
+    {
+      "label": "forward-0.6",
+      "held_forward_cm": 8.063771221781893,
+      "net_after_release_cm": 7.495534806240317,
+      "held_yaw_deg": -0.1334607404416676,
+      "held_direction_flag": true,
+      "forward_full_cycle_pass": true
+    },
+    {
+      "label": "reverse",
+      "held_forward_cm": -11.210243167268244,
+      "net_after_release_cm": -12.194846066641189,
+      "held_yaw_deg": -0.056381223100556,
+      "held_direction_flag": true,
+      "forward_full_cycle_pass": null
+    },
+    {
+      "label": "left",
+      "held_forward_cm": -2.9032969405406797,
+      "net_after_release_cm": -2.589829670926223,
+      "held_yaw_deg": 9.608124094084953,
+      "held_direction_flag": true,
+      "forward_full_cycle_pass": null
+    },
+    {
+      "label": "right",
+      "held_forward_cm": -4.6194113606528076,
+      "net_after_release_cm": -4.127923224390374,
+      "held_yaw_deg": -18.30199404053935,
+      "held_direction_flag": true,
+      "forward_full_cycle_pass": null
+    },
+    {
+      "label": "later-arm-after-idle",
+      "held_forward_cm": 4.561358191623735,
+      "net_after_release_cm": 4.063807958566782,
+      "held_yaw_deg": -1.843564393517219,
+      "held_direction_flag": true,
+      "forward_full_cycle_pass": true
+    }
+  ],
+  "overall": "FAIL",
+  "reason": "20% Forward ends backward after release; speed/in-place-turn quality is unqualified",
+  "method_fidelity": "PASS for selected original components/profile and adapted original launch; full original ROS node unexecuted",
+  "software_execution": "PASS for recorded actual SDK/Gazebo/Chromium path",
+  "quality": "FAIL / unqualified at low-speed and in-place-turn gates",
+  "physical": "UNVERIFIED; prior stepping-in-place remains FAIL"
+}

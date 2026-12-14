@@ -1,0 +1,51 @@
+[
+  {
+    "url": "https://docs.hiwonder.com/projects/PuppyPi/en/latest/docs/6.ROS1_Simulation_Course.html",
+    "file": "runs/2026-11-13-sdk-direction-research/hiwonder-simulation.html",
+    "sha256": "8e08e8bec7415d725e4d2f8f1a3d5550979acee866cf268c7cdb689ee193dff4"
+  },
+  {
+    "url": "https://classic.gazebosim.org/tutorials?cat=connect_ros&tut=ros_control",
+    "file": "runs/2026-11-13-sdk-direction-research/gazebo-ros-control.html",
+    "sha256": "872e7fb6fce6ee156f77afa084fa90be6e822b38d31d8f0e50af065dbf88a51b"
+  },
+  {
+    "url": "https://docs.hiwonder.com/projects/PuppyPi/en/latest/docs/4.ROS1_Motion_Control_Course.html",
+    "file": "runs/2026-11-13-sdk-direction-research/hiwonder-motion.html",
+    "sha256": "e86c5ca3bbe878ee84d11e06084b9d98f8eb6cf3dd9d956db0790ea874b6f8b8"
+  },
+  {
+    "checkout": ".upstream/gazebo-ros-pkgs",
+    "revision": "cd9cc952402375be5f274f39b29399c4087aa839",
+    "remote": "https://github.com/ros-simulation/gazebo_ros_pkgs.git",
+    "licenses": []
+  },
+  {
+    "checkout": ".upstream/ros-controllers-0.22.0",
+    "revision": "c2348e85abf35cf33cf654a84d61db206abe9a73",
+    "remote": "https://github.com/ros-controls/ros_controllers.git",
+    "licenses": [
+      ".upstream/ros-controllers-0.22.0/LICENSE"
+    ]
+  },
+  {
+    "checkout": ".upstream/ros-control-0.20.0",
+    "revision": "6b9fd8b3605e047ae1b925857c92998074c803c4",
+    "remote": "https://github.com/ros-controls/ros_control.git",
+    "licenses": [
+      ".upstream/ros-control-0.20.0/LICENSE"
+    ]
+  },
+  {
+    "source_url": "https://github.com/Hiwonder/PuppyPi-ROS/blob/210708b5f89c1efa176a707599830d6c1970d52e/puppy_control/scripts/remote_control_joystick.py",
+    "finding": "Original remote_control_joystick publishes /puppy_control/velocity/autogait, rather than fixed-gait /velocity",
+    "local_source": ".upstream/hiwonder-puppypi-ros1/puppy_control/scripts/remote_control_joystick.py",
+    "scope": "Source inspection only; not an executed physical joystick test"
+  },
+  {
+    "source": "robot_runtime/vendor/provenance.json",
+    "official_VM_archive": "PuppyPi_VM",
+    "acquired_package": "/home/puppy/puppy_sim/src/puppy_description",
+    "reuse": "Original gazebo.launch node graph; input-only adaptation; original package SHA verification before xacro"
+  }
+]

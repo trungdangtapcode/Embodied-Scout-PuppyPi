@@ -1,0 +1,8 @@
+{
+  "scope": "Actual unchanged SDK Fast worker rejected by Slow host; no Gazebo or physical actuation",
+  "error": "ORIGINAL_SDK_IDENTITY_MISMATCH",
+  "actual_profile": "stand-fast",
+  "required_profile": "stand-slow",
+  "initial_command_count": 0,
+  "pass": true
+}

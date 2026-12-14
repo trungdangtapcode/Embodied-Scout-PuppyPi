@@ -1,0 +1,77 @@
+[
+  {
+    "run": "runs/acceptance-tracking-5b05ce5edb5c",
+    "admission_hz": 5,
+    "status": "fail",
+    "elapsed_s": 300,
+    "results": 1493,
+    "results_fps": 4.976666666666667,
+    "painted_pairs": 1492,
+    "painted_fps": 4.973333333333334,
+    "paint_age_p95_ms": 574.484130859375,
+    "publication_interval_p95_ms": 248.62109375,
+    "model_wall_ms": {
+      "samples": 1493,
+      "median_ms": 150.6533203125,
+      "p95_ms": 190.4755859375
+    },
+    "model_cpu_seconds": 6878.139629502999,
+    "model_cpu_seconds_per_live_second": 22.92713209834333,
+    "window_admissions": {
+      "min_distinct_admissions": 1492,
+      "max_distinct_admissions": 1494,
+      "start": {
+        "before": {
+          "began": 1796436912627,
+          "finished": 1796436912641,
+          "count": 7
+        },
+        "after": {
+          "began": 1796436912891,
+          "finished": 1796436912907,
+          "count": 8
+        }
+      },
+      "end": {
+        "before": {
+          "began": 1796437212694,
+          "finished": 1796437212713,
+          "count": 1500
+        },
+        "after": {
+          "began": 1796437212963,
+          "finished": 1796437212979,
+          "count": 1501
+        }
+      }
+    },
+    "skipped_admissions": 0,
+    "peak_pending": 1,
+    "final_error": null,
+    "after_stop": "stopped"
+  },
+  {
+    "run": "runs/acceptance-tracking-75bfedb480ae",
+    "admission_hz": 6,
+    "status": "fail",
+    "elapsed_s": 6.03813525390625,
+    "results": 24,
+    "results_fps": 3.97473706546631,
+    "painted_pairs": 23,
+    "painted_fps": 3.8091230210718803,
+    "paint_age_p95_ms": 625.817138671875,
+    "publication_interval_p95_ms": 382.564697265625,
+    "model_wall_ms": {
+      "samples": 24,
+      "median_ms": 143.6119384765625,
+      "p95_ms": 331.4296875
+    },
+    "model_cpu_seconds": 123.96080621300001,
+    "model_cpu_seconds_per_live_second": 20.529650463329066,
+    "window_admissions": null,
+    "skipped_admissions": 0,
+    "peak_pending": 1,
+    "final_error": "TRACKING_FRAME_GAP",
+    "after_stop": "failed"
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "command": "make check",
+  "exit_code": 0,
+  "lint": "PASS",
+  "local_link_targets": 1579,
+  "documents": 173,
+  "commit_subjects": 141,
+  "whitespace": "PASS",
+  "production_code_changed": false,
+  "application_tests_build": "not rerun for documentation-only changes",
+  "gpu": "not used",
+  "physical_robot": "not accessed",
+  "owned_diagnostic_containers_remaining": 0
+}

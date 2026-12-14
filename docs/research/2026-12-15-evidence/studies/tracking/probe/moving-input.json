@@ -1,0 +1,24 @@
+{
+  "seed_kind": "sam2_authored_box",
+  "frames": [
+    "/home/nguyentnt/PDWAIA/ecus/hi/runs/dual-vision-app-2026-11-01-final/moving-0.png",
+    "/home/nguyentnt/PDWAIA/ecus/hi/runs/dual-vision-app-2026-11-01-final/moving-1.png",
+    "/home/nguyentnt/PDWAIA/ecus/hi/runs/dual-vision-app-2026-11-01-final/moving-2.png",
+    "/home/nguyentnt/PDWAIA/ecus/hi/runs/dual-vision-app-2026-11-01-final/moving-3.png",
+    "/home/nguyentnt/PDWAIA/ecus/hi/runs/dual-vision-app-2026-11-01-final/moving-4.png",
+    "/home/nguyentnt/PDWAIA/ecus/hi/runs/dual-vision-app-2026-11-01-final/moving-5.png",
+    "/home/nguyentnt/PDWAIA/ecus/hi/runs/dual-vision-app-2026-11-01-final/moving-6.png",
+    "/home/nguyentnt/PDWAIA/ecus/hi/runs/dual-vision-app-2026-11-01-final/moving-7.png",
+    "/home/nguyentnt/PDWAIA/ecus/hi/runs/dual-vision-app-2026-11-01-final/moving-8.png",
+    "/home/nguyentnt/PDWAIA/ecus/hi/runs/dual-vision-app-2026-11-01-final/moving-9.png",
+    "/home/nguyentnt/PDWAIA/ecus/hi/runs/dual-vision-app-2026-11-01-final/moving-10.png",
+    "/home/nguyentnt/PDWAIA/ecus/hi/runs/dual-vision-app-2026-11-01-final/moving-11.png"
+  ],
+  "box_xyxy": [
+    124,
+    150,
+    238,
+    253
+  ],
+  "mode": "authored synthetic renderer input; manually authored test box; no GT supplied to model"
+}

@@ -1,0 +1,15 @@
+{
+  "entry_point": "original_lightglue.utils.match_pair",
+  "extractor": "original_DISK_depth_max2048_default_resize1024",
+  "matcher": "original_disk_lightglue_flash_false_cpu",
+  "matches": 451,
+  "keypoints": [
+    2048,
+    2048
+  ],
+  "elapsed_s": 13.279697929508984,
+  "images": [
+    "assets/sacre_coeur1.jpg",
+    "assets/sacre_coeur2.jpg"
+  ]
+}

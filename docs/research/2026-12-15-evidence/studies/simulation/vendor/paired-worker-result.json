@@ -1,0 +1,80 @@
+{
+  "scope": "Actual unchanged SDK and original source conversion; virtual I/O only",
+  "native_x86_port": false,
+  "metadata": {
+    "protocol_version": 3,
+    "sdk_sha256": "00d6c7b31d7e9e1dd688f945d0f550b80a71479382afff384fa2f6c5cac4ff12",
+    "driver_sha256": "eb706f48115e51be034ada9a29fe77e6b46b506d8dacf0eaed39f5890cd7950d",
+    "method": "original_hiwonder_arm_sdk_and_original_joint_mapping_qemu_v1",
+    "profile": "original_Stand_GaitConfigSlow_v1",
+    "profile_key": "stand-slow",
+    "callback": "VelocityFun",
+    "native_x86_port": false,
+    "pose": {
+      "roll": 0.0,
+      "pitch": 0.0,
+      "yaw": 0.0,
+      "height": -10,
+      "x_shift": -0.5,
+      "stance_x": 0,
+      "stance_y": 0
+    },
+    "gait": {
+      "overlap_time": 0.4,
+      "swing_time": 0.3,
+      "clearance_time": 0.26,
+      "z_clearance": 4
+    },
+    "initial": {
+      "session": "entry-0001",
+      "sequence": 1,
+      "snapshot_monotonic": 7494155.038104066,
+      "timestamp_basis": "read_of_original_sdk_target_not_measured_joint_feedback",
+      "sequence_basis": "snapshot_read_counter_not_sdk_internal_generation",
+      "positions": {
+        "rf_joint1": 0.9503343770714289,
+        "lf_joint1": 0.9503343770714289,
+        "rb_joint1": 0.9503343770714289,
+        "lb_joint1": 0.9503343770714289,
+        "rf_joint2": -0.23017323938012435,
+        "lf_joint2": -0.23017323938012435,
+        "rb_joint2": -0.23017323938012435,
+        "lb_joint2": -0.23017323938012435
+      },
+      "coords_cm": [
+        [
+          -0.5000000000000004,
+          -0.5000000000000004,
+          -0.5000000000000004,
+          -0.5000000000000004
+        ],
+        [
+          -0.0,
+          0.0,
+          -0.0,
+          0.0
+        ],
+        [
+          -10.0,
+          -10.0,
+          -10.0,
+          -10.0
+        ]
+      ],
+      "virtual_servo_calls": 8,
+      "last_virtual_servo_monotonic": 7494154.540595519,
+      "command_count": 0,
+      "stop_count": 0,
+      "fault": null
+    },
+    "python": "3.8.20 (default, Sep 27 2024, 22:15:25) \n[GCC 12.2.0]",
+    "numpy": "1.23.5"
+  },
+  "paired_inputs": 74,
+  "paired_joint_values": 592,
+  "max_absolute_error": 0.0,
+  "all_exact": true,
+  "expired_command_count_before": 0,
+  "expired_command_count_after": 0,
+  "pass": true
+}

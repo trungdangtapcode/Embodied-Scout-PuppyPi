@@ -44,7 +44,9 @@ settings during investigation. Keep `initial`, `origin` and `launch` separate.
 
 Run `python3 -m scripts.experiments.evidence.verify` from the project root.
 The check matches job hashes, prediction endpoints, wire order and grid inputs
-to the report. It does not rerun inference, SLAM or path planning. Only the two
-illustrative frames from the separate history experiment are included. Full
-temporal input streams, model weights and running services remain external.
+to the report. It does not rerun inference, SLAM or path planning. The
+[paired experiment](paired/) includes the 26 distinct frames on which the
+policy was queried. The plan records the hashes and timestamps of all 128
+selected frames. Use `--sources` on the lab machine to check the other inputs
+as well. Full temporal streams, weights and running services remain external.
 Room completion and physical behavior remain unverified.

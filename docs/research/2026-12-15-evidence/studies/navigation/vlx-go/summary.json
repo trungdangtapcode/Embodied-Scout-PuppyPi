@@ -1,0 +1,50 @@
+{
+  "overall_follow_acceptance": "OPEN / FAIL",
+  "model_forwards": 84,
+  "full_harness_status": "Both initial full harnesses failed only after 40 successful direct calls at HTTP module forward-reference resolution; preserved unchanged.",
+  "http_harness_repair": "Register the dynamically imported original server in sys.modules before exec_module; no upstream modification.",
+  "results": {
+    "cpu": {
+      "nonzero_command_counts": {
+        "plain_absent": [
+          12,
+          12
+        ],
+        "conditional_absent": [
+          8,
+          8
+        ],
+        "text_stop": [
+          5,
+          5
+        ]
+      },
+      "repeat_max_absolute_waypoint_difference": 0.0,
+      "warm_snapshot_median_compute_ms": 4668.889154680073,
+      "original_asgi_parity_max_difference": 0.0,
+      "initial_full_harness_status": "FAIL",
+      "repaired_http_harness_status": "PASS"
+    },
+    "cuda": {
+      "nonzero_command_counts": {
+        "plain_absent": [
+          12,
+          12
+        ],
+        "conditional_absent": [
+          8,
+          8
+        ],
+        "text_stop": [
+          5,
+          5
+        ]
+      },
+      "repeat_max_absolute_waypoint_difference": 0.0,
+      "warm_snapshot_median_compute_ms": 197.95315340161324,
+      "original_asgi_parity_max_difference": 0.0,
+      "initial_full_harness_status": "FAIL",
+      "repaired_http_harness_status": "PASS"
+    }
+  }
+}

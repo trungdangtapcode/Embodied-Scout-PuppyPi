@@ -1,0 +1,12 @@
+{
+  "name": "oa-vat-policy",
+  "url": "https://huggingface.co/Harry2222/follow-dp-unrealcv/resolve/a80f9e3a36b1aee9ca93e68c502d940d270f96b2/checkpoints/dp_unrealcv_20k_ep40.ckpt",
+  "checked_utc": "2026-11-06T04:53:35.000856+00:00",
+  "scope": "At most 32 prefix bytes; no full-file checksum or model load",
+  "status": 206,
+  "content_type": "application/octet-stream",
+  "content_range": "bytes 0-31/4379590063",
+  "prefix_bytes": 32,
+  "prefix_sha256": "6cb4ead480d6f1d55abe9170ad233d02a136d3f227f39ef48f5ecbb3fe89f9ff",
+  "prefix_hex": "504b030400000808000000000000000000000000000000000000100012006172"
+}

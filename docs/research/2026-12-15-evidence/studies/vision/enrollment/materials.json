@@ -1,0 +1,32 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/facebookresearch/sam2/2b90b9f5ceec907a1c18123530e92e794ad901a4/demo/README.md",
+    "path": "runs/camera-enrollment-2026-11-04/sam2-demo-readme.md",
+    "sha256": "7cae4abc8d11c440dad473fe216ae301f6ecab7f04ee4751f8be7610e8d08764",
+    "status": "fetched"
+  },
+  {
+    "url": "https://fengyuanchen.github.io/cropperjs/v2/api/cropper-selection.html",
+    "path": "runs/camera-enrollment-2026-11-04/cropper-selection-doc.html",
+    "sha256": "5b40cb03a42d76496d3e74bbdd85578961059630e3513dd6c9162e85dbc049bb",
+    "status": "fetched"
+  },
+  {
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events",
+    "path": "runs/camera-enrollment-2026-11-04/pointer-events.html",
+    "sha256": "1c034e35fa1bd57154ca19af3760343c7f1ea86fc9229a194659d409bcd10bc7",
+    "status": "fetched"
+  },
+  {
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/SVGGraphicsElement/getScreenCTM",
+    "path": "runs/camera-enrollment-2026-11-04/svg-coordinate-doc.html",
+    "sha256": "05ce82abd6ef0da6fb593984c16092f3e113f468c98c803f594072f4c2bbff38",
+    "status": "fetched"
+  },
+  {
+    "url": "https://arxiv.org/html/2408.00714v2",
+    "path": "runs/camera-enrollment-2026-11-04/sam2-paper.html",
+    "sha256": "a88187eabeaf623a7d660cb1afa8cddabcfdd056b1257fdec2e6057c8c3cbdb2",
+    "status": "fetched"
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://huggingface.co/nvidia/DAM-3B/resolve/0797bedd98d645cd021379a4661ee233da279bba/llm/model-00001-of-00002.safetensors",
+    "utc": "2026-11-10T20:36:31.112847+00:00",
+    "range": "bytes=0-1048575",
+    "status": 206,
+    "content_range": "bytes 0-1048575/4974521464",
+    "header_path": "llm-model-00001-of-00002.safetensors-header.json",
+    "header_sha256": "e225f419693a4f77db76a061dc6f74d75aab385b678de5f6c759f9092c8e0734",
+    "prefix_bytes_read": 1048576,
+    "tensor_count": 275,
+    "stored_elements": 2487244800,
+    "dtypes": [
+      "BF16"
+    ],
+    "tensor_payload_bytes": 4974489600,
+    "fp16_element_bytes": 4974489600,
+    "elapsed_s": 4.714248836971819
+  },
+  {
+    "url": "https://huggingface.co/nvidia/DAM-3B/resolve/0797bedd98d645cd021379a4661ee233da279bba/llm/model-00002-of-00002.safetensors",
+    "utc": "2026-11-10T20:36:31.114028+00:00",
+    "range": "bytes=0-1048575",
+    "status": 206,
+    "content_range": "bytes 0-1048575/428632856",
+    "header_path": "llm-model-00002-of-00002.safetensors-header.json",
+    "header_sha256": "7f9766354c81ef85dde9fd80d85cd80d33fe01436375fe1659b470ded3902987",
+    "prefix_bytes_read": 1048576,
+    "tensor_count": 16,
+    "stored_elements": 214315520,
+    "dtypes": [
+      "BF16"
+    ],
+    "tensor_payload_bytes": 428631040,
+    "fp16_element_bytes": 428631040,
+    "elapsed_s": 6.889978237450123
+  }
+]

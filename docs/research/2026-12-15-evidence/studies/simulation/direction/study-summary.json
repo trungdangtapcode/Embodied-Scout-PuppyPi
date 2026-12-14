@@ -1,0 +1,12 @@
+{
+  "complete_runs": 7,
+  "incomplete_preserved_runs": 1,
+  "diagnostic_pairs_cleaned": 8,
+  "slow_forward_2_16cm_s_held5sec_distances_cm": [
+    7.747998411214751,
+    6.415673888924774,
+    8.482733987330382
+  ],
+  "production_changed": false,
+  "physical_translation": "FAIL / unverified"
+}

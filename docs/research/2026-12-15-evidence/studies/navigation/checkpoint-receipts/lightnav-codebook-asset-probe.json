@@ -1,0 +1,12 @@
+{
+  "name": "lightnav-codebook",
+  "url": "https://huggingface.co/LightOriginsHQ/LightNav-0/resolve/826dc5fbfa37afa8293d2e336d329b6ffc0bfb64/action_tokenizer/codebook_l0.npy",
+  "checked_utc": "2026-11-06T04:53:34.998996+00:00",
+  "scope": "At most 32 prefix bytes; no full-file checksum or model load",
+  "status": 206,
+  "content_type": "application/octet-stream",
+  "content_range": "bytes 0-31/30848",
+  "prefix_bytes": 32,
+  "prefix_sha256": "ee39b449d6a973f646954c3cfd9cc64c798a194a2d6cca65b748c7289c4fb838",
+  "prefix_hex": "934e554d5059010076007b276465736372273a20273c6634272c2027666f7274"
+}

@@ -1,0 +1,86 @@
+{
+  "name": "omtrack",
+  "repo": "omlab/OmTrackVLA-0.6B",
+  "receipts": [
+    {
+      "url": "https://huggingface.co/api/models/omlab/OmTrackVLA-0.6B?blobs=true",
+      "checked_utc": "2026-11-06T04:47:18.954336+00:00",
+      "status": 200,
+      "content_range": null,
+      "path": "runs/2026-11-06-follow-resources/omtrack-manifest.json",
+      "bytes": 2626,
+      "sha256": "44223ac830b6608296b19310e34593a623b3aa8f95cfca55c0cf4f02cafdcd35"
+    },
+    {
+      "url": "https://huggingface.co/omlab/OmTrackVLA-0.6B/resolve/ed97c9f99386c64b3d6b3607b9319438e17daa27/config.json",
+      "checked_utc": "2026-11-06T04:47:32.723506+00:00",
+      "status": 200,
+      "content_range": null,
+      "path": "runs/2026-11-06-follow-resources/omtrack-config.json",
+      "bytes": 389,
+      "sha256": "78f91f7ff1c9e1461550db47d1054a5c5d7ae0dbdc187a9e4ea24ea7602da990"
+    },
+    {
+      "url": "https://huggingface.co/omlab/OmTrackVLA-0.6B/resolve/ed97c9f99386c64b3d6b3607b9319438e17daa27/README.md",
+      "checked_utc": "2026-11-06T04:48:04.145159+00:00",
+      "status": 200,
+      "content_range": null,
+      "path": "runs/2026-11-06-follow-resources/omtrack-README.md",
+      "bytes": 2658,
+      "sha256": "6d58c5593bb0b7b9a89ff5674f1c8e9509d40802e0411262b39e6e08c87f1069"
+    }
+  ],
+  "revision": "ed97c9f99386c64b3d6b3607b9319438e17daa27",
+  "gated": false,
+  "license": "mit",
+  "safetensors": {
+    "parameters": {
+      "F32": 13179931,
+      "BF16": 596049920
+    },
+    "total": 609229851
+  },
+  "tensor_files": [
+    {
+      "rfilename": "model.safetensors",
+      "size": 1244858220,
+      "lfs": {
+        "sha256": "47539ce04f5e9a159bd943b4e11b95843503b835728b3e5ce4cd802c4767e39b",
+        "size": 1244858220,
+        "pointerSize": 135
+      }
+    },
+    {
+      "rfilename": "pytorch_model.bin",
+      "size": 1244948503,
+      "lfs": {
+        "sha256": "ce4434c088763ece0c01934e689500d40a8c6eff2d7adc9d2ab1add2bdbbc775",
+        "size": 1244948503,
+        "pointerSize": 135
+      }
+    }
+  ],
+  "single_safetensors_bytes": 1244858220,
+  "header_probe": {
+    "url": "https://huggingface.co/omlab/OmTrackVLA-0.6B/resolve/ed97c9f99386c64b3d6b3607b9319438e17daa27/model.safetensors",
+    "checked_utc": "2026-11-06T04:48:40.677001+00:00",
+    "scope": "Header only; no tensor payload retained, no full-file digest verification",
+    "status": 206,
+    "content_range": "bytes 0-2097151/1244858220",
+    "path": "runs/2026-11-06-follow-resources/omtrack-safetensors-header.json",
+    "bytes": 38648,
+    "sha256": "dc1ffe5429db2ceec12537e3bbea6a0d06f1307b97725d9caa2b824ff7c3b870",
+    "tensors": 333,
+    "stored_elements": 609229851,
+    "by_dtype": {
+      "F32": {
+        "elements": 13179931,
+        "payload_bytes": 52719724
+      },
+      "BF16": {
+        "elements": 596049920,
+        "payload_bytes": 1192099840
+      }
+    }
+  }
+}

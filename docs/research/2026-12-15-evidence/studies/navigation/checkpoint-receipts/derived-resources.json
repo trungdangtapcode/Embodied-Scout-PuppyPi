@@ -1,0 +1,32 @@
+[
+  {
+    "name": "minicpm",
+    "planner_stored_elements": 449787035,
+    "siglip_vision_stored_elements": 428225600,
+    "dinov3_stored_elements_from_manifest": 21596544,
+    "pipeline_stored_elements_sum": 899609179,
+    "selected_safetensors_disk_bytes": 4529785460,
+    "nominal_mixed_planner_plus_fp32_vision_bytes": 2730688876,
+    "measurement_class": "Arithmetic on selected serialized tensor metadata, not executed runtime or peak memory"
+  },
+  {
+    "name": "vlx",
+    "planner_stored_elements": 609224734,
+    "siglip_vision_stored_elements": 428225600,
+    "dinov3_stored_elements_from_manifest": 21596544,
+    "pipeline_stored_elements_sum": 1059046878,
+    "selected_safetensors_disk_bytes": 4843192648,
+    "nominal_mixed_planner_plus_fp32_vision_bytes": 3044087672,
+    "measurement_class": "Arithmetic on selected serialized tensor metadata, not executed runtime or peak memory"
+  },
+  {
+    "name": "omtrack",
+    "planner_stored_elements": 609229851,
+    "siglip_vision_stored_elements": 428225600,
+    "dinov3_stored_elements_from_manifest": 21596544,
+    "pipeline_stored_elements_sum": 1059051995,
+    "selected_safetensors_disk_bytes": 4843215228,
+    "nominal_mixed_planner_plus_fp32_vision_bytes": 3044108140,
+    "measurement_class": "Arithmetic on selected serialized tensor metadata, not executed runtime or peak memory"
+  }
+]

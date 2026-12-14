@@ -1,0 +1,54 @@
+{
+  "name": "lightnav",
+  "repo": "LightOriginsHQ/LightNav-0",
+  "receipts": [
+    {
+      "url": "https://huggingface.co/api/models/LightOriginsHQ/LightNav-0?blobs=true",
+      "checked_utc": "2026-11-06T04:47:18.950933+00:00",
+      "status": 200,
+      "content_range": null,
+      "path": "runs/2026-11-06-follow-resources/lightnav-manifest.json",
+      "bytes": 10272,
+      "sha256": "dacacdc95383a73d52218c833f3ceb941ef03db75577c8602f0ed6b4d6706b0d"
+    },
+    {
+      "url": "https://huggingface.co/LightOriginsHQ/LightNav-0/resolve/826dc5fbfa37afa8293d2e336d329b6ffc0bfb64/config.json",
+      "checked_utc": "2026-11-06T04:47:27.548967+00:00",
+      "status": 200,
+      "content_range": null,
+      "path": "runs/2026-11-06-follow-resources/lightnav-config.json",
+      "bytes": 1844,
+      "sha256": "0e047b5e9ae7981cf0066e74d8b655a2f49d7d7965c25fca386f9eea80b63e58"
+    },
+    {
+      "url": "https://huggingface.co/LightOriginsHQ/LightNav-0/resolve/826dc5fbfa37afa8293d2e336d329b6ffc0bfb64/README.md",
+      "checked_utc": "2026-11-06T04:48:14.644053+00:00",
+      "status": 200,
+      "content_range": null,
+      "path": "runs/2026-11-06-follow-resources/lightnav-README.md",
+      "bytes": 3867,
+      "sha256": "43cc7b6f2ac5e57fd2ce68d9527feeb719eb769a1dcb6d9651a939b598be4e0f"
+    }
+  ],
+  "revision": "826dc5fbfa37afa8293d2e336d329b6ffc0bfb64",
+  "gated": false,
+  "license": "apache-2.0",
+  "safetensors": {
+    "parameters": {
+      "BF16": 4847825408
+    },
+    "total": 4847825408
+  },
+  "tensor_files": [
+    {
+      "rfilename": "model-00001-of-00001.safetensors",
+      "size": 9695744034,
+      "lfs": {
+        "sha256": "ffc4a925378a881afa761865048eb8d07c55cacf5eaf66548b6641c39f67af18",
+        "size": 9695744034,
+        "pointerSize": 135
+      }
+    }
+  ],
+  "single_safetensors_bytes": 9695744034
+}

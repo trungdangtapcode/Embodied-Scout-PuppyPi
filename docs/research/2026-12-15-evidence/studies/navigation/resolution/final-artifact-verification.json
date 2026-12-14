@@ -1,0 +1,26 @@
+{
+  "status": "PASS for retained-record consistency only",
+  "policy_calls_verified": 25,
+  "source_checkouts_clean": {
+    "follow-refertrack": "80f8529e182c6a5cb6984d8a6b7d3e8cb1f3a588",
+    "follow-minicpm-robot": "f666593066641d2c0cef06bc17bfb1e954547674",
+    "follow-vlx-go": "1818ba22e2c8e472653b60fa57eaea9bd14743c5",
+    "follow-nomad": "dca79815b704e5aa9c6bdc3082351f9e3b2848c2",
+    "absence-hallusegbench": "b20f653783aecf8e38d34897cd4cae0e84ac1e4a",
+    "uss-project-page-20261112": "cccfe98262f4542da585097811156d4e37494bc9"
+  },
+  "source_asset_receipt_entries": 16,
+  "large_asset_validation": "Earlier recorded full SHA256 versus published LFS hashes; current existence/size rechecked. No claim of a new full rehash.",
+  "artifact_entries": 48,
+  "pdf": {
+    "path": "docs/research/2026-11-12-follow-resolution/report.pdf",
+    "sha256": "7ab828552ab99e650bf5659e366752c65be5d8f3908ac1e5aa7adb9a84d0929d"
+  },
+  "not_established": [
+    "General target accuracy",
+    "Live recovery",
+    "Application integration",
+    "PuppyPi motion",
+    "Physical safety"
+  ]
+}

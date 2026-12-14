@@ -1,0 +1,19 @@
+{
+  "scope": "Four-frame original Cutie author example only; no SAM inference, project adapter, native live app or phone GPU run.",
+  "status": "completed",
+  "frames": 4,
+  "step_seconds": [
+    2.5417076703161,
+    0.28863796312361956,
+    0.018639967776834965,
+    0.021888396702706814
+  ],
+  "peak_torch_allocated_mib": 381.46142578125,
+  "peak_torch_reserved_mib": 432.0,
+  "resource_process_elapsed_s": 11.137577171437442,
+  "exit_code": 0,
+  "owned_gpu_pid_gone": true,
+  "owned_nvml_entries": 0,
+  "further_gpu_runs": "Stopped after user clarified the GPU is not allocated to the dev team; no covert use or log deletion.",
+  "current_phone_session": "Untouched CPU registration session; no deployment/configuration changes."
+}

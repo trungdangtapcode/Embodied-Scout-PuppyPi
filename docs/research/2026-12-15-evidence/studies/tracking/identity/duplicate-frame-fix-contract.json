@@ -1,0 +1,9 @@
+{
+  "scope": "Repair source-identity admission, not model, sampling or timing limits",
+  "counterexample": "gpu-approved: source frame :33 accepted as stream sequences 10 and 11; host receipt-derived capture estimates differed by -0.000133 s after the claimed row was removed",
+  "root_cause": "TrackingFeed checks duplicate frame IDs only in disposable inbox rows; claim/publish remove those rows before later polling of the same source",
+  "repair": "Retain last accepted frame ID and original pixel/source-clock fingerprint in durable stream admission state independently of pending/in-flight consumption; exact repeated source is counted and never assigned another stream sequence; conflicting same-ID pixels/source capture token fail explicitly",
+  "bounds": "Constant-size fingerprint per stream; one model call and one pending source unchanged; no historical catch-up or clock rewriting",
+  "invariants": ["0 < source gap <= 0.6 s remains unchanged", "1 s result-age gate unchanged", "4 s experimental initial handoff unchanged", "original SAM/Cutie source/weights/FP32/480 unchanged", "a distinct-ID backward timestamp still fails", "duplicates cannot change evidence bytes, replace a pending newer source or mint work", "reopening the database preserves duplicate protection"],
+  "acceptance": "Reproduce after claim and completion with original-case inputs in deterministic tests; collision, restart, pending preservation, byte bounds and nonmonotonic distinct input remain checked; real GPU app retry only after checks; retain first GPU FAIL"
+}

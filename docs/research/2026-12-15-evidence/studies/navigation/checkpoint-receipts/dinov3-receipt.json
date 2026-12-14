@@ -1,0 +1,64 @@
+{
+  "name": "dinov3",
+  "repo": "facebook/dinov3-vits16-pretrain-lvd1689m",
+  "receipts": [
+    {
+      "url": "https://huggingface.co/api/models/facebook/dinov3-vits16-pretrain-lvd1689m?blobs=true",
+      "checked_utc": "2026-11-06T04:49:25.198107+00:00",
+      "status": 200,
+      "content_range": null,
+      "path": "runs/2026-11-06-follow-resources/dinov3-manifest.json",
+      "bytes": 3827,
+      "sha256": "650b90cb811329e14a900ae19ec3b49ea55335fa7eb915d2ff6292988653516a"
+    },
+    {
+      "url": "https://huggingface.co/facebook/dinov3-vits16-pretrain-lvd1689m/resolve/114c1379950215c8b35dfcd4e90a5c251dde0d32/config.json",
+      "checked_utc": "2026-11-06T04:49:40.898069+00:00",
+      "error": "HTTP Error 401: Unauthorized",
+      "status": 401
+    },
+    {
+      "url": "https://huggingface.co/facebook/dinov3-vits16-pretrain-lvd1689m/resolve/114c1379950215c8b35dfcd4e90a5c251dde0d32/README.md",
+      "checked_utc": "2026-11-06T04:49:55.604602+00:00",
+      "status": 200,
+      "content_range": null,
+      "path": "runs/2026-11-06-follow-resources/dinov3-README.md",
+      "bytes": 14519,
+      "sha256": "e15ec258bf2fe83dd9473cb483ad0c7f49bc3ee6195e3c177f17d995fced3478"
+    },
+    {
+      "url": "https://huggingface.co/facebook/dinov3-vits16-pretrain-lvd1689m/resolve/114c1379950215c8b35dfcd4e90a5c251dde0d32/preprocessor_config.json",
+      "checked_utc": "2026-11-06T04:50:11.414890+00:00",
+      "error": "HTTP Error 401: Unauthorized",
+      "status": 401
+    }
+  ],
+  "revision": "114c1379950215c8b35dfcd4e90a5c251dde0d32",
+  "gated": "manual",
+  "license": "other",
+  "safetensors": {
+    "parameters": {
+      "F32": 21596544
+    },
+    "total": 21596544
+  },
+  "tensor_files": [
+    {
+      "rfilename": "model.safetensors",
+      "size": 86406384,
+      "lfs": {
+        "sha256": "4610ad75edef83e75afdebf162d148dc628045ea6cbb83d67d4708c709c4f91d",
+        "size": 86406384,
+        "pointerSize": 133
+      }
+    }
+  ],
+  "single_safetensors_bytes": 86406384,
+  "header_probe": {
+    "url": "https://huggingface.co/facebook/dinov3-vits16-pretrain-lvd1689m/resolve/114c1379950215c8b35dfcd4e90a5c251dde0d32/model.safetensors",
+    "checked_utc": "2026-11-06T04:50:40.393023+00:00",
+    "scope": "Header only; no tensor payload retained, no full-file digest verification",
+    "error": "HTTP Error 401: Unauthorized",
+    "status": 401
+  }
+}

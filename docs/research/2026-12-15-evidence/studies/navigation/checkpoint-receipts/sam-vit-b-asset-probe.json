@@ -1,0 +1,13 @@
+{
+  "name": "sam-vit-b",
+  "url": "https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth",
+  "checked_utc": "2026-11-06T04:52:13.128683+00:00",
+  "scope": "Read at most 32 response bytes; no full weight download or tensor loading",
+  "status": 206,
+  "content_type": "binary/octet-stream",
+  "content_length": "32",
+  "content_range": "bytes 0-31/375042383",
+  "prefix_bytes": 32,
+  "prefix_sha256": "6cb4ead480d6f1d55abe9170ad233d02a136d3f227f39ef48f5ecbb3fe89f9ff",
+  "prefix_hex": "504b030400000808000000000000000000000000000000000000100012006172"
+}

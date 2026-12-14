@@ -1,0 +1,50 @@
+[
+  {
+    "url": "https://arxiv.org/html/2610.06235v1",
+    "path": "runs/2026-11-12-follow-resolution/grounding-gap.html",
+    "sha256": "1bd4dcae62a94c4e7e9c703f314ae939702a2c0f56543803023883c663d2498b",
+    "links": [
+      "https://github.com/NVIDIA/Isaac-GR00T",
+      "https://github.com/Physical-Intelligence/openpi",
+      "https://github.com/Robbyant/lingbot-va",
+      "https://github.com/XPolicyLab/XPolicyLab",
+      "https://github.com/anonymous-report-421/eval-of-gpt-6-astra-as-policy",
+      "https://github.com/arXiv/html_feedback/issues",
+      "https://github.com/brucemiller/LaTeXML/issues",
+      "https://github.com/brucemiller/LaTeXML/wiki/Porting-LaTeX-packages-for-LaTeXML",
+      "https://github.com/hiroyuki-kasai/NMFLibrary",
+      "https://github.com/yuantianyuan01/FastWAM",
+      "https://info.arxiv.org/about",
+      "https://info.arxiv.org/about/accessible_HTML.html",
+      "https://info.arxiv.org/about/ourmembers.html",
+      "https://info.arxiv.org/help",
+      "https://info.arxiv.org/help/contact.html",
+      "https://info.arxiv.org/help/license/index.html",
+      "https://info.arxiv.org/help/license/index.html#licenses-available",
+      "https://info.arxiv.org/help/policies/privacy_policy.html",
+      "https://info.arxiv.org/help/subscribe",
+      "https://info.arxiv.org/help/web_accessibility.html",
+      "https://status.arxiv.org"
+    ]
+  },
+  {
+    "url": "https://plan-lab.github.io/projects/hallusegbench/",
+    "path": "runs/2026-11-12-follow-resolution/halluseg-project.html",
+    "sha256": "f7f7fdf0055afdc4f7a617d6f2d65ded9ba388d82831276ad8b9dede55888046",
+    "links": [
+      "https://arxiv.org/abs/2506.21546",
+      "https://arxiv.org/pdf/2308.00692",
+      "https://arxiv.org/pdf/2311.03356",
+      "https://arxiv.org/pdf/2312.02228",
+      "https://arxiv.org/pdf/2312.08366",
+      "https://arxiv.org/pdf/2503.06520",
+      "https://arxiv.org/pdf/2505.12081",
+      "https://arxiv.org/pdf/2506.21546",
+      "https://github.com/PLAN-Lab",
+      "https://github.com/PLAN-Lab/HalluSegBench",
+      "https://github.com/nerfies/nerfies.github.io",
+      "https://huggingface.co/PLAN-Lab",
+      "https://huggingface.co/datasets/PLAN-Lab/HalluSegBench"
+    ]
+  }
+]

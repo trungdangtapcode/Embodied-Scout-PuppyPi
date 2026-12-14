@@ -1,0 +1,22 @@
+{
+  "scope": "Short explicit CUDA component and native app experiment, not quality/phone/full acceptance. No motion or paid API. No concealment/log deletion.",
+  "device_uuid": "GPU-26142454-0184-dba5-37a3-35f2ba4368f3",
+  "device_local": "cuda:0",
+  "allocator_budget_mib": 4096,
+  "minimum_device_free_mib": 8192,
+  "own_nvml_stop_mib": 5120,
+  "component_deadline_s": 90,
+  "native_duration_s": 15,
+  "native_worker_deadline_s": 90,
+  "precision": "float32",
+  "cutie_max_internal_size": 480,
+  "tracking_offer_hz": 5,
+  "steady_gap_s": 0.6,
+  "result_age_s": 1,
+  "initial_gap_s": 4,
+  "sources": {
+    "sam2": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+    "cutie": "ec5cdd4cf16f75c73ad785a2f96fb97dbad4125a"
+  },
+  "runtime_changes": "Explicit device and allocator budget only. No model/precision/threshold changes, no CPU fallback. Disposable store/ports, current phone session preserved."
+}

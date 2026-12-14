@@ -1,0 +1,67 @@
+{
+  "name": "refertrack",
+  "repo": "hjyeee/ReferTrack-Qwen3-4B",
+  "receipts": [
+    {
+      "url": "https://huggingface.co/api/models/hjyeee/ReferTrack-Qwen3-4B?blobs=true",
+      "checked_utc": "2026-11-06T04:48:44.751339+00:00",
+      "status": 200,
+      "content_range": null,
+      "path": "runs/2026-11-06-follow-resources/refertrack-manifest.json",
+      "bytes": 1650,
+      "sha256": "c3ba241b113ac26670ea2554b3403f298f8bd63e0d67b4c2f3d8538a88b7b007"
+    },
+    {
+      "url": "https://huggingface.co/hjyeee/ReferTrack-Qwen3-4B/resolve/998f50e032aab64083fadf51e1cefa2663012b75/config.json",
+      "checked_utc": "2026-11-06T04:48:57.567894+00:00",
+      "status": 200,
+      "content_range": null,
+      "path": "runs/2026-11-06-follow-resources/refertrack-config.json",
+      "bytes": 1026,
+      "sha256": "11a3317de486481c3122c8d7e08a6c709d6a49341d465bac29caa47e3808fb49"
+    },
+    {
+      "url": "https://huggingface.co/hjyeee/ReferTrack-Qwen3-4B/resolve/998f50e032aab64083fadf51e1cefa2663012b75/README.md",
+      "checked_utc": "2026-11-06T04:49:22.766613+00:00",
+      "status": 200,
+      "content_range": null,
+      "path": "runs/2026-11-06-follow-resources/refertrack-README.md",
+      "bytes": 4123,
+      "sha256": "87520559bde5a8b3ee1b69153e2b735f5c86db1285b46aa55537ff4f2ca51521"
+    },
+    {
+      "url": "https://huggingface.co/hjyeee/ReferTrack-Qwen3-4B/resolve/998f50e032aab64083fadf51e1cefa2663012b75/model_config.json",
+      "checked_utc": "2026-11-06T04:50:13.096317+00:00",
+      "status": 200,
+      "content_range": null,
+      "path": "runs/2026-11-06-follow-resources/refertrack-model_config.json",
+      "bytes": 1026,
+      "sha256": "11a3317de486481c3122c8d7e08a6c709d6a49341d465bac29caa47e3808fb49"
+    }
+  ],
+  "revision": "998f50e032aab64083fadf51e1cefa2663012b75",
+  "gated": false,
+  "license": "apache-2.0",
+  "safetensors": null,
+  "tensor_files": [
+    {
+      "rfilename": "refertrack_qwen3_4b.pt",
+      "size": 8183138030,
+      "lfs": {
+        "sha256": "4e8436cca67c685d6d08e58451b517f927657107fab8ba66e4ffea483d642b94",
+        "size": 8183138030,
+        "pointerSize": 135
+      }
+    },
+    {
+      "rfilename": "refertrack_qwen3_4b_stage1.pt",
+      "size": 139348213,
+      "lfs": {
+        "sha256": "f68911fdaf53e01640e26610fb9b9a56efe7caa144ea4307fa85add56d1bc866",
+        "size": 139348213,
+        "pointerSize": 134
+      }
+    }
+  ],
+  "single_safetensors_bytes": 0
+}

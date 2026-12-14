@@ -1,0 +1,12 @@
+{
+  "name": "lightnav-model",
+  "url": "https://huggingface.co/LightOriginsHQ/LightNav-0/resolve/826dc5fbfa37afa8293d2e336d329b6ffc0bfb64/model-00001-of-00001.safetensors",
+  "checked_utc": "2026-11-06T04:53:34.997570+00:00",
+  "scope": "At most 32 prefix bytes; no full-file checksum or model load",
+  "status": 206,
+  "content_type": "application/octet-stream",
+  "content_range": "bytes 0-31/9695744034",
+  "prefix_bytes": 32,
+  "prefix_sha256": "ebec751ac013bc47b7e85aabae3354176c373aec06abbb6f6c575b5400e1dd17",
+  "prefix_hex": "1a6c0100000000007b226d6f64656c2e76697375616c2e70617463685f656d62"
+}

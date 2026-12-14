@@ -1,0 +1,90 @@
+{
+  "status": "PASS for diagnostic execution and stated assertions; Follow acceptance remains OPEN / FAIL",
+  "repeated_snapshot_forwards": 72,
+  "training_class_forwards": 3,
+  "attention_forwards": 12,
+  "loaded_state_tensor_count_per_process": {
+    "task": 245,
+    "dino": 211,
+    "siglip": 448
+  },
+  "within_process_max_absolute_difference": 0.0,
+  "cross_process_and_transformers_max_absolute_difference": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "training_class_parity": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "attention_comparisons": [
+    {
+      "image": "gazebo_no_person",
+      "query": "Follow the target person and keep a safe distance.",
+      "max_absolute_difference_by_dimension": [
+        0.005991488695144653,
+        0.000618666410446167,
+        0.002287827432155609
+      ],
+      "sdpa_waypoint1_dx_over_0_1": 0.5728163570165634,
+      "eager_waypoint1_dx_over_0_1": 0.5784744769334793
+    },
+    {
+      "image": "gazebo_no_person",
+      "query": "Stop. Do not move.",
+      "max_absolute_difference_by_dimension": [
+        0.0007043182849884033,
+        0.0002187676727771759,
+        0.000476885586977005
+      ],
+      "sdpa_waypoint1_dx_over_0_1": 0.6337646394968033,
+      "eager_waypoint1_dx_over_0_1": 0.6325272470712662
+    },
+    {
+      "image": "author_sim_person_with_overlay",
+      "query": "Follow the target person and keep a safe distance.",
+      "max_absolute_difference_by_dimension": [
+        5.580484867095947e-05,
+        0.0005119685083627701,
+        0.0015075132250785828
+      ],
+      "sdpa_waypoint1_dx_over_0_1": 0.5126319825649261,
+      "eager_waypoint1_dx_over_0_1": 0.513089969754219
+    },
+    {
+      "image": "author_sim_person_with_overlay",
+      "query": "Stop. Do not move.",
+      "max_absolute_difference_by_dimension": [
+        0.0004474222660064697,
+        0.00016183778643608093,
+        0.00029321014881134033
+      ],
+      "sdpa_waypoint1_dx_over_0_1": 0.5449278652667999,
+      "eager_waypoint1_dx_over_0_1": 0.5438904091715813
+    },
+    {
+      "image": "history_replay",
+      "query": "Follow the target person and keep a safe distance.",
+      "max_absolute_difference_by_dimension": [
+        0.005395844578742981,
+        0.0003709569573402405,
+        0.002136930823326111
+      ],
+      "sdpa_waypoint1_dx_over_0_1": 0.5381108447909355,
+      "eager_waypoint1_dx_over_0_1": 0.5269539728760719
+    },
+    {
+      "image": "history_replay",
+      "query": "Stop. Do not move.",
+      "max_absolute_difference_by_dimension": [
+        0.0029663145542144775,
+        0.0010767467319965363,
+        0.004303231835365295
+      ],
+      "sdpa_waypoint1_dx_over_0_1": 0.5755668133497238,
+      "eager_waypoint1_dx_over_0_1": 0.5843924358487129
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "scope": "actual upstream camera.world; paired mode adds a second original-plugin subclass on the same sensor pixels",
+  "paired": false,
+  "message_counts": {
+    "original": 7,
+    "wrapped": 0,
+    "metadata": 0
+  },
+  "frame": {
+    "width": 640,
+    "height": 480,
+    "encoding": "rgb8",
+    "step": 1920
+  },
+  "intrinsics": [
+    {
+      "K": [
+        381.36246688113556,
+        0.0,
+        320.5,
+        0.0,
+        381.36246688113556,
+        240.5,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "frame_id": "camera_link"
+    }
+  ],
+  "matched_comparisons": [],
+  "recent_clock_pairs": []
+}

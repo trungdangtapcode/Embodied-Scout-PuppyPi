@@ -1,0 +1,301 @@
+{
+  "scope": "local source inspection, not simulated execution",
+  "sources": [
+    {
+      "url": "https://github.com/Hiwonder/PuppyPi-ROS",
+      "branch": "ros1",
+      "revision": "210708b5f89c1efa176a707599830d6c1970d52e",
+      "local_path": "/home/nguyentnt/PDWAIA/ecus/hi/.upstream/hiwonder-puppypi-ros1",
+      "inspected_files": [
+        {
+          "path": "puppy_control/scripts/puppy.py",
+          "sha256": "70403ce85c39fb3819a2def470e9e4d878a50aaeceba3e9e390adee689a84f8d"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/Hiwonder/PuppyPi-ROS",
+      "branch": "ros2",
+      "revision": "dfff97c42331f97497050a5558e650bde41bf54d",
+      "local_path": "/home/nguyentnt/PDWAIA/ecus/hi/.upstream/hiwonder-puppypi-ros2",
+      "inspected_files": [
+        {
+          "path": "src/driver/puppy_control/puppy_control/puppy.py",
+          "sha256": "64f6e4cb732e5221bfd8c4db2cab760568150c03f8afe8d944e93e782173e0de"
+        },
+        {
+          "path": "src/simulations/puppypi_description/package.xml",
+          "sha256": "0593c77a6934172ec4691c43595cd54f9446a12a948fb703974dc228080f9871"
+        },
+        {
+          "path": "src/simulations/puppypi_description/setup.cfg",
+          "sha256": "4f51cd8d1f9e7b5fd4a871570e49632b4ae7236773d0e9677e24604fb7850933"
+        },
+        {
+          "path": "src/simulations/puppypi_description/setup.py",
+          "sha256": "47cea61b80a3d9c27a888d3af4c87212134121153ca9a494fa88ca3eb19b8e85"
+        },
+        {
+          "path": "src/simulations/puppypi_description/test/test_copyright.py",
+          "sha256": "977a2313a0ae218ef9e2b944347d2b8f7aba43447283d2a832391f9904fd37e9"
+        },
+        {
+          "path": "src/simulations/puppypi_description/test/test_pep257.py",
+          "sha256": "e8b88d49ee296987b1b40069f81019b5fa09b1aa1bfee9a1faae45bb5cf53eda"
+        },
+        {
+          "path": "src/simulations/puppypi_description/test/test_flake8.py",
+          "sha256": "37a813a0507f0ce51a2d0b57312d2cc078a0307a3ca85580ea801b0d2f9755d2"
+        },
+        {
+          "path": "src/simulations/puppypi_description/config/gazebo_control.yaml",
+          "sha256": "15dad8c30330bf922bb970c27eef2ef67fe0e7821d4469833eb8d5e27615946d"
+        },
+        {
+          "path": "src/simulations/puppypi_description/config/joint_names_puppy_description.yaml",
+          "sha256": "d5f148a2cf6fde49738a5294ebfe797e02e2df1efd9293c472036f9bc146fd38"
+        },
+        {
+          "path": "src/simulations/puppypi_description/urdf/puppy.xacro",
+          "sha256": "b8493c385a9f824b317c92bf230494fcf0518f0d6b9290258169783fee81e11a"
+        },
+        {
+          "path": "src/simulations/puppypi_description/urdf/puppy.transmission.xacro",
+          "sha256": "e66cf5bb5572e258081ce3fb523dddb11ac0fd3cd6968dd277840650e74eadea"
+        },
+        {
+          "path": "src/simulations/puppypi_description/urdf/materials.xacro",
+          "sha256": "bf84078433926327f81729f30d9adce4293c811aacd24af07e06836da5c7d5fa"
+        },
+        {
+          "path": "src/simulations/puppypi_description/urdf/puppy.gazebo.xacro",
+          "sha256": "fbfa71a09cc7bd7476e76d856cac8e629bf93d007bca94b1514110240bdacf1d"
+        },
+        {
+          "path": "src/simulations/puppypi_description/puppypi_description/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "src/simulations/puppypi_description/rviz/view.rviz",
+          "sha256": "2fc7e6a81ddfe44f916d65c7459bf72fdeb1c6d944cd24fabfa35c9566cdda6f"
+        },
+        {
+          "path": "src/simulations/puppypi_description/meshes/lf_link1.STL",
+          "sha256": "842c2ac415ede93e5f707b713a2f31c328f678a2c908c5323ee64394605967d4"
+        },
+        {
+          "path": "src/simulations/puppypi_description/meshes/lb_link1.STL",
+          "sha256": "1e93659d8103288e3930c7195c73db3965dedc441c02fc92c4d9de6a6cbbe587"
+        },
+        {
+          "path": "src/simulations/puppypi_description/meshes/rf_link1.STL",
+          "sha256": "a200f8d8c3a98f4a5c41c96fd9e6793a222b5c142b63e7037b083887153c065c"
+        },
+        {
+          "path": "src/simulations/puppypi_description/meshes/base_link.STL",
+          "sha256": "577a825b6d71bbcccda22baaa5f7a4bf85512aecef8c9b4dd4665e47da14941b"
+        },
+        {
+          "path": "src/simulations/puppypi_description/meshes/lb_link2.STL",
+          "sha256": "399c8d67e6d0eb892914303cf86877ee56cf9a618d4aa13586f88a344a75855b"
+        },
+        {
+          "path": "src/simulations/puppypi_description/meshes/rf_link2.STL",
+          "sha256": "7f4ec985f9d7f9c3bb6d00849c2f87a9472651e664d1621f6dc9271dc79dd6ab"
+        },
+        {
+          "path": "src/simulations/puppypi_description/meshes/lf_link2.STL",
+          "sha256": "5395b5d76816636af2fcda9542d64eb807d1b149bd96f0598a3a69ae10c72ba6"
+        },
+        {
+          "path": "src/simulations/puppypi_description/meshes/lidar_Link.STL",
+          "sha256": "93c5329be97117f2b2f0196586627730e48798565415bcdcd7be4799ffb7047d"
+        },
+        {
+          "path": "src/simulations/puppypi_description/meshes/camera_link.STL",
+          "sha256": "9947c3e846d1476ab485f520ed32a6d84c18d042e15a42ceaf398d8ccf3f3f6c"
+        },
+        {
+          "path": "src/simulations/puppypi_description/meshes/rb_link1.STL",
+          "sha256": "f8c2e20942908e204d48c61c4e26b4e706dce193ed13135dde67afff811aba51"
+        },
+        {
+          "path": "src/simulations/puppypi_description/meshes/rb_link2.STL",
+          "sha256": "def9705fc234dfec036df0f2ae29db3904b7f0eb022a6a26cabbc4af56b2443e"
+        },
+        {
+          "path": "src/simulations/puppypi_description/resource/puppypi_description",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "src/simulations/puppypi_description/launch/robot_description.launch.py",
+          "sha256": "d42c1445e68c7bccf26bfc797c70e8aef50e112538d42df9ed114c9c2d6bd332"
+        },
+        {
+          "path": "src/simulations/puppypi_description/launch/display.launch.py",
+          "sha256": "d436885fed9387c79203ad8bf1841b89d6ba2fb8154448db18a7e4f7f054e1db"
+        },
+        {
+          "path": "src/simulations/puppypi_description/launch/rviz.launch.py",
+          "sha256": "28effb53d6a92e41d68c3cc9806ee2cf6ac4deb554a3a4495a37ad02eb8df989"
+        }
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "path": "runs/hiwonder-simulation-2026-11-02/materials/vendor-vm-folder.html",
+      "sha256": "d59c87337c5d95513d9d8af4b479d787c45270e4f9762edb4e2742e47aa77945",
+      "bytes": 322436
+    },
+    {
+      "path": "runs/hiwonder-simulation-2026-11-02/materials/ros1-tree.json",
+      "sha256": "04a96ca9144a12ef0c6eddbdf715a233a805613069f6f1012d1a49c3258c73b5",
+      "bytes": 417440
+    },
+    {
+      "path": "runs/hiwonder-simulation-2026-11-02/materials/vm-download-response",
+      "sha256": "11a6d986a1855b176742b96efce8b2277c8ba51c0a86a45a07573a93b5ebc264",
+      "bytes": 2462
+    },
+    {
+      "path": "runs/hiwonder-simulation-2026-11-02/materials/resources-download.html",
+      "sha256": "0489f0fb4b2a4b3859695a8dbcf1a1a11ef08d5714ecadb4a56a30aee55c68fc",
+      "bytes": 12576
+    },
+    {
+      "path": "runs/hiwonder-simulation-2026-11-02/materials/ros2-simulation.html",
+      "sha256": "9391eb4f1c9e6e4c8b10959f4967b7cbaa4039edd29de36bfb4b2f82e5cfdb2a",
+      "bytes": 47358
+    },
+    {
+      "path": "runs/hiwonder-simulation-2026-11-02/materials/ros2-headers.txt",
+      "sha256": "8fe5b00ecc44ac4830744ea9ddc4830c2daba949a463ad03cfbb37518d33ac36",
+      "bytes": 1602
+    },
+    {
+      "path": "runs/hiwonder-simulation-2026-11-02/materials/ros1-headers.txt",
+      "sha256": "cdd8eb48f4f2e42205676f7d812d769bf82cca9fab262ecf7e78627e72928e07",
+      "bytes": 1601
+    },
+    {
+      "path": "runs/hiwonder-simulation-2026-11-02/materials/ros1-simulation.html",
+      "sha256": "b25bc3039ef7969bba6a2c7064e14b12233eb6237001cfe6f0cd93cd4599169c",
+      "bytes": 56226
+    },
+    {
+      "path": "runs/hiwonder-simulation-2026-11-02/materials/vendor-vm-images.html",
+      "sha256": "89c71f224682581294361c550d12e17696c78712ca38409a684a6be41628b76a",
+      "bytes": 325713
+    },
+    {
+      "path": "runs/hiwonder-simulation-2026-11-02/materials/ros2-tree.json",
+      "sha256": "f01ea1a290b24e3782c86b7494bc5846cf27e588e49058d0c04d7f3dce4e0709",
+      "bytes": 196294
+    },
+    {
+      "path": "runs/hiwonder-simulation-2026-11-02/materials/vm-download-headers.txt",
+      "sha256": "7b13348a6920b6e79ea92dfe06e7524ac3083d9fdf68c90166692edd3c03933e",
+      "bytes": 3304
+    }
+  ],
+  "description_license_declaration": "TODO: License declaration",
+  "status": "source acquired; physics/controller/camera execution not established",
+  "git_source_findings": {
+    "ros1_has_simulation_package": true,
+    "ros2_description_launch": "URDF/state publishers/RViz; no simulator process in launch",
+    "ros2_gazebo_plugin": "libgazebo_ros_control.so (ROS 1)",
+    "ros2_description_camera_sensor_definition": false,
+    "ros2_description_license": "TODO: License declaration",
+    "ros1_gait_import": "HiwonderPuppy from external /home/ubuntu/software/puppypi_control",
+    "ros2_gait_import": "puppy_kinematics and external servo/controller modules",
+    "imported_gait_implementations_present_in_git": false
+  },
+  "vm_source": {
+    "official_resource_page": "https://docs.hiwonder.com/projects/PuppyPi/en/latest/docs/resources_download.html",
+    "image_folder": "https://drive.google.com/drive/folders/1ecwe5kMrtLl0rthGX9QUJ36Tf2FObgkU",
+    "file_id": "1rJB1SGXV10txP9sdKvg1-2Wk1lxve5qM",
+    "filename": "PuppyPi_VM.rar",
+    "partial_archive_headers": "partial-archive-list.json",
+    "download_status": "complete",
+    "bytes": 8374807843,
+    "sha256": "2b00ea90e427920ff8a4a4850f949fed08ddcab4ced6fef12e12db62a0124e1c",
+    "checksum_scope": "locally computed SHA256; no publisher checksum obtained",
+    "archive_status": "first unar attempt failed: rootless bind-mount UID mismatch; old lsar also failed RAR5 parsing; corrected tool setup pending"
+  },
+  "upstream_execution": {
+    "description_image": "puppypi-upstream-description-probe:20261102",
+    "image_id": "sha256:8f35685d01180a27c10113e6af2dcbc39f9e8f3ea11cf3d9ef9b35b24d826210",
+    "environment": "isolated Docker ROS 2 Humble/Jammy x86_64, network none, no robot devices",
+    "urdf_check": "check_urdf: successfully parsed",
+    "headless_description_launch": "original launch with use_gui=false/use_rviz=false/use_sim_time=false; state publisher started; bounded timeout SIGINT at 12 s (exit 124); joint publisher reported waiting; interrupt traceback retained",
+    "physics_or_rendering_claim": false,
+    "gait_dependency_probe": {
+      "module": "puppy_kinematics",
+      "status": "FAIL",
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nModuleNotFoundError: No module named 'puppy_kinematics'"
+    }
+  },
+  "source_asset_comparison": [
+    {
+      "project_path": "assets/puppypi_description/meshes/lf_link1.STL",
+      "upstream_path": ".upstream/hiwonder-puppypi-ros2/src/simulations/puppypi_description/meshes/lf_link1.STL",
+      "identical": true,
+      "project_sha256": "842c2ac415ede93e5f707b713a2f31c328f678a2c908c5323ee64394605967d4"
+    },
+    {
+      "project_path": "assets/puppypi_description/meshes/lb_link1.STL",
+      "upstream_path": ".upstream/hiwonder-puppypi-ros2/src/simulations/puppypi_description/meshes/lb_link1.STL",
+      "identical": true,
+      "project_sha256": "1e93659d8103288e3930c7195c73db3965dedc441c02fc92c4d9de6a6cbbe587"
+    },
+    {
+      "project_path": "assets/puppypi_description/meshes/rf_link1.STL",
+      "upstream_path": ".upstream/hiwonder-puppypi-ros2/src/simulations/puppypi_description/meshes/rf_link1.STL",
+      "identical": true,
+      "project_sha256": "a200f8d8c3a98f4a5c41c96fd9e6793a222b5c142b63e7037b083887153c065c"
+    },
+    {
+      "project_path": "assets/puppypi_description/meshes/base_link.STL",
+      "upstream_path": ".upstream/hiwonder-puppypi-ros2/src/simulations/puppypi_description/meshes/base_link.STL",
+      "identical": true,
+      "project_sha256": "577a825b6d71bbcccda22baaa5f7a4bf85512aecef8c9b4dd4665e47da14941b"
+    },
+    {
+      "project_path": "assets/puppypi_description/meshes/lb_link2.STL",
+      "upstream_path": ".upstream/hiwonder-puppypi-ros2/src/simulations/puppypi_description/meshes/lb_link2.STL",
+      "identical": true,
+      "project_sha256": "399c8d67e6d0eb892914303cf86877ee56cf9a618d4aa13586f88a344a75855b"
+    },
+    {
+      "project_path": "assets/puppypi_description/meshes/rf_link2.STL",
+      "upstream_path": ".upstream/hiwonder-puppypi-ros2/src/simulations/puppypi_description/meshes/rf_link2.STL",
+      "identical": true,
+      "project_sha256": "7f4ec985f9d7f9c3bb6d00849c2f87a9472651e664d1621f6dc9271dc79dd6ab"
+    },
+    {
+      "project_path": "assets/puppypi_description/meshes/lf_link2.STL",
+      "upstream_path": ".upstream/hiwonder-puppypi-ros2/src/simulations/puppypi_description/meshes/lf_link2.STL",
+      "identical": true,
+      "project_sha256": "5395b5d76816636af2fcda9542d64eb807d1b149bd96f0598a3a69ae10c72ba6"
+    },
+    {
+      "project_path": "assets/puppypi_description/meshes/camera_link.STL",
+      "upstream_path": ".upstream/hiwonder-puppypi-ros2/src/simulations/puppypi_description/meshes/camera_link.STL",
+      "identical": true,
+      "project_sha256": "9947c3e846d1476ab485f520ed32a6d84c18d042e15a42ceaf398d8ccf3f3f6c"
+    },
+    {
+      "project_path": "assets/puppypi_description/meshes/rb_link1.STL",
+      "upstream_path": ".upstream/hiwonder-puppypi-ros2/src/simulations/puppypi_description/meshes/rb_link1.STL",
+      "identical": true,
+      "project_sha256": "f8c2e20942908e204d48c61c4e26b4e706dce193ed13135dde67afff811aba51"
+    },
+    {
+      "project_path": "assets/puppypi_description/meshes/rb_link2.STL",
+      "upstream_path": ".upstream/hiwonder-puppypi-ros2/src/simulations/puppypi_description/meshes/rb_link2.STL",
+      "identical": true,
+      "project_sha256": "def9705fc234dfec036df0f2ae29db3904b7f0eb022a6a26cabbc4af56b2443e"
+    }
+  ]
+}

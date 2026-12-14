@@ -1,0 +1,12 @@
+{
+  "name": "refertrack-policy",
+  "url": "https://huggingface.co/hjyeee/ReferTrack-Qwen3-4B/resolve/998f50e032aab64083fadf51e1cefa2663012b75/refertrack_qwen3_4b.pt",
+  "checked_utc": "2026-11-06T04:53:35.000045+00:00",
+  "scope": "At most 32 prefix bytes; no full-file checksum or model load",
+  "status": 206,
+  "content_type": "application/octet-stream",
+  "content_range": "bytes 0-31/8183138030",
+  "prefix_bytes": 32,
+  "prefix_sha256": "2616dbfc25f78b44a0ea07f42da7998ee8666bb202441ed5d7831c30bf6de59a",
+  "prefix_hex": "504b030400000808000000000000000000000000000000000000210041006d6f"
+}

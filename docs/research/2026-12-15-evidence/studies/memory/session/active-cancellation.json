@@ -1,0 +1,101 @@
+{
+  "before": {
+    "id": "1318a5e7-f58a-4f56-bcc3-408f9507f84b",
+    "kind": "question",
+    "mode": "synthetic",
+    "request_key": "entry-0255",
+    "created_at": "2026-11-01T05:13:29.438446+00:00",
+    "status": "running",
+    "stage": "target",
+    "started_at": "2026-11-01T05:13:29.648632+00:00",
+    "finished_at": null,
+    "worker_id": "c1167cbe-172a-408a-a2c7-a6a36dfd47a1",
+    "dispatched_at": "2026-11-01T05:13:29.446563+00:00",
+    "error_code": null,
+    "model": "gpt-6-luna",
+    "request": {
+      "question": "Compare the colored objects in the saved captures.",
+      "episode_ids": [
+        "46e1e9d8-66f9-4fc3-bf4a-19a340c1ebe6",
+        "48d3d084-f066-444f-a3df-9ffa890c5c9d",
+        "6b79374b-492c-43a4-9dab-af31e06db5bb"
+      ],
+      "scope": "recorded_memory"
+    },
+    "result": null,
+    "steps": [
+      {
+        "stage": "target",
+        "created_at": "2026-11-01T05:13:29.662286+00:00",
+        "event": "started",
+        "capture_ids": []
+      }
+    ]
+  },
+  "cancelled": {
+    "id": "1318a5e7-f58a-4f56-bcc3-408f9507f84b",
+    "kind": "question",
+    "mode": "synthetic",
+    "request_key": "entry-0255",
+    "created_at": "2026-11-01T05:13:29.438446+00:00",
+    "status": "cancelled",
+    "stage": "cancelled",
+    "started_at": "2026-11-01T05:13:29.648632+00:00",
+    "finished_at": "2026-11-01T05:13:29.712773+00:00",
+    "worker_id": "c1167cbe-172a-408a-a2c7-a6a36dfd47a1",
+    "dispatched_at": "2026-11-01T05:13:29.446563+00:00",
+    "error_code": null,
+    "model": "gpt-6-luna",
+    "request": {
+      "question": "Compare the colored objects in the saved captures.",
+      "episode_ids": [
+        "46e1e9d8-66f9-4fc3-bf4a-19a340c1ebe6",
+        "48d3d084-f066-444f-a3df-9ffa890c5c9d",
+        "6b79374b-492c-43a4-9dab-af31e06db5bb"
+      ],
+      "scope": "recorded_memory"
+    },
+    "result": null,
+    "steps": [
+      {
+        "stage": "target",
+        "created_at": "2026-11-01T05:13:29.662286+00:00",
+        "event": "started",
+        "capture_ids": []
+      }
+    ]
+  },
+  "after": {
+    "id": "1318a5e7-f58a-4f56-bcc3-408f9507f84b",
+    "kind": "question",
+    "mode": "synthetic",
+    "request_key": "entry-0255",
+    "created_at": "2026-11-01T05:13:29.438446+00:00",
+    "status": "cancelled",
+    "stage": "cancelled",
+    "started_at": "2026-11-01T05:13:29.648632+00:00",
+    "finished_at": "2026-11-01T05:13:29.712773+00:00",
+    "worker_id": "c1167cbe-172a-408a-a2c7-a6a36dfd47a1",
+    "dispatched_at": "2026-11-01T05:13:29.446563+00:00",
+    "error_code": null,
+    "model": "gpt-6-luna",
+    "request": {
+      "question": "Compare the colored objects in the saved captures.",
+      "episode_ids": [
+        "46e1e9d8-66f9-4fc3-bf4a-19a340c1ebe6",
+        "48d3d084-f066-444f-a3df-9ffa890c5c9d",
+        "6b79374b-492c-43a4-9dab-af31e06db5bb"
+      ],
+      "scope": "recorded_memory"
+    },
+    "result": null,
+    "steps": [
+      {
+        "stage": "target",
+        "created_at": "2026-11-01T05:13:29.662286+00:00",
+        "event": "started",
+        "capture_ids": []
+      }
+    ]
+  }
+}

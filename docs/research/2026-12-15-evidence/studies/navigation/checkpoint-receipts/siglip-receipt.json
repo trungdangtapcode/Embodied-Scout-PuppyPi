@@ -1,0 +1,81 @@
+{
+  "name": "siglip",
+  "repo": "google/siglip-so400m-patch14-384",
+  "receipts": [
+    {
+      "url": "https://huggingface.co/api/models/google/siglip-so400m-patch14-384?blobs=true",
+      "checked_utc": "2026-11-06T04:49:55.239004+00:00",
+      "status": 200,
+      "content_range": null,
+      "path": "runs/2026-11-06-follow-resources/siglip-manifest.json",
+      "bytes": 5576,
+      "sha256": "fd229fc03da382fd892d38cbcd06f34911b9faf731bb3a16e228b4e7fba8c1da"
+    },
+    {
+      "url": "https://huggingface.co/google/siglip-so400m-patch14-384/resolve/9fdffc58afc957d1a03a25b10dba0329ab15c2a3/config.json",
+      "checked_utc": "2026-11-06T04:50:09.901412+00:00",
+      "status": 200,
+      "content_range": null,
+      "path": "runs/2026-11-06-follow-resources/siglip-config.json",
+      "bytes": 576,
+      "sha256": "adc04928d8fd19a61822584fe0cf2e813e5ebac17f3e49fb1ea096860ae6457b"
+    },
+    {
+      "url": "https://huggingface.co/google/siglip-so400m-patch14-384/resolve/9fdffc58afc957d1a03a25b10dba0329ab15c2a3/README.md",
+      "checked_utc": "2026-11-06T04:50:28.878294+00:00",
+      "status": 200,
+      "content_range": null,
+      "path": "runs/2026-11-06-follow-resources/siglip-README.md",
+      "bytes": 4321,
+      "sha256": "96a172e58539296eadb939acf544287c14e20a0a426fbbff116518c2c8024a8b"
+    },
+    {
+      "url": "https://huggingface.co/google/siglip-so400m-patch14-384/resolve/9fdffc58afc957d1a03a25b10dba0329ab15c2a3/preprocessor_config.json",
+      "checked_utc": "2026-11-06T04:51:02.144467+00:00",
+      "status": 200,
+      "content_range": null,
+      "path": "runs/2026-11-06-follow-resources/siglip-preprocessor_config.json",
+      "bytes": 368,
+      "sha256": "f59da2f87c3cd079bd4f8f3037e81b277c60c498e279a8020331f67a5a3157e8"
+    }
+  ],
+  "revision": "9fdffc58afc957d1a03a25b10dba0329ab15c2a3",
+  "gated": false,
+  "license": "apache-2.0",
+  "safetensors": {
+    "parameters": {
+      "F32": 877960498
+    },
+    "total": 877960498
+  },
+  "tensor_files": [
+    {
+      "rfilename": "model.safetensors",
+      "size": 3511950624,
+      "lfs": {
+        "sha256": "ea2abad2b7f8a9c1aa5e49a244d5d57ffa71c56f720c94bc5d240ef4d6e1d94a",
+        "size": 3511950624,
+        "pointerSize": 135
+      }
+    }
+  ],
+  "single_safetensors_bytes": 3511950624,
+  "header_probe": {
+    "url": "https://huggingface.co/google/siglip-so400m-patch14-384/resolve/9fdffc58afc957d1a03a25b10dba0329ab15c2a3/model.safetensors",
+    "checked_utc": "2026-11-06T04:51:28.307293+00:00",
+    "scope": "Header only; no tensor payload retained, no full-file digest verification",
+    "status": 206,
+    "content_range": "bytes 0-2097151/3511950624",
+    "path": "runs/2026-11-06-follow-resources/siglip-safetensors-header.json",
+    "bytes": 108624,
+    "sha256": "2f2507ff26802b1bb6007f9e61bee399073ab426d2a90466ca672b5c2625190c",
+    "tensors": 888,
+    "stored_elements": 877960498,
+    "by_dtype": {
+      "F32": {
+        "elements": 877960498,
+        "payload_bytes": 3511841992
+      }
+    }
+  }
+}

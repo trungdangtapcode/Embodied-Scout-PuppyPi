@@ -1,0 +1,26 @@
+{
+  "scope": "Real PuppyPi application browser-recording preflight on disposable native Gazebo; CPU until GPU allocation is clarified. No GPU execution authorized by this preflight.",
+  "path": [
+    "native_Gazebo_RGB",
+    "app_pin",
+    "original_SAM_preview",
+    "operator_box_and_approval",
+    "original_Cutie",
+    "persisted_paired_image_mask",
+    "actual_browser_paint_and_video"
+  ],
+  "model_configuration": "Pinned original FP32 SAM 2.1 tiny / Cutie base mega; internal size480; no fallback or replacement",
+  "profile": 3,
+  "initial_gap_s": 4,
+  "steady_gap_s": 0.6,
+  "max_result_age_s": 1,
+  "offer_hz": 5,
+  "cpu_browser_duration_s": 10,
+  "cuda_allocator_budget_mib_when_explicitly_permitted": 4096,
+  "ports": {
+    "relay": 18769,
+    "host": 18770
+  },
+  "user_phone_session": "Unchanged on 18081/18768; do not write to its data or control it.",
+  "artifact_policy": "Keep actual failures, timestamps, video and resource cleanup."
+}

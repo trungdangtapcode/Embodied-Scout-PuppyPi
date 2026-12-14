@@ -1,0 +1,24 @@
+[
+  {
+    "name": "minicpm",
+    "url": "https://huggingface.co/api/models/openbmb/MiniCPM-RobotTrack?blobs=true",
+    "checked_utc": "2026-11-06T19:41:16.025987+00:00",
+    "status": 200,
+    "path": "runs/2026-11-07-small-followers/minicpm-manifest.json",
+    "bytes": 5811,
+    "sha256": "b2e0ccd0876917db6e0725d333a894d862f938eb0c8693e9beac1337cc869f29",
+    "revision": "80d32d0b091c3b340a1e4a6c78d441e8af19590e",
+    "gated": false
+  },
+  {
+    "name": "vlx",
+    "url": "https://huggingface.co/api/models/omlab/VLX-Go-1.0?blobs=true",
+    "checked_utc": "2026-11-06T19:41:16.027050+00:00",
+    "status": 200,
+    "path": "runs/2026-11-07-small-followers/vlx-manifest.json",
+    "bytes": 7831,
+    "sha256": "fad7a9a28295a1faff0561d60056c7da6665d55931fee0cf0d53dcfa5702c915",
+    "revision": "c4a5b311200a0ceafb7b2061e8ae33705ab0bce7",
+    "gated": false
+  }
+]

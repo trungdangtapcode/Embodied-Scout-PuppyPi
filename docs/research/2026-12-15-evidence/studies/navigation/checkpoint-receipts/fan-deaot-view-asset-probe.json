@@ -1,0 +1,13 @@
+{
+  "name": "fan-deaot-view",
+  "url": "https://drive.google.com/file/d/1QoChMkTVxdYZ_eBlZhK2acq9KMQZccPJ/view?usp=sharing",
+  "checked_utc": "2026-11-06T04:52:13.133489+00:00",
+  "scope": "Read at most 32 response bytes; no full weight download or tensor loading",
+  "status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "content_length": null,
+  "content_range": null,
+  "prefix_bytes": 32,
+  "prefix_sha256": "8d48b1e7cb8c491c91f4f89ea38f69d6555989af4bc5b900510ae60a468ffc92",
+  "prefix_hex": "3c21444f43545950452068746d6c3e3c68746d6c206469723d226c7472223e3c"
+}

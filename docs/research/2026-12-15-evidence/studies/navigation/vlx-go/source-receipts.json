@@ -1,0 +1,130 @@
+{
+  "source_revision": "1818ba22e2c8e472653b60fa57eaea9bd14743c5",
+  "model_revision": "c4a5b311200a0ceafb7b2061e8ae33705ab0bce7",
+  "files": [
+    {
+      "path": "data/models/vlx-go-1.0/.gitattributes",
+      "bytes": 1612,
+      "sha256": "31fcd4d7141fbe007a13a130a48489580f39c97ca15e1dfaead01a73cabe5e5e"
+    },
+    {
+      "path": "data/models/vlx-go-1.0/README.md",
+      "bytes": 7039,
+      "sha256": "a8637dc3660639a6ff30b66c8f7806a8f0d43f6262cdad848753e72e45e01991"
+    },
+    {
+      "path": "data/models/vlx-go-1.0/__init__.py",
+      "bytes": 32,
+      "sha256": "4109da4b8d74e7c9f42ed51d452b83aeb153a9c4c6673d246a6e8a8aa84b9d00"
+    },
+    {
+      "path": "data/models/vlx-go-1.0/added_tokens.json",
+      "bytes": 707,
+      "sha256": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680"
+    },
+    {
+      "path": "data/models/vlx-go-1.0/chat_template.jinja",
+      "bytes": 4168,
+      "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+    },
+    {
+      "path": "data/models/vlx-go-1.0/config.json",
+      "bytes": 1232,
+      "sha256": "ea695e7a9ec0e2c08d637fbcfb1720d26754763c70398ee50c694a176d68dc74"
+    },
+    {
+      "path": "data/models/vlx-go-1.0/configuration_vlxgo.py",
+      "bytes": 1287,
+      "sha256": "cc47f41a94e25860ef3dca92e51ba1ba8a2e06ce6e8acc4c088b5b4d4ebdf7c8"
+    },
+    {
+      "path": "data/models/vlx-go-1.0/figures/Discord.png",
+      "bytes": 11919,
+      "sha256": "8e3270d5a9e376e70947acdadcfb0b8c31f85e43c4539a2074bf4619469b8c81"
+    },
+    {
+      "path": "data/models/vlx-go-1.0/figures/WeChat.png",
+      "bytes": 155627,
+      "sha256": "d7fbbbd61ff38bae021b63cc03702209c75a123ac1e6719f69edd1f82c4b67e9"
+    },
+    {
+      "path": "data/models/vlx-go-1.0/figures/logo.png",
+      "bytes": 1206015,
+      "sha256": "9fa0fc9eb6c81ada769aa1e8572bd255b1e206e736716dddae4fb9531800509a"
+    },
+    {
+      "path": "data/models/vlx-go-1.0/figures/overall_intro.png",
+      "bytes": 2055723,
+      "sha256": "c9612fb706daf2126d7432dc4e9e4dc88832ab1c70ef41f5a9ff7a8375cd180d"
+    },
+    {
+      "path": "data/models/vlx-go-1.0/history_tokens.py",
+      "bytes": 3907,
+      "sha256": "63273eac5094f0709fc9213498ee88ba5c073eb5f3ed79c8d5c63207d930dba8"
+    },
+    {
+      "path": "data/models/vlx-go-1.0/merges.txt",
+      "bytes": 1671853,
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+    },
+    {
+      "path": "data/models/vlx-go-1.0/model.safetensors",
+      "bytes": 1244835640,
+      "sha256": "8fc927cae90ee8d2b02fed5fccdd0df663d30319d0308d4e1c7df8f82abb214f"
+    },
+    {
+      "path": "data/models/vlx-go-1.0/modeling_vlxgo.py",
+      "bytes": 6866,
+      "sha256": "dbf1d7212dcaf4d6cf11abe0d996890d263c5dab9c2314cb2692c321b9d0a66d"
+    },
+    {
+      "path": "data/models/vlx-go-1.0/multimodal_inputs.py",
+      "bytes": 3031,
+      "sha256": "92598b08287c3a9cb731cbafb3dc56bbf19771f794a457a8fe24e8f729281db8"
+    },
+    {
+      "path": "data/models/vlx-go-1.0/special_tokens_map.json",
+      "bytes": 613,
+      "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+    },
+    {
+      "path": "data/models/vlx-go-1.0/tokenizer.json",
+      "bytes": 11422654,
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    },
+    {
+      "path": "data/models/vlx-go-1.0/tokenizer_config.json",
+      "bytes": 5404,
+      "sha256": "443bfa629eb16387a12edbf92a76f6a6f10b2af3b53d87ba1550adfcf45f7fa0"
+    },
+    {
+      "path": "data/models/vlx-go-1.0/vocab.json",
+      "bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    {
+      "path": ".upstream/follow-vlx-go/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": ".upstream/follow-vlx-go/vlxgo/agent.py",
+      "sha256": "da451d8b35cd66f19bde65b332d4c66e31581f900a09c48c61d17b15cc6d520c"
+    },
+    {
+      "path": ".upstream/follow-vlx-go/vlxgo/runtime.py",
+      "sha256": "3f05b86bf4bf5f3b744a5bc9eef229d4fd41a2506d10700a61b40dceea829d09"
+    },
+    {
+      "path": ".upstream/follow-vlx-go/vlxgo/vision.py",
+      "sha256": "8253f6571c011fe649dbc2fbac013ffd4ffbb19bdd7dc774c7206e5b2bd9415d"
+    },
+    {
+      "path": ".upstream/follow-vlx-go/vlxgo/attention.py",
+      "sha256": "8b8748e4f8ef7ffffa37af1128dabe0e46ddc16b79f631175256db5343dcebd3"
+    },
+    {
+      "path": ".upstream/follow-vlx-go/deployment/engine_server.py",
+      "sha256": "94df6a0f32dee1548a7b43a0cc6c1495a354ee1a7e846e6c1d576fc33e257f1f"
+    }
+  ]
+}

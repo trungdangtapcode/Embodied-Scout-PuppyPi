@@ -1,0 +1,123 @@
+[
+  {
+    "name": "mini-policy",
+    "path": "runs/2026-11-07-small-followers/minicpm-modeling_robottrack.py",
+    "sha256": "d0c3818827df3035657919755b6581aa8e1d03ccfb5037464949cbf38b9376b3",
+    "classes": [
+      {
+        "name": "MiniCPMRobotTrackModel",
+        "line": 132,
+        "fields": [],
+        "methods": [
+          {
+            "name": "_build_sequence",
+            "line": 214,
+            "signature": "self, input_ids: torch.LongTensor, attention_mask: Optional[torch.Tensor], coarse_tokens: torch.Tensor, coarse_time_indices: torch.Tensor, fine_tokens: torch.Tensor, fine_time_indices: torch.Tensor",
+            "accepts_arbitrary_keyword_arguments": false
+          },
+          {
+            "name": "forward",
+            "line": 263,
+            "signature": "self, input_ids: torch.LongTensor, coarse_tokens: torch.Tensor, coarse_time_indices: torch.Tensor, fine_tokens: torch.Tensor, fine_time_indices: torch.Tensor, attention_mask: Optional[torch.Tensor]=None, labels: Optional[torch.Tensor]=None, valid_mask: Optional[torch.Tensor]=None, return_dict: Optional[bool]=None",
+            "accepts_arbitrary_keyword_arguments": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "vlx-policy",
+    "path": "runs/2026-11-07-small-followers/vlx-modeling_vlxgo.py",
+    "sha256": "dbf1d7212dcaf4d6cf11abe0d996890d263c5dab9c2314cb2692c321b9d0a66d",
+    "classes": [
+      {
+        "name": "VlxgoForWaypoint",
+        "line": 74,
+        "fields": [],
+        "methods": [
+          {
+            "name": "forward",
+            "line": 127,
+            "signature": "self, coarse_tokens, coarse_tidx, fine_tokens, fine_tidx, instructions, yaw_hist: Optional[torch.Tensor]=None, yaw_curr: Optional[torch.Tensor]=None, *, history_valid_mask: torch.Tensor",
+            "accepts_arbitrary_keyword_arguments": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "vlx-http",
+    "path": ".upstream/follow-vlx-go/deployment/engine_server.py",
+    "sha256": "94df6a0f32dee1548a7b43a0cc6c1495a354ee1a7e846e6c1d576fc33e257f1f",
+    "classes": [
+      {
+        "name": "QueryBody",
+        "line": 32,
+        "fields": [
+          "id",
+          "image",
+          "instruction"
+        ],
+        "methods": []
+      }
+    ]
+  },
+  {
+    "name": "vlx-runtime",
+    "path": ".upstream/follow-vlx-go/vlxgo/runtime.py",
+    "sha256": "3f05b86bf4bf5f3b744a5bc9eef229d4fd41a2506d10700a61b40dceea829d09",
+    "classes": [
+      {
+        "name": "EngineRuntime",
+        "line": 28,
+        "fields": [],
+        "methods": [
+          {
+            "name": "infer",
+            "line": 43,
+            "signature": "self, session_id: str, current_rgb: np.ndarray, instruction: Optional[str]=None",
+            "accepts_arbitrary_keyword_arguments": false
+          },
+          {
+            "name": "_predict_waypoints",
+            "line": 65,
+            "signature": "self, session: SessionState, current_rgb: np.ndarray, instruction: Optional[str]",
+            "accepts_arbitrary_keyword_arguments": false
+          },
+          {
+            "name": "_build_history_inputs",
+            "line": 88,
+            "signature": "self, session: SessionState, current_coarse: torch.Tensor",
+            "accepts_arbitrary_keyword_arguments": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "mini-runtime",
+    "path": ".upstream/follow-minicpm-robot/MiniCPM-RobotTrack/realworld/sample/http_minicpm_robot_track_server.py",
+    "sha256": "53694368ee232afbd75e5a444343c28f967f52c22946dc0107165d7089ef9192",
+    "classes": [
+      {
+        "name": "MiniCPMRobotTrackRealworldAgent",
+        "line": 80,
+        "fields": [],
+        "methods": [
+          {
+            "name": "reset",
+            "line": 586,
+            "signature": "self",
+            "accepts_arbitrary_keyword_arguments": false
+          },
+          {
+            "name": "step",
+            "line": 591,
+            "signature": "self, rgb_np: np.ndarray, instruction: Optional[str]=None",
+            "accepts_arbitrary_keyword_arguments": false
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "name": "uss",
+    "url": "https://arxiv.org/html/2606.25880v2",
+    "final_url": "https://arxiv.org/html/2606.25880v2",
+    "path": "runs/2026-11-06-follow-sota/uss.html",
+    "sha256": "9adb4858a8e93ea0cffccb2d84cb7360970e6d1925db9977ae5c0fa02b233614",
+    "bytes": 286270,
+    "status": "fetched"
+  },
+  {
+    "name": "uss-project",
+    "url": "https://arescheah.github.io/uss-project-page/",
+    "final_url": "https://aresxie.top/uss-project-page/",
+    "path": "runs/2026-11-06-follow-sota/uss-project.html",
+    "sha256": "9edfd02e0602ffab5737d3fcb5dc28aa4f225ca1fee8ad86833f5b04b3f69c2a",
+    "bytes": 1816,
+    "status": "fetched"
+  }
+]

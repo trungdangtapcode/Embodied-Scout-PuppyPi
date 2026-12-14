@@ -1,0 +1,77 @@
+{
+  "name": "minicpm",
+  "repo": "openbmb/MiniCPM-RobotTrack",
+  "receipts": [
+    {
+      "url": "https://huggingface.co/api/models/openbmb/MiniCPM-RobotTrack?blobs=true",
+      "checked_utc": "2026-11-06T04:47:18.952045+00:00",
+      "status": 200,
+      "content_range": null,
+      "path": "runs/2026-11-06-follow-resources/minicpm-manifest.json",
+      "bytes": 5811,
+      "sha256": "c9d787e80b7d50fce28a7a3b0a894ccb99d3cac93a6d0586fe58fe01d05ade21"
+    },
+    {
+      "url": "https://huggingface.co/openbmb/MiniCPM-RobotTrack/resolve/80d32d0b091c3b340a1e4a6c78d441e8af19590e/config.json",
+      "checked_utc": "2026-11-06T04:47:57.819744+00:00",
+      "status": 200,
+      "content_range": null,
+      "path": "runs/2026-11-06-follow-resources/minicpm-config.json",
+      "bytes": 3096,
+      "sha256": "5afa7d676c379adb9c934efb198c526ee6b87be01c2f533bcc500d36586530fc"
+    },
+    {
+      "url": "https://huggingface.co/openbmb/MiniCPM-RobotTrack/resolve/80d32d0b091c3b340a1e4a6c78d441e8af19590e/README.md",
+      "checked_utc": "2026-11-06T04:49:08.980433+00:00",
+      "status": 200,
+      "content_range": null,
+      "path": "runs/2026-11-06-follow-resources/minicpm-README.md",
+      "bytes": 8310,
+      "sha256": "6f54c275437d00fb69cafc117c6c5040ff6006d92e0e68f66f4270a32a015566"
+    }
+  ],
+  "revision": "80d32d0b091c3b340a1e4a6c78d441e8af19590e",
+  "gated": false,
+  "license": "apache-2.0",
+  "safetensors": {
+    "parameters": {
+      "F32": 15913115,
+      "BF16": 433873920
+    },
+    "total": 449787035
+  },
+  "tensor_files": [
+    {
+      "rfilename": "model.safetensors",
+      "size": 931428452,
+      "lfs": {
+        "sha256": "27cc7e58fd0797ea2dfa03b250847a7142eeedc7babbadd7bc63401d051ec7f3",
+        "size": 931428452,
+        "pointerSize": 134
+      }
+    }
+  ],
+  "single_safetensors_bytes": 931428452,
+  "header_probe": {
+    "url": "https://huggingface.co/openbmb/MiniCPM-RobotTrack/resolve/80d32d0b091c3b340a1e4a6c78d441e8af19590e/model.safetensors",
+    "checked_utc": "2026-11-06T04:49:56.605846+00:00",
+    "scope": "Header only; no tensor payload retained, no full-file digest verification",
+    "status": 206,
+    "content_range": "bytes 0-2097151/931428452",
+    "path": "runs/2026-11-06-follow-resources/minicpm-safetensors-header.json",
+    "bytes": 28144,
+    "sha256": "68ce5924aa75f231af396805757840387076aa410baf88e5aa8cf8bfbd0b277d",
+    "tensors": 245,
+    "stored_elements": 449787035,
+    "by_dtype": {
+      "F32": {
+        "elements": 15913115,
+        "payload_bytes": 63652460
+      },
+      "BF16": {
+        "elements": 433873920,
+        "payload_bytes": 867747840
+      }
+    }
+  }
+}

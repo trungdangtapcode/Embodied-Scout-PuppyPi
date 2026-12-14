@@ -1,0 +1,5 @@
+{
+  "status": "FAIL",
+  "error_type": "AssertionError",
+  "error": "Insufficient diagnostic GPU admission budget"
+}

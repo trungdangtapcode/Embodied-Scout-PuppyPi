@@ -1,0 +1,8 @@
+{
+  "url": "[temporary link removed]",
+  "status_code": 200,
+  "sha256": "bf7c7a80a0b6253760a2a16a4fc2470ef700aa130b0749be9723ca036019b038",
+  "verified_response_digest": true,
+  "at_unix_s": 1793890192.2437382,
+  "scope": "Viewing artifact only. No frontend bundle, backend, APK, model profile, motion state or store changed."
+}

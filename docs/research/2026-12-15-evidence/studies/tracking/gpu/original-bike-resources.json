@@ -1,0 +1,152 @@
+{
+  "command": [
+    ".venv-tracking/bin/python",
+    "scripts/research_tracking_probe.py",
+    "--sources",
+    ".upstream/tracking",
+    "--weights",
+    "data/models/tracking",
+    "--input",
+    "/home/nguyentnt/PDWAIA/ecus/hi/runs/2026-11-05-gpu-tracking/cpu-upstream-bike-input.json",
+    "--output",
+    "/home/nguyentnt/PDWAIA/ecus/hi/runs/2026-11-05-gpu-tracking/gpu-original-bike",
+    "--device",
+    "cuda:0",
+    "--threads",
+    "8",
+    "--cuda-budget-mib",
+    "4096"
+  ],
+  "pid": 3483389,
+  "returncode": 0,
+  "termination_reason": null,
+  "elapsed_s": 11.137577171437442,
+  "before": {
+    "at_unix_s": 1793879349.7161167,
+    "free_mib": 15107,
+    "utilization_percent": 0,
+    "owned_process_mib": 0
+  },
+  "samples": [
+    {
+      "at_unix_s": 1793879349.8292198,
+      "free_mib": 15107,
+      "utilization_percent": 0,
+      "owned_process_mib": 0
+    },
+    {
+      "at_unix_s": 1793879350.4118438,
+      "free_mib": 15107,
+      "utilization_percent": 0,
+      "owned_process_mib": 0
+    },
+    {
+      "at_unix_s": 1793879350.9949183,
+      "free_mib": 15107,
+      "utilization_percent": 0,
+      "owned_process_mib": 0
+    },
+    {
+      "at_unix_s": 1793879351.5775666,
+      "free_mib": 15107,
+      "utilization_percent": 0,
+      "owned_process_mib": 0
+    },
+    {
+      "at_unix_s": 1793879352.1661463,
+      "free_mib": 15107,
+      "utilization_percent": 0,
+      "owned_process_mib": 0
+    },
+    {
+      "at_unix_s": 1793879352.7546222,
+      "free_mib": 15107,
+      "utilization_percent": 0,
+      "owned_process_mib": 0
+    },
+    {
+      "at_unix_s": 1793879353.3378763,
+      "free_mib": 14677,
+      "utilization_percent": 2,
+      "owned_process_mib": 424
+    },
+    {
+      "at_unix_s": 1793879353.9213717,
+      "free_mib": 14677,
+      "utilization_percent": 0,
+      "owned_process_mib": 424
+    },
+    {
+      "at_unix_s": 1793879354.5049412,
+      "free_mib": 14677,
+      "utilization_percent": 0,
+      "owned_process_mib": 424
+    },
+    {
+      "at_unix_s": 1793879355.0857444,
+      "free_mib": 14677,
+      "utilization_percent": 0,
+      "owned_process_mib": 424
+    },
+    {
+      "at_unix_s": 1793879355.6681795,
+      "free_mib": 14677,
+      "utilization_percent": 0,
+      "owned_process_mib": 504
+    },
+    {
+      "at_unix_s": 1793879356.248824,
+      "free_mib": 14385,
+      "utilization_percent": 0,
+      "owned_process_mib": 716
+    },
+    {
+      "at_unix_s": 1793879356.8279302,
+      "free_mib": 14331,
+      "utilization_percent": 0,
+      "owned_process_mib": 770
+    },
+    {
+      "at_unix_s": 1793879357.412555,
+      "free_mib": 14331,
+      "utilization_percent": 0,
+      "owned_process_mib": 770
+    },
+    {
+      "at_unix_s": 1793879357.9971442,
+      "free_mib": 14331,
+      "utilization_percent": 0,
+      "owned_process_mib": 770
+    },
+    {
+      "at_unix_s": 1793879358.5811734,
+      "free_mib": 14215,
+      "utilization_percent": 1,
+      "owned_process_mib": 886
+    },
+    {
+      "at_unix_s": 1793879359.1683614,
+      "free_mib": 14163,
+      "utilization_percent": 3,
+      "owned_process_mib": 938
+    },
+    {
+      "at_unix_s": 1793879359.7565887,
+      "free_mib": 14163,
+      "utilization_percent": 0,
+      "owned_process_mib": 938
+    },
+    {
+      "at_unix_s": 1793879360.3535616,
+      "free_mib": 15107,
+      "utilization_percent": 0,
+      "owned_process_mib": 0
+    }
+  ],
+  "after": {
+    "at_unix_s": 1793879360.9360685,
+    "free_mib": 15107,
+    "utilization_percent": 0,
+    "owned_process_mib": 0
+  }
+}

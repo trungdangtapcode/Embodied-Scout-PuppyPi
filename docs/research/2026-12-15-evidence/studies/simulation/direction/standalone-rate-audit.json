@@ -1,0 +1,20 @@
+[
+  {
+    "requested_x_cm_s": 1.2,
+    "abs_target_qdot_p95_rad_s": 11.232792207797566,
+    "abs_target_qdot_max_rad_s": 17.652123441405816,
+    "fraction_target_rate_over_urdf_2rad_s": 0.2708333333333333
+  },
+  {
+    "requested_x_cm_s": 2.0,
+    "abs_target_qdot_p95_rad_s": 11.238503851288383,
+    "abs_target_qdot_max_rad_s": 17.681837202512305,
+    "fraction_target_rate_over_urdf_2rad_s": 0.2746478873239437
+  },
+  {
+    "requested_x_cm_s": 5.0,
+    "abs_target_qdot_p95_rad_s": 11.307247753045353,
+    "abs_target_qdot_max_rad_s": 17.898915834090698,
+    "fraction_target_rate_over_urdf_2rad_s": 0.2604166666666667
+  }
+]

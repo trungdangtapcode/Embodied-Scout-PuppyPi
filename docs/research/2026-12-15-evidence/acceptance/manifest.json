@@ -15,7 +15,8 @@
       "bytes": 146,
       "sha256": "82ab891308676f64fdb2327e0f77adb8e9ec36d84bacb927fabc4e5b85b3a705",
       "encoding": "gzip",
-      "decoded_sha256": "925f471ce515dec340321dc4d4856100a48a46a49e453934e7dad5ab8fdd0b06"
+      "decoded_sha256": "925f471ce515dec340321dc4d4856100a48a46a49e453934e7dad5ab8fdd0b06",
+      "decoded_bytes": 155
     },
     "android/android-aosp30-mttcg-Bd1Q4l/boot-progress.log.txt": {
       "source": "runs/android-aosp30-mttcg-Bd1Q4l/boot-progress.log",
@@ -53,7 +54,8 @@
       "sha256": "ef31c3434cff7a253ca7c59fc3f85b19844e0f306a7e1d88ce3a222e47050374",
       "encoding": "gzip",
       "decoded_sha256": "1765c95045a8ade94b5086593f1c356c47e71938ad74fed0d05116b2d2614db4",
-      "changes": "Omit the Android emulator ADB public key and machine identifier."
+      "changes": "Omit the Android emulator ADB public key and machine identifier.",
+      "decoded_bytes": 92917
     },
     "android/android-aosp34-tcg-14YiYroR/boot-progress.log.txt": {
       "source": "runs/android-aosp34-tcg-14YiYroR/boot-progress.log",
@@ -764,7 +766,8 @@
       "bytes": 550663,
       "sha256": "2b97c516d786ebfda24086991dd92b28dd43c71a44b6b6f5e773751d428dc961",
       "encoding": "gzip",
-      "decoded_sha256": "8c6038b27cb455a3231932f08d3175af7584e63aedd3bb71b9022dc9113ab970"
+      "decoded_sha256": "8c6038b27cb455a3231932f08d3175af7584e63aedd3bb71b9022dc9113ab970",
+      "decoded_bytes": 8509061
     },
     "tracking/tracking-1cf6792f9f85/host.log.txt": {
       "source": "runs/acceptance-tracking-1cf6792f9f85/host.log",
@@ -781,7 +784,8 @@
       "bytes": 1553293,
       "sha256": "5d429d6d4eee1f899b4ec9cf4228f091bb7c911961b2e419d0ac48d7ecaa3908",
       "encoding": "gzip",
-      "decoded_sha256": "fe64f3f27db906c62d49b5e46bce203235cbd8ee92400dffc976a945e32faf53"
+      "decoded_sha256": "fe64f3f27db906c62d49b5e46bce203235cbd8ee92400dffc976a945e32faf53",
+      "decoded_bytes": 24016908
     },
     "tracking/tracking-2afae7b43ae0/teardown-status.json": {
       "source": "runs/acceptance-tracking-2afae7b43ae0/teardown-status.json",
@@ -797,7 +801,8 @@
       "bytes": 1758938,
       "sha256": "9a45a9c9410e2e5d37f5ff51e59af8db411956b74e40de8c102fb46547dfbc88",
       "encoding": "gzip",
-      "decoded_sha256": "77c3e3350a345828ec9850009241abb0a912a8af90dc3b2cfccfd37071b428e9"
+      "decoded_sha256": "77c3e3350a345828ec9850009241abb0a912a8af90dc3b2cfccfd37071b428e9",
+      "decoded_bytes": 27175572
     },
     "tracking/tracking-4991d6338eee/browser/result.json.gz": {
       "source": "runs/acceptance-tracking-4991d6338eee/browser/result.json",
@@ -806,7 +811,8 @@
       "bytes": 394622,
       "sha256": "cc70af941200ad571f38e24bd9383f3425b4f06f716baac86cb7317394742cf4",
       "encoding": "gzip",
-      "decoded_sha256": "6e7e66dcac7ebfa423fd8063bd2a646a9ce0eebe316077cdfc749a52e5395178"
+      "decoded_sha256": "6e7e66dcac7ebfa423fd8063bd2a646a9ce0eebe316077cdfc749a52e5395178",
+      "decoded_bytes": 6016103
     },
     "tracking/tracking-5b05ce5edb5c/browser/result.json.gz": {
       "source": "runs/acceptance-tracking-5b05ce5edb5c/browser/result.json",
@@ -815,7 +821,8 @@
       "bytes": 1625099,
       "sha256": "8d95454e2e65e8bf25b72087b8e583b457879482191e23d91080027734c5e698",
       "encoding": "gzip",
-      "decoded_sha256": "bd56f2cd14f5d26cfa74d0b9d02e56c55d2c251282d38f529d4962c25cfc6ea4"
+      "decoded_sha256": "bd56f2cd14f5d26cfa74d0b9d02e56c55d2c251282d38f529d4962c25cfc6ea4",
+      "decoded_bytes": 25321474
     },
     "tracking/tracking-5b05ce5edb5c/teardown-status.json": {
       "source": "runs/acceptance-tracking-5b05ce5edb5c/teardown-status.json",
@@ -831,7 +838,8 @@
       "bytes": 1600386,
       "sha256": "545a10f3001ef273919ea8928992801a67c97487c043e0f5d60ea06c8ba7b841",
       "encoding": "gzip",
-      "decoded_sha256": "15d25f269aa868ac9b456e706f1d01d4a58e9e54473776a50bbe5b3b249b9deb"
+      "decoded_sha256": "15d25f269aa868ac9b456e706f1d01d4a58e9e54473776a50bbe5b3b249b9deb",
+      "decoded_bytes": 24806087
     },
     "tracking/tracking-78e3427699dc/browser/result.json.gz": {
       "source": "runs/acceptance-tracking-78e3427699dc/browser/result.json",
@@ -840,7 +848,8 @@
       "bytes": 336308,
       "sha256": "ef70f32d4d65777ea1a272c8953e741f2a4de6b7e6b8b27b32e212b44078a615",
       "encoding": "gzip",
-      "decoded_sha256": "5a4e6da5e796165aaf4a9efec02a1b7d0c9ddd5c218cace5f72f8d87690490be"
+      "decoded_sha256": "5a4e6da5e796165aaf4a9efec02a1b7d0c9ddd5c218cace5f72f8d87690490be",
+      "decoded_bytes": 5168637
     },
     "tracking/tracking-8ac437d088e6/browser/result.json.gz": {
       "source": "runs/acceptance-tracking-8ac437d088e6/browser/result.json",
@@ -849,7 +858,8 @@
       "bytes": 1580054,
       "sha256": "a7542e84fe440fe3ae5a4ee77f1e79e0579dbba8c2060ea0ddc1419fdcdaa90c",
       "encoding": "gzip",
-      "decoded_sha256": "b3000fbc86ff56d3e50a68fa9016bc543e0a4f8ee9377b8b75836eba6cc77c80"
+      "decoded_sha256": "b3000fbc86ff56d3e50a68fa9016bc543e0a4f8ee9377b8b75836eba6cc77c80",
+      "decoded_bytes": 24456348
     },
     "tracking/tracking-8ac437d088e6/duration-verification.json": {
       "source": "runs/acceptance-tracking-8ac437d088e6/duration-verification.json",
@@ -893,7 +903,8 @@
       "bytes": 1544343,
       "sha256": "6c47d48379a131b50601ee3898dc483c6af562c79df5055f3e2c217e48d1f39a",
       "encoding": "gzip",
-      "decoded_sha256": "a84dbf7f123436436ee17eed297fa719d0f41896cf507e82de52cd34e2d998ec"
+      "decoded_sha256": "a84dbf7f123436436ee17eed297fa719d0f41896cf507e82de52cd34e2d998ec",
+      "decoded_bytes": 23948960
     },
     "tracking/tracking-c8abc5c3add4/teardown-status.json": {
       "source": "runs/acceptance-tracking-c8abc5c3add4/teardown-status.json",
@@ -916,7 +927,8 @@
       "bytes": 1491283,
       "sha256": "72bfb2a21b12d8a08f7cf462924b7d3fcf1a41e3c31586aee6ac9b7d4722c867",
       "encoding": "gzip",
-      "decoded_sha256": "e2068c8d12ad5f335491c78512581091d1429f720bdc653daaad5962b0cebcb8"
+      "decoded_sha256": "e2068c8d12ad5f335491c78512581091d1429f720bdc653daaad5962b0cebcb8",
+      "decoded_bytes": 23463657
     },
     "tracking/tracking-native-source-probe-IJT6sAAp/comparison.json": {
       "source": "runs/tracking-native-source-probe-IJT6sAAp/comparison.json",

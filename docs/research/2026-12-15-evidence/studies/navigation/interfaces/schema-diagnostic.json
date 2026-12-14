@@ -1,0 +1,19 @@
+{
+  "scope": "Extracted ORIGINAL QueryBody class on host Pydantic; no server/model imports, decoded image, model loading or inference",
+  "pydantic_version": "2.14.2",
+  "submitted_keys": [
+    "id",
+    "image",
+    "instruction",
+    "box",
+    "mask"
+  ],
+  "retained_keys": [
+    "id",
+    "image",
+    "instruction"
+  ],
+  "box_retained": false,
+  "mask_retained": false,
+  "original_class_line": 32
+}

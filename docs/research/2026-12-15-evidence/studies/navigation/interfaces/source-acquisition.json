@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://github.com/OpenBMB/MiniCPM-Robot.git",
+    "revision": "f666593066641d2c0cef06bc17bfb1e954547674",
+    "source_file": "MiniCPM-RobotTrack/minicpm_robot_track/evaluation/policy.py",
+    "path": "runs/2026-11-07-target-interface-history/mini-policy.py",
+    "bytes": 5540,
+    "sha256": "ff58c1d7820c0f235dc7e7215bebbf6a1b9019b6cdc9ddc9364e9130c83da3ba"
+  },
+  {
+    "url": "https://github.com/om-ai-lab/VLX-Go.git",
+    "revision": "1818ba22e2c8e472653b60fa57eaea9bd14743c5",
+    "source_file": "evaluation/agent.py",
+    "path": "runs/2026-11-07-target-interface-history/vlx-eval-agent.py",
+    "bytes": 13640,
+    "sha256": "312845091284cd233c5bdf80b1c89164e21b830ac71f5c83c8c555758bee7d5c"
+  },
+  {
+    "url": "https://github.com/om-ai-lab/VLX-Go.git",
+    "revision": "1818ba22e2c8e472653b60fa57eaea9bd14743c5",
+    "source_file": "vlxgo/runtime.py",
+    "path": "runs/2026-11-07-target-interface-history/vlx-config.py",
+    "bytes": 4955,
+    "sha256": "3f05b86bf4bf5f3b744a5bc9eef229d4fd41a2506d10700a61b40dceea829d09"
+  }
+]

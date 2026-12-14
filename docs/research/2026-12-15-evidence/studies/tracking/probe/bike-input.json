@@ -1,0 +1,11 @@
+{
+  "seed_kind": "upstream_example_supplied_mask",
+  "frames": [
+    "/home/nguyentnt/PDWAIA/ecus/hi/runs/interactive-tracking-research-2026-11-02/cutie/examples/images/bike/00000.jpg",
+    "/home/nguyentnt/PDWAIA/ecus/hi/runs/interactive-tracking-research-2026-11-02/cutie/examples/images/bike/00001.jpg",
+    "/home/nguyentnt/PDWAIA/ecus/hi/runs/interactive-tracking-research-2026-11-02/cutie/examples/images/bike/00002.jpg",
+    "/home/nguyentnt/PDWAIA/ecus/hi/runs/interactive-tracking-research-2026-11-02/cutie/examples/images/bike/00003.jpg"
+  ],
+  "mask_path": "/home/nguyentnt/PDWAIA/ecus/hi/runs/interactive-tracking-research-2026-11-02/cutie/examples/masks/bike/00000.png",
+  "mode": "upstream_supplied_real_image_example; no PuppyPi hardware"
+}

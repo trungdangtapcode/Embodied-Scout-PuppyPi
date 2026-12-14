@@ -1,0 +1,12 @@
+{
+  "input": "runs/acceptance-tracking-14ef0ea45fb6/browser/result.json",
+  "scoped_evidence": {
+    "before_preceding_inference": 0,
+    "during_preceding_inference": 36,
+    "after_preceding_inference_before_publication_stamp": 15,
+    "after_preceding_publication_stamp": 12,
+    "missing_time_evidence": 0
+  },
+  "processed_frames": 1431,
+  "verdict": "fail"
+}

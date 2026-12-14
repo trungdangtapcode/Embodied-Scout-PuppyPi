@@ -1,0 +1,37 @@
+[
+  {
+    "local_path": ".upstream/follow-trackvla",
+    "revision": "c69f9d98a73c8c9d16c7cf49351354c32d8bc0cd",
+    "origin": "https://github.com/shaoanwang/TrackVLA.git",
+    "files": {
+      "baseline_agent.py": "7034c6c932584bd8c91649cac8a35e7bfdbf56225e9e3bc130276be7166133df"
+    }
+  },
+  {
+    "local_path": ".upstream/follow-vlx-go",
+    "revision": "1818ba22e2c8e472653b60fa57eaea9bd14743c5",
+    "origin": "https://github.com/om-ai-lab/VLX-Go.git",
+    "files": {
+      "vlxgo/runtime.py": "3f05b86bf4bf5f3b744a5bc9eef229d4fd41a2506d10700a61b40dceea829d09",
+      "vlxgo/agent.py": "da451d8b35cd66f19bde65b332d4c66e31581f900a09c48c61d17b15cc6d520c",
+      "evaluation/agent.py": "312845091284cd233c5bdf80b1c89164e21b830ac71f5c83c8c555758bee7d5c"
+    }
+  },
+  {
+    "local_path": ".upstream/follow-minicpm-robot",
+    "revision": "f666593066641d2c0cef06bc17bfb1e954547674",
+    "origin": "https://github.com/OpenBMB/MiniCPM-Robot.git",
+    "files": {
+      "MiniCPM-RobotTrack/minicpm_robot_track/evaluation/runner.py": "844046f6bc2c7affb88234f6afc0b006baa17b9bd3db81e787337a612eabfbc3"
+    }
+  },
+  {
+    "local_path": ".upstream/follow-nomad",
+    "revision": "dca79815b704e5aa9c6bdc3082351f9e3b2848c2",
+    "origin": "https://github.com/PrieureDeSion/visualnav-transformer.git",
+    "files": {
+      "deployment/src/explore.py": "509a74582c64cda96f8552e0a425ed4caad43108c57f5f4c2e8cac72d8e4c211",
+      "train/vint_train/models/nomad/nomad_vint.py": "87c2440ee1ffe9b6ecbdfc17c9fff2223ac90096bd3abd75ee0b59a0c0a67224"
+    }
+  }
+]

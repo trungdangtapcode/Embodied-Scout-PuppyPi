@@ -1,0 +1,39 @@
+[
+  {
+    "url": "https://github.com/lightorigins/LightNav-0",
+    "path": ".upstream/follow-lightnav0",
+    "revision": "3015508b70fb6e30bbd66701e94c9b916dcb8df8",
+    "commit_date": "2026-09-17T16:55:59+08:00",
+    "source_state": "",
+    "inspection": "Static source inspection only; no import, inference, benchmark reproduction or robot execution.",
+    "files": {
+      "README.md": "8fec7f7816fcb8c96125a355cbd62e775da2d532ac3b9100603cfdb0351329c9",
+      "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "docs/GETTING_STARTED.md": "85247a49a5231afc6852ff2e2c4f715802ac7e04a8b89957a9cc4f2c0194b103",
+      "docs/CONFIGURATION.md": "a0bc7f1d331ad7a23ef36034975033d8b4f1259eeeef9f254e15afc472f7647e",
+      "docs/DEPLOYMENT.md": "3f807570f9241773c33b296bcea279a610f8374755660148272c77bbad66d404",
+      "src/lightnav/inference/model.py": "e745d3f7755eba62834168ec5e1676b611d5cf47e866a256d44f13accdbe44c1",
+      "src/lightnav/inference/engine.py": "0c955a7bee0df7363165c64f5e4b20bd065c1f132c36c50967fe9b2530c67ec0",
+      "src/lightnav/traj_vocab.py": "84c83780ba893d468e7529f5de44223f5f2aa44c099eb46fac3edb1786c14f0d",
+      "src/lightnav/serving/ws_server.py": "303cdb777e911087b62f6545b8da8e391c132ee9dbc9c622cb5627dc80e60701",
+      "robot_deploy/README.md": "eb052008e98b5a011655aa7776c819913faa4bf0868939f9f83902ab085b4341"
+    }
+  },
+  {
+    "url": "https://github.com/MedlarTea/referTrack",
+    "path": ".upstream/follow-refertrack",
+    "revision": "80f8529e182c6a5cb6984d8a6b7d3e8cb1f3a588",
+    "commit_date": "2026-10-08T16:11:04+08:00",
+    "source_state": "",
+    "inspection": "Static source inspection only; no import, inference, benchmark reproduction or robot execution.",
+    "files": {
+      "README.md": "2e6befa1fa779f02293854c4ec0c50205e93caac548911bb479a520cf419662f",
+      "LICENSE": "fe5302eefe1169cbf05e2261661cbe26d7f98d152d92d8bdbca4c0f432a850fd",
+      "referTrack/constants.py": "651fda0c7a28d8f91448553233b87f32846ed961d85cd7a91d0573f861b9bbb5",
+      "referTrack/model/referTrack.py": "b49555e1ed537ea0dad8501cbd2809ebdc25cee31ef4d3bbe36376c69902ceec",
+      "referTrack/eval/load_refer_ckpt.py": "1fc05ae2e22a5cf0a7e869c0c61ab63c2121855f4f885abb1c21e2ce1bdfbf68",
+      "referTrack/eval/run_eval_refer_video.py": "d30a6da3cbe07f816ab568e6b3317f7beb9d5c14d2a5ed3762620adeac2410e3",
+      "referTrack/baseline/trained_agent_refer.py": "521e0747e17a4e831b2e25a57e99ed365806b1f760e4378272ffb52b2e44fd2c"
+    }
+  }
+]

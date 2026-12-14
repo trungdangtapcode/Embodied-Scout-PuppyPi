@@ -1,0 +1,42 @@
+[
+  {
+    "name": "vlx-go",
+    "url": "https://arxiv.org/html/2610.19361v1",
+    "local_path": "runs/2026-11-12-target-absence-research/vlx-go.html",
+    "bytes": 169754,
+    "sha256": "eecce24f0e8e8a4c06dc24a3eec75fcb467c3f2b6180f6eee92e4beeae64731f"
+  },
+  {
+    "name": "trackvla",
+    "url": "https://arxiv.org/html/2505.23189v1",
+    "local_path": "runs/2026-11-12-target-absence-research/trackvla.html",
+    "bytes": 280426,
+    "sha256": "bbefa0708f4db2dfcd05604434b4dc5fcff36c8bae6a5d762d534a5e6e642cfa"
+  },
+  {
+    "name": "vp-evt",
+    "url": "https://arxiv.org/html/2610.21999v1",
+    "local_path": "runs/2026-11-12-target-absence-research/vp-evt.html",
+    "bytes": 213129,
+    "sha256": "cfa4e22f44c0426f8a85e46afdb90f80ec7658fec44f2d6edc04817c379150e7"
+  },
+  {
+    "name": "trace",
+    "url": "https://arxiv.org/html/2610.41275v1",
+    "local_path": "runs/2026-11-12-target-absence-research/trace.html",
+    "bytes": 762846,
+    "sha256": "14d9bdb9e40b22e9bb0b2d89f0591d3969a23f2e9192d6ee4171d6bb61d5c117"
+  },
+  {
+    "name": "nomad",
+    "url": "https://arxiv.org/html/2310.07896v2",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "name": "nomad-project",
+    "url": "https://general-navigation-models.github.io/nomad/",
+    "local_path": "runs/2026-11-12-target-absence-research/nomad-project.html",
+    "bytes": 27066,
+    "sha256": "101fb272c4f32c08cd64ddd0d9ac4a43ae476f3c6d6493210c978161a9aae3b1"
+  }
+]

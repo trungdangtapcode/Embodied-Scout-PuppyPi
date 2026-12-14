@@ -1,0 +1,18 @@
+{
+  "original_run": "runs/acceptance-tracking-14ef0ea45fb6",
+  "opencv_version": "4.13.0",
+  "numpy_version": "2.5.4",
+  "original_observations": 1433,
+  "unique_mask_digests": 557,
+  "box_mismatches": 0,
+  "ms": {
+    "old_ms": {
+      "median": 1.591448,
+      "p95": 2.533323
+    },
+    "candidate_ms": {
+      "median": 0.056532,
+      "p95": 0.261554
+    }
+  }
+}

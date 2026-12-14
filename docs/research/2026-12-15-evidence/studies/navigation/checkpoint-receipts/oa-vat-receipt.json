@@ -1,0 +1,40 @@
+{
+  "name": "oa-vat",
+  "repo": "Harry2222/follow-dp-unrealcv",
+  "receipts": [
+    {
+      "url": "https://huggingface.co/api/models/Harry2222/follow-dp-unrealcv?blobs=true",
+      "checked_utc": "2026-11-06T04:48:48.495491+00:00",
+      "status": 200,
+      "content_range": null,
+      "path": "runs/2026-11-06-follow-resources/oa-vat-manifest.json",
+      "bytes": 1200,
+      "sha256": "ce08be46f80808060519d6bbb68043fc93e7ea1c29a74805cbf533329c06366c"
+    },
+    {
+      "url": "https://huggingface.co/Harry2222/follow-dp-unrealcv/resolve/a80f9e3a36b1aee9ca93e68c502d940d270f96b2/README.md",
+      "checked_utc": "2026-11-06T04:49:07.287724+00:00",
+      "status": 200,
+      "content_range": null,
+      "path": "runs/2026-11-06-follow-resources/oa-vat-README.md",
+      "bytes": 7797,
+      "sha256": "339740960d6cae9893a15fb0be89fab9b7cf1d59b0b256e7f04383bee24e5c0e"
+    }
+  ],
+  "revision": "a80f9e3a36b1aee9ca93e68c502d940d270f96b2",
+  "gated": false,
+  "license": null,
+  "safetensors": null,
+  "tensor_files": [
+    {
+      "rfilename": "checkpoints/dp_unrealcv_20k_ep40.ckpt",
+      "size": 4379590063,
+      "lfs": {
+        "sha256": "602bbb377030df53efd79a04992cf170b7626fa207b5ed597491b5135b129267",
+        "size": 4379590063,
+        "pointerSize": 135
+      }
+    }
+  ],
+  "single_safetensors_bytes": 0
+}

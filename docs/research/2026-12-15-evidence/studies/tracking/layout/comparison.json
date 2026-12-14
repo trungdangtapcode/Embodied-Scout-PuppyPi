@@ -1,0 +1,41 @@
+{
+  "scope": "native hosted profile 3 and separate offline FP32 diagnostic",
+  "native_run": "runs/acceptance-tracking-8vdyiQnQ",
+  "gap": {
+    "phase": "live",
+    "reason": "source_gap",
+    "observed_s": 0.6756620407104492,
+    "limit_s": 0.6
+  },
+  "native_published_observations": 8,
+  "native_painted_pairs": 7,
+  "native_median_model_ms_post_seed": 389.44126199930906,
+  "native_median_before_model_ms_post_seed": 195.25537109375,
+  "native_median_after_model_ms_post_seed": 5.992919921875,
+  "offline_layouts": {
+    "baseline-before": {
+      "live_samples": 24,
+      "live_median_ms": 252.84673098940402,
+      "live_max_ms": 413.6392429936677,
+      "live_at_or_below_200_ms": 0,
+      "max_changed_mask_pixels": 0,
+      "convolution_weights_with_changed_strides": 0
+    },
+    "channels-last": {
+      "live_samples": 24,
+      "live_median_ms": 211.61406103055924,
+      "live_max_ms": 1298.9717489108443,
+      "live_at_or_below_200_ms": 8,
+      "max_changed_mask_pixels": 0,
+      "convolution_weights_with_changed_strides": 102
+    },
+    "baseline-after": {
+      "live_samples": 24,
+      "live_median_ms": 270.68994753062725,
+      "live_max_ms": 929.6488841064274,
+      "live_at_or_below_200_ms": 0,
+      "max_changed_mask_pixels": 0,
+      "convolution_weights_with_changed_strides": 0
+    }
+  }
+}

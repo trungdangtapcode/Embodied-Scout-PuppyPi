@@ -1,0 +1,200 @@
+[
+  {
+    "url": "https://huggingface.co/api/models/LightOriginsHQ/LightNav-0?blobs=true",
+    "path": "runs/2026-11-06-follow-sota/LightNav-0-hf.json",
+    "sha256": "dacacdc95383a73d52218c833f3ceb941ef03db75577c8602f0ed6b4d6706b0d",
+    "model_revision": "826dc5fbfa37afa8293d2e336d329b6ffc0bfb64",
+    "lastModified": "2026-09-03T03:12:30.000Z",
+    "gated": false,
+    "files": [
+      {
+        "name": ".gitattributes",
+        "size": 1623,
+        "lfs": null
+      },
+      {
+        "name": "README.md",
+        "size": 3867,
+        "lfs": null
+      },
+      {
+        "name": "action_tokenizer/alpha_per_source.json",
+        "size": 97,
+        "lfs": null
+      },
+      {
+        "name": "action_tokenizer/codebook_l0.npy",
+        "size": 30848,
+        "lfs": {
+          "sha256": "daaea83b3ae4637a042d1f61b34a687870d735ef709689e02c1e43d39aab6e16",
+          "size": 30848,
+          "pointerSize": 130
+        }
+      },
+      {
+        "name": "action_tokenizer/codebook_l1.npy",
+        "size": 30848,
+        "lfs": {
+          "sha256": "dfde603f96b333cda4c676613ac2f772cec3906a8dbbb7a7415bfeb4aa04e4bf",
+          "size": 30848,
+          "pointerSize": 130
+        }
+      },
+      {
+        "name": "action_tokenizer/codebook_l2.npy",
+        "size": 30848,
+        "lfs": {
+          "sha256": "2a7b186159bc9375997535008028930efe09c9b239a522639aff6febfac6c51c",
+          "size": 30848,
+          "pointerSize": 130
+        }
+      },
+      {
+        "name": "action_tokenizer/distance_l0.npy",
+        "size": 262272,
+        "lfs": {
+          "sha256": "c52ba050dee23d720a805630eb9ff2530437cf6f0acc9de2ffd5b5658f6fb232",
+          "size": 262272,
+          "pointerSize": 131
+        }
+      },
+      {
+        "name": "action_tokenizer/distance_l1.npy",
+        "size": 262272,
+        "lfs": {
+          "sha256": "4468921632e795389edf00bdb879bbf1670f4ed1e0a001649d7350a4e7669f5d",
+          "size": 262272,
+          "pointerSize": 131
+        }
+      },
+      {
+        "name": "action_tokenizer/distance_l2.npy",
+        "size": 262272,
+        "lfs": {
+          "sha256": "27c0ed18606d53cfb5c47f8f822345c2c509c30979ad106607bd610125d0b509",
+          "size": 262272,
+          "pointerSize": 131
+        }
+      },
+      {
+        "name": "action_tokenizer/jacobian_weights.npy",
+        "size": 248,
+        "lfs": {
+          "sha256": "43872af8deba9986c40da98b8511f5b94b3353a053132b22f7a190b2d7cf9feb",
+          "size": 248,
+          "pointerSize": 128
+        }
+      },
+      {
+        "name": "action_tokenizer/manifest.json",
+        "size": 1003,
+        "lfs": null
+      },
+      {
+        "name": "chat_template.jinja",
+        "size": 5292,
+        "lfs": null
+      },
+      {
+        "name": "config.json",
+        "size": 1844,
+        "lfs": null
+      },
+      {
+        "name": "eval_config.json",
+        "size": 2597,
+        "lfs": null
+      },
+      {
+        "name": "model-00001-of-00001.safetensors",
+        "size": 9695744034,
+        "lfs": {
+          "sha256": "ffc4a925378a881afa761865048eb8d07c55cacf5eaf66548b6641c39f67af18",
+          "size": 9695744034,
+          "pointerSize": 135
+        }
+      },
+      {
+        "name": "model.safetensors.index.json",
+        "size": 64799,
+        "lfs": null
+      },
+      {
+        "name": "processor_config.json",
+        "size": 1195,
+        "lfs": null
+      },
+      {
+        "name": "tokenizer.json",
+        "size": 12240884,
+        "lfs": {
+          "sha256": "5ef513b0453e878d3ef6c1c3a51a11403a404358b763f4d83e23b2c3815f2ab6",
+          "size": 12240884,
+          "pointerSize": 133
+        }
+      },
+      {
+        "name": "tokenizer_config.json",
+        "size": 62758,
+        "lfs": null
+      },
+      {
+        "name": "wechat_group.png",
+        "size": 340659,
+        "lfs": {
+          "sha256": "29c07f5b1b640473ae72f5d067b78360e70abb727e54520c1e177ce6f8a89252",
+          "size": 340659,
+          "pointerSize": 131
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://huggingface.co/api/models/hjyeee/ReferTrack-Qwen3-4B?blobs=true",
+    "path": "runs/2026-11-06-follow-sota/ReferTrack-Qwen3-4B-hf.json",
+    "sha256": "c3ba241b113ac26670ea2554b3403f298f8bd63e0d67b4c2f3d8538a88b7b007",
+    "model_revision": "998f50e032aab64083fadf51e1cefa2663012b75",
+    "lastModified": "2026-09-29T09:12:43.000Z",
+    "gated": false,
+    "files": [
+      {
+        "name": ".gitattributes",
+        "size": 1519,
+        "lfs": null
+      },
+      {
+        "name": "README.md",
+        "size": 4123,
+        "lfs": null
+      },
+      {
+        "name": "config.json",
+        "size": 1026,
+        "lfs": null
+      },
+      {
+        "name": "model_config.json",
+        "size": 1026,
+        "lfs": null
+      },
+      {
+        "name": "refertrack_qwen3_4b.pt",
+        "size": 8183138030,
+        "lfs": {
+          "sha256": "4e8436cca67c685d6d08e58451b517f927657107fab8ba66e4ffea483d642b94",
+          "size": 8183138030,
+          "pointerSize": 135
+        }
+      },
+      {
+        "name": "refertrack_qwen3_4b_stage1.pt",
+        "size": 139348213,
+        "lfs": {
+          "sha256": "f68911fdaf53e01640e26610fb9b9a56efe7caa144ea4307fa85add56d1bc866",
+          "size": 139348213,
+          "pointerSize": 134
+        }
+      }
+    ]
+  }
+]

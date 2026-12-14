@@ -1,0 +1,31 @@
+[
+  {
+    "url": "https://web.mit.edu/amcp/OldFiles/drg/Chaumette_Part_I.pdf",
+    "final_url": "https://web.mit.edu/amcp/OldFiles/drg/Chaumette_Part_I.pdf",
+    "path": "runs/2026-11-06-target-following/visual-servo-I.pdf",
+    "sha256": "ecf10f1a73e421792e6e8bf574af41e1b3cf4d39bc4d749435ea5ccc0d2a99fd",
+    "bytes": 723131,
+    "status": "fetched"
+  },
+  {
+    "url": "https://web.eecs.umich.edu/~kuipers/papers/Park-icra-11.pdf",
+    "final_url": "https://web.eecs.umich.edu/~kuipers/papers/Park-icra-11.pdf",
+    "path": "runs/2026-11-06-target-following/graceful-motion.pdf",
+    "sha256": "e4ee698bf67a8c0a2bd165e0f3e29a43993dfc7d2209ffcca692020d7e8e9f29",
+    "bytes": 771315,
+    "status": "fetched"
+  },
+  {
+    "url": "https://visp-doc.inria.fr/doxygen/visp-daily/tutorial-simu-robot-pioneer.html",
+    "final_url": "https://visp-doc.inria.fr/doxygen/visp-daily/tutorial-simu-robot-pioneer.html",
+    "path": "runs/2026-11-06-target-following/visp-pioneer.html",
+    "sha256": "5caa937ef54a19eb6fce3eeeb3606c97e91bdc3b77228dac7a9e5c4009c44ebf",
+    "bytes": 48521,
+    "status": "fetched"
+  },
+  {
+    "url": "https://docs.nav2.org/configuration/packages/configuring-following-server.html",
+    "status": "FAIL",
+    "error": "Client error '404 Not Found' for url 'https://docs.nav2.org/configuration/packages/configuring-following-server.html'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+  }
+]

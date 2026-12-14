@@ -1,0 +1,30 @@
+[
+  {
+    "path": ".upstream/ros-controllers-0.22.0/effort_controllers/src/joint_position_controller.cpp",
+    "sha256": "203b88f2866bed4625c76f035e33095c10abbe900e78bcd387c364066eafe302"
+  },
+  {
+    "path": ".upstream/ros-control-0.20.0/joint_limits_interface/include/joint_limits_interface/joint_limits_interface.h",
+    "sha256": "58448abde81558a9da35120fa5cce0c268b4c368e3aabd2e26edaba68e5193ac"
+  },
+  {
+    "path": ".upstream/gazebo-ros-pkgs/gazebo_ros_control/src/default_robot_hw_sim.cpp",
+    "sha256": "80067631a318fb9e4e15e646474351647b46a2ecf0fe0a439792a68008232a5d"
+  },
+  {
+    "path": ".upstream/hiwonder-puppypi-ros1/puppy_control/scripts/remote_control_joystick.py",
+    "sha256": "bbecd7382fc3fd6f55b482d4a734d54f33114002764341bcfecd0ebc3d3bd571"
+  },
+  {
+    "path": ".upstream/puppypi-device-20261112/noetic/files/home/ubuntu/puppypi/src/puppy_control/scripts/puppy.py",
+    "sha256": "eb706f48115e51be034ada9a29fe77e6b46b506d8dacf0eaed39f5890cd7950d"
+  },
+  {
+    "path": "robot_runtime/vendor/puppy_description/urdf/puppy.urdf.xacro",
+    "sha256": "03fea84be33bed8bc15a339a3d927f3fe2788c92fa816d34e1d6c660012d92de"
+  },
+  {
+    "path": "robot_runtime/vendor/puppy_description/config/gazebo_control.yaml",
+    "sha256": "15dad8c30330bf922bb970c27eef2ef67fe0e7821d4469833eb8d5e27615946d"
+  }
+]

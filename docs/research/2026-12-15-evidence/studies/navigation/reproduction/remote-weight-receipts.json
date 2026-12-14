@@ -1,0 +1,29 @@
+[
+  {
+    "asset": "task",
+    "url": "https://huggingface.co/api/models/openbmb/MiniCPM-RobotTrack/revision/80d32d0b091c3b340a1e4a6c78d441e8af19590e?blobs=true",
+    "revision": "80d32d0b091c3b340a1e4a6c78d441e8af19590e",
+    "metadata_sha256": "f867d03dc087ac89fb178a736fa67e8f625087fd46972763065545c15e4fdf9b",
+    "remote_lfs_sha256": "27cc7e58fd0797ea2dfa03b250847a7142eeedc7babbadd7bc63401d051ec7f3",
+    "local_manifest_sha256": "27cc7e58fd0797ea2dfa03b250847a7142eeedc7babbadd7bc63401d051ec7f3",
+    "matches": true
+  },
+  {
+    "asset": "dino",
+    "url": "https://huggingface.co/api/models/facebook/dinov3-vits16-pretrain-lvd1689m/revision/114c1379950215c8b35dfcd4e90a5c251dde0d32?blobs=true",
+    "revision": "114c1379950215c8b35dfcd4e90a5c251dde0d32",
+    "metadata_sha256": "0f103751b53d98f28fd0d76c3f49bf72361177f29891067c1629421f79f35a9d",
+    "remote_lfs_sha256": "4610ad75edef83e75afdebf162d148dc628045ea6cbb83d67d4708c709c4f91d",
+    "local_manifest_sha256": "4610ad75edef83e75afdebf162d148dc628045ea6cbb83d67d4708c709c4f91d",
+    "matches": true
+  },
+  {
+    "asset": "siglip",
+    "url": "https://huggingface.co/api/models/google/siglip-so400m-patch14-384/revision/9fdffc58afc957d1a03a25b10dba0329ab15c2a3?blobs=true",
+    "revision": "9fdffc58afc957d1a03a25b10dba0329ab15c2a3",
+    "metadata_sha256": "292eb7d70a003f001f355493cdf060e50f24203b24e1953a1098861501f823df",
+    "remote_lfs_sha256": "ea2abad2b7f8a9c1aa5e49a244d5d57ffa71c56f720c94bc5d240ef4d6e1d94a",
+    "local_manifest_sha256": "ea2abad2b7f8a9c1aa5e49a244d5d57ffa71c56f720c94bc5d240ef4d6e1d94a",
+    "matches": true
+  }
+]

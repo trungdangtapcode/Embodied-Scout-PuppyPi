@@ -1,0 +1,558 @@
+[
+  {
+    "label": "fwd_0.72",
+    "x_cm_s": 0.72,
+    "yaw_rad_s": 0,
+    "hold_s": 5,
+    "nominal_forward_cm": 3.5999999999999996,
+    "nominal_yaw_deg": 0.0,
+    "held": {
+      "forward_cm": -2.295801984971388,
+      "left_cm": -0.09608985635068842,
+      "yaw_deg": -0.03719468235160198
+    },
+    "net_after_stop": {
+      "forward_cm": -3.2141624521874537,
+      "left_cm": -0.08237335267300662,
+      "yaw_deg": -0.1067752926253271
+    },
+    "callback": "VelocityAutogaitFun",
+    "profile": "original_Stand_GaitConfigFast_v1",
+    "fault": null,
+    "drive_error": null,
+    "run": "autogait-397bb5c2"
+  },
+  {
+    "label": "fwd_5",
+    "x_cm_s": 5,
+    "yaw_rad_s": 0,
+    "hold_s": 3,
+    "nominal_forward_cm": 15,
+    "nominal_yaw_deg": 0.0,
+    "held": {
+      "forward_cm": 9.74107858418797,
+      "left_cm": -0.5927972115772344,
+      "yaw_deg": -4.558309754288956
+    },
+    "net_after_stop": {
+      "forward_cm": 9.593397406308476,
+      "left_cm": -0.5958659387340778,
+      "yaw_deg": -4.8003649820944805
+    },
+    "callback": "VelocityAutogaitFun",
+    "profile": "original_Stand_GaitConfigFast_v1",
+    "fault": null,
+    "drive_error": null,
+    "run": "autogait-397bb5c2"
+  },
+  {
+    "label": "back_5",
+    "x_cm_s": -5,
+    "yaw_rad_s": 0,
+    "hold_s": 3,
+    "nominal_forward_cm": -15,
+    "nominal_yaw_deg": 0.0,
+    "held": {
+      "forward_cm": -17.842626931234232,
+      "left_cm": -0.2171004257638106,
+      "yaw_deg": 1.423282547880223
+    },
+    "net_after_stop": {
+      "forward_cm": -18.19546955926271,
+      "left_cm": -0.19794998870181907,
+      "yaw_deg": 1.5161605713083492
+    },
+    "callback": "VelocityAutogaitFun",
+    "profile": "original_Stand_GaitConfigFast_v1",
+    "fault": null,
+    "drive_error": null,
+    "run": "autogait-397bb5c2"
+  },
+  {
+    "label": "fwd_10",
+    "x_cm_s": 10,
+    "yaw_rad_s": 0,
+    "hold_s": 3,
+    "nominal_forward_cm": 30,
+    "nominal_yaw_deg": 0.0,
+    "held": {
+      "forward_cm": 22.52280040554471,
+      "left_cm": -2.9459215175536015,
+      "yaw_deg": -10.366737675714681
+    },
+    "net_after_stop": {
+      "forward_cm": 22.679623002776534,
+      "left_cm": -3.1272033626610267,
+      "yaw_deg": -11.458331948142304
+    },
+    "callback": "VelocityAutogaitFun",
+    "profile": "original_Stand_GaitConfigFast_v1",
+    "fault": null,
+    "drive_error": null,
+    "run": "autogait-397bb5c2"
+  },
+  {
+    "label": "back_10",
+    "x_cm_s": -10,
+    "yaw_rad_s": 0,
+    "hold_s": 3,
+    "nominal_forward_cm": -30,
+    "nominal_yaw_deg": 0.0,
+    "held": {
+      "forward_cm": -32.59533614622295,
+      "left_cm": -1.4050971861269161,
+      "yaw_deg": 4.415718916871574
+    },
+    "net_after_stop": {
+      "forward_cm": -33.590189294232005,
+      "left_cm": -1.4459183717396475,
+      "yaw_deg": 3.828200644471549
+    },
+    "callback": "VelocityAutogaitFun",
+    "profile": "original_Stand_GaitConfigFast_v1",
+    "fault": null,
+    "drive_error": null,
+    "run": "autogait-397bb5c2"
+  },
+  {
+    "label": "fwd_15",
+    "x_cm_s": 15,
+    "yaw_rad_s": 0,
+    "hold_s": 2,
+    "nominal_forward_cm": 30,
+    "nominal_yaw_deg": 0.0,
+    "held": {
+      "forward_cm": 24.75886928509978,
+      "left_cm": -1.6039980772143136,
+      "yaw_deg": -3.5342305668141263
+    },
+    "net_after_stop": {
+      "forward_cm": 25.259913874861468,
+      "left_cm": -1.3687436538480418,
+      "yaw_deg": -2.2426393609929067
+    },
+    "callback": "VelocityAutogaitFun",
+    "profile": "original_Stand_GaitConfigFast_v1",
+    "fault": null,
+    "drive_error": null,
+    "run": "autogait-397bb5c2"
+  },
+  {
+    "label": "back_15",
+    "x_cm_s": -15,
+    "yaw_rad_s": 0,
+    "hold_s": 2,
+    "nominal_forward_cm": -30,
+    "nominal_yaw_deg": 0.0,
+    "held": {
+      "forward_cm": -28.993621956896142,
+      "left_cm": 1.57336077588517,
+      "yaw_deg": -3.575617215987102
+    },
+    "net_after_stop": {
+      "forward_cm": -31.66173438148604,
+      "left_cm": 1.450800856810365,
+      "yaw_deg": -3.001194218468808
+    },
+    "callback": "VelocityAutogaitFun",
+    "profile": "original_Stand_GaitConfigFast_v1",
+    "fault": null,
+    "drive_error": null,
+    "run": "autogait-397bb5c2"
+  },
+  {
+    "label": "left_20deg",
+    "x_cm_s": 0,
+    "yaw_rad_s": 0.3490658503988659,
+    "hold_s": 3,
+    "nominal_forward_cm": 0,
+    "nominal_yaw_deg": 59.99999999999999,
+    "held": {
+      "forward_cm": -4.901475451683941,
+      "left_cm": -1.3521674064596192,
+      "yaw_deg": 83.19510967389304
+    },
+    "net_after_stop": {
+      "forward_cm": -4.71569979832037,
+      "left_cm": -0.7384893900768233,
+      "yaw_deg": 84.93137596091331
+    },
+    "callback": "VelocityAutogaitFun",
+    "profile": "original_Stand_GaitConfigFast_v1",
+    "fault": null,
+    "drive_error": null,
+    "run": "autogait-397bb5c2"
+  },
+  {
+    "label": "right_20deg",
+    "x_cm_s": 0,
+    "yaw_rad_s": -0.3490658503988659,
+    "hold_s": 3,
+    "nominal_forward_cm": 0,
+    "nominal_yaw_deg": -59.99999999999999,
+    "held": {
+      "forward_cm": -5.173062416641194,
+      "left_cm": 2.665352457456955,
+      "yaw_deg": -74.33797809699783
+    },
+    "net_after_stop": {
+      "forward_cm": -5.131085140743604,
+      "left_cm": 2.5785234440316946,
+      "yaw_deg": -74.77510396261317
+    },
+    "callback": "VelocityAutogaitFun",
+    "profile": "original_Stand_GaitConfigFast_v1",
+    "fault": null,
+    "drive_error": null,
+    "run": "autogait-397bb5c2"
+  },
+  {
+    "label": "fwd_0.72",
+    "x_cm_s": 0.72,
+    "yaw_rad_s": 0,
+    "hold_s": 5,
+    "nominal_forward_cm": 3.5999999999999996,
+    "nominal_yaw_deg": 0.0,
+    "held": {
+      "forward_cm": -1.8927778820485008,
+      "left_cm": 0.6007753244276086,
+      "yaw_deg": 3.9223158030173337
+    },
+    "net_after_stop": {
+      "forward_cm": -2.7866437915490696,
+      "left_cm": 0.4219290885563074,
+      "yaw_deg": 4.1501463423056295
+    },
+    "callback": "VelocityAutogaitFun",
+    "profile": "original_Stand_GaitConfigFast_v1",
+    "fault": null,
+    "drive_error": null,
+    "run": "autogait-d1cfe935"
+  },
+  {
+    "label": "left_7deg",
+    "x_cm_s": 0,
+    "yaw_rad_s": 0.126,
+    "hold_s": 3,
+    "nominal_forward_cm": 0,
+    "nominal_yaw_deg": 21.657804655945117,
+    "held": {
+      "forward_cm": -6.553461364342998,
+      "left_cm": 0.5493137882759911,
+      "yaw_deg": 19.09792721241428
+    },
+    "net_after_stop": {
+      "forward_cm": -7.07704492492897,
+      "left_cm": 0.0040150654220239695,
+      "yaw_deg": 21.22276794426514
+    },
+    "callback": "VelocityAutogaitFun",
+    "profile": "original_Stand_GaitConfigFast_v1",
+    "fault": null,
+    "drive_error": null,
+    "run": "autogait-d1cfe935"
+  },
+  {
+    "label": "right_7deg",
+    "x_cm_s": 0,
+    "yaw_rad_s": -0.126,
+    "hold_s": 3,
+    "nominal_forward_cm": 0,
+    "nominal_yaw_deg": -21.657804655945117,
+    "held": {
+      "forward_cm": -6.891211061263353,
+      "left_cm": 0.6965171751811328,
+      "yaw_deg": -21.106237876597344
+    },
+    "net_after_stop": {
+      "forward_cm": -7.54149809587544,
+      "left_cm": -0.05859357055699281,
+      "yaw_deg": -23.222243230674845
+    },
+    "callback": "VelocityAutogaitFun",
+    "profile": "original_Stand_GaitConfigFast_v1",
+    "fault": null,
+    "drive_error": null,
+    "run": "autogait-d1cfe935"
+  },
+  {
+    "label": "fwd_0.72",
+    "x_cm_s": 0.72,
+    "yaw_rad_s": 0,
+    "hold_s": 5,
+    "nominal_forward_cm": 3.5999999999999996,
+    "nominal_yaw_deg": 0.0,
+    "held": {
+      "forward_cm": 1.0860805416471848,
+      "left_cm": -0.25839944723231995,
+      "yaw_deg": -0.6636460453704145
+    },
+    "net_after_stop": {
+      "forward_cm": -0.3400132932147577,
+      "left_cm": 0.05457303551715774,
+      "yaw_deg": -2.003980144845835
+    },
+    "callback": "VelocityFun",
+    "profile": "original_Stand_GaitConfigSlow_v1",
+    "fault": null,
+    "drive_error": null,
+    "run": "velocityfun-28100be9"
+  },
+  {
+    "label": "fwd_5",
+    "x_cm_s": 5,
+    "yaw_rad_s": 0,
+    "hold_s": 3,
+    "nominal_forward_cm": 15,
+    "nominal_yaw_deg": 0.0,
+    "held": {
+      "forward_cm": 12.594502505945949,
+      "left_cm": -0.14441025748317743,
+      "yaw_deg": -1.5261124362818448
+    },
+    "net_after_stop": {
+      "forward_cm": 12.777316596135421,
+      "left_cm": -0.022170495814443237,
+      "yaw_deg": -1.0999442949314258
+    },
+    "callback": "VelocityFun",
+    "profile": "original_Stand_GaitConfigSlow_v1",
+    "fault": null,
+    "drive_error": null,
+    "run": "velocityfun-28100be9"
+  },
+  {
+    "label": "back_5",
+    "x_cm_s": -5,
+    "yaw_rad_s": 0,
+    "hold_s": 3,
+    "nominal_forward_cm": -15,
+    "nominal_yaw_deg": 0.0,
+    "held": {
+      "forward_cm": -13.956194629772597,
+      "left_cm": -0.10605218886476,
+      "yaw_deg": 0.5809387110499985
+    },
+    "net_after_stop": {
+      "forward_cm": -15.679594150834134,
+      "left_cm": -0.21072274631598306,
+      "yaw_deg": 0.2218069693935648
+    },
+    "callback": "VelocityFun",
+    "profile": "original_Stand_GaitConfigSlow_v1",
+    "fault": null,
+    "drive_error": null,
+    "run": "velocityfun-28100be9"
+  },
+  {
+    "label": "fwd_10",
+    "x_cm_s": 10,
+    "yaw_rad_s": 0,
+    "hold_s": 3,
+    "nominal_forward_cm": 30,
+    "nominal_yaw_deg": 0.0,
+    "held": {
+      "forward_cm": 19.20353320328791,
+      "left_cm": 0.2581185654145187,
+      "yaw_deg": -2.043928476087003
+    },
+    "net_after_stop": {
+      "forward_cm": 19.385186395679067,
+      "left_cm": 0.2262854961499543,
+      "yaw_deg": -1.4347275072248955
+    },
+    "callback": "VelocityFun",
+    "profile": "original_Stand_GaitConfigSlow_v1",
+    "fault": null,
+    "drive_error": null,
+    "run": "velocityfun-28100be9"
+  },
+  {
+    "label": "back_10",
+    "x_cm_s": -10,
+    "yaw_rad_s": 0,
+    "hold_s": 3,
+    "nominal_forward_cm": -30,
+    "nominal_yaw_deg": 0.0,
+    "held": {
+      "forward_cm": -1.6233801110174546,
+      "left_cm": -0.017448646184752135,
+      "yaw_deg": -0.2609970063005639
+    },
+    "net_after_stop": {
+      "forward_cm": -1.6346230353506888,
+      "left_cm": 0.0017993377131600907,
+      "yaw_deg": -0.35338389725014646
+    },
+    "callback": "VelocityFun",
+    "profile": "original_Stand_GaitConfigSlow_v1",
+    "fault": "LOCOMOTION_FAILED: ORIGINAL_SDK_FAILED: timed out",
+    "drive_error": {
+      "error": "ConnectionError('closed')",
+      "after_s": 0.24144768994301558,
+      "sequence": 7
+    },
+    "run": "velocityfun-28100be9"
+  },
+  {
+    "label": "back_10",
+    "x_cm_s": -10,
+    "yaw_rad_s": 0,
+    "hold_s": 3,
+    "nominal_forward_cm": -30,
+    "nominal_yaw_deg": 0.0,
+    "held": {
+      "forward_cm": -23.12412717029107,
+      "left_cm": -0.7884971476561061,
+      "yaw_deg": 5.259469752915469
+    },
+    "net_after_stop": {
+      "forward_cm": -26.98335963835713,
+      "left_cm": -1.0904221543682573,
+      "yaw_deg": 4.9145173770014585
+    },
+    "callback": "VelocityFun",
+    "profile": "original_Stand_GaitConfigSlow_v1",
+    "fault": null,
+    "drive_error": null,
+    "run": "velocityfun-be2cc19a"
+  },
+  {
+    "label": "fwd_15",
+    "x_cm_s": 15,
+    "yaw_rad_s": 0,
+    "hold_s": 2,
+    "nominal_forward_cm": 30,
+    "nominal_yaw_deg": 0.0,
+    "held": {
+      "forward_cm": 8.488945287925306,
+      "left_cm": -3.2324798582673377,
+      "yaw_deg": 15.65628497886298
+    },
+    "net_after_stop": {
+      "forward_cm": 10.805016215389717,
+      "left_cm": -3.63043717300521,
+      "yaw_deg": 11.837238897581742
+    },
+    "callback": "VelocityFun",
+    "profile": "original_Stand_GaitConfigSlow_v1",
+    "fault": null,
+    "drive_error": null,
+    "run": "velocityfun-be2cc19a"
+  },
+  {
+    "label": "back_15",
+    "x_cm_s": -15,
+    "yaw_rad_s": 0,
+    "hold_s": 2,
+    "nominal_forward_cm": -30,
+    "nominal_yaw_deg": 0.0,
+    "held": {
+      "forward_cm": -9.151230970931614,
+      "left_cm": 0.9316320629470857,
+      "yaw_deg": 14.613525365770473
+    },
+    "net_after_stop": {
+      "forward_cm": -12.763143480199155,
+      "left_cm": -1.9311401281581277,
+      "yaw_deg": 29.218637022056186
+    },
+    "callback": "VelocityFun",
+    "profile": "original_Stand_GaitConfigSlow_v1",
+    "fault": null,
+    "drive_error": null,
+    "run": "velocityfun-be2cc19a"
+  },
+  {
+    "label": "left_20deg",
+    "x_cm_s": 0,
+    "yaw_rad_s": 0.3490658503988659,
+    "hold_s": 3,
+    "nominal_forward_cm": 0,
+    "nominal_yaw_deg": 59.99999999999999,
+    "held": {
+      "forward_cm": -5.29494909468735,
+      "left_cm": -0.5847833686697581,
+      "yaw_deg": 34.8572488775525
+    },
+    "net_after_stop": {
+      "forward_cm": -4.55670106614441,
+      "left_cm": -0.05081060653161357,
+      "yaw_deg": 33.84581713796764
+    },
+    "callback": "VelocityFun",
+    "profile": "original_Stand_GaitConfigSlow_v1",
+    "fault": null,
+    "drive_error": null,
+    "run": "velocityfun-be2cc19a"
+  },
+  {
+    "label": "right_20deg",
+    "x_cm_s": 0,
+    "yaw_rad_s": -0.3490658503988659,
+    "hold_s": 3,
+    "nominal_forward_cm": 0,
+    "nominal_yaw_deg": -59.99999999999999,
+    "held": {
+      "forward_cm": -1.5278857305601732,
+      "left_cm": 2.2710852065243614,
+      "yaw_deg": -83.41012079987078
+    },
+    "net_after_stop": {
+      "forward_cm": -1.0573086694343214,
+      "left_cm": 2.145060276837589,
+      "yaw_deg": -84.00527161875554
+    },
+    "callback": "VelocityFun",
+    "profile": "original_Stand_GaitConfigSlow_v1",
+    "fault": null,
+    "drive_error": null,
+    "run": "velocityfun-be2cc19a"
+  },
+  {
+    "label": "left_7deg",
+    "x_cm_s": 0,
+    "yaw_rad_s": 0.126,
+    "hold_s": 3,
+    "nominal_forward_cm": 0,
+    "nominal_yaw_deg": 21.657804655945117,
+    "held": {
+      "forward_cm": -3.610586749310665,
+      "left_cm": 0.3438590325364412,
+      "yaw_deg": 7.870248745052694
+    },
+    "net_after_stop": {
+      "forward_cm": -3.1713202406946173,
+      "left_cm": 0.4034332482609213,
+      "yaw_deg": 8.622189581976528
+    },
+    "callback": "VelocityFun",
+    "profile": "original_Stand_GaitConfigSlow_v1",
+    "fault": null,
+    "drive_error": null,
+    "run": "velocityfun-be2cc19a"
+  },
+  {
+    "label": "right_7deg",
+    "x_cm_s": 0,
+    "yaw_rad_s": -0.126,
+    "hold_s": 3,
+    "nominal_forward_cm": 0,
+    "nominal_yaw_deg": -21.657804655945117,
+    "held": {
+      "forward_cm": -4.508902499972463,
+      "left_cm": -0.11008766498387841,
+      "yaw_deg": -17.588859051432173
+    },
+    "net_after_stop": {
+      "forward_cm": -3.951555455031982,
+      "left_cm": -0.3449172244267026,
+      "yaw_deg": -14.953308714435474
+    },
+    "callback": "VelocityFun",
+    "profile": "original_Stand_GaitConfigSlow_v1",
+    "fault": null,
+    "drive_error": null,
+    "run": "velocityfun-be2cc19a"
+  }
+]

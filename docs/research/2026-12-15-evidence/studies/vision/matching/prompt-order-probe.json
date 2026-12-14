@@ -1,0 +1,2476 @@
+[
+  {
+    "schema_version": 2,
+    "outcome": "execution_completed_quality_not_certified",
+    "frames": [
+      {
+        "frame_id": "930ca836-85d8-44bd-ac34-a5d9c3efc7dc:104",
+        "captured_at": "2026-11-01T22:49:10.539963+00:00",
+        "provenance": {
+          "camera_id": "search_sim_rgb",
+          "session_id": "930ca836-85d8-44bd-ac34-a5d9c3efc7dc",
+          "sequence": 104,
+          "capture_time_basis": "synthetic_render_time",
+          "calibration_id": "authored-search-lab-v3",
+          "source": "pinhole_renderer_kinematic_velocity_integration"
+        },
+        "image_sha": "74300961f4c864c405def324c147db7c37e3ebe49ef829023d9c84f8afbc2c32",
+        "width": 640,
+        "height": 480,
+        "detections": [
+          {
+            "detection_index": 0,
+            "xyxy": [
+              282.39422607421875,
+              158.4072265625,
+              407.44659423828125,
+              274.65093994140625
+            ],
+            "model_score": 0.8669365644454956,
+            "bbox_xywh": [
+              282,
+              158,
+              126,
+              117
+            ],
+            "crop_image_sha": "c2e88fe51b52d99ecd10da9501a55474bbd8eebbcd570321f1ef59c0b5bbfbaf",
+            "prompt_object_id": "0eb05e9e-10a8-4f83-84f3-df43c9a311a2",
+            "prompt_name": "lookalike_red_box",
+            "mask_polygon_xy": [
+              [
+                282.0,
+                158.0
+              ],
+              [
+                282.0,
+                258.0
+              ],
+              [
+                286.0,
+                258.0
+              ],
+              [
+                289.0,
+                261.0
+              ],
+              [
+                290.0,
+                261.0
+              ],
+              [
+                293.0,
+                264.0
+              ],
+              [
+                294.0,
+                264.0
+              ],
+              [
+                297.0,
+                267.0
+              ],
+              [
+                298.0,
+                267.0
+              ],
+              [
+                301.0,
+                270.0
+              ],
+              [
+                302.0,
+                270.0
+              ],
+              [
+                303.0,
+                271.0
+              ],
+              [
+                304.0,
+                271.0
+              ],
+              [
+                305.0,
+                272.0
+              ],
+              [
+                306.0,
+                272.0
+              ],
+              [
+                307.0,
+                273.0
+              ],
+              [
+                307.0,
+                277.0
+              ],
+              [
+                338.0,
+                277.0
+              ],
+              [
+                338.0,
+                274.0
+              ],
+              [
+                339.0,
+                273.0
+              ],
+              [
+                342.0,
+                273.0
+              ],
+              [
+                343.0,
+                272.0
+              ],
+              [
+                350.0,
+                272.0
+              ],
+              [
+                351.0,
+                271.0
+              ],
+              [
+                362.0,
+                271.0
+              ],
+              [
+                363.0,
+                270.0
+              ],
+              [
+                381.0,
+                270.0
+              ],
+              [
+                382.0,
+                269.0
+              ],
+              [
+                387.0,
+                269.0
+              ],
+              [
+                388.0,
+                268.0
+              ],
+              [
+                395.0,
+                268.0
+              ],
+              [
+                396.0,
+                267.0
+              ],
+              [
+                400.0,
+                267.0
+              ],
+              [
+                401.0,
+                266.0
+              ],
+              [
+                402.0,
+                266.0
+              ],
+              [
+                403.0,
+                265.0
+              ],
+              [
+                403.0,
+                261.0
+              ],
+              [
+                404.0,
+                260.0
+              ],
+              [
+                404.0,
+                248.0
+              ],
+              [
+                405.0,
+                247.0
+              ],
+              [
+                405.0,
+                229.0
+              ],
+              [
+                406.0,
+                228.0
+              ],
+              [
+                409.0,
+                228.0
+              ],
+              [
+                409.0,
+                158.0
+              ]
+            ],
+            "reference_comparison": {
+              "decision": "unresolved",
+              "reason": "detector_descriptor_disagreement",
+              "best_object_id": "986b3cb8-d25d-49d6-adc7-7b56e07ffbcf",
+              "best_name": "secret_box_1",
+              "best_reference_sha": "902ac1f9a841cc9ac5e44909a5feb4aa4ee0bc9cf105adcf739c27ad47f5daba",
+              "best_score": 0.8903806209564209,
+              "prompt_score": 0.7050204873085022,
+              "margin": 0.1853601336479187,
+              "classes": [
+                {
+                  "object_id": "0eb05e9e-10a8-4f83-84f3-df43c9a311a2",
+                  "name": "lookalike_red_box",
+                  "score": 0.7050204873085022,
+                  "best_reference_sha": "1e6b248db9b6e6ad027b49f22d06ad8ab0295fde145541a8bb4117dc6311c4bf",
+                  "per_reference": [
+                    {
+                      "image_sha": "bd95c4d827413fb8b8ad5b8933eb5034b24bcfd4d34760085d5c092323feeebd",
+                      "cosine": 0.6854137778282166
+                    },
+                    {
+                      "image_sha": "1e6b248db9b6e6ad027b49f22d06ad8ab0295fde145541a8bb4117dc6311c4bf",
+                      "cosine": 0.7050204873085022
+                    },
+                    {
+                      "image_sha": "01dac618ae10c28901f4ec20cf22f99db517d04b41b58dbcb25d3177630d9a2b",
+                      "cosine": 0.6998785734176636
+                    }
+                  ]
+                },
+                {
+                  "object_id": "986b3cb8-d25d-49d6-adc7-7b56e07ffbcf",
+                  "name": "secret_box_1",
+                  "score": 0.8903806209564209,
+                  "best_reference_sha": "902ac1f9a841cc9ac5e44909a5feb4aa4ee0bc9cf105adcf739c27ad47f5daba",
+                  "per_reference": [
+                    {
+                      "image_sha": "902ac1f9a841cc9ac5e44909a5feb4aa4ee0bc9cf105adcf739c27ad47f5daba",
+                      "cosine": 0.8903806209564209
+                    },
+                    {
+                      "image_sha": "5edcde4c48c0b4469cdac69182eff2a555f4d007a466f54b4a3a94b8a8f2baee",
+                      "cosine": 0.7994270324707031
+                    },
+                    {
+                      "image_sha": "ce1138f5032251be9e93af4fe83f8cd09acb1e27d77671a4cd6b3a02268f49b5",
+                      "cosine": 0.8561767339706421
+                    }
+                  ]
+                }
+              ],
+              "score_semantics": "uncalibrated_cosine_not_probability",
+              "policy_implementation": "custom_max_cosine_and_margin_not_an_upstream_identity_classifier",
+              "exact_identity_verified": false
+            }
+          },
+          {
+            "detection_index": 1,
+            "xyxy": [
+              121.11795043945312,
+              16.64593505859375,
+              270.9515686035156,
+              234.9625244140625
+            ],
+            "model_score": 0.5537867546081543,
+            "bbox_xywh": [
+              121,
+              16,
+              150,
+              219
+            ],
+            "crop_image_sha": "362482e6f9ac8c2906377b1550eefabbf8b318417ae63207e76d8002cb6cfa2b",
+            "prompt_object_id": "986b3cb8-d25d-49d6-adc7-7b56e07ffbcf",
+            "prompt_name": "secret_box_1",
+            "mask_polygon_xy": [
+              [
+                122.0,
+                18.0
+              ],
+              [
+                122.0,
+                179.0
+              ],
+              [
+                125.0,
+                179.0
+              ],
+              [
+                126.0,
+                180.0
+              ],
+              [
+                126.0,
+                182.0
+              ],
+              [
+                127.0,
+                183.0
+              ],
+              [
+                127.0,
+                197.0
+              ],
+              [
+                128.0,
+                198.0
+              ],
+              [
+                128.0,
+                219.0
+              ],
+              [
+                129.0,
+                220.0
+              ],
+              [
+                129.0,
+                227.0
+              ],
+              [
+                130.0,
+                228.0
+              ],
+              [
+                130.0,
+                229.0
+              ],
+              [
+                131.0,
+                230.0
+              ],
+              [
+                131.0,
+                231.0
+              ],
+              [
+                133.0,
+                233.0
+              ],
+              [
+                133.0,
+                237.0
+              ],
+              [
+                162.0,
+                237.0
+              ],
+              [
+                162.0,
+                234.0
+              ],
+              [
+                163.0,
+                233.0
+              ],
+              [
+                164.0,
+                233.0
+              ],
+              [
+                165.0,
+                232.0
+              ],
+              [
+                177.0,
+                232.0
+              ],
+              [
+                178.0,
+                231.0
+              ],
+              [
+                202.0,
+                231.0
+              ],
+              [
+                203.0,
+                230.0
+              ],
+              [
+                209.0,
+                230.0
+              ],
+              [
+                210.0,
+                229.0
+              ],
+              [
+                214.0,
+                229.0
+              ],
+              [
+                215.0,
+                228.0
+              ],
+              [
+                224.0,
+                228.0
+              ],
+              [
+                225.0,
+                227.0
+              ],
+              [
+                249.0,
+                227.0
+              ],
+              [
+                250.0,
+                226.0
+              ],
+              [
+                260.0,
+                226.0
+              ],
+              [
+                261.0,
+                225.0
+              ],
+              [
+                263.0,
+                225.0
+              ],
+              [
+                264.0,
+                224.0
+              ],
+              [
+                265.0,
+                224.0
+              ],
+              [
+                266.0,
+                223.0
+              ],
+              [
+                268.0,
+                223.0
+              ],
+              [
+                269.0,
+                222.0
+              ],
+              [
+                273.0,
+                222.0
+              ],
+              [
+                273.0,
+                69.0
+              ],
+              [
+                270.0,
+                69.0
+              ],
+              [
+                269.0,
+                68.0
+              ],
+              [
+                269.0,
+                67.0
+              ],
+              [
+                268.0,
+                66.0
+              ],
+              [
+                268.0,
+                46.0
+              ],
+              [
+                267.0,
+                45.0
+              ],
+              [
+                267.0,
+                42.0
+              ],
+              [
+                266.0,
+                41.0
+              ],
+              [
+                266.0,
+                38.0
+              ],
+              [
+                265.0,
+                37.0
+              ],
+              [
+                265.0,
+                34.0
+              ],
+              [
+                264.0,
+                33.0
+              ],
+              [
+                264.0,
+                29.0
+              ],
+              [
+                263.0,
+                28.0
+              ],
+              [
+                263.0,
+                26.0
+              ],
+              [
+                262.0,
+                25.0
+              ],
+              [
+                262.0,
+                24.0
+              ],
+              [
+                259.0,
+                21.0
+              ],
+              [
+                259.0,
+                18.0
+              ],
+              [
+                248.0,
+                18.0
+              ],
+              [
+                248.0,
+                23.0
+              ],
+              [
+                249.0,
+                24.0
+              ],
+              [
+                249.0,
+                27.0
+              ],
+              [
+                251.0,
+                29.0
+              ],
+              [
+                250.0,
+                30.0
+              ],
+              [
+                244.0,
+                30.0
+              ],
+              [
+                243.0,
+                29.0
+              ],
+              [
+                239.0,
+                29.0
+              ],
+              [
+                238.0,
+                28.0
+              ],
+              [
+                217.0,
+                28.0
+              ],
+              [
+                216.0,
+                27.0
+              ],
+              [
+                209.0,
+                27.0
+              ],
+              [
+                208.0,
+                26.0
+              ],
+              [
+                206.0,
+                26.0
+              ],
+              [
+                205.0,
+                25.0
+              ],
+              [
+                201.0,
+                25.0
+              ],
+              [
+                200.0,
+                24.0
+              ],
+              [
+                188.0,
+                24.0
+              ],
+              [
+                187.0,
+                23.0
+              ],
+              [
+                183.0,
+                23.0
+              ],
+              [
+                181.0,
+                21.0
+              ],
+              [
+                181.0,
+                18.0
+              ]
+            ],
+            "reference_comparison": {
+              "decision": "unresolved",
+              "reason": "insufficient_reference_similarity",
+              "best_object_id": "986b3cb8-d25d-49d6-adc7-7b56e07ffbcf",
+              "best_name": "secret_box_1",
+              "best_reference_sha": "902ac1f9a841cc9ac5e44909a5feb4aa4ee0bc9cf105adcf739c27ad47f5daba",
+              "best_score": 0.4195822775363922,
+              "prompt_score": 0.4195822775363922,
+              "margin": 0.05443522334098816,
+              "classes": [
+                {
+                  "object_id": "0eb05e9e-10a8-4f83-84f3-df43c9a311a2",
+                  "name": "lookalike_red_box",
+                  "score": 0.36514705419540405,
+                  "best_reference_sha": "1e6b248db9b6e6ad027b49f22d06ad8ab0295fde145541a8bb4117dc6311c4bf",
+                  "per_reference": [
+                    {
+                      "image_sha": "bd95c4d827413fb8b8ad5b8933eb5034b24bcfd4d34760085d5c092323feeebd",
+                      "cosine": 0.3014334440231323
+                    },
+                    {
+                      "image_sha": "1e6b248db9b6e6ad027b49f22d06ad8ab0295fde145541a8bb4117dc6311c4bf",
+                      "cosine": 0.36514705419540405
+                    },
+                    {
+                      "image_sha": "01dac618ae10c28901f4ec20cf22f99db517d04b41b58dbcb25d3177630d9a2b",
+                      "cosine": 0.2532697319984436
+                    }
+                  ]
+                },
+                {
+                  "object_id": "986b3cb8-d25d-49d6-adc7-7b56e07ffbcf",
+                  "name": "secret_box_1",
+                  "score": 0.4195822775363922,
+                  "best_reference_sha": "902ac1f9a841cc9ac5e44909a5feb4aa4ee0bc9cf105adcf739c27ad47f5daba",
+                  "per_reference": [
+                    {
+                      "image_sha": "902ac1f9a841cc9ac5e44909a5feb4aa4ee0bc9cf105adcf739c27ad47f5daba",
+                      "cosine": 0.4195822775363922
+                    },
+                    {
+                      "image_sha": "5edcde4c48c0b4469cdac69182eff2a555f4d007a466f54b4a3a94b8a8f2baee",
+                      "cosine": 0.39315950870513916
+                    },
+                    {
+                      "image_sha": "ce1138f5032251be9e93af4fe83f8cd09acb1e27d77671a4cd6b3a02268f49b5",
+                      "cosine": 0.38369062542915344
+                    }
+                  ]
+                }
+              ],
+              "score_semantics": "uncalibrated_cosine_not_probability",
+              "policy_implementation": "custom_max_cosine_and_margin_not_an_upstream_identity_classifier",
+              "exact_identity_verified": false
+            }
+          },
+          {
+            "detection_index": 2,
+            "xyxy": [
+              510.5755920410156,
+              44.795989990234375,
+              625.1290283203125,
+              215.06552124023438
+            ],
+            "model_score": 0.4327949285507202,
+            "bbox_xywh": [
+              510,
+              44,
+              116,
+              172
+            ],
+            "crop_image_sha": "70a3b2b8c865ae8833fc3c327163eb6dbfa33c6f38af0a0b78fc6fc0f5a297c5",
+            "prompt_object_id": "0eb05e9e-10a8-4f83-84f3-df43c9a311a2",
+            "prompt_name": "lookalike_red_box",
+            "mask_polygon_xy": [
+              [
+                629.0,
+                166.0
+              ],
+              [
+                624.0,
+                166.0
+              ],
+              [
+                622.0,
+                168.0
+              ],
+              [
+                621.0,
+                168.0
+              ],
+              [
+                620.0,
+                169.0
+              ],
+              [
+                619.0,
+                169.0
+              ],
+              [
+                619.0,
+                177.0
+              ],
+              [
+                621.0,
+                179.0
+              ],
+              [
+                622.0,
+                179.0
+              ],
+              [
+                625.0,
+                182.0
+              ],
+              [
+                625.0,
+                183.0
+              ],
+              [
+                626.0,
+                184.0
+              ],
+              [
+                629.0,
+                184.0
+              ],
+              [
+                629.0,
+                166.0
+              ],
+              [
+                629.0,
+                158.0
+              ],
+              [
+                629.0,
+                46.0
+              ],
+              [
+                522.0,
+                46.0
+              ],
+              [
+                522.0,
+                50.0
+              ],
+              [
+                521.0,
+                51.0
+              ],
+              [
+                521.0,
+                59.0
+              ],
+              [
+                520.0,
+                60.0
+              ],
+              [
+                520.0,
+                63.0
+              ],
+              [
+                521.0,
+                64.0
+              ],
+              [
+                521.0,
+                65.0
+              ],
+              [
+                520.0,
+                66.0
+              ],
+              [
+                520.0,
+                73.0
+              ],
+              [
+                519.0,
+                74.0
+              ],
+              [
+                519.0,
+                80.0
+              ],
+              [
+                518.0,
+                81.0
+              ],
+              [
+                518.0,
+                84.0
+              ],
+              [
+                517.0,
+                85.0
+              ],
+              [
+                517.0,
+                89.0
+              ],
+              [
+                516.0,
+                90.0
+              ],
+              [
+                516.0,
+                107.0
+              ],
+              [
+                515.0,
+                108.0
+              ],
+              [
+                515.0,
+                126.0
+              ],
+              [
+                514.0,
+                127.0
+              ],
+              [
+                514.0,
+                129.0
+              ],
+              [
+                513.0,
+                130.0
+              ],
+              [
+                510.0,
+                130.0
+              ],
+              [
+                510.0,
+                217.0
+              ],
+              [
+                533.0,
+                217.0
+              ],
+              [
+                533.0,
+                214.0
+              ],
+              [
+                534.0,
+                213.0
+              ],
+              [
+                538.0,
+                213.0
+              ],
+              [
+                539.0,
+                212.0
+              ],
+              [
+                587.0,
+                212.0
+              ],
+              [
+                588.0,
+                211.0
+              ],
+              [
+                589.0,
+                211.0
+              ],
+              [
+                590.0,
+                210.0
+              ],
+              [
+                590.0,
+                207.0
+              ],
+              [
+                591.0,
+                206.0
+              ],
+              [
+                591.0,
+                203.0
+              ],
+              [
+                592.0,
+                202.0
+              ],
+              [
+                592.0,
+                197.0
+              ],
+              [
+                593.0,
+                196.0
+              ],
+              [
+                593.0,
+                192.0
+              ],
+              [
+                594.0,
+                191.0
+              ],
+              [
+                594.0,
+                183.0
+              ],
+              [
+                595.0,
+                182.0
+              ],
+              [
+                595.0,
+                165.0
+              ],
+              [
+                596.0,
+                164.0
+              ],
+              [
+                596.0,
+                161.0
+              ],
+              [
+                597.0,
+                160.0
+              ],
+              [
+                597.0,
+                159.0
+              ],
+              [
+                598.0,
+                158.0
+              ],
+              [
+                599.0,
+                158.0
+              ],
+              [
+                600.0,
+                157.0
+              ],
+              [
+                601.0,
+                157.0
+              ],
+              [
+                602.0,
+                156.0
+              ],
+              [
+                603.0,
+                156.0
+              ],
+              [
+                604.0,
+                155.0
+              ],
+              [
+                605.0,
+                155.0
+              ],
+              [
+                606.0,
+                154.0
+              ],
+              [
+                607.0,
+                154.0
+              ],
+              [
+                607.0,
+                153.0
+              ],
+              [
+                608.0,
+                152.0
+              ],
+              [
+                608.0,
+                151.0
+              ],
+              [
+                609.0,
+                150.0
+              ],
+              [
+                610.0,
+                150.0
+              ],
+              [
+                612.0,
+                152.0
+              ],
+              [
+                613.0,
+                152.0
+              ],
+              [
+                614.0,
+                153.0
+              ],
+              [
+                618.0,
+                153.0
+              ],
+              [
+                619.0,
+                154.0
+              ],
+              [
+                619.0,
+                157.0
+              ],
+              [
+                621.0,
+                157.0
+              ],
+              [
+                622.0,
+                158.0
+              ],
+              [
+                629.0,
+                158.0
+              ]
+            ],
+            "reference_comparison": {
+              "decision": "unresolved",
+              "reason": "detector_descriptor_disagreement",
+              "best_object_id": "986b3cb8-d25d-49d6-adc7-7b56e07ffbcf",
+              "best_name": "secret_box_1",
+              "best_reference_sha": "5edcde4c48c0b4469cdac69182eff2a555f4d007a466f54b4a3a94b8a8f2baee",
+              "best_score": 0.42693156003952026,
+              "prompt_score": 0.38849055767059326,
+              "margin": 0.038441002368927,
+              "classes": [
+                {
+                  "object_id": "0eb05e9e-10a8-4f83-84f3-df43c9a311a2",
+                  "name": "lookalike_red_box",
+                  "score": 0.38849055767059326,
+                  "best_reference_sha": "1e6b248db9b6e6ad027b49f22d06ad8ab0295fde145541a8bb4117dc6311c4bf",
+                  "per_reference": [
+                    {
+                      "image_sha": "bd95c4d827413fb8b8ad5b8933eb5034b24bcfd4d34760085d5c092323feeebd",
+                      "cosine": 0.3110792636871338
+                    },
+                    {
+                      "image_sha": "1e6b248db9b6e6ad027b49f22d06ad8ab0295fde145541a8bb4117dc6311c4bf",
+                      "cosine": 0.38849055767059326
+                    },
+                    {
+                      "image_sha": "01dac618ae10c28901f4ec20cf22f99db517d04b41b58dbcb25d3177630d9a2b",
+                      "cosine": 0.2853866517543793
+                    }
+                  ]
+                },
+                {
+                  "object_id": "986b3cb8-d25d-49d6-adc7-7b56e07ffbcf",
+                  "name": "secret_box_1",
+                  "score": 0.42693156003952026,
+                  "best_reference_sha": "5edcde4c48c0b4469cdac69182eff2a555f4d007a466f54b4a3a94b8a8f2baee",
+                  "per_reference": [
+                    {
+                      "image_sha": "902ac1f9a841cc9ac5e44909a5feb4aa4ee0bc9cf105adcf739c27ad47f5daba",
+                      "cosine": 0.3597305715084076
+                    },
+                    {
+                      "image_sha": "5edcde4c48c0b4469cdac69182eff2a555f4d007a466f54b4a3a94b8a8f2baee",
+                      "cosine": 0.42693156003952026
+                    },
+                    {
+                      "image_sha": "ce1138f5032251be9e93af4fe83f8cd09acb1e27d77671a4cd6b3a02268f49b5",
+                      "cosine": 0.35312676429748535
+                    }
+                  ]
+                }
+              ],
+              "score_semantics": "uncalibrated_cosine_not_probability",
+              "policy_implementation": "custom_max_cosine_and_margin_not_an_upstream_identity_classifier",
+              "exact_identity_verified": false
+            }
+          }
+        ],
+        "tracks": [],
+        "elapsed_s": 0.3832961190491915
+      }
+    ],
+    "references": [
+      {
+        "object_id": "0eb05e9e-10a8-4f83-84f3-df43c9a311a2",
+        "name": "lookalike_red_box",
+        "image_shas": [
+          "bd95c4d827413fb8b8ad5b8933eb5034b24bcfd4d34760085d5c092323feeebd",
+          "1e6b248db9b6e6ad027b49f22d06ad8ab0295fde145541a8bb4117dc6311c4bf",
+          "01dac618ae10c28901f4ec20cf22f99db517d04b41b58dbcb25d3177630d9a2b"
+        ]
+      },
+      {
+        "object_id": "986b3cb8-d25d-49d6-adc7-7b56e07ffbcf",
+        "name": "secret_box_1",
+        "image_shas": [
+          "902ac1f9a841cc9ac5e44909a5feb4aa4ee0bc9cf105adcf739c27ad47f5daba",
+          "5edcde4c48c0b4469cdac69182eff2a555f4d007a466f54b4a3a94b8a8f2baee",
+          "ce1138f5032251be9e93af4fe83f8cd09acb1e27d77671a4cd6b3a02268f49b5"
+        ]
+      }
+    ],
+    "provenance": {
+      "repository": "https://github.com/THU-MIG/yoloe",
+      "revision": "40cd606cabdbe2b566d6f14a6b162c89206e9a1b",
+      "license": "AGPL-3.0",
+      "checkpoint_sha256": "ac2b90ed23011495a3e86d89caeb3432a15129cac8d849ba121293c8fc1e0536",
+      "checkpoint_revision": "b584da188a198a2e6aa0e013d3fef6d55b212603",
+      "checkpoint_source": "https://huggingface.co/jameslahm/yoloe",
+      "files_sha256": {
+        "ultralytics/models/yolo/yoloe/predict_vp.py": "f949cc5ae2231b62803eab54b171e91285f07ab910fd432a4fcdcdc599e89455",
+        "ultralytics/nn/tasks.py": "011c6eec5648064767d3210754054fb31e18e2ef403dd9c32a3df520ccb308c7",
+        "ultralytics/data/augment.py": "6c7865ae86349a6397ffb7ff9fd1352d5e56de47e5d0627452f301820b850217",
+        "ultralytics/nn/modules/head.py": "cc602944167947ebb8a09cd9d22ce644375ab3abf54831c8d2b2eb0ffb97b864",
+        "ultralytics/trackers/byte_tracker.py": "8e5dde817948b5fa8f7db9b1b0b79bbc0ede29959ad46863d9073dc0d4ed79b4"
+      },
+      "model": "yoloe-v8s-seg",
+      "device": "cpu",
+      "torch_version": "2.6.0+cpu",
+      "packages": {
+        "torchvision": "0.21.0+cpu",
+        "numpy": "2.5.4",
+        "lap": "0.5.13",
+        "ultralytics": "8.3.39",
+        "opencv-python": "5.0.0.93",
+        "huey": "3.5.3",
+        "scipy": "1.18.1"
+      },
+      "method": "upstream_yoloe_dinov2_custom_reference_policy_and_bytetrack",
+      "entry_points": [
+        "YOLOEVPSegPredictor",
+        "YOLOEModel.get_visual_pe",
+        "SAVPE.forward",
+        "YOLOE.set_classes",
+        "Model.predict",
+        "BYTETracker.update"
+      ],
+      "preprocessing": {
+        "name": "project_reference_contact_sheet_v1",
+        "tile_size": 320,
+        "crop_fit": 200,
+        "fill": 128,
+        "image_size": 640
+      },
+      "score_semantics": "uncalibrated_model_score_not_identity_probability",
+      "identity_semantics": "visual_prompt_class_candidate_not_verified_exact_instance",
+      "tracking_semantics": "upstream_kalman_and_association_ids_local_to_this_window",
+      "score_threshold": 0.2,
+      "descriptor": {
+        "repository": "https://github.com/facebookresearch/dinov2",
+        "revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+        "model": "dinov2_vits14",
+        "checkpoint_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+        "checkpoint_source": "https://dl.fbaipublicfiles.com/dinov2/dinov2_vits14/dinov2_vits14_pretrain.pth",
+        "digest_basis": "observed_official_download_digest_not_author_published_digest",
+        "license": "Apache-2.0 for this DINOv2 model/code profile",
+        "files_sha256": {
+          "hubconf.py": "c1f5090e78ff940b72c076d2bf9c0310d1707c946b3d10e2d6f2b0bdf56a6f64",
+          "dinov2/hub/backbones.py": "871fca671b12a9ff02e810654baf509e97ccf461bf8196ce5ddeefff2fd87d3e",
+          "dinov2/models/vision_transformer.py": "7799a260f2d7d0fe197331d08502fb8c542f9b7424723650f6a39b64fa2639ea",
+          "dinov2/data/transforms.py": "725823be317c6a549810740c6566a2a448ba1eba85eea87769c10b986dda2e5b"
+        },
+        "embedding_dimension": 384,
+        "preprocessing": "upstream_make_classification_eval_transform_RGB_resize256_bicubic_centercrop224_ImageNet_normalization",
+        "decision_policy": {
+          "implementation": "project_owned_max_reference_cosine_and_margin_v1",
+          "threshold_origin": "hand_selected_development_policy_not_calibrated",
+          "minimum_similarity": 0.8,
+          "minimum_margin": 0.05,
+          "requires_detector_and_descriptor_class_agreement": true,
+          "exact_identity_verified": false
+        },
+        "cache_sha256_verified": true
+      },
+      "profile_version": 2,
+      "tracking_input": "only_reference_supported_candidates_raw_proposals_retained",
+      "tracking_capture_intervals_s": [],
+      "tracking_assumed_fps": 1,
+      "executed_upstream_calls": {
+        "ultralytics/engine/model.py:Model.predict": 3,
+        "ultralytics/models/yolo/yoloe/predict_vp.py:YOLOEVPPredictorMixin.inference": 2,
+        "ultralytics/nn/tasks.py:YOLOEModel.get_visual_pe": 2,
+        "ultralytics/nn/modules/head.py:SAVPE.forward": 4,
+        "ultralytics/models/yolo/model.py:YOLOE.set_classes": 1,
+        "dinov2/data/transforms.py:make_classification_eval_transform": 1,
+        "dinov2/models/vision_transformer.py:DinoVisionTransformer.forward": 3,
+        "ultralytics/trackers/byte_tracker.py:BYTETracker.update": 1
+      }
+    },
+    "elapsed_s": 4.538849211297929
+  },
+  {
+    "schema_version": 2,
+    "outcome": "execution_completed_quality_not_certified",
+    "frames": [
+      {
+        "frame_id": "930ca836-85d8-44bd-ac34-a5d9c3efc7dc:104",
+        "captured_at": "2026-11-01T22:49:10.539963+00:00",
+        "provenance": {
+          "camera_id": "search_sim_rgb",
+          "session_id": "930ca836-85d8-44bd-ac34-a5d9c3efc7dc",
+          "sequence": 104,
+          "capture_time_basis": "synthetic_render_time",
+          "calibration_id": "authored-search-lab-v3",
+          "source": "pinhole_renderer_kinematic_velocity_integration"
+        },
+        "image_sha": "74300961f4c864c405def324c147db7c37e3ebe49ef829023d9c84f8afbc2c32",
+        "width": 640,
+        "height": 480,
+        "detections": [
+          {
+            "detection_index": 0,
+            "xyxy": [
+              282.39422607421875,
+              158.4072265625,
+              407.44659423828125,
+              274.65093994140625
+            ],
+            "model_score": 0.8669365644454956,
+            "bbox_xywh": [
+              282,
+              158,
+              126,
+              117
+            ],
+            "crop_image_sha": "c2e88fe51b52d99ecd10da9501a55474bbd8eebbcd570321f1ef59c0b5bbfbaf",
+            "prompt_object_id": "0eb05e9e-10a8-4f83-84f3-df43c9a311a2",
+            "prompt_name": "lookalike_red_box",
+            "mask_polygon_xy": [
+              [
+                282.0,
+                158.0
+              ],
+              [
+                282.0,
+                258.0
+              ],
+              [
+                286.0,
+                258.0
+              ],
+              [
+                289.0,
+                261.0
+              ],
+              [
+                290.0,
+                261.0
+              ],
+              [
+                293.0,
+                264.0
+              ],
+              [
+                294.0,
+                264.0
+              ],
+              [
+                297.0,
+                267.0
+              ],
+              [
+                298.0,
+                267.0
+              ],
+              [
+                301.0,
+                270.0
+              ],
+              [
+                302.0,
+                270.0
+              ],
+              [
+                303.0,
+                271.0
+              ],
+              [
+                304.0,
+                271.0
+              ],
+              [
+                305.0,
+                272.0
+              ],
+              [
+                306.0,
+                272.0
+              ],
+              [
+                307.0,
+                273.0
+              ],
+              [
+                307.0,
+                277.0
+              ],
+              [
+                338.0,
+                277.0
+              ],
+              [
+                338.0,
+                274.0
+              ],
+              [
+                339.0,
+                273.0
+              ],
+              [
+                342.0,
+                273.0
+              ],
+              [
+                343.0,
+                272.0
+              ],
+              [
+                350.0,
+                272.0
+              ],
+              [
+                351.0,
+                271.0
+              ],
+              [
+                362.0,
+                271.0
+              ],
+              [
+                363.0,
+                270.0
+              ],
+              [
+                381.0,
+                270.0
+              ],
+              [
+                382.0,
+                269.0
+              ],
+              [
+                387.0,
+                269.0
+              ],
+              [
+                388.0,
+                268.0
+              ],
+              [
+                395.0,
+                268.0
+              ],
+              [
+                396.0,
+                267.0
+              ],
+              [
+                400.0,
+                267.0
+              ],
+              [
+                401.0,
+                266.0
+              ],
+              [
+                402.0,
+                266.0
+              ],
+              [
+                403.0,
+                265.0
+              ],
+              [
+                403.0,
+                261.0
+              ],
+              [
+                404.0,
+                260.0
+              ],
+              [
+                404.0,
+                248.0
+              ],
+              [
+                405.0,
+                247.0
+              ],
+              [
+                405.0,
+                229.0
+              ],
+              [
+                406.0,
+                228.0
+              ],
+              [
+                409.0,
+                228.0
+              ],
+              [
+                409.0,
+                158.0
+              ]
+            ],
+            "reference_comparison": {
+              "decision": "unresolved",
+              "reason": "detector_descriptor_disagreement",
+              "best_object_id": "986b3cb8-d25d-49d6-adc7-7b56e07ffbcf",
+              "best_name": "secret_box_1",
+              "best_reference_sha": "902ac1f9a841cc9ac5e44909a5feb4aa4ee0bc9cf105adcf739c27ad47f5daba",
+              "best_score": 0.8903806209564209,
+              "prompt_score": 0.7050204873085022,
+              "margin": 0.1853601336479187,
+              "classes": [
+                {
+                  "object_id": "986b3cb8-d25d-49d6-adc7-7b56e07ffbcf",
+                  "name": "secret_box_1",
+                  "score": 0.8903806209564209,
+                  "best_reference_sha": "902ac1f9a841cc9ac5e44909a5feb4aa4ee0bc9cf105adcf739c27ad47f5daba",
+                  "per_reference": [
+                    {
+                      "image_sha": "902ac1f9a841cc9ac5e44909a5feb4aa4ee0bc9cf105adcf739c27ad47f5daba",
+                      "cosine": 0.8903806209564209
+                    },
+                    {
+                      "image_sha": "5edcde4c48c0b4469cdac69182eff2a555f4d007a466f54b4a3a94b8a8f2baee",
+                      "cosine": 0.7994270324707031
+                    },
+                    {
+                      "image_sha": "ce1138f5032251be9e93af4fe83f8cd09acb1e27d77671a4cd6b3a02268f49b5",
+                      "cosine": 0.8561767339706421
+                    }
+                  ]
+                },
+                {
+                  "object_id": "0eb05e9e-10a8-4f83-84f3-df43c9a311a2",
+                  "name": "lookalike_red_box",
+                  "score": 0.7050204873085022,
+                  "best_reference_sha": "1e6b248db9b6e6ad027b49f22d06ad8ab0295fde145541a8bb4117dc6311c4bf",
+                  "per_reference": [
+                    {
+                      "image_sha": "bd95c4d827413fb8b8ad5b8933eb5034b24bcfd4d34760085d5c092323feeebd",
+                      "cosine": 0.6854137778282166
+                    },
+                    {
+                      "image_sha": "1e6b248db9b6e6ad027b49f22d06ad8ab0295fde145541a8bb4117dc6311c4bf",
+                      "cosine": 0.7050204873085022
+                    },
+                    {
+                      "image_sha": "01dac618ae10c28901f4ec20cf22f99db517d04b41b58dbcb25d3177630d9a2b",
+                      "cosine": 0.6998785734176636
+                    }
+                  ]
+                }
+              ],
+              "score_semantics": "uncalibrated_cosine_not_probability",
+              "policy_implementation": "custom_max_cosine_and_margin_not_an_upstream_identity_classifier",
+              "exact_identity_verified": false
+            }
+          },
+          {
+            "detection_index": 1,
+            "xyxy": [
+              121.11795043945312,
+              16.64593505859375,
+              270.9515686035156,
+              234.9625244140625
+            ],
+            "model_score": 0.5537867546081543,
+            "bbox_xywh": [
+              121,
+              16,
+              150,
+              219
+            ],
+            "crop_image_sha": "362482e6f9ac8c2906377b1550eefabbf8b318417ae63207e76d8002cb6cfa2b",
+            "prompt_object_id": "986b3cb8-d25d-49d6-adc7-7b56e07ffbcf",
+            "prompt_name": "secret_box_1",
+            "mask_polygon_xy": [
+              [
+                122.0,
+                18.0
+              ],
+              [
+                122.0,
+                179.0
+              ],
+              [
+                125.0,
+                179.0
+              ],
+              [
+                126.0,
+                180.0
+              ],
+              [
+                126.0,
+                182.0
+              ],
+              [
+                127.0,
+                183.0
+              ],
+              [
+                127.0,
+                197.0
+              ],
+              [
+                128.0,
+                198.0
+              ],
+              [
+                128.0,
+                219.0
+              ],
+              [
+                129.0,
+                220.0
+              ],
+              [
+                129.0,
+                227.0
+              ],
+              [
+                130.0,
+                228.0
+              ],
+              [
+                130.0,
+                229.0
+              ],
+              [
+                131.0,
+                230.0
+              ],
+              [
+                131.0,
+                231.0
+              ],
+              [
+                133.0,
+                233.0
+              ],
+              [
+                133.0,
+                237.0
+              ],
+              [
+                162.0,
+                237.0
+              ],
+              [
+                162.0,
+                234.0
+              ],
+              [
+                163.0,
+                233.0
+              ],
+              [
+                164.0,
+                233.0
+              ],
+              [
+                165.0,
+                232.0
+              ],
+              [
+                177.0,
+                232.0
+              ],
+              [
+                178.0,
+                231.0
+              ],
+              [
+                202.0,
+                231.0
+              ],
+              [
+                203.0,
+                230.0
+              ],
+              [
+                209.0,
+                230.0
+              ],
+              [
+                210.0,
+                229.0
+              ],
+              [
+                214.0,
+                229.0
+              ],
+              [
+                215.0,
+                228.0
+              ],
+              [
+                224.0,
+                228.0
+              ],
+              [
+                225.0,
+                227.0
+              ],
+              [
+                249.0,
+                227.0
+              ],
+              [
+                250.0,
+                226.0
+              ],
+              [
+                260.0,
+                226.0
+              ],
+              [
+                261.0,
+                225.0
+              ],
+              [
+                263.0,
+                225.0
+              ],
+              [
+                264.0,
+                224.0
+              ],
+              [
+                265.0,
+                224.0
+              ],
+              [
+                266.0,
+                223.0
+              ],
+              [
+                268.0,
+                223.0
+              ],
+              [
+                269.0,
+                222.0
+              ],
+              [
+                273.0,
+                222.0
+              ],
+              [
+                273.0,
+                69.0
+              ],
+              [
+                270.0,
+                69.0
+              ],
+              [
+                269.0,
+                68.0
+              ],
+              [
+                269.0,
+                67.0
+              ],
+              [
+                268.0,
+                66.0
+              ],
+              [
+                268.0,
+                46.0
+              ],
+              [
+                267.0,
+                45.0
+              ],
+              [
+                267.0,
+                42.0
+              ],
+              [
+                266.0,
+                41.0
+              ],
+              [
+                266.0,
+                38.0
+              ],
+              [
+                265.0,
+                37.0
+              ],
+              [
+                265.0,
+                34.0
+              ],
+              [
+                264.0,
+                33.0
+              ],
+              [
+                264.0,
+                29.0
+              ],
+              [
+                263.0,
+                28.0
+              ],
+              [
+                263.0,
+                26.0
+              ],
+              [
+                262.0,
+                25.0
+              ],
+              [
+                262.0,
+                24.0
+              ],
+              [
+                259.0,
+                21.0
+              ],
+              [
+                259.0,
+                18.0
+              ],
+              [
+                248.0,
+                18.0
+              ],
+              [
+                248.0,
+                23.0
+              ],
+              [
+                249.0,
+                24.0
+              ],
+              [
+                249.0,
+                27.0
+              ],
+              [
+                251.0,
+                29.0
+              ],
+              [
+                250.0,
+                30.0
+              ],
+              [
+                244.0,
+                30.0
+              ],
+              [
+                243.0,
+                29.0
+              ],
+              [
+                239.0,
+                29.0
+              ],
+              [
+                238.0,
+                28.0
+              ],
+              [
+                217.0,
+                28.0
+              ],
+              [
+                216.0,
+                27.0
+              ],
+              [
+                209.0,
+                27.0
+              ],
+              [
+                208.0,
+                26.0
+              ],
+              [
+                206.0,
+                26.0
+              ],
+              [
+                205.0,
+                25.0
+              ],
+              [
+                201.0,
+                25.0
+              ],
+              [
+                200.0,
+                24.0
+              ],
+              [
+                188.0,
+                24.0
+              ],
+              [
+                187.0,
+                23.0
+              ],
+              [
+                183.0,
+                23.0
+              ],
+              [
+                181.0,
+                21.0
+              ],
+              [
+                181.0,
+                18.0
+              ]
+            ],
+            "reference_comparison": {
+              "decision": "unresolved",
+              "reason": "insufficient_reference_similarity",
+              "best_object_id": "986b3cb8-d25d-49d6-adc7-7b56e07ffbcf",
+              "best_name": "secret_box_1",
+              "best_reference_sha": "902ac1f9a841cc9ac5e44909a5feb4aa4ee0bc9cf105adcf739c27ad47f5daba",
+              "best_score": 0.4195822775363922,
+              "prompt_score": 0.4195822775363922,
+              "margin": 0.05443522334098816,
+              "classes": [
+                {
+                  "object_id": "986b3cb8-d25d-49d6-adc7-7b56e07ffbcf",
+                  "name": "secret_box_1",
+                  "score": 0.4195822775363922,
+                  "best_reference_sha": "902ac1f9a841cc9ac5e44909a5feb4aa4ee0bc9cf105adcf739c27ad47f5daba",
+                  "per_reference": [
+                    {
+                      "image_sha": "902ac1f9a841cc9ac5e44909a5feb4aa4ee0bc9cf105adcf739c27ad47f5daba",
+                      "cosine": 0.4195822775363922
+                    },
+                    {
+                      "image_sha": "5edcde4c48c0b4469cdac69182eff2a555f4d007a466f54b4a3a94b8a8f2baee",
+                      "cosine": 0.39315950870513916
+                    },
+                    {
+                      "image_sha": "ce1138f5032251be9e93af4fe83f8cd09acb1e27d77671a4cd6b3a02268f49b5",
+                      "cosine": 0.38369062542915344
+                    }
+                  ]
+                },
+                {
+                  "object_id": "0eb05e9e-10a8-4f83-84f3-df43c9a311a2",
+                  "name": "lookalike_red_box",
+                  "score": 0.36514705419540405,
+                  "best_reference_sha": "1e6b248db9b6e6ad027b49f22d06ad8ab0295fde145541a8bb4117dc6311c4bf",
+                  "per_reference": [
+                    {
+                      "image_sha": "bd95c4d827413fb8b8ad5b8933eb5034b24bcfd4d34760085d5c092323feeebd",
+                      "cosine": 0.3014334440231323
+                    },
+                    {
+                      "image_sha": "1e6b248db9b6e6ad027b49f22d06ad8ab0295fde145541a8bb4117dc6311c4bf",
+                      "cosine": 0.36514705419540405
+                    },
+                    {
+                      "image_sha": "01dac618ae10c28901f4ec20cf22f99db517d04b41b58dbcb25d3177630d9a2b",
+                      "cosine": 0.2532697319984436
+                    }
+                  ]
+                }
+              ],
+              "score_semantics": "uncalibrated_cosine_not_probability",
+              "policy_implementation": "custom_max_cosine_and_margin_not_an_upstream_identity_classifier",
+              "exact_identity_verified": false
+            }
+          },
+          {
+            "detection_index": 2,
+            "xyxy": [
+              510.5755920410156,
+              44.795989990234375,
+              625.1290283203125,
+              215.06552124023438
+            ],
+            "model_score": 0.4327949285507202,
+            "bbox_xywh": [
+              510,
+              44,
+              116,
+              172
+            ],
+            "crop_image_sha": "70a3b2b8c865ae8833fc3c327163eb6dbfa33c6f38af0a0b78fc6fc0f5a297c5",
+            "prompt_object_id": "0eb05e9e-10a8-4f83-84f3-df43c9a311a2",
+            "prompt_name": "lookalike_red_box",
+            "mask_polygon_xy": [
+              [
+                629.0,
+                166.0
+              ],
+              [
+                624.0,
+                166.0
+              ],
+              [
+                622.0,
+                168.0
+              ],
+              [
+                621.0,
+                168.0
+              ],
+              [
+                620.0,
+                169.0
+              ],
+              [
+                619.0,
+                169.0
+              ],
+              [
+                619.0,
+                177.0
+              ],
+              [
+                621.0,
+                179.0
+              ],
+              [
+                622.0,
+                179.0
+              ],
+              [
+                625.0,
+                182.0
+              ],
+              [
+                625.0,
+                183.0
+              ],
+              [
+                626.0,
+                184.0
+              ],
+              [
+                629.0,
+                184.0
+              ],
+              [
+                629.0,
+                166.0
+              ],
+              [
+                629.0,
+                158.0
+              ],
+              [
+                629.0,
+                46.0
+              ],
+              [
+                522.0,
+                46.0
+              ],
+              [
+                522.0,
+                50.0
+              ],
+              [
+                521.0,
+                51.0
+              ],
+              [
+                521.0,
+                59.0
+              ],
+              [
+                520.0,
+                60.0
+              ],
+              [
+                520.0,
+                63.0
+              ],
+              [
+                521.0,
+                64.0
+              ],
+              [
+                521.0,
+                65.0
+              ],
+              [
+                520.0,
+                66.0
+              ],
+              [
+                520.0,
+                73.0
+              ],
+              [
+                519.0,
+                74.0
+              ],
+              [
+                519.0,
+                80.0
+              ],
+              [
+                518.0,
+                81.0
+              ],
+              [
+                518.0,
+                84.0
+              ],
+              [
+                517.0,
+                85.0
+              ],
+              [
+                517.0,
+                89.0
+              ],
+              [
+                516.0,
+                90.0
+              ],
+              [
+                516.0,
+                107.0
+              ],
+              [
+                515.0,
+                108.0
+              ],
+              [
+                515.0,
+                126.0
+              ],
+              [
+                514.0,
+                127.0
+              ],
+              [
+                514.0,
+                129.0
+              ],
+              [
+                513.0,
+                130.0
+              ],
+              [
+                510.0,
+                130.0
+              ],
+              [
+                510.0,
+                217.0
+              ],
+              [
+                533.0,
+                217.0
+              ],
+              [
+                533.0,
+                214.0
+              ],
+              [
+                534.0,
+                213.0
+              ],
+              [
+                538.0,
+                213.0
+              ],
+              [
+                539.0,
+                212.0
+              ],
+              [
+                587.0,
+                212.0
+              ],
+              [
+                588.0,
+                211.0
+              ],
+              [
+                589.0,
+                211.0
+              ],
+              [
+                590.0,
+                210.0
+              ],
+              [
+                590.0,
+                207.0
+              ],
+              [
+                591.0,
+                206.0
+              ],
+              [
+                591.0,
+                203.0
+              ],
+              [
+                592.0,
+                202.0
+              ],
+              [
+                592.0,
+                197.0
+              ],
+              [
+                593.0,
+                196.0
+              ],
+              [
+                593.0,
+                192.0
+              ],
+              [
+                594.0,
+                191.0
+              ],
+              [
+                594.0,
+                183.0
+              ],
+              [
+                595.0,
+                182.0
+              ],
+              [
+                595.0,
+                165.0
+              ],
+              [
+                596.0,
+                164.0
+              ],
+              [
+                596.0,
+                161.0
+              ],
+              [
+                597.0,
+                160.0
+              ],
+              [
+                597.0,
+                159.0
+              ],
+              [
+                598.0,
+                158.0
+              ],
+              [
+                599.0,
+                158.0
+              ],
+              [
+                600.0,
+                157.0
+              ],
+              [
+                601.0,
+                157.0
+              ],
+              [
+                602.0,
+                156.0
+              ],
+              [
+                603.0,
+                156.0
+              ],
+              [
+                604.0,
+                155.0
+              ],
+              [
+                605.0,
+                155.0
+              ],
+              [
+                606.0,
+                154.0
+              ],
+              [
+                607.0,
+                154.0
+              ],
+              [
+                607.0,
+                153.0
+              ],
+              [
+                608.0,
+                152.0
+              ],
+              [
+                608.0,
+                151.0
+              ],
+              [
+                609.0,
+                150.0
+              ],
+              [
+                610.0,
+                150.0
+              ],
+              [
+                612.0,
+                152.0
+              ],
+              [
+                613.0,
+                152.0
+              ],
+              [
+                614.0,
+                153.0
+              ],
+              [
+                618.0,
+                153.0
+              ],
+              [
+                619.0,
+                154.0
+              ],
+              [
+                619.0,
+                157.0
+              ],
+              [
+                621.0,
+                157.0
+              ],
+              [
+                622.0,
+                158.0
+              ],
+              [
+                629.0,
+                158.0
+              ]
+            ],
+            "reference_comparison": {
+              "decision": "unresolved",
+              "reason": "detector_descriptor_disagreement",
+              "best_object_id": "986b3cb8-d25d-49d6-adc7-7b56e07ffbcf",
+              "best_name": "secret_box_1",
+              "best_reference_sha": "5edcde4c48c0b4469cdac69182eff2a555f4d007a466f54b4a3a94b8a8f2baee",
+              "best_score": 0.42693156003952026,
+              "prompt_score": 0.38849055767059326,
+              "margin": 0.038441002368927,
+              "classes": [
+                {
+                  "object_id": "986b3cb8-d25d-49d6-adc7-7b56e07ffbcf",
+                  "name": "secret_box_1",
+                  "score": 0.42693156003952026,
+                  "best_reference_sha": "5edcde4c48c0b4469cdac69182eff2a555f4d007a466f54b4a3a94b8a8f2baee",
+                  "per_reference": [
+                    {
+                      "image_sha": "902ac1f9a841cc9ac5e44909a5feb4aa4ee0bc9cf105adcf739c27ad47f5daba",
+                      "cosine": 0.3597305715084076
+                    },
+                    {
+                      "image_sha": "5edcde4c48c0b4469cdac69182eff2a555f4d007a466f54b4a3a94b8a8f2baee",
+                      "cosine": 0.42693156003952026
+                    },
+                    {
+                      "image_sha": "ce1138f5032251be9e93af4fe83f8cd09acb1e27d77671a4cd6b3a02268f49b5",
+                      "cosine": 0.35312676429748535
+                    }
+                  ]
+                },
+                {
+                  "object_id": "0eb05e9e-10a8-4f83-84f3-df43c9a311a2",
+                  "name": "lookalike_red_box",
+                  "score": 0.38849055767059326,
+                  "best_reference_sha": "1e6b248db9b6e6ad027b49f22d06ad8ab0295fde145541a8bb4117dc6311c4bf",
+                  "per_reference": [
+                    {
+                      "image_sha": "bd95c4d827413fb8b8ad5b8933eb5034b24bcfd4d34760085d5c092323feeebd",
+                      "cosine": 0.3110792636871338
+                    },
+                    {
+                      "image_sha": "1e6b248db9b6e6ad027b49f22d06ad8ab0295fde145541a8bb4117dc6311c4bf",
+                      "cosine": 0.38849055767059326
+                    },
+                    {
+                      "image_sha": "01dac618ae10c28901f4ec20cf22f99db517d04b41b58dbcb25d3177630d9a2b",
+                      "cosine": 0.2853866517543793
+                    }
+                  ]
+                }
+              ],
+              "score_semantics": "uncalibrated_cosine_not_probability",
+              "policy_implementation": "custom_max_cosine_and_margin_not_an_upstream_identity_classifier",
+              "exact_identity_verified": false
+            }
+          }
+        ],
+        "tracks": [],
+        "elapsed_s": 0.397755965590477
+      }
+    ],
+    "references": [
+      {
+        "object_id": "986b3cb8-d25d-49d6-adc7-7b56e07ffbcf",
+        "name": "secret_box_1",
+        "image_shas": [
+          "902ac1f9a841cc9ac5e44909a5feb4aa4ee0bc9cf105adcf739c27ad47f5daba",
+          "5edcde4c48c0b4469cdac69182eff2a555f4d007a466f54b4a3a94b8a8f2baee",
+          "ce1138f5032251be9e93af4fe83f8cd09acb1e27d77671a4cd6b3a02268f49b5"
+        ]
+      },
+      {
+        "object_id": "0eb05e9e-10a8-4f83-84f3-df43c9a311a2",
+        "name": "lookalike_red_box",
+        "image_shas": [
+          "bd95c4d827413fb8b8ad5b8933eb5034b24bcfd4d34760085d5c092323feeebd",
+          "1e6b248db9b6e6ad027b49f22d06ad8ab0295fde145541a8bb4117dc6311c4bf",
+          "01dac618ae10c28901f4ec20cf22f99db517d04b41b58dbcb25d3177630d9a2b"
+        ]
+      }
+    ],
+    "provenance": {
+      "repository": "https://github.com/THU-MIG/yoloe",
+      "revision": "40cd606cabdbe2b566d6f14a6b162c89206e9a1b",
+      "license": "AGPL-3.0",
+      "checkpoint_sha256": "ac2b90ed23011495a3e86d89caeb3432a15129cac8d849ba121293c8fc1e0536",
+      "checkpoint_revision": "b584da188a198a2e6aa0e013d3fef6d55b212603",
+      "checkpoint_source": "https://huggingface.co/jameslahm/yoloe",
+      "files_sha256": {
+        "ultralytics/models/yolo/yoloe/predict_vp.py": "f949cc5ae2231b62803eab54b171e91285f07ab910fd432a4fcdcdc599e89455",
+        "ultralytics/nn/tasks.py": "011c6eec5648064767d3210754054fb31e18e2ef403dd9c32a3df520ccb308c7",
+        "ultralytics/data/augment.py": "6c7865ae86349a6397ffb7ff9fd1352d5e56de47e5d0627452f301820b850217",
+        "ultralytics/nn/modules/head.py": "cc602944167947ebb8a09cd9d22ce644375ab3abf54831c8d2b2eb0ffb97b864",
+        "ultralytics/trackers/byte_tracker.py": "8e5dde817948b5fa8f7db9b1b0b79bbc0ede29959ad46863d9073dc0d4ed79b4"
+      },
+      "model": "yoloe-v8s-seg",
+      "device": "cpu",
+      "torch_version": "2.6.0+cpu",
+      "packages": {
+        "torchvision": "0.21.0+cpu",
+        "numpy": "2.5.4",
+        "lap": "0.5.13",
+        "ultralytics": "8.3.39",
+        "opencv-python": "5.0.0.93",
+        "huey": "3.5.3",
+        "scipy": "1.18.1"
+      },
+      "method": "upstream_yoloe_dinov2_custom_reference_policy_and_bytetrack",
+      "entry_points": [
+        "YOLOEVPSegPredictor",
+        "YOLOEModel.get_visual_pe",
+        "SAVPE.forward",
+        "YOLOE.set_classes",
+        "Model.predict",
+        "BYTETracker.update"
+      ],
+      "preprocessing": {
+        "name": "project_reference_contact_sheet_v1",
+        "tile_size": 320,
+        "crop_fit": 200,
+        "fill": 128,
+        "image_size": 640
+      },
+      "score_semantics": "uncalibrated_model_score_not_identity_probability",
+      "identity_semantics": "visual_prompt_class_candidate_not_verified_exact_instance",
+      "tracking_semantics": "upstream_kalman_and_association_ids_local_to_this_window",
+      "score_threshold": 0.2,
+      "descriptor": {
+        "repository": "https://github.com/facebookresearch/dinov2",
+        "revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+        "model": "dinov2_vits14",
+        "checkpoint_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+        "checkpoint_source": "https://dl.fbaipublicfiles.com/dinov2/dinov2_vits14/dinov2_vits14_pretrain.pth",
+        "digest_basis": "observed_official_download_digest_not_author_published_digest",
+        "license": "Apache-2.0 for this DINOv2 model/code profile",
+        "files_sha256": {
+          "hubconf.py": "c1f5090e78ff940b72c076d2bf9c0310d1707c946b3d10e2d6f2b0bdf56a6f64",
+          "dinov2/hub/backbones.py": "871fca671b12a9ff02e810654baf509e97ccf461bf8196ce5ddeefff2fd87d3e",
+          "dinov2/models/vision_transformer.py": "7799a260f2d7d0fe197331d08502fb8c542f9b7424723650f6a39b64fa2639ea",
+          "dinov2/data/transforms.py": "725823be317c6a549810740c6566a2a448ba1eba85eea87769c10b986dda2e5b"
+        },
+        "embedding_dimension": 384,
+        "preprocessing": "upstream_make_classification_eval_transform_RGB_resize256_bicubic_centercrop224_ImageNet_normalization",
+        "decision_policy": {
+          "implementation": "project_owned_max_reference_cosine_and_margin_v1",
+          "threshold_origin": "hand_selected_development_policy_not_calibrated",
+          "minimum_similarity": 0.8,
+          "minimum_margin": 0.05,
+          "requires_detector_and_descriptor_class_agreement": true,
+          "exact_identity_verified": false
+        },
+        "cache_sha256_verified": true
+      },
+      "profile_version": 2,
+      "tracking_input": "only_reference_supported_candidates_raw_proposals_retained",
+      "tracking_capture_intervals_s": [],
+      "tracking_assumed_fps": 1,
+      "executed_upstream_calls": {
+        "ultralytics/engine/model.py:Model.predict": 3,
+        "ultralytics/models/yolo/yoloe/predict_vp.py:YOLOEVPPredictorMixin.inference": 2,
+        "ultralytics/nn/tasks.py:YOLOEModel.get_visual_pe": 2,
+        "ultralytics/nn/modules/head.py:SAVPE.forward": 4,
+        "ultralytics/models/yolo/model.py:YOLOE.set_classes": 1,
+        "dinov2/data/transforms.py:make_classification_eval_transform": 1,
+        "dinov2/models/vision_transformer.py:DinoVisionTransformer.forward": 3,
+        "ultralytics/trackers/byte_tracker.py:BYTETracker.update": 1
+      }
+    },
+    "elapsed_s": 2.0590697564184666
+  }
+]

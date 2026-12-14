@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://arxiv.org/pdf/2308.05737v2",
+    "path": "runs/2026-11-06-target-following/follow-anything.pdf",
+    "sha256": "464be770509894cbee88591cacb61a707010b0d4d366e521009fa022d38f0e9d",
+    "bytes": 37759046,
+    "status": "fetched"
+  },
+  {
+    "url": "https://arxiv.org/html/2308.05737v2",
+    "path": "runs/2026-11-06-target-following/follow-anything.html",
+    "sha256": "c63021352311a3996a3ef1bf4a1db43864e65bd256abcedf7d0dcdde3075e43b",
+    "bytes": 195556,
+    "status": "fetched"
+  },
+  {
+    "url": "https://op-follower.github.io/",
+    "path": "runs/2026-11-06-target-following/op-follower.html",
+    "sha256": "b382adbe8e4eb8ca3056faa16644e520c302b67ce0aa04a554096de71e542a0a",
+    "bytes": 36166,
+    "status": "fetched"
+  },
+  {
+    "url": "https://pku-epic.github.io/TrackVLA-web/",
+    "path": "runs/2026-11-06-target-following/trackvla.html",
+    "sha256": "d46a226e25bc6e8c853bd052ccf62bb5200a78e941ca58d49ef191c9849d52ba",
+    "bytes": 26788,
+    "status": "fetched"
+  }
+]
