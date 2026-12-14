@@ -188,6 +188,10 @@ class GazeboControlGate(ControlGate):
         self._neutral()
         return self.command
 
+    def release(self, *args, **kwargs):
+        super().release(*args, **kwargs)
+        self._neutral()
+
     def stop(self, reason="operator_stop"):
         super().stop(reason)
         self.device.revoke()
@@ -195,6 +199,10 @@ class GazeboControlGate(ControlGate):
 
 
 class GazeboRuntime(OperatorRuntime):
+    # The bridge requires a heartbeat even at zero. The host can provide it
+    # without starting or extending the browser's active-motion lease.
+    keep_neutral_heartbeat = True
+
     def __init__(self, settings):
         if settings.vision.enabled or settings.search.enabled:
             raise ValueError("Gazebo identity and station search are not qualified")
@@ -271,7 +279,8 @@ class GazeboRuntime(OperatorRuntime):
         return None
 
 
-def gazebo_console_settings(profile, data_dir, relay_host, relay_port, app_port, control_window_s, frame_max_age_s):
+def gazebo_console_settings(profile, data_dir, relay_host, relay_port, app_port, control_window_s, frame_max_age_s,
+                            *, command_lease_s=None):
     cfg = Settings()
     gazebo_profile = replace(cfg.gazebo, **profile)
     # The callback identity always follows the recorded SDK profile.
@@ -288,10 +297,15 @@ def gazebo_console_settings(profile, data_dir, relay_host, relay_port, app_port,
                   edge_relay=replace(cfg.edge_relay, host=relay_host, port=relay_port),
                   assistant=replace(cfg.assistant, data_dir=str(data_dir)),
                   mobile=replace(cfg.mobile, port=app_port, jpeg_quality=gazebo_profile.stream_jpeg_quality,
+                                 continuous_drive=joystick,
+                                 command_lease_s=command_lease_s if command_lease_s is not None else cfg.mobile.command_lease_s,
                                  control_challenge_s=control_window_s if control_window_s is not None else cfg.mobile.control_challenge_s,
                                  max_frame_age_s=frame_max_age_s if frame_max_age_s is not None else cfg.mobile.max_frame_age_s,
                                  manual_pitch_rad=gazebo_profile.neutral_pitch_rad,
-                                 frame_poll_s=1.0 / gazebo_profile.camera_hz, manual_speed_cm_s=profile["manual_speed_cm_s"],
+                                 # A slow sensor still shares the relay with SDK state. Poll at
+                                 # the native rate so clock phase cannot hide a newly rendered frame.
+                                 frame_poll_s=1.0 / cfg.gazebo.camera_hz,
+                                 manual_speed_cm_s=profile["manual_speed_cm_s"],
                                  manual_yaw_rate_rad_s=profile["manual_yaw_rad_s"],
                                  drive_mode="vendor_joystick" if joystick else cfg.mobile.drive_mode,
                                  manual_forward_min_cm_s=sdk.joystick_forward_min_cm_s if joystick else cfg.mobile.manual_forward_min_cm_s,

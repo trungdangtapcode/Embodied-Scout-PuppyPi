@@ -684,6 +684,7 @@ class GazeboSettings:
     stream_jpeg_quality: int = 80
     camera_model: str = "pi_backup_brown_v1"
     camera_hz: float = 10.0
+    camera_drop_every: int = 0
     camera_width: int = 960
     camera_height: int = 720
     camera_horizontal_fov_rad: float = 1.20

@@ -89,6 +89,21 @@ def test_camera_overload_is_bounded_and_stamp_pairing_never_reuses_image():
         box.clock(clock(998))
 
 
+def test_simulated_frame_omission_leaves_capture_time_unchanged_until_next_pair():
+    box = CameraMailbox(drop_every=3)
+    for n in range(1, 13):
+        box.clock(clock(n))
+        box.image(n, f"rgb-{n}")
+        expected = n if n % 3 else n - 1
+        assert box.latest[1] == f"rgb-{expected}"
+        assert box.latest[2] == clock(expected)
+        assert len(box.clocks) <= 2
+    assert (box.received, box.omitted, box.sequence) == (12, 4, 8)
+    for invalid in (-1, 1, True, 0.5):
+        with pytest.raises(ValueError):
+            CameraMailbox(drop_every=invalid)
+
+
 class FixtureLeg:
     """Declared fake solver for domain failure tests only."""
     def forward(self, q):

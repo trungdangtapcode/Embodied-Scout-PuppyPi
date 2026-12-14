@@ -145,6 +145,7 @@ def run_session(cfg, args, stopping):
                                 "--relay-port", str(args.relay_port), "--app-port", str(args.app_port),
                                 "--data-dir", str(data_dir),
                                 "--control-window-s", str(args.control_window_s),
+                                "--command-lease-s", str(args.command_lease_s),
                                 "--frame-max-age-s", str(args.frame_max_age_s)]
         if args.admin_port is not None:
             run_app.extend(["--admin-port", str(args.admin_port)])

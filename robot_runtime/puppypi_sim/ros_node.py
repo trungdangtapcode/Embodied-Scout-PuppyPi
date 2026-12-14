@@ -43,7 +43,7 @@ class SimulationBridge:
         self.lock = threading.RLock()
         self.control_ready = threading.Condition(self.lock)
         self.armed_stop_waiting = False
-        self.camera = CameraMailbox()
+        self.camera = CameraMailbox(drop_every=config.get("camera_drop_every", 0))
         camera_profile = load_camera_profile(config["camera_model"])
         self.sensor_model = BrownCamera(camera_profile) if camera_profile is not None else None
         self.cv = CvBridge()
@@ -264,6 +264,8 @@ class SimulationBridge:
                     "last_armed_halt_admitted_unix_ns": self.last_armed_halt_admitted_unix_ns,
                     "joint_age_s": now - self.joint_received,
                     "targets_sent": self.targets_sent, "unpaired_replacements": self.camera.replaced,
+                    "camera_callbacks": self.camera.received, "camera_omissions": self.camera.omitted,
+                    "camera_drop_every": self.camera.drop_every,
                     "max_control_gap_s": self.max_control_gap_s,
                     "control_failure_context": self.control_failure_context,
                     "recovery": {"available": self.can_recover_sdk(), "state": self.recovery_state,

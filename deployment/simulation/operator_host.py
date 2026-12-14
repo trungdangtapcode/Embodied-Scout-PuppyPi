@@ -31,13 +31,13 @@ def lock_session_store(data_dir):
 
 def serve(profile, run, relay_port, app_port, data_dir=None, control_window_s=None, frame_max_age_s=None,
           *, admin_port=None, admin_static_dir=None, relay_host="127.0.0.1", credentials_dir=None,
-          bind_host="127.0.0.1", embedded_worker_management=True):
+          bind_host="127.0.0.1", embedded_worker_management=True, command_lease_s=None):
     import uvicorn
     from teach_and_find.mobile.api import create_app
     from teach_and_find.sim.gazebo_device import GazeboRuntime, gazebo_console_settings
 
     cfg = gazebo_console_settings(profile, session_data_dir(profile, run, data_dir), relay_host, relay_port, app_port,
-                           control_window_s, frame_max_age_s)
+                                  control_window_s, frame_max_age_s, command_lease_s=command_lease_s)
     managed_enrollment = None
     if admin_port is not None and not cfg.enrollment.enabled and embedded_worker_management:
         from teach_and_find.mobile.admin.enrollment import ManagedEnrollment

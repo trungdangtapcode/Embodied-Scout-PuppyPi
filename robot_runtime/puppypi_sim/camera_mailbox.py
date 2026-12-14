@@ -4,10 +4,15 @@ import math
 
 
 class CameraMailbox:
-    def __init__(self, capacity=2):
+    def __init__(self, capacity=2, *, drop_every=0):
         if not isinstance(capacity, int) or isinstance(capacity, bool) or capacity < 1:
             raise ValueError("Positive finite mailbox capacity is required")
         self.capacity = capacity
+        if type(drop_every) is not int or drop_every < 0 or drop_every == 1:
+            raise ValueError("Frame omission period must be zero or at least two")
+        self.drop_every = drop_every
+        self.received = 0
+        self.omitted = 0
         self.images = {}
         self.clocks = {}
         self.latest = None
@@ -21,6 +26,10 @@ class CameraMailbox:
             self.replaced += 1
 
     def image(self, stamp_ns, image):
+        self.received += 1
+        if self.drop_every and self.received % self.drop_every == 0:
+            self.omitted += 1
+            return None
         self.images[stamp_ns] = image
         self._bound(self.images)
         return self._match(stamp_ns)

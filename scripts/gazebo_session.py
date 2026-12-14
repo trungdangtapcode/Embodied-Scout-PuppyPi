@@ -47,7 +47,13 @@ def main():
     parser.add_argument("--admin-port", type=int, help="Start the separate loopback host dashboard")
     parser.add_argument("--admin-static-dir", type=Path, help="Use a prebuilt host administration bundle")
     parser.add_argument("--control-window-s", type=float, default=Settings().mobile.control_challenge_s)
+    parser.add_argument("--command-lease-s", type=float, default=Settings().mobile.command_lease_s,
+                        help="Operator heartbeat lease. The local Gazebo controller is independent.")
     parser.add_argument("--frame-max-age-s", type=float, default=Settings().mobile.max_frame_age_s)
+    parser.add_argument("--camera-hz", type=float, default=cfg.camera_hz,
+                        help="Gazebo sensor rate for this run, in Hz")
+    parser.add_argument("--camera-drop-every", type=int, default=cfg.camera_drop_every,
+                        help="Omit every Nth RGB callback in the simulation. Zero disables omission.")
     parser.add_argument("--backend", choices=["custom_kdl_trot_v1", "hiwonder_sdk_qemu_v1"], default=cfg.backend)
     parser.add_argument("--sdk-profile", choices=sorted(VENDOR_SDK_CALLBACKS), default=cfg.vendor_sdk_profile,
                         help="Explicit original SDK gait profile; no automatic selection on failure")
@@ -81,13 +87,17 @@ def main():
         parser.error("--bridge-cpus requires prepare-compose")
     if args.bridge_opencv_threads is not None and (args.bridge_cpus is None or args.bridge_opencv_threads < 1):
         parser.error("--bridge-opencv-threads requires --bridge-cpus and a positive thread limit")
-    if not 0 < args.control_window_s <= 3 or not 0 < args.frame_max_age_s <= 3:
-        parser.error("Control and image windows must be within (0, 3] seconds")
+    if not all(0 < t <= 10 for t in (args.control_window_s, args.command_lease_s, args.frame_max_age_s)):
+        parser.error("Control, lease and image windows must be within (0, 10] seconds")
+    if not 0 < args.camera_hz <= cfg.camera_hz:
+        parser.error(f"--camera-hz must be positive and at most {cfg.camera_hz} Hz")
+    if args.camera_drop_every < 0 or args.camera_drop_every == 1:
+        parser.error("--camera-drop-every must be zero or at least two")
     if args.serve:
         profile = json.loads((args.serve / "profile.json").read_text())
         serve(profile, args.serve, args.relay_port, args.app_port, args.data_dir,
               args.control_window_s, args.frame_max_age_s, admin_port=args.admin_port,
-              admin_static_dir=args.admin_static_dir)
+              admin_static_dir=args.admin_static_dir, command_lease_s=args.command_lease_s)
         return
     if args.action == "serve-compose":
         if not all((args.compose_dir, args.relay_host, args.data_dir, args.credentials_dir)) or args.tunnel:
@@ -98,7 +108,8 @@ def main():
             serve(profile, args.compose_dir, profile["relay_port"], args.app_port, args.data_dir,
                   args.control_window_s, args.frame_max_age_s, admin_port=args.admin_port,
                   admin_static_dir=args.admin_static_dir, relay_host=args.relay_host, bind_host="0.0.0.0",
-                  credentials_dir=args.credentials_dir, embedded_worker_management=False)
+                  credentials_dir=args.credentials_dir, embedded_worker_management=False,
+                  command_lease_s=args.command_lease_s)
         return
     from deployment.simulation.runtime_container import gazebo_cpu_resources, prepare_compose, setup
 
@@ -106,7 +117,10 @@ def main():
         gazebo_cpu_resources(cfg.cpu_limit, args.cpu_period_us)
     except ValueError as error:
         parser.error(str(error))
-    cfg = replace(cfg, backend=args.backend, vendor_sdk_profile=args.sdk_profile,
+    slow_camera = args.camera_hz != cfg.camera_hz or args.camera_drop_every
+    cfg = replace(cfg, backend=args.backend, vendor_sdk_profile=args.sdk_profile, camera_hz=args.camera_hz,
+                  camera_drop_every=args.camera_drop_every,
+                  camera_max_age_s=args.frame_max_age_s if slow_camera else cfg.camera_max_age_s,
                   vendor_sdk_callback=VENDOR_SDK_CALLBACKS[args.sdk_profile],
                   physical_model=args.physical_model,
                   scene=args.scene, observation_experiments=args.observation_experiments,
