@@ -83,18 +83,26 @@ app-test:
 
 .PHONY: pi-deploy pi-status pi-stop pi-forward pi-control-forward pi-ui pi-console pi-tunnel
 
-.PHONY: vendor-sdk-setup vendor-sdk-probe gazebo-vendor-sdk phone-gazebo-vendor-sdk gazebo-kdl-comparison
+.PHONY: vendor-sdk-setup vendor-sdk-probe gazebo-vendor-sdk phone-gazebo-vendor-sdk gazebo-kdl-comparison gazebo-field
 vendor-sdk-setup:
 	$(UV_RUN) --extra app python scripts/vendor_sdk_runtime.py setup
 
 vendor-sdk-probe:
 	CUDA_VISIBLE_DEVICES=-1 $(UV_RUN) --extra app python scripts/vendor_sdk_runtime.py probe --profile stand-slow $(SDK_ARGS)
 
-gazebo-vendor-sdk: app-build
-	CUDA_VISIBLE_DEVICES=-1 $(UV_RUN) --extra app python scripts/gazebo_session.py run --backend hiwonder_sdk_qemu_v1 --control-window-s 2.5 --frame-max-age-s 2.5 $(GAZEBO_ARGS)
+# Use the same manual operator budgets as the kit. SDK timing stays local.
+gazebo-vendor-sdk phone-gazebo-vendor-sdk: app-build
+	@set -eu; . deployment/scout/physical-cluster.env; \
+	CUDA_VISIBLE_DEVICES=-1 $(UV_RUN) --extra app python scripts/gazebo_session.py run --backend hiwonder_sdk_qemu_v1 \
+		--control-window-s "$$CONTROL_WINDOW_S" --command-lease-s "$$COMMAND_LEASE_S" \
+		--frame-max-age-s "$$FRAME_MAX_AGE_S" $(if $(filter phone-%,$@),--tunnel) $(GAZEBO_ARGS)
 
-phone-gazebo-vendor-sdk: app-build
-	CUDA_VISIBLE_DEVICES=-1 $(UV_RUN) --extra app python scripts/gazebo_session.py run --backend hiwonder_sdk_qemu_v1 --control-window-s 2.5 --frame-max-age-s 2.5 --tunnel $(GAZEBO_ARGS)
+FIELD_PROFILE ?= low-fps
+FIELD_WORKER ?= --drive-only
+gazebo-field:
+	@set -eu; mkdir -p runs; root=$$(mktemp -d runs/gazebo-field-XXXXXXXX); \
+	$(MAKE) app-build APP_BUILD_DIR="$$root/static"; \
+	exec setpriv --pdeathsig TERM tests/acceptance/world_model/run.sh "$$root" "$(FIELD_WORKER)" "$(FIELD_PROFILE)" interactive --serve
 
 gazebo-kdl-comparison:
 	CUDA_VISIBLE_DEVICES=-1 $(UV_RUN) --extra app python scripts/gazebo_session.py run --backend custom_kdl_trot_v1 $(GAZEBO_ARGS)

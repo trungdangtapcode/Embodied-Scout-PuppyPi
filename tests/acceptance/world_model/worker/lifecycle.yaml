@@ -1,0 +1,14 @@
+# CPU-only fixture. No mapping, CUDA, camera or Drive.
+services:
+  artdeco:
+    image: puppypi-gazebo-runtime:v1
+    pull_policy: never
+    labels:
+      org.puppypi.owner: ${COMPOSE_PROJECT_NAME}
+    cpus: 0.25
+    mem_limit: 64m
+    pids_limit: 16
+    init: true
+    network_mode: none
+    read_only: true
+    entrypoint: ["sleep", "120"]

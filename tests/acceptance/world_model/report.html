@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>PuppyPi · Gazebo trials</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0 auto; padding:1.1rem; max-width:1560px; background:#111516; color:#f4f6f5; font:15px/1.45 system-ui; font-variant-numeric:tabular-nums }
+  header,section,nav { display:flex; gap:.55rem; align-items:center; flex-wrap:wrap }
+  header { justify-content:space-between; padding:0 0 .85rem; border-bottom:1px solid #3c4649 }
+  h1,h2,p { margin:0 }
+  h1 { font-size:1.25rem }
+  h2 { font-size:1rem }
+  aside,article,nav { min-width:0 }
+  main { display:grid; grid-template-columns:minmax(250px,.31fr) minmax(0,1fr); gap:1.25rem; margin-top:1rem }
+  button { font:inherit; color:inherit; background:#21282b; border:1px solid #414a4e; border-radius:5px; padding:.45rem .7rem; cursor:pointer }
+  button:hover { background:#303b40 }
+  button[aria-pressed=true] { background:#383023; border-color:#efb559 }
+  aside button { width:100%; margin-bottom:.35rem; text-align:left; display:flex; justify-content:space-between; align-items:center }
+  aside { max-height:calc(100vh - 7rem); overflow:auto; padding-right:5px }
+  small,p,dt { color:#b4bec4; font-size:.86rem }
+  .good { color:#74dbbd }
+  .bad { color:#ff9188 }
+  #fault { white-space:pre-wrap; overflow-wrap:anywhere; max-height:9rem; overflow:auto }
+  dl { display:grid; grid-template-columns:repeat(4,1fr); margin:.8rem 0; gap:.7rem }
+  dd { font-size:1.07rem; margin:0; font-weight:620 }
+  table { width:100%; border-collapse:collapse; font-size:.89rem; margin-top:.85rem }
+  th,td { padding:.3rem .55rem; text-align:right; border-bottom:1px solid #384245 }
+  th { color:#b4bec4; font-weight:550 }
+  td:first-child,th:first-child { text-align:left }
+  #comparison { overflow:auto }
+  .track { position:relative; margin:.4rem .4rem .4rem 7.4rem; background:#232b2f; height:1.1rem }
+  .track small { display:block; position:absolute; right:calc(100% + .6rem); white-space:nowrap }
+  i { position:absolute; height:100%; width:3px; background:#f3bc68 }
+  .track:nth-child(2) i { background:#69ccf0 }
+  .track i.INTEGRATED { background:#74dbbd }
+  .track i.RELOCALIZED { background:#d1a4ff; height:125%; top:-12%; z-index:1 }
+  .track i.severe { background:#ff8178 }
+  .track i.moderate { background:#74dbbd }
+  .track i.LOST { background:#ff8178 }
+  nav { margin:.9rem 0 .5rem; font-size:.84rem }
+  img { display:block; width:100%; height:auto; max-height:68vh; object-fit:contain; background:#0d1011; cursor:zoom-in }
+  img[hidden] { display:none }
+  img.large { max-height:none; cursor:zoom-out }
+  details { margin-top:.6rem; color:#b4bec4 }
+  summary { cursor:pointer }
+  pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:.83rem }
+  @media(max-width:820px){
+    main { display:block }
+    aside { display:flex; gap:.45rem; margin-bottom:.8rem }
+    aside button { width:auto; flex-shrink:0; gap:1rem }
+    dl { grid-template-columns:repeat(2,1fr) }
+    img { max-height:none }
+  }
+</style>
+<header>
+  <h1>PuppyPi · Gazebo trials</h1>
+  <p id="summary"></p>
+  <p>Playwright Chromium · Simulated motion only</p>
+</header>
+<main>
+  <aside aria-label="Trials"></aside>
+  <article>
+    <section><h2 id="title"></h2><strong id="outcome"></strong></section>
+    <p class="bad" id="fault"></p>
+    <p id="links"></p>
+    <dl></dl>
+    <p id="observation"></p>
+    <div id="timeline"></div>
+    <p id="timing"></p>
+    <p>Image marks show first paint. Map marks show capture time for each receipt. Green means integrated, violet means integrated after relocalization, red means unmatched and amber indicates another outcome.</p>
+    <div id="comparison"></div>
+    <p id="method"></p>
+    <nav aria-label="Browser captures"></nav>
+    <img hidden alt="Browser capture">
+    <p id="caption"></p>
+    <details><summary>Trial measurements</summary><pre></pre></details>
+  </article>
+</main>
+<script>
+  const trials = /*TRIAL_DATA*/;
+  const find = (selector) => document.querySelector(selector);
+  const put = (selector, content) => { find(selector).textContent = content };
+  function add(parent, tag, content) {
+    const item = document.createElement(tag);
+    if (content !== undefined) item.textContent = content;
+    parent.appendChild(item);
+    return item;
+  }
+  function select(button) {
+    for (const other of button.parentElement.children) other.setAttribute('aria-pressed', String(other === button));
+  }
+  const value = (n, decimals=0) => Number.isFinite(n) ? n.toFixed(decimals) : '—';
+  function impairment(options) {
+    const delay = options?.delay, loss = options?.['loss-random']?.loss;
+    if (!delay || !Number.isFinite(loss)) return '—';
+    return value(1000*delay.delay) + ' ± ' + value(1000*delay.jitter) + ' ms, ' + value(100*loss) + '% loss';
+  }
+  const color = (outcome) => outcome === 'PASS' ? 'good' : outcome === 'FAIL' ? 'bad' : '';
+  function drawTimeline(row) {
+    const timeline = find('#timeline');
+    timeline.replaceChildren();
+    const lanes = [
+      ['Press', row.gestures], ['Paint', row.paints.map(at => [at, 'RGB'])], ['Map', row.sources]
+    ];
+    if (row.reception.length) lanes.push(['Link', row.reception.map(e => [e.applied, e.profile])]);
+    const ticks = lanes.flatMap(([, events]) => events.map(([at]) => at));
+    if (!ticks.length) return put('#timing', 'No event timings recorded.');
+    const start = Math.min(...ticks);
+    const duration = Math.max(...ticks) - start;
+    for (const [label, events] of lanes) {
+      const track = add(timeline,'div');
+      track.className = 'track';
+      add(track, 'small', label + ' · ' + events.length);
+      for (const [at, name] of events) {
+        const mark = add(track, 'i');
+        mark.className = name;
+        mark.title = name + ' · +' + value((at-start)/1000, 2) + ' s';
+        mark.style.left = 100*(at-start)/Math.max(1,duration) + '%';
+      }
+    }
+    put('#timing', 'Timeline including setup and inspection · ' + value(duration/1000,2) + ' s');
+    if (row.reception.length) {
+      const phases = row.reception.map(({profile, applied})=>profile + ' at +' + value((applied-start)/1000,2) + ' s');
+      find('#timing').append(' · moderate → ' + phases.join(' → '));
+    }
+  }
+  function compare(row) {
+    const box = find('#comparison');
+    box.replaceChildren();
+    put('#method','');
+    const paired = Object.entries(row.walks).filter(([,w])=>w.integrated >= 2);
+    if (!row.steps.length && !paired.length) return;
+    const table = add(box,'table');
+    function line(tag, cells) {
+      const tr = add(table,'tr');
+      for (const cell of cells) add(tr,tag,cell);
+    }
+    if (row.steps.length) {
+      line('th',['Gesture','Travel (cm)','Turn (°)','Mapped','Loss streak']);
+      row.steps.forEach((s,index)=>line('td',[
+        (index+1)+' · '+s.name, value(s.body_cm,1), value(s.yaw_deg,1), value(s.integrated), value(s.lost)
+      ]));
+      put('#method','Each row measures one gesture along the initial body heading. Map and tracking counts are sampled after release.');
+    } else {
+      line('th',['Exposure span','Images','Body (cm)','Map (units)','Floor estimate (cm)','Max time gap (ms)',
+        'Release seen (ms)','Zero ACK (ms)','After release (cm)']);
+      for (const [name,w] of paired) line('td',[
+        name, value(w.integrated), value(w.matched_body_cm,1), value(w.matched_visual_units,3),
+        value(w.floor_scaled_cm,1), value(w.max_pair_gap_ms,1), value(w.after_pointer_up?.pointer_to_release_observed_ms),
+        value(w.after_pointer_up?.pointer_to_zero_ack_ms),
+        value(w.after_pointer_up?.body_cm,1)
+      ]);
+      put('#method','Body and map use the first and last integrated images during motion. The floor estimate assumes a 12 cm camera height in Gazebo. Timings start at pointer-up and end when Playwright observes the outgoing release or when the host records a zero command acknowledgement. Travel after release continues through the final observation of the leg.');
+    }
+  }
+  function draw(row) {
+    const { trial, scenario, result, failure, captures, paints, gestures, sources, ...details } = row;
+    put('#title', [trial, scenario, row.scope].filter(Boolean).join(' / '));
+    put('#fault', failure || '');
+    put('#outcome', result);
+    find('#outcome').className = color(result);
+    const links = [];
+    if (row.operator_link) {
+      const phases = [row.operator_link, ...row.reception.map(s => s.qdisc?.options)];
+      links.push('Browser ' + phases.map(impairment).join(' → '));
+    }
+    if (row.worker_link) links.push('GPU ' + impairment(row.worker_link));
+    put('#links', links.length ? 'Netem per direction · ' + links.join(' · ') : 'No recorded netem link.');
+    const readings = find('dl');
+    readings.replaceChildren();
+    const metric = (name, display) => { const entry = add(readings,'div'); add(entry,'dt',name); add(entry,'dd',display) };
+    metric('Sensor setting', value(row.sensor_hz,1) + ' Hz');
+    metric('Omitted / callbacks', value(row.observed?.omitted) + ' / ' + value(row.observed?.callbacks));
+    metric('Browser / GPU drops', value(row.operator_drops) + ' / ' + value(row.worker_drops));
+    metric('Distinct paints/s', value(row.observed?.painted_hz, 2));
+    metric('Arm / release requests', value(row.controls?.arm_requests) + ' / ' + value(row.controls?.releases));
+    if (row.viewport) metric('Viewport', row.viewport.width + ' × ' + row.viewport.height);
+    metric('Drive image shift', value(row.camera_shift_px,1) + ' px');
+    metric('Arm button shift', value(row.arm_shift_px,1) + ' px');
+    put('#observation', row.observed ?
+      'Callback and paint sample · ' + row.observed.unique_paints + ' images over ' +
+      value(row.observed.elapsed_s,2) + ' s of host observation' : 'No shared observation interval.');
+    if (row.scope === 'mapping') {
+      metric('Receipts / submitted', value(row.receipts) + ' / ' + value(row.submitted));
+      metric('Integrated / unmatched', value(row.integrated) + ' / ' + value(row.lost));
+      metric('Tracker misses', value(row.tracker_misses));
+      metric('Relocalized in receipts', value(row.relocalized_in_receipts));
+      metric('Keyframes', value(row.keyframes));
+      metric('Gaussians', value(row.gaussians));
+    }
+    if (!row.steps.length) {
+      const labels = row.scenario === 'variable' ? ['Forward 1','Reverse 1','Forward 2','Reverse 2'] : ['Forward','Reverse'];
+      for (const name of labels) metric(name, value(row.walks[name]?.body_cm,1) + ' cm');
+    }
+    drawTimeline(row);
+    compare(row);
+    const nav = find('nav'), img = find('img');
+    nav.replaceChildren();
+    img.hidden = true;
+    put('#caption','No browser capture available.');
+    for (const [name, data] of Object.entries(captures)) {
+      const button = add(nav, 'button', name);
+      button.onclick = () => {
+        select(button);
+        img.src = 'data:image/png;base64,' + data;
+        img.hidden = false;
+        img.alt = trial + ' · ' + name;
+        put('#caption',trial + '/walk/' + name + '.png · Original browser screenshot');
+      };
+    }
+    nav.firstChild?.click();
+    put('pre', JSON.stringify(details,null,2));
+  }
+  put('#summary', [...new Set(trials.map(r=>r.result))].map(s => s+' '+trials.filter(r=>r.result===s).length).join(' · '));
+  for (const row of trials) {
+    const button = add(find('aside'),'button');
+    add(button,'span',row.trial + ' / ' + (row.scenario || '—'));
+    add(button,'small',row.result).className = color(row.result);
+    button.onclick = () => { select(button); draw(row) };
+  }
+  find('img').onclick = (e) => e.target.classList.toggle('large');
+  find('aside button')?.click();
+</script>
+</html>
