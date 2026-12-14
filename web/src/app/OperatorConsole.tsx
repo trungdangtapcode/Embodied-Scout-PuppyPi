@@ -71,6 +71,7 @@ import "./native-console.css";
 import { WorkspaceShell } from "./WorkspaceShell";
 import { WorkspaceTabs } from "./WorkspaceTabs";
 import { WaypointConsole } from "../features/missions/WaypointConsole";
+import { WorldModelConsole } from "../features/world_model/WorldModelConsole";
 import { useConsoleNavigation, type Tab } from "./useConsoleNavigation";
 import type { NativeNavigationHandler } from "./useNativeNavigation";
 import { LanguagePicker } from "./LanguagePicker";
@@ -78,6 +79,7 @@ import { useEvidenceNotebook } from "./useEvidenceNotebook";
 
 import { CameraView } from "../features/camera/CameraView";
 import { Inspect } from "../features/missions/Inspect";
+import { ExplorationEntry } from "../features/missions/exploration/ExplorationSettings";
 import { statusLabel } from "../shared/statusLabel";
 
 const observeTools = [
@@ -94,6 +96,7 @@ const missionTools = [
 const memoryTools = [
   ["objects", "Library"],
   ["room", "Room memory"],
+  ["world3d", "3D World"],
 ] as const;
 
 const getNavigation = () =>
@@ -435,6 +438,7 @@ export function OperatorConsole({
               />
             </WorkspaceShell>
           )}
+          {tab === "library" && memoryView === "world3d" && <WorldModelConsole robot={robot} />}
           {((tab === "monitor" && monitorView === "live") || tab === "control") && (
             <WorkspaceShell
               kind={tab === "control" ? "drive" : "observe"}
@@ -602,6 +606,7 @@ export function OperatorConsole({
       )}
       {modal === "settings" && (
         <Modal title={t("Console settings")} onClose={() => setModal(null)}>
+          <ExplorationEntry />
           <label>
             {t("Language")}
             <LanguagePicker value={locale} onChange={changeLanguage} />

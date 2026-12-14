@@ -1,6 +1,19 @@
 import { test, expect, type Locator, type Page } from "@playwright/test";
 import { openWorkspaceTool } from "../../tests/acceptance/common/workspace-tools.mjs";
 
+const navigationBackend = (url: URL) =>
+  url.pathname === "/api/waypoints/backend" && url.search === "?task=vlnce";
+
+async function expectEightPoints(page: Page) {
+  const plot = page.getByRole("img", {
+    name: "Predicted waypoints; forward is up and left is left", exact: true,
+  });
+  await expect(plot).toBeVisible();
+  await expect(plot.locator("circle.path-point")).toHaveCount(8);
+  await expect(plot.locator("line.path-heading")).toHaveCount(8);
+  return plot;
+}
+
 async function enter(page: Page) {
   await page.goto("/");
   await page.getByLabel("Pairing code").fill("synthetic-browser-test");
@@ -31,7 +44,7 @@ test("recorded startup capacity fault remains visible outside the query scroller
   page,
 }) => {
   await page.setViewportSize({ width: 900, height: 420 });
-  await page.route("**/api/waypoints/backend", (route) =>
+  await page.route(navigationBackend, (route) =>
     route.fulfill({
       json: {
         ready: false,
@@ -156,7 +169,7 @@ test("explicit UI fixture pairs original input with path, not a learned-inferenc
   let job: any = null;
   let input = Buffer.alloc(0);
   let accepted: any = null;
-  await page.route("**/api/waypoints/backend", (route) =>
+  await page.route(navigationBackend, (route) =>
     route.fulfill({ json: { ready: true, device: "UI fixture · no model inference" } }),
   );
   await page.route(/\/api\/waypoints$/, async (route) => {
@@ -191,14 +204,10 @@ test("explicit UI fixture pairs original input with path, not a learned-inferenc
   await expect(page.getByAltText("Robot camera view")).toBeVisible();
   await expect(page.getByAltText("Exact waypoint inference input")).toHaveCount(0);
   expect(accepted.instruction).toBe("Follow the person wearing a red jacket.");
-  expect(Object.keys(accepted).sort()).toEqual(["frame_id", "instruction", "request_key"]);
+  expect(accepted.task).toBe("vlnce");
+  expect(Object.keys(accepted).sort()).toEqual(["frame_id", "instruction", "request_key", "task"]);
   await page.getByRole("button", { name: "Path", exact: true }).click();
-  await expect(
-    page.getByRole("img", { name: "Eight predicted waypoints; forward is up and left is left" }),
-  ).toBeVisible();
-  const plot = page.getByRole("img", {
-    name: "Eight predicted waypoints; forward is up and left is left",
-  });
+  const plot = await expectEightPoints(page);
   await expect(plot).toBeInViewport({ ratio: 1 });
   const disclosure = await page
     .getByText("Waypoint coordinates", { exact: true })
@@ -243,7 +252,7 @@ test("cancel rejects stale overview and delayed pixels after returning to live",
     releaseStale = resolve;
   });
   let capturedStale = false;
-  await page.route("**/api/waypoints/backend", (route) =>
+  await page.route(navigationBackend, (route) =>
     route.fulfill({ json: { ready: true, device: "UI fixture · no model inference" } }),
   );
   await page.route(/\/api\/waypoints$/, async (route) => {
@@ -312,7 +321,7 @@ test("job-bound result notification opens matching path and clears on new captur
   let job: any = null;
   let count = 0;
   const points = Array.from({ length: 8 }, (_, i) => [i * 0.12, i * 0.02, 0]);
-  await page.route("**/api/waypoints/backend", (route) =>
+  await page.route(navigationBackend, (route) =>
     route.fulfill({ json: { ready: true, device: "UI fixture · no model inference" } }),
   );
   await page.route(/\/api\/waypoints$/, async (route) => {
@@ -390,9 +399,7 @@ test("job-bound result notification opens matching path and clears on new captur
   await expect(notice).toHaveAttribute("data-job-id", "job-notice-3");
   await notice.click();
   await expect(page.getByRole("button", { name: "Expand camera", exact: true })).toBeVisible();
-  await expect(
-    page.getByRole("img", { name: "Eight predicted waypoints; forward is up and left is left" }),
-  ).toBeVisible();
+  await expectEightPoints(page);
   await expect(notice).toHaveCount(0);
   await page.getByRole("button", { name: "Capture & run" }).click();
   await expect(page.getByText("Capture failed", { exact: true })).toBeVisible();

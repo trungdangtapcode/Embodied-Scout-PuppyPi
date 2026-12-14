@@ -15,7 +15,7 @@ export type ObserveView = "live" | "track" | "detect" | "phone";
 type Context = {
   tab: Tab;
   monitorView: ObserveView;
-  memoryView: "objects" | "room";
+  memoryView: "objects" | "room" | "world3d";
   missionView: "search" | "checklists" | "waypoints";
 };
 const KEY = "puppypi.console-context.v1";
@@ -32,7 +32,7 @@ function restore(): Context {
     const allowed = {
       tab: ["monitor", "control", "inspect", "library", "replay"],
       monitorView: ["live", "track", "detect", "phone"],
-      memoryView: ["objects", "room"],
+      memoryView: ["objects", "room", "world3d"],
       missionView: ["search", "checklists", "waypoints"],
     };
     const value = { ...defaults };

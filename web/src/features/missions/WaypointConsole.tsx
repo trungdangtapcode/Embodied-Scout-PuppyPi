@@ -60,12 +60,42 @@ function ageBound(job: Probe, now: number): number {
     Math.max(0, now - (job.receivedAt ?? now)) / 1000
   );
 }
+type FollowState = {
+  active: boolean;
+  instruction: string;
+  step: number;
+  loop_limit?: number;
+  last_command: [number, number];
+  stop_flag: boolean;
+  reason: string | null;
+  error: { code: string; message: string } | null;
+};
+function followReadout(follow: FollowState | undefined, enabled: boolean) {
+  if (follow?.active) {
+    const [forward, turn] = follow.last_command;
+    return `VLA ${follow.step}/${follow.loop_limit ?? "—"} · ${forward.toFixed(2)} / ${turn.toFixed(2)}`;
+  }
+  if (follow?.reason === "vla_loop_limit" || follow?.reason === "vla_target_limit")
+    return t("VLA call limit reached");
+  if (follow?.reason === "vla_time_limit") return t("VLA time limit reached");
+  return enabled ? t("VLA closed-loop") : t("Prediction only");
+}
+
+type VendorFollowState = {
+  active: boolean;
+  target: "red" | "green" | "blue" | "apriltag" | null;
+  error: string | null;
+};
 type Overview = {
   profile?: string;
   enabled: boolean;
+  actuation_enabled?: boolean;
+  tracking_available?: boolean;
   busy: boolean;
   latest: Probe | null;
   fault: { code: string; message: string } | null;
+  follow?: FollowState;
+  vendor_follow?: VendorFollowState;
 };
 type Backend = {
   ready: boolean;
@@ -296,6 +326,8 @@ export function WaypointConsole({
   const [overview, setOverview] = useState<Overview | null>(null);
   const [backend, setBackend] = useState<Backend | null>(null);
   const [instruction, setInstruction] = useState("");
+  const [task, setTask] = useState<"vlnce" | "tracking">("vlnce");
+  const taskRef = useRef<"vlnce" | "tracking">("vlnce");
   const [pane, setPane] = useState<"query" | "path" | "input">("query");
   const [expanded, setExpanded] = useState(false);
   const paneScroll = useRef<HTMLDivElement>(null);
@@ -308,6 +340,9 @@ export function WaypointConsole({
   const actionGeneration = useRef(0);
   const mutating = useRef(false);
   const activeId = useRef<string | null>(null);
+  const followingRef = useRef(false);
+  const vendorFollowingRef = useRef(false);
+  const wakePoll = useRef<(() => void) | null>(null);
   const notifiedJobId = useRef<string | null>(null);
   const initializedPoll = useRef(false);
   const cancelledIds = useRef(new Set<string>());
@@ -364,11 +399,11 @@ export function WaypointConsole({
       const request = new AbortController();
       const abort = () => request.abort();
       controller.signal.addEventListener("abort", abort, { once: true });
-      const deadline = setTimeout(abort, 5000);
+      const deadline = setTimeout(abort, 12000);
       try {
         const [state, health] = await Promise.all([
           api<Overview>("/waypoints", { signal: request.signal }),
-          api<Backend>("/waypoints/backend", { signal: request.signal }),
+          api<Backend>(`/waypoints/backend?task=${taskRef.current}`, { signal: request.signal }),
         ]);
         if (!mounted.current || mutating.current || generation !== actionGeneration.current) return;
         const latest = state.latest ? received(state.latest, startedAt) : null;
@@ -393,22 +428,87 @@ export function WaypointConsole({
         setBackend(health);
         setPollError("");
         activeId.current = latest?.status === "running" ? latest.id : null;
+        followingRef.current = !!state.follow?.active;
+        vendorFollowingRef.current = !!state.vendor_follow?.active;
       } catch (reason) {
-        if (!controller.signal.aborted) setPollError(String(reason));
+        if (!controller.signal.aborted && !request.signal.aborted) {
+          setPollError(String(reason));
+        }
       } finally {
         clearTimeout(deadline);
         controller.signal.removeEventListener("abort", abort);
-        if (mounted.current) timer = setTimeout(poll, 1250);
+        if (mounted.current) timer = setTimeout(poll, followingRef.current ? 200 : 1250);
       }
+    };
+    wakePoll.current = () => {
+      clearTimeout(timer);
+      void poll();
     };
     void poll();
     return () => {
       mounted.current = false;
+      wakePoll.current = null;
       controller.abort();
       clearTimeout(timer);
       if (activeId.current) void post(`/waypoints/${activeId.current}/cancel`).catch(() => {});
+      if (followingRef.current) void post("/waypoints/follow/stop").catch(() => {});
+      if (vendorFollowingRef.current) void post("/waypoints/vendor-follow/stop").catch(() => {});
     };
   }, []);
+  async function startFollow() {
+    if (submitting || !instruction.trim()) return;
+    setSubmitting(true);
+    setError("");
+    try {
+      const follow = await post<FollowState>("/waypoints/follow", { instruction, task });
+      followingRef.current = follow.active;
+      setOverview((old) => (old ? { ...old, follow } : old));
+      setPane("path");
+      wakePoll.current?.();
+    } catch (reason) {
+      setError(String(reason));
+    } finally {
+      setSubmitting(false);
+    }
+  }
+  async function stopFollow() {
+    setSubmitting(true);
+    try {
+      const follow = await post<FollowState>("/waypoints/follow/stop");
+      followingRef.current = follow.active;
+      setOverview((old) => (old ? { ...old, follow } : old));
+    } catch (reason) {
+      setError(String(reason));
+    } finally {
+      setSubmitting(false);
+    }
+  }
+  async function startVendorFollow(target: "red" | "green" | "blue" | "apriltag") {
+    if (submitting) return;
+    setSubmitting(true);
+    setError("");
+    try {
+      const vendor_follow = await post<VendorFollowState>("/waypoints/vendor-follow", { target });
+      vendorFollowingRef.current = vendor_follow.active;
+      setOverview((old) => (old ? { ...old, vendor_follow } : old));
+    } catch (reason) {
+      setError(String(reason));
+    } finally {
+      setSubmitting(false);
+    }
+  }
+  async function stopVendorFollow() {
+    setSubmitting(true);
+    try {
+      const vendor_follow = await post<VendorFollowState>("/waypoints/vendor-follow/stop");
+      vendorFollowingRef.current = vendor_follow.active;
+      setOverview((old) => (old ? { ...old, vendor_follow } : old));
+    } catch (reason) {
+      setError(String(reason));
+    } finally {
+      setSubmitting(false);
+    }
+  }
   async function run() {
     const frame = robot.paintedImage?.id;
     if (!frame || submitting) return;
@@ -423,6 +523,7 @@ export function WaypointConsole({
         frame_id: frame,
         instruction,
         request_key: randomUUID(),
+        task,
       });
       if (!mounted.current) {
         void post(`/waypoints/${created.id}/cancel`).catch(() => {});
@@ -470,7 +571,12 @@ export function WaypointConsole({
       ++actionGeneration.current;
     }
   }
-  const issue = error || pollError || job?.error?.message || overview?.fault?.message;
+  const issue =
+    error ||
+    pollError ||
+    overview?.follow?.error?.message ||
+    job?.error?.message ||
+    overview?.fault?.message;
   const running = job?.status === "running";
   const canRun =
     !!backend?.ready &&
@@ -535,7 +641,9 @@ export function WaypointConsole({
                 )}
                 <span>{state}</span>
               </span>
-              <span class="waypoint-mode-tag">{t("Prediction only")}</span>
+              <span class="waypoint-mode-tag">
+                {followReadout(overview?.follow, !!overview?.actuation_enabled)}
+              </span>
             </div>
             {activeNotice && (
               <button
@@ -556,20 +664,43 @@ export function WaypointConsole({
               </button>
             )}
             <div class="waypoint-capture-actions">
-              {running ? (
-                <button class="button secondary waypoint-shutter" onClick={() => void cancel()}>
+              {overview?.follow?.active ? (
+                <button
+                  class="button secondary waypoint-shutter"
+                  disabled={submitting}
+                  onClick={() => void stopFollow()}
+                >
                   <Square size={16} />
-                  {t("Cancel publication")}
+                  {t("Stop VLA")}
                 </button>
               ) : (
-                <button
-                  class="button primary waypoint-shutter"
-                  disabled={!canRun}
-                  onClick={() => void run()}
-                >
-                  <Camera size={17} />
-                  {t("Capture & run")}
-                </button>
+                <>
+                  {running ? (
+                    <button class="button secondary waypoint-shutter" onClick={() => void cancel()}>
+                      <Square size={16} />
+                      {t("Cancel publication")}
+                    </button>
+                  ) : (
+                    <button
+                      class="button primary waypoint-shutter"
+                      disabled={!canRun}
+                      onClick={() => void run()}
+                    >
+                      <Camera size={17} />
+                      {t("Capture & run")}
+                    </button>
+                  )}
+                  {overview?.actuation_enabled && (
+                    <button
+                      class="button primary"
+                      disabled={!canRun || submitting}
+                      onClick={() => void startFollow()}
+                    >
+                      <Route size={16} />
+                      {t("Run VLA")}
+                    </button>
+                  )}
+                </>
               )}
               {expanded && !activeNotice && (job?.result || issue) && (
                 <button
@@ -624,12 +755,64 @@ export function WaypointConsole({
         <code>
           {overview?.fault?.code ||
             (backend?.ready
-              ? backend.model || backend.device
+              ? `${backend.model || backend.device} · ${task === "tracking" ? "tracking" : "vlnce"}`
               : startup
                 ? `${t("Last startup")}: ${startup.code}`
                 : backend?.code)}
         </code>
       </div>
+      {overview?.tracking_available && (
+        <div class="waypoint-pane-tabs" aria-label={t("Model task")}>
+          <button
+            aria-pressed={task === "vlnce"}
+            disabled={!!overview?.follow?.active}
+            onClick={() => {
+              taskRef.current = "vlnce";
+              setTask("vlnce");
+              wakePoll.current?.();
+            }}
+          >
+            {t("Navigation (vlnce)")}
+          </button>
+          <button
+            aria-pressed={task === "tracking"}
+            disabled={!!overview?.follow?.active}
+            onClick={() => {
+              taskRef.current = "tracking";
+              setTask("tracking");
+              wakePoll.current?.();
+            }}
+          >
+            {t("Tracking (follow)")}
+          </button>
+        </div>
+      )}
+      {overview?.actuation_enabled && (
+        <div class="waypoint-pane-tabs" aria-label={t("Kit follow demos")}>
+          {overview?.vendor_follow?.active ? (
+            <button
+              class="button secondary"
+              disabled={submitting}
+              onClick={() => void stopVendorFollow()}
+            >
+              <Square size={14} />
+              {t(`Stop kit (${overview.vendor_follow.target})`)}
+            </button>
+          ) : (
+            <>
+              {(["red", "green", "blue", "apriltag"] as const).map((target) => (
+                <button
+                  key={target}
+                  disabled={submitting || !!overview?.follow?.active}
+                  onClick={() => void startVendorFollow(target)}
+                >
+                  {target === "apriltag" ? t("Kit: AprilTag") : t(`Kit: ${target}`)}
+                </button>
+              ))}
+            </>
+          )}
+        </div>
+      )}
       <div class="waypoint-pane-scroll" ref={paneScroll} key={pane}>
         {issue && (
           <div class="waypoint-error" role="alert">
@@ -706,7 +889,7 @@ export function WaypointConsole({
           <Trajectory job={job} now={clock} />
         ) : (
           <p class="hint">
-            {running ? t("Waiting for the predicted path…") : t("No model path yet")}
+            {running || overview?.follow?.active ? t("Waiting for the predicted path…") : t("No model path yet")}
           </p>
         )}
       </div>
