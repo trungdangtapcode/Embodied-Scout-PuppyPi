@@ -1,0 +1,3603 @@
+[
+  {
+    "origin": "trial1",
+    "id": "ded963ea1a06",
+    "frame_id": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:103",
+    "sha": "49074d512bd3484dce0d42dfc88054e49fb4872d2e0b447c2b8bb0f49db0278f",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        -2.603168487548828
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": -0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": -0.610795642943914
+      },
+      "habitat_mps_radps": [
+        0.0,
+        -3.198118507862091
+      ],
+      "objectnav_mpc": [
+        3.422423689471224e-05,
+        -0.5000000095020801
+      ],
+      "puppy_limits_mpc": [
+        3.3561834287755145e-05,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial1",
+    "id": "668cdaee69f9",
+    "frame_id": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:104",
+    "sha": "49074d512bd3484dce0d42dfc88054e49fb4872d2e0b447c2b8bb0f49db0278f",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        -2.603168487548828
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": -0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": -0.610795642943914
+      },
+      "habitat_mps_radps": [
+        0.0,
+        -3.198118507862091
+      ],
+      "objectnav_mpc": [
+        3.422423689471224e-05,
+        -0.5000000095020801
+      ],
+      "puppy_limits_mpc": [
+        3.3561834287755145e-05,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial1",
+    "id": "a2d70b7ab394",
+    "frame_id": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:106",
+    "sha": "8cb669d561cb41ddd28d4db95427dc9abaef626b55767e2b85ae8e657a6750d7",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        -2.603168487548828
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": -0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": -0.610795642943914
+      },
+      "habitat_mps_radps": [
+        0.0,
+        -3.198118507862091
+      ],
+      "objectnav_mpc": [
+        3.422423689471224e-05,
+        -0.5000000095020801
+      ],
+      "puppy_limits_mpc": [
+        3.3561834287755145e-05,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial1",
+    "id": "251e7ccacf8b",
+    "frame_id": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:108",
+    "sha": "8acaa2b4b02d5fa96b18a6c30aad3446eb25ead9ec6e372719f545fbc59064e6",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        2.8846726417541504
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.5998615346110991
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.1408676505088806
+      ],
+      "objectnav_mpc": [
+        3.434877170091637e-05,
+        0.5000000094912395
+      ],
+      "puppy_limits_mpc": [
+        3.356183768100106e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial1",
+    "id": "97fced2ef953",
+    "frame_id": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:109",
+    "sha": "36e5ae1bda99eb0b149aa0a2106c702f70fdebfa29c4492b892cf7fdcf07cc98",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.5992547861398296
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.1376907229423523
+      ],
+      "objectnav_mpc": [
+        3.424965067684463e-05,
+        0.5000000094991516
+      ],
+      "puppy_limits_mpc": [
+        3.356183526987516e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial1",
+    "id": "8a79b0aa09de",
+    "frame_id": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:111",
+    "sha": "2edb04b7cf10057cb9bdde670cbc8e8e428e3779057e89f03f2086127d9064c5",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.5992547861398296
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.1376907229423523
+      ],
+      "objectnav_mpc": [
+        3.424965067684463e-05,
+        0.5000000094991516
+      ],
+      "puppy_limits_mpc": [
+        3.356183526987516e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial1",
+    "id": "afd0a1286759",
+    "frame_id": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:112",
+    "sha": "491310e78ce17bfcf5fc1ddd48f0f1bf31a9983716de2b3d6a7bef225bf82d62",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.5992547861398296
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.1376907229423523
+      ],
+      "objectnav_mpc": [
+        3.424965067684463e-05,
+        0.5000000094991516
+      ],
+      "puppy_limits_mpc": [
+        3.356183526987516e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial1",
+    "id": "c21f39ac59b5",
+    "frame_id": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:114",
+    "sha": "bc3b10fd0d16f4e46d8168a31210fd325b583cde11b16ec979f92468336842cc",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.5992547861398296
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.1376907229423523
+      ],
+      "objectnav_mpc": [
+        3.424965067684463e-05,
+        0.5000000094991516
+      ],
+      "puppy_limits_mpc": [
+        3.356183526987516e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial1",
+    "id": "272199edadf1",
+    "frame_id": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:116",
+    "sha": "8d9e9afe777884d807e2e47e78ae024f230126d6a230cc27491f677b08e9db7d",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.5992547861398296
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.1376907229423523
+      ],
+      "objectnav_mpc": [
+        3.424965067684463e-05,
+        0.5000000094991516
+      ],
+      "puppy_limits_mpc": [
+        3.356183526987516e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial1",
+    "id": "df595fd61232",
+    "frame_id": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:118",
+    "sha": "0cd984c297ef84ce44c8916be747a34b08cb43678b08f027ef8ed84014e2fe03",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.5992547861398296
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.1376907229423523
+      ],
+      "objectnav_mpc": [
+        3.424965067684463e-05,
+        0.5000000094991516
+      ],
+      "puppy_limits_mpc": [
+        3.356183526987516e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial1",
+    "id": "e17d3021fa83",
+    "frame_id": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:120",
+    "sha": "41ce2016dee82ac249ccba3ec8a32b2074cc388a004e205e7f46606fea2cc167",
+    "proposal": {
+      "end": [
+        0.012925326824188232,
+        -0.016360541805624962,
+        -2.5149526596069336
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": -0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -0.9935771855525672,
+        "angular_velocity": -0.6033924578207802
+      },
+      "habitat_mps_radps": [
+        0.008028518059290946,
+        -3.1593555212020874
+      ],
+      "objectnav_mpc": [
+        0.008823801698571216,
+        -0.5000000095014943
+      ],
+      "puppy_limits_mpc": [
+        0.009744538078386954,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial1",
+    "id": "66b483105378",
+    "frame_id": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:121",
+    "sha": "e081f49ed5139b940355f2dce4c287f58733016c809a9ac2f3ce4be1e1c7562f",
+    "proposal": {
+      "end": [
+        0.012925326824188232,
+        -0.016360541805624962,
+        -2.5149526596069336
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": -0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -0.9935771855525672,
+        "angular_velocity": -0.6033924578207802
+      },
+      "habitat_mps_radps": [
+        0.008028518059290946,
+        -3.1593555212020874
+      ],
+      "objectnav_mpc": [
+        0.008823801698571216,
+        -0.5000000095014943
+      ],
+      "puppy_limits_mpc": [
+        0.009744538078386954,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial1",
+    "id": "ae17a1b61dd9",
+    "frame_id": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:123",
+    "sha": "c8b900b7244982646aa5cfa68aec2032f472672c7deb3930ed206fda183b1dff",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        -2.603168487548828
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": -0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": -0.610795642943914
+      },
+      "habitat_mps_radps": [
+        0.0,
+        -3.198118507862091
+      ],
+      "objectnav_mpc": [
+        3.422423689471224e-05,
+        -0.5000000095020801
+      ],
+      "puppy_limits_mpc": [
+        3.3561834287755145e-05,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial1",
+    "id": "889b5c6bdd61",
+    "frame_id": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:124",
+    "sha": "78152b600be8dc68e8bde9b9e241f35e05f0791d6cc2de4ef445b1c9219331a6",
+    "proposal": {
+      "end": [
+        0.012925326824188232,
+        -0.016360541805624962,
+        -2.5149526596069336
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": -0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -0.9935771855525672,
+        "angular_velocity": -0.6033924578207802
+      },
+      "habitat_mps_radps": [
+        0.008028518059290946,
+        -3.1593555212020874
+      ],
+      "objectnav_mpc": [
+        0.008823801698571216,
+        -0.5000000095014943
+      ],
+      "puppy_limits_mpc": [
+        0.009744538078386954,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial1",
+    "id": "8e29d02efaf9",
+    "frame_id": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:125",
+    "sha": "339acbffc380cabe60c484a2990f84820872d5a47385bc15853787f61d896ff4",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.5992547861398296
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.1376907229423523
+      ],
+      "objectnav_mpc": [
+        3.424965067684463e-05,
+        0.5000000094991516
+      ],
+      "puppy_limits_mpc": [
+        3.356183526987516e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial1",
+    "id": "ce0b3abdef84",
+    "frame_id": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:127",
+    "sha": "eeb0c47bb361ddaa8ee5320b47ab75a56ca2bbfbb7ccabc38801a0470b6a5334",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.5992547861398296
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.1376907229423523
+      ],
+      "objectnav_mpc": [
+        3.424965067684463e-05,
+        0.5000000094991516
+      ],
+      "puppy_limits_mpc": [
+        3.356183526987516e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial1",
+    "id": "0a2661396c4c",
+    "frame_id": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:128",
+    "sha": "614b89c364407350e11b27ad3121d4d641f0e2ca12d5fd963f906bd3c80fcb11",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.5992547861398296
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.1376907229423523
+      ],
+      "objectnav_mpc": [
+        3.424965067684463e-05,
+        0.5000000094991516
+      ],
+      "puppy_limits_mpc": [
+        3.356183526987516e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial1",
+    "id": "a1bc99604c14",
+    "frame_id": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:130",
+    "sha": "1d97f8f6d7e4eec3870b6fbf941895716ba430a23377c30e6eadb62528ed8446",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        -2.603168487548828
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": -0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": -0.610795642943914
+      },
+      "habitat_mps_radps": [
+        0.0,
+        -3.198118507862091
+      ],
+      "objectnav_mpc": [
+        3.422423689471224e-05,
+        -0.5000000095020801
+      ],
+      "puppy_limits_mpc": [
+        3.3561834287755145e-05,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial1",
+    "id": "218bcc4ccb8a",
+    "frame_id": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:132",
+    "sha": "e8a59eab001e4475ffbc03f18f1770780a6459383d8d35c55022b8c937a9c0ee",
+    "proposal": {
+      "end": [
+        0.012925326824188232,
+        -0.016360541805624962,
+        -2.5149526596069336
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": -0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -0.9935771855525672,
+        "angular_velocity": -0.6033924578207802
+      },
+      "habitat_mps_radps": [
+        0.008028518059290946,
+        -3.1593555212020874
+      ],
+      "objectnav_mpc": [
+        0.008823801698571216,
+        -0.5000000095014943
+      ],
+      "puppy_limits_mpc": [
+        0.009744538078386954,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial1",
+    "id": "f7cadca3ecb8",
+    "frame_id": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:134",
+    "sha": "0f6e69bf789834224c550e03965f3df5bd0f693e5db98945c23e42b55400f975",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.5992547861398296
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.1376907229423523
+      ],
+      "objectnav_mpc": [
+        3.424965067684463e-05,
+        0.5000000094991516
+      ],
+      "puppy_limits_mpc": [
+        3.356183526987516e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial1",
+    "id": "971b7a26bb18",
+    "frame_id": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:136",
+    "sha": "7fe0768bdec42f0dbb7e525a3469664caff40cca94550f0b2e0585b3ce77980f",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.5992547861398296
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.1376907229423523
+      ],
+      "objectnav_mpc": [
+        3.424965067684463e-05,
+        0.5000000094991516
+      ],
+      "puppy_limits_mpc": [
+        3.356183526987516e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial1",
+    "id": "097bf1c9d970",
+    "frame_id": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:137",
+    "sha": "90cfd2297cda5fe24d8a822a0ff40ab8311feb20d012730cc3467b3b6511b0b1",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        -2.603168487548828
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": -0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": -0.610795642943914
+      },
+      "habitat_mps_radps": [
+        0.0,
+        -3.198118507862091
+      ],
+      "objectnav_mpc": [
+        3.422423689471224e-05,
+        -0.5000000095020801
+      ],
+      "puppy_limits_mpc": [
+        3.3561834287755145e-05,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial1",
+    "id": "0fcedee30a13",
+    "frame_id": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:139",
+    "sha": "9c24ee2eb46d994f02c5637a2f723409937b09e24113264da21e4de699ba6f14",
+    "proposal": {
+      "end": [
+        0.012925326824188232,
+        -0.016360541805624962,
+        -2.5149526596069336
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": -0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -0.9935771855525672,
+        "angular_velocity": -0.6033924578207802
+      },
+      "habitat_mps_radps": [
+        0.008028518059290946,
+        -3.1593555212020874
+      ],
+      "objectnav_mpc": [
+        0.008823801698571216,
+        -0.5000000095014943
+      ],
+      "puppy_limits_mpc": [
+        0.009744538078386954,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial1",
+    "id": "61281ac91923",
+    "frame_id": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:140",
+    "sha": "1ca0d728e05c3b055fd52a94a1eb4ea26c065075956c5f2bdcb75f5937e53573",
+    "proposal": {
+      "end": [
+        0.012925326824188232,
+        -0.016360541805624962,
+        -2.5149526596069336
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": -0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -0.9935771855525672,
+        "angular_velocity": -0.6033924578207802
+      },
+      "habitat_mps_radps": [
+        0.008028518059290946,
+        -3.1593555212020874
+      ],
+      "objectnav_mpc": [
+        0.008823801698571216,
+        -0.5000000095014943
+      ],
+      "puppy_limits_mpc": [
+        0.009744538078386954,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial1",
+    "id": "d3ce52f554b2",
+    "frame_id": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:142",
+    "sha": "2e26da23c3f0bff0cb3394b76abbbe7e0abd792ce5eff3558a6f026bad18dedf",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.5992547861398296
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.1376907229423523
+      ],
+      "objectnav_mpc": [
+        3.424965067684463e-05,
+        0.5000000094991516
+      ],
+      "puppy_limits_mpc": [
+        3.356183526987516e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial1",
+    "id": "efde6f3e8d18",
+    "frame_id": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:144",
+    "sha": "0ac7336dc8dcdda4822fd13cc581f80e1bc867df7a48572fe4d398b53b3a0c4a",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        2.5890939235687256
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.5965035859421484
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.1232854723930354
+      ],
+      "objectnav_mpc": [
+        3.4275715885619644e-05,
+        0.5000000094963993
+      ],
+      "puppy_limits_mpc": [
+        3.3561836095790156e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial1",
+    "id": "a11b6e7bb8ae",
+    "frame_id": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:146",
+    "sha": "6958e74a73c836f162a2d6daaf2fdc3cc174c4af919701e87d50e6f627171f0c",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        2.5890939235687256
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.5965035859421484
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.1232854723930354
+      ],
+      "objectnav_mpc": [
+        3.4275715885619644e-05,
+        0.5000000094963993
+      ],
+      "puppy_limits_mpc": [
+        3.3561836095790156e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial1",
+    "id": "176f3820ac2c",
+    "frame_id": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:148",
+    "sha": "c7adb99979d8e8e65b52d79d6bda23f6f59254cfdd281e1427b254b7800cf443",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.5992547861398296
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.1376907229423523
+      ],
+      "objectnav_mpc": [
+        3.424965067684463e-05,
+        0.5000000094991516
+      ],
+      "puppy_limits_mpc": [
+        3.356183526987516e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial1",
+    "id": "98e5108dc1b0",
+    "frame_id": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:149",
+    "sha": "9fb04546fa35e1056ec81459c95c58266b8977c2219392a8a7af9ef3db23f41b",
+    "proposal": {
+      "end": [
+        0.012925326824188232,
+        -0.016360541805624962,
+        -2.5149526596069336
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": -0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -0.9935771855525672,
+        "angular_velocity": -0.6033924578207802
+      },
+      "habitat_mps_radps": [
+        0.008028518059290946,
+        -3.1593555212020874
+      ],
+      "objectnav_mpc": [
+        0.008823801698571216,
+        -0.5000000095014943
+      ],
+      "puppy_limits_mpc": [
+        0.009744538078386954,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial1",
+    "id": "7cbffa73c88a",
+    "frame_id": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:151",
+    "sha": "8b4447355ecd55d6b63cefe50cd23a8ebfe8136432d18af906e738ce4b5b3153",
+    "proposal": {
+      "end": [
+        0.012925326824188232,
+        -0.016360541805624962,
+        -2.5149526596069336
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": -0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -0.9935771855525672,
+        "angular_velocity": -0.6033924578207802
+      },
+      "habitat_mps_radps": [
+        0.008028518059290946,
+        -3.1593555212020874
+      ],
+      "objectnav_mpc": [
+        0.008823801698571216,
+        -0.5000000095014943
+      ],
+      "puppy_limits_mpc": [
+        0.009744538078386954,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial3",
+    "id": "7ddbf46711e2",
+    "frame_id": "29e97fb0-5c38-4744-b6e7-168f48b07064:186",
+    "sha": "5ce089022e89ec2a4040898ec7ca57745c4755d9c947674dc2271dc24296df97",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        -2.603168487548828
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": -0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": -0.610795642943914
+      },
+      "habitat_mps_radps": [
+        0.0,
+        -3.198118507862091
+      ],
+      "objectnav_mpc": [
+        3.422423689471224e-05,
+        -0.5000000095020801
+      ],
+      "puppy_limits_mpc": [
+        3.3561834287755145e-05,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial3",
+    "id": "633ff2832b4e",
+    "frame_id": "29e97fb0-5c38-4744-b6e7-168f48b07064:195",
+    "sha": "ba2cffb8d8b40f129eb6fab187a99e43787af62ccbeaa2711ae01106533c55ab",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        -2.603168487548828
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": -0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": -0.610795642943914
+      },
+      "habitat_mps_radps": [
+        0.0,
+        -3.198118507862091
+      ],
+      "objectnav_mpc": [
+        3.422423689471224e-05,
+        -0.5000000095020801
+      ],
+      "puppy_limits_mpc": [
+        3.3561834287755145e-05,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial3",
+    "id": "71f2ebbf44b2",
+    "frame_id": "29e97fb0-5c38-4744-b6e7-168f48b07064:203",
+    "sha": "568a6a32566a066753ddb31a795885997013ba606260f7dfb862cca0ec5520ed",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        2.8846726417541504
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.5998615346110991
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.1408676505088806
+      ],
+      "objectnav_mpc": [
+        3.434877170091637e-05,
+        0.5000000094912395
+      ],
+      "puppy_limits_mpc": [
+        3.356183768100106e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial3",
+    "id": "401704b01330",
+    "frame_id": "29e97fb0-5c38-4744-b6e7-168f48b07064:213",
+    "sha": "937e21c2100127e0a95495d905423e6240d1f0946289bc55f3cb3f31315e2c84",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.5992547861398296
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.1376907229423523
+      ],
+      "objectnav_mpc": [
+        3.424965067684463e-05,
+        0.5000000094991516
+      ],
+      "puppy_limits_mpc": [
+        3.356183526987516e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial3",
+    "id": "1a3d1ae630da",
+    "frame_id": "29e97fb0-5c38-4744-b6e7-168f48b07064:222",
+    "sha": "764f0760c89fc14332c3721037d2b63790f44d52be67a0dc4329fe9065eb3e6e",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.5992547861398296
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.1376907229423523
+      ],
+      "objectnav_mpc": [
+        3.424965067684463e-05,
+        0.5000000094991516
+      ],
+      "puppy_limits_mpc": [
+        3.356183526987516e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial3",
+    "id": "4973c2b9918b",
+    "frame_id": "29e97fb0-5c38-4744-b6e7-168f48b07064:231",
+    "sha": "d3717097cffb5502d25b6a955ea639bd925d59c304a86fcafe7e91ee83e7d29b",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.5992547861398296
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.1376907229423523
+      ],
+      "objectnav_mpc": [
+        3.424965067684463e-05,
+        0.5000000094991516
+      ],
+      "puppy_limits_mpc": [
+        3.356183526987516e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial3",
+    "id": "76eab139f6c0",
+    "frame_id": "29e97fb0-5c38-4744-b6e7-168f48b07064:241",
+    "sha": "986b8d3456c0594919331c4a79908fce11a3eadec8724d7d37cc63024ba5d701",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.5992547861398296
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.1376907229423523
+      ],
+      "objectnav_mpc": [
+        3.424965067684463e-05,
+        0.5000000094991516
+      ],
+      "puppy_limits_mpc": [
+        3.356183526987516e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial3",
+    "id": "86fd8151b7e6",
+    "frame_id": "29e97fb0-5c38-4744-b6e7-168f48b07064:251",
+    "sha": "3325ff94072fc2706ab4e7298df432b6497eefabb796bb4a5cff5b6e7bffe86a",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.5992547861398296
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.1376907229423523
+      ],
+      "objectnav_mpc": [
+        3.424965067684463e-05,
+        0.5000000094991516
+      ],
+      "puppy_limits_mpc": [
+        3.356183526987516e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial3",
+    "id": "563699171f81",
+    "frame_id": "29e97fb0-5c38-4744-b6e7-168f48b07064:262",
+    "sha": "9b2d41650c412fc7d1e89c03f39d8791bcf2d80039f37cdad646cc97b04bd84f",
+    "proposal": {
+      "end": [
+        0.012925326824188232,
+        -0.016360541805624962,
+        -2.5149526596069336
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": -0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -0.9935771855525672,
+        "angular_velocity": -0.6033924578207802
+      },
+      "habitat_mps_radps": [
+        0.008028518059290946,
+        -3.1593555212020874
+      ],
+      "objectnav_mpc": [
+        0.008823801698571216,
+        -0.5000000095014943
+      ],
+      "puppy_limits_mpc": [
+        0.009744538078386954,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial3",
+    "id": "6c0056b795c9",
+    "frame_id": "29e97fb0-5c38-4744-b6e7-168f48b07064:276",
+    "sha": "8654cfcde95b917bce83a38bb09bd435a62626ede450d5a5f5c2c8c9a60d3697",
+    "proposal": {
+      "end": [
+        0.012925326824188232,
+        -0.016360541805624962,
+        -2.5149526596069336
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": -0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -0.9935771855525672,
+        "angular_velocity": -0.6033924578207802
+      },
+      "habitat_mps_radps": [
+        0.008028518059290946,
+        -3.1593555212020874
+      ],
+      "objectnav_mpc": [
+        0.008823801698571216,
+        -0.5000000095014943
+      ],
+      "puppy_limits_mpc": [
+        0.009744538078386954,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial3",
+    "id": "0d0cf2db0b54",
+    "frame_id": "29e97fb0-5c38-4744-b6e7-168f48b07064:287",
+    "sha": "9c27c5756beef57f4e0984121466e105c5b7eaafa58f4fbf83d3ccee8d7602ad",
+    "proposal": {
+      "end": [
+        0.012925326824188232,
+        -0.016360541805624962,
+        -2.5149526596069336
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": -0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -0.9935771855525672,
+        "angular_velocity": -0.6033924578207802
+      },
+      "habitat_mps_radps": [
+        0.008028518059290946,
+        -3.1593555212020874
+      ],
+      "objectnav_mpc": [
+        0.008823801698571216,
+        -0.5000000095014943
+      ],
+      "puppy_limits_mpc": [
+        0.009744538078386954,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial3",
+    "id": "fbf71458e723",
+    "frame_id": "29e97fb0-5c38-4744-b6e7-168f48b07064:299",
+    "sha": "7e2c9e8d2125daa4168c6f39702ee758dd56cee6ffe66febfcaa0396ebc023bf",
+    "proposal": {
+      "end": [
+        0.012925326824188232,
+        -0.016360541805624962,
+        -2.5149526596069336
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": -0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -0.9935771855525672,
+        "angular_velocity": -0.6033924578207802
+      },
+      "habitat_mps_radps": [
+        0.008028518059290946,
+        -3.1593555212020874
+      ],
+      "objectnav_mpc": [
+        0.008823801698571216,
+        -0.5000000095014943
+      ],
+      "puppy_limits_mpc": [
+        0.009744538078386954,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial3",
+    "id": "e62746e5eda7",
+    "frame_id": "29e97fb0-5c38-4744-b6e7-168f48b07064:311",
+    "sha": "0c6b0e1034f9dc02c270480ece5031c281254e735fadec05c2e7a709a30a8cc7",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.5992547861398296
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.1376907229423523
+      ],
+      "objectnav_mpc": [
+        3.424965067684463e-05,
+        0.5000000094991516
+      ],
+      "puppy_limits_mpc": [
+        3.356183526987516e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial3",
+    "id": "e12973ac990e",
+    "frame_id": "29e97fb0-5c38-4744-b6e7-168f48b07064:319",
+    "sha": "1d081b60f4ca21b26a026fe41e1db6d475da0dcef0b5c7aea3576f8bb632fa20",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.5992547861398296
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.1376907229423523
+      ],
+      "objectnav_mpc": [
+        3.424965067684463e-05,
+        0.5000000094991516
+      ],
+      "puppy_limits_mpc": [
+        3.356183526987516e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial3",
+    "id": "1c7e34f20824",
+    "frame_id": "29e97fb0-5c38-4744-b6e7-168f48b07064:330",
+    "sha": "d72a6602449a24c92fffae4d6f994a573dab112893fce4c9190f5112e3799098",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.5992547861398296
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.1376907229423523
+      ],
+      "objectnav_mpc": [
+        3.424965067684463e-05,
+        0.5000000094991516
+      ],
+      "puppy_limits_mpc": [
+        3.356183526987516e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial3",
+    "id": "be0c00557e95",
+    "frame_id": "29e97fb0-5c38-4744-b6e7-168f48b07064:340",
+    "sha": "9a707beef1d8e101a6c2d3016128062cccbf885e8c8ae2d7603f94cb929e80bd",
+    "proposal": {
+      "end": [
+        0.012925326824188232,
+        -0.016360541805624962,
+        -2.5149526596069336
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": -0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -0.9935771855525672,
+        "angular_velocity": -0.6033924578207802
+      },
+      "habitat_mps_radps": [
+        0.008028518059290946,
+        -3.1593555212020874
+      ],
+      "objectnav_mpc": [
+        0.008823801698571216,
+        -0.5000000095014943
+      ],
+      "puppy_limits_mpc": [
+        0.009744538078386954,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial3",
+    "id": "90a0be3c5d1c",
+    "frame_id": "29e97fb0-5c38-4744-b6e7-168f48b07064:355",
+    "sha": "d1d8aacccb4ed1517391d99a1600ca1bf7ff4772bdd812422393b4d16b9d314d",
+    "proposal": {
+      "end": [
+        -0.007526613771915436,
+        -0.035828568041324615,
+        -1.9022598266601562
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": -0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -0.9971100490074605,
+        "angular_velocity": -0.5980328083790712
+      },
+      "habitat_mps_radps": [
+        0.0036124387406744063,
+        -3.131292462348938
+      ],
+      "objectnav_mpc": [
+        0.00340403872527053,
+        -0.5000000085124752
+      ],
+      "puppy_limits_mpc": [
+        0.004635565480199373,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial3",
+    "id": "9b9f510216ee",
+    "frame_id": "29e97fb0-5c38-4744-b6e7-168f48b07064:368",
+    "sha": "190104f172209a2c267496f7a04b13f8fa798201a1bf7c4c3ba6e8941408c1b4",
+    "proposal": {
+      "end": [
+        0.012925326824188232,
+        -0.016360541805624962,
+        -2.5149526596069336
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": -0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -0.9935771855525672,
+        "angular_velocity": -0.6033924578207802
+      },
+      "habitat_mps_radps": [
+        0.008028518059290946,
+        -3.1593555212020874
+      ],
+      "objectnav_mpc": [
+        0.008823801698571216,
+        -0.5000000095014943
+      ],
+      "puppy_limits_mpc": [
+        0.009744538078386954,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial3",
+    "id": "9e05d45b4500",
+    "frame_id": "29e97fb0-5c38-4744-b6e7-168f48b07064:381",
+    "sha": "7e02518c62e12185592f9ea2c7568f586d5f59c482cfdb9fc3fd953f71f23e4b",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.5992547861398296
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.1376907229423523
+      ],
+      "objectnav_mpc": [
+        3.424965067684463e-05,
+        0.5000000094991516
+      ],
+      "puppy_limits_mpc": [
+        3.356183526987516e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial3",
+    "id": "871e9c2ae640",
+    "frame_id": "29e97fb0-5c38-4744-b6e7-168f48b07064:391",
+    "sha": "3f51d7c6cb9c52f4703735f610f14cf82d85e2082c1013d29d2a132801e05b83",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.5992547861398296
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.1376907229423523
+      ],
+      "objectnav_mpc": [
+        3.424965067684463e-05,
+        0.5000000094991516
+      ],
+      "puppy_limits_mpc": [
+        3.356183526987516e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial3",
+    "id": "4dc25ffe62f8",
+    "frame_id": "29e97fb0-5c38-4744-b6e7-168f48b07064:401",
+    "sha": "23aa2b33d9351dfbc98060c4987fbe095c9ee99c3af5c7dcd70f6244c9fb67df",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        -2.603168487548828
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": -0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": -0.610795642943914
+      },
+      "habitat_mps_radps": [
+        0.0,
+        -3.198118507862091
+      ],
+      "objectnav_mpc": [
+        3.422423689471224e-05,
+        -0.5000000095020801
+      ],
+      "puppy_limits_mpc": [
+        3.3561834287755145e-05,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial3",
+    "id": "a71bb4051280",
+    "frame_id": "29e97fb0-5c38-4744-b6e7-168f48b07064:409",
+    "sha": "9827840016de1eb7e1f11e267fe3240d4b59a2a30a4a7253eb9033841d16c3c0",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        -2.603168487548828
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": -0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": -0.610795642943914
+      },
+      "habitat_mps_radps": [
+        0.0,
+        -3.198118507862091
+      ],
+      "objectnav_mpc": [
+        3.422423689471224e-05,
+        -0.5000000095020801
+      ],
+      "puppy_limits_mpc": [
+        3.3561834287755145e-05,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial3",
+    "id": "0f463682ba55",
+    "frame_id": "29e97fb0-5c38-4744-b6e7-168f48b07064:419",
+    "sha": "05a4d0f1d128cefada8d08160f22c093abd73d1e5a2c784f188528e8eebcc458",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.5992547861398296
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.1376907229423523
+      ],
+      "objectnav_mpc": [
+        3.424965067684463e-05,
+        0.5000000094991516
+      ],
+      "puppy_limits_mpc": [
+        3.356183526987516e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial3",
+    "id": "31b9dce2a9b5",
+    "frame_id": "29e97fb0-5c38-4744-b6e7-168f48b07064:428",
+    "sha": "c9931b31c5988e1df8868a0cbf616c02b805b4e95f721b48efa518f471751c36",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.5992547861398296
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.1376907229423523
+      ],
+      "objectnav_mpc": [
+        3.424965067684463e-05,
+        0.5000000094991516
+      ],
+      "puppy_limits_mpc": [
+        3.356183526987516e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial3",
+    "id": "1d7491ea4dbd",
+    "frame_id": "29e97fb0-5c38-4744-b6e7-168f48b07064:438",
+    "sha": "c7812f58abbfc12fda243f7e2cd4c1aa4d907ac69d38d4b73aebc3dd5ed76451",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        -2.603168487548828
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": -0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": -0.610795642943914
+      },
+      "habitat_mps_radps": [
+        0.0,
+        -3.198118507862091
+      ],
+      "objectnav_mpc": [
+        3.422423689471224e-05,
+        -0.5000000095020801
+      ],
+      "puppy_limits_mpc": [
+        3.3561834287755145e-05,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial3",
+    "id": "1ce809585bb7",
+    "frame_id": "29e97fb0-5c38-4744-b6e7-168f48b07064:447",
+    "sha": "1861eb24eb5d0a8232f2d1fd284dea648d3d734e934d4abbeee48228242b2663",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.5992547861398296
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.1376907229423523
+      ],
+      "objectnav_mpc": [
+        3.424965067684463e-05,
+        0.5000000094991516
+      ],
+      "puppy_limits_mpc": [
+        3.356183526987516e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial3",
+    "id": "84fc52582cba",
+    "frame_id": "29e97fb0-5c38-4744-b6e7-168f48b07064:457",
+    "sha": "acca497ccbdcd88cdfea1e5d0ec3c1d9b54431bb1d6fe08bd7b83ff2a2ee655e",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.5992547861398296
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.1376907229423523
+      ],
+      "objectnav_mpc": [
+        3.424965067684463e-05,
+        0.5000000094991516
+      ],
+      "puppy_limits_mpc": [
+        3.356183526987516e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial3",
+    "id": "df1efe5eb386",
+    "frame_id": "29e97fb0-5c38-4744-b6e7-168f48b07064:466",
+    "sha": "d1c1bf4029e15f4a52b2cd8de5038583219881d115e5a0077ad86416e6c07fad",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        2.5890939235687256
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.5965035859421484
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.1232854723930354
+      ],
+      "objectnav_mpc": [
+        3.4275715885619644e-05,
+        0.5000000094963993
+      ],
+      "puppy_limits_mpc": [
+        3.3561836095790156e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial3",
+    "id": "40b6ffa31480",
+    "frame_id": "29e97fb0-5c38-4744-b6e7-168f48b07064:477",
+    "sha": "e5efa4f3c7f6e888bf946a96b13966c65085553af1dcf9ad411e95ec2eb21181",
+    "proposal": {
+      "end": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.5992547861398296
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.1376907229423523
+      ],
+      "objectnav_mpc": [
+        3.424965067684463e-05,
+        0.5000000094991516
+      ],
+      "puppy_limits_mpc": [
+        3.356183526987516e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "trial3",
+    "id": "f1558c92a5d2",
+    "frame_id": "29e97fb0-5c38-4744-b6e7-168f48b07064:489",
+    "sha": "6a7292febf9bef82ade36039ea6e8df667f7f3280a18a43ffcd059aa9efd98c9",
+    "proposal": {
+      "end": [
+        0.012925326824188232,
+        -0.016360541805624962,
+        -2.5149526596069336
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": -0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -0.9935771855525672,
+        "angular_velocity": -0.6033924578207802
+      },
+      "habitat_mps_radps": [
+        0.008028518059290946,
+        -3.1593555212020874
+      ],
+      "objectnav_mpc": [
+        0.008823801698571216,
+        -0.5000000095014943
+      ],
+      "puppy_limits_mpc": [
+        0.009744538078386954,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "origin": "forward",
+    "id": "808ff1c015f2",
+    "frame_id": "3a62dd40-84d6-4073-b5ff-32eeb37d02dc:49",
+    "sha": "1d3e2570c00e78625bfedc4ac79e512c8a6c7222f4c8ceef325fb197a4e50937",
+    "proposal": {
+      "end": [
+        0.7206704616546631,
+        0.4020702540874481,
+        0.525114893913269
+      ],
+      "stop": false,
+      "axes": [
+        0.803,
+        0.394
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        20.075000000000003,
+        0.0
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        },
+        {
+          "x": 15,
+          "y": 0,
+          "yaw_rate": 0.0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -0.9763031303882599,
+        "angular_velocity": 0.2919499473924836
+      },
+      "habitat_mps_radps": [
+        0.02962108701467514,
+        1.5286463499069216
+      ],
+      "objectnav_mpc": [
+        0.17956855672369734,
+        0.5000000056805646
+      ],
+      "puppy_limits_mpc": [
+        0.20000000487981304,
+        0.3490658503988659
+      ]
+    }
+  }
+]

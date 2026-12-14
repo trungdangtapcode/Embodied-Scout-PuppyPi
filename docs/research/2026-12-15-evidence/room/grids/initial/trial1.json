@@ -1,0 +1,355 @@
+{
+  "key": "trial1",
+  "grid_sha256": "fb00b1f757ec34fbcba00f5a1a03331d61a1279b17bc5ad9d4b726e2ae1fcb52",
+  "map_id": "room_trial1",
+  "instance": "de842900a6af4fb092be4d37f019096e",
+  "camera_pose": {
+    "x": 0.06692472100257874,
+    "y": 0.005248639266937971,
+    "z": -0.8583226799964905,
+    "yaw_deg": -75.62974396841454,
+    "pitch_deg": -0.04963227495079626
+  },
+  "resolution_map_units": 0.05,
+  "metric_scale_est": 0.6691,
+  "nominal": {
+    "inflation_cells": 3,
+    "start_row_col": [
+      44,
+      105
+    ],
+    "start_cell": 0,
+    "start_inflated": false,
+    "free_total": 5697,
+    "free_after_inflation": 4425,
+    "free_connected": 2784,
+    "reachable_boundary_cells": 1158,
+    "reachable_clusters_gte3": 6,
+    "unobserved_total": 47326,
+    "occupied_total": 1955,
+    "markers": [
+      {
+        "id": 1,
+        "assigned": true,
+        "xz": [
+          0.293,
+          1.085
+        ],
+        "row_col": [
+          83,
+          109
+        ],
+        "size": 1296,
+        "cell": 0,
+        "inflated": false,
+        "boundary": false,
+        "same_group": false,
+        "reachable": true,
+        "reachable_boundary": false
+      },
+      {
+        "id": 2,
+        "assigned": false,
+        "xz": [
+          1.338,
+          2.618
+        ],
+        "row_col": [
+          114,
+          130
+        ],
+        "size": 275,
+        "cell": 0,
+        "inflated": false,
+        "boundary": true,
+        "same_group": true,
+        "reachable": false,
+        "reachable_boundary": false
+      },
+      {
+        "id": 3,
+        "assigned": false,
+        "xz": [
+          0.084,
+          -0.485
+        ],
+        "row_col": [
+          52,
+          105
+        ],
+        "size": 74,
+        "cell": 0,
+        "inflated": false,
+        "boundary": false,
+        "same_group": false,
+        "reachable": true,
+        "reachable_boundary": false
+      },
+      {
+        "id": 4,
+        "assigned": false,
+        "xz": [
+          3.101,
+          -0.062
+        ],
+        "row_col": [
+          60,
+          166
+        ],
+        "size": 70,
+        "cell": 0,
+        "inflated": false,
+        "boundary": true,
+        "same_group": true,
+        "reachable": false,
+        "reachable_boundary": false
+      },
+      {
+        "id": 5,
+        "assigned": false,
+        "xz": [
+          -2.769,
+          0.975
+        ],
+        "row_col": [
+          81,
+          48
+        ],
+        "size": 57,
+        "cell": -1,
+        "inflated": false,
+        "boundary": false,
+        "same_group": false,
+        "reachable": false,
+        "reachable_boundary": false
+      },
+      {
+        "id": 6,
+        "assigned": false,
+        "xz": [
+          3.046,
+          1.08
+        ],
+        "row_col": [
+          83,
+          164
+        ],
+        "size": 43,
+        "cell": -1,
+        "inflated": false,
+        "boundary": false,
+        "same_group": false,
+        "reachable": false,
+        "reachable_boundary": false
+      },
+      {
+        "id": 7,
+        "assigned": false,
+        "xz": [
+          -1.163,
+          3.954
+        ],
+        "row_col": [
+          141,
+          80
+        ],
+        "size": 43,
+        "cell": 0,
+        "inflated": false,
+        "boundary": true,
+        "same_group": true,
+        "reachable": false,
+        "reachable_boundary": false
+      },
+      {
+        "id": 8,
+        "assigned": false,
+        "xz": [
+          -1.209,
+          -1.573
+        ],
+        "row_col": [
+          30,
+          79
+        ],
+        "size": 41,
+        "cell": 0,
+        "inflated": false,
+        "boundary": true,
+        "same_group": true,
+        "reachable": false,
+        "reachable_boundary": false
+      }
+    ]
+  },
+  "scale_sensitivity": {
+    "inflation_cells": 5,
+    "start_row_col": [
+      44,
+      105
+    ],
+    "start_cell": 0,
+    "start_inflated": false,
+    "free_total": 5697,
+    "free_after_inflation": 3773,
+    "free_connected": 2532,
+    "reachable_boundary_cells": 1089,
+    "reachable_clusters_gte3": 5,
+    "unobserved_total": 47326,
+    "occupied_total": 1955,
+    "markers": [
+      {
+        "id": 1,
+        "assigned": true,
+        "xz": [
+          0.293,
+          1.085
+        ],
+        "row_col": [
+          83,
+          109
+        ],
+        "size": 1296,
+        "cell": 0,
+        "inflated": false,
+        "boundary": false,
+        "same_group": false,
+        "reachable": true,
+        "reachable_boundary": false
+      },
+      {
+        "id": 2,
+        "assigned": false,
+        "xz": [
+          1.338,
+          2.618
+        ],
+        "row_col": [
+          114,
+          130
+        ],
+        "size": 275,
+        "cell": 0,
+        "inflated": false,
+        "boundary": true,
+        "same_group": false,
+        "reachable": false,
+        "reachable_boundary": false
+      },
+      {
+        "id": 3,
+        "assigned": false,
+        "xz": [
+          0.084,
+          -0.485
+        ],
+        "row_col": [
+          52,
+          105
+        ],
+        "size": 74,
+        "cell": 0,
+        "inflated": false,
+        "boundary": false,
+        "same_group": false,
+        "reachable": true,
+        "reachable_boundary": false
+      },
+      {
+        "id": 4,
+        "assigned": false,
+        "xz": [
+          3.101,
+          -0.062
+        ],
+        "row_col": [
+          60,
+          166
+        ],
+        "size": 70,
+        "cell": 0,
+        "inflated": false,
+        "boundary": true,
+        "same_group": false,
+        "reachable": false,
+        "reachable_boundary": false
+      },
+      {
+        "id": 5,
+        "assigned": false,
+        "xz": [
+          -2.769,
+          0.975
+        ],
+        "row_col": [
+          81,
+          48
+        ],
+        "size": 57,
+        "cell": -1,
+        "inflated": false,
+        "boundary": false,
+        "same_group": false,
+        "reachable": false,
+        "reachable_boundary": false
+      },
+      {
+        "id": 6,
+        "assigned": false,
+        "xz": [
+          3.046,
+          1.08
+        ],
+        "row_col": [
+          83,
+          164
+        ],
+        "size": 43,
+        "cell": -1,
+        "inflated": false,
+        "boundary": false,
+        "same_group": false,
+        "reachable": false,
+        "reachable_boundary": false
+      },
+      {
+        "id": 7,
+        "assigned": false,
+        "xz": [
+          -1.163,
+          3.954
+        ],
+        "row_col": [
+          141,
+          80
+        ],
+        "size": 43,
+        "cell": 0,
+        "inflated": false,
+        "boundary": true,
+        "same_group": true,
+        "reachable": false,
+        "reachable_boundary": false
+      },
+      {
+        "id": 8,
+        "assigned": false,
+        "xz": [
+          -1.209,
+          -1.573
+        ],
+        "row_col": [
+          30,
+          79
+        ],
+        "size": 41,
+        "cell": 0,
+        "inflated": true,
+        "boundary": false,
+        "same_group": false,
+        "reachable": false,
+        "reachable_boundary": false
+      }
+    ]
+  }
+}

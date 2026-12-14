@@ -1,0 +1,129 @@
+{
+  "local": {
+    "enabled": true,
+    "default_agent_id": "puppypi_1",
+    "last_alignment": null,
+    "streaming_agent_id": "puppypi_1",
+    "stream_state": "streaming",
+    "stream_hz": 4,
+    "profile_revision": 1,
+    "submitted_frames": 2,
+    "integrated_frames": 2,
+    "active_seconds": 1.1722394041717052,
+    "integrated_fps": 1.7061361296016009,
+    "duplicate_skips": 0,
+    "static_skips": 1,
+    "blur_skips": 0,
+    "dark_skips": 0,
+    "lost_frames": 0,
+    "buffered_frames": 0,
+    "missed_ticks": 2,
+    "last_error": null,
+    "last_frame_id": "88290fd4-389e-4eae-8239-fe3d64da7887:53",
+    "last_step_ms": 308.9,
+    "last_result": "INTEGRATED",
+    "source": {
+      "frame_id": "88290fd4-389e-4eae-8239-fe3d64da7887:53",
+      "camera_id": "robot_rgb",
+      "relay_session": "88290fd4-389e-4eae-8239-fe3d64da7887",
+      "robot_id": null,
+      "ros_stamp_ns": null,
+      "ros_frame_id": null,
+      "image_topic": null,
+      "camera_info_topic": null,
+      "calibration_sha256": "bcfc3315d442ff76e899147697b304b1c0cbdb17ab20970a9687794d2194c136"
+    }
+  },
+  "worker": {
+    "ready": true,
+    "busy": false,
+    "device": "cuda:0",
+    "frame_transport": "jpeg-v1",
+    "http_keep_alive_s": 60,
+    "map_id": "room_turn1",
+    "map_instance_id": "994d41ae476942a0af86fc07338e8f94",
+    "raw_intrinsics": {
+      "width": 640,
+      "height": 480,
+      "calibration": [
+        506.4536862513443,
+        507.4927363490041,
+        285.7966668791104,
+        222.5630906816579,
+        -0.4663150259957571,
+        0.1826231002923694,
+        0.003223117856470455,
+        0.0009033804379350779,
+        0
+      ]
+    },
+    "intrinsics": {
+      "width": 640,
+      "height": 480,
+      "calibration": [
+        506.97321130017417,
+        506.97321130017417,
+        320,
+        240
+      ]
+    },
+    "frames": 2,
+    "world_keyframes": 1,
+    "retrieval_images": 1,
+    "cuda_allocated_bytes": 7037896192,
+    "map_keyframes": 2,
+    "gaussians": 30816,
+    "map_time_s": 0.077,
+    "fps": 25.962,
+    "sessions": {
+      "puppypi_1": {
+        "agent_id": "puppypi_1",
+        "session_id": "12f334fbfb",
+        "mode": "origin",
+        "state": "ACTIVE",
+        "frames_processed": 2,
+        "lost_count": 0,
+        "consecutive_lost": 0,
+        "last_lost": false,
+        "last_source": {
+          "frame_id": "88290fd4-389e-4eae-8239-fe3d64da7887:53",
+          "camera_id": "robot_rgb",
+          "relay_session": "88290fd4-389e-4eae-8239-fe3d64da7887",
+          "robot_id": null,
+          "ros_stamp_ns": null,
+          "ros_frame_id": null,
+          "image_topic": null,
+          "camera_info_topic": null,
+          "calibration_sha256": "bcfc3315d442ff76e899147697b304b1c0cbdb17ab20970a9687794d2194c136"
+        },
+        "last_integrated_source": {
+          "frame_id": "88290fd4-389e-4eae-8239-fe3d64da7887:53",
+          "camera_id": "robot_rgb",
+          "relay_session": "88290fd4-389e-4eae-8239-fe3d64da7887",
+          "robot_id": null,
+          "ros_stamp_ns": null,
+          "ros_frame_id": null,
+          "image_topic": null,
+          "camera_info_topic": null,
+          "calibration_sha256": "bcfc3315d442ff76e899147697b304b1c0cbdb17ab20970a9687794d2194c136"
+        },
+        "active_kf_idx": 0,
+        "buffered_frames": 0,
+        "blur_skipped": 0,
+        "last_sharpness": 198.4,
+        "depth_seq": 2,
+        "depth_range_m": [
+          0.426,
+          6.314
+        ],
+        "pose": {
+          "x": -0.000002555679429860902,
+          "y": -0.0000044095090743212495,
+          "z": 0.000010050299351860303,
+          "yaw_deg": -0.000016632392854800346,
+          "pitch_deg": -0.0006876222285138004
+        }
+      }
+    }
+  }
+}

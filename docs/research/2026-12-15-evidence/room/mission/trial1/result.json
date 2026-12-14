@@ -1,0 +1,843 @@
+{
+  "source": "20261215-012637-dfe7d1d1",
+  "rgbHz": 1.5,
+  "dropEvery": 5,
+  "task": "vlnce",
+  "text": "Explore the entire room. Look around, visit all accessible areas, and stop when you have seen the whole room.",
+  "errors": [],
+  "completion": "unverified",
+  "jobs": [
+    {
+      "key": "01",
+      "at": 1797265699739,
+      "id": "ded963ea1a06",
+      "frame": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:103",
+      "sha256": "49074d512bd3484dce0d42dfc88054e49fb4872d2e0b447c2b8bb0f49db0278f",
+      "stop": false,
+      "endpoint": [
+        0,
+        0,
+        -2.603168487548828
+      ],
+      "waypoints": 10,
+      "roundtrip_ms": 1374.0715621970594,
+      "server_ms": 178.34157031029463,
+      "command": [
+        0,
+        -0.3490658503988659
+      ]
+    },
+    {
+      "key": "02",
+      "at": 1797265701092,
+      "id": "668cdaee69f9",
+      "frame": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:104",
+      "sha256": "49074d512bd3484dce0d42dfc88054e49fb4872d2e0b447c2b8bb0f49db0278f",
+      "stop": false,
+      "endpoint": [
+        0,
+        0,
+        -2.603168487548828
+      ],
+      "waypoints": 10,
+      "roundtrip_ms": 1407.3672513477504,
+      "server_ms": 175.03736726939678,
+      "command": [
+        0,
+        -0.3490658503988659
+      ]
+    },
+    {
+      "key": "03",
+      "at": 1797265702423,
+      "id": "a2d70b7ab394",
+      "frame": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:106",
+      "sha256": "8cb669d561cb41ddd28d4db95427dc9abaef626b55767e2b85ae8e657a6750d7",
+      "stop": false,
+      "endpoint": [
+        0,
+        0,
+        -2.603168487548828
+      ],
+      "waypoints": 10,
+      "roundtrip_ms": 1275.9726499207318,
+      "server_ms": 190.88929798454046,
+      "command": [
+        0,
+        -0.3490658503988659
+      ]
+    },
+    {
+      "key": "04",
+      "at": 1797265703769,
+      "id": "251e7ccacf8b",
+      "frame": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:108",
+      "sha256": "8acaa2b4b02d5fa96b18a6c30aad3446eb25ead9ec6e372719f545fbc59064e6",
+      "stop": false,
+      "endpoint": [
+        0,
+        0,
+        2.8846726417541504
+      ],
+      "waypoints": 10,
+      "roundtrip_ms": 1332.1201661601663,
+      "server_ms": 171.25786654651165,
+      "command": [
+        0,
+        0.3490658503988659
+      ]
+    },
+    {
+      "key": "05",
+      "at": 1797265705057,
+      "id": "97fced2ef953",
+      "frame": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:109",
+      "sha256": "36e5ae1bda99eb0b149aa0a2106c702f70fdebfa29c4492b892cf7fdcf07cc98",
+      "stop": false,
+      "endpoint": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "waypoints": 10,
+      "roundtrip_ms": 1312.5199978239834,
+      "server_ms": 173.3427057042718,
+      "command": [
+        0,
+        0.3490658503988659
+      ]
+    },
+    {
+      "key": "06",
+      "at": 1797265706696,
+      "id": "8a79b0aa09de",
+      "frame": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:111",
+      "sha256": "2edb04b7cf10057cb9bdde670cbc8e8e428e3779057e89f03f2086127d9064c5",
+      "stop": false,
+      "endpoint": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "waypoints": 10,
+      "roundtrip_ms": 1587.1334848925471,
+      "server_ms": 171.58394400030375,
+      "command": [
+        0,
+        0.3490658503988659
+      ]
+    },
+    {
+      "key": "07",
+      "at": 1797265708021,
+      "id": "afd0a1286759",
+      "frame": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:112",
+      "sha256": "491310e78ce17bfcf5fc1ddd48f0f1bf31a9983716de2b3d6a7bef225bf82d62",
+      "stop": false,
+      "endpoint": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "waypoints": 10,
+      "roundtrip_ms": 1335.582653991878,
+      "server_ms": 195.3623490408063,
+      "command": [
+        0,
+        0.3490658503988659
+      ]
+    },
+    {
+      "key": "08",
+      "at": 1797265709447,
+      "id": "c21f39ac59b5",
+      "frame": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:114",
+      "sha256": "bc3b10fd0d16f4e46d8168a31210fd325b583cde11b16ec979f92468336842cc",
+      "stop": false,
+      "endpoint": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "waypoints": 10,
+      "roundtrip_ms": 1424.5097050443292,
+      "server_ms": 188.1533320993185,
+      "command": [
+        0,
+        0.3490658503988659
+      ]
+    },
+    {
+      "key": "09",
+      "at": 1797265710867,
+      "id": "272199edadf1",
+      "frame": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:116",
+      "sha256": "8d9e9afe777884d807e2e47e78ae024f230126d6a230cc27491f677b08e9db7d",
+      "stop": false,
+      "endpoint": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "waypoints": 10,
+      "roundtrip_ms": 1434.827320277691,
+      "server_ms": 178.74063923954964,
+      "command": [
+        0,
+        0.3490658503988659
+      ]
+    },
+    {
+      "key": "10",
+      "at": 1797265712283,
+      "id": "df595fd61232",
+      "frame": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:118",
+      "sha256": "0cd984c297ef84ce44c8916be747a34b08cb43678b08f027ef8ed84014e2fe03",
+      "stop": false,
+      "endpoint": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "waypoints": 10,
+      "roundtrip_ms": 1418.419886380434,
+      "server_ms": 182.655094191432,
+      "command": [
+        0,
+        0.3490658503988659
+      ]
+    },
+    {
+      "key": "11",
+      "at": 1797265713553,
+      "id": "e17d3021fa83",
+      "frame": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:120",
+      "sha256": "41ce2016dee82ac249ccba3ec8a32b2074cc388a004e205e7f46606fea2cc167",
+      "stop": false,
+      "endpoint": [
+        0.012925326824188232,
+        -0.016360541805624962,
+        -2.5149526596069336
+      ],
+      "waypoints": 10,
+      "roundtrip_ms": 1331.326745916158,
+      "server_ms": 170.18932569772005,
+      "command": [
+        0,
+        -0.3490658503988659
+      ]
+    },
+    {
+      "key": "12",
+      "at": 1797265714857,
+      "id": "66b483105378",
+      "frame": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:121",
+      "sha256": "e081f49ed5139b940355f2dce4c287f58733016c809a9ac2f3ce4be1e1c7562f",
+      "stop": false,
+      "endpoint": [
+        0.012925326824188232,
+        -0.016360541805624962,
+        -2.5149526596069336
+      ],
+      "waypoints": 10,
+      "roundtrip_ms": 1303.2882432453334,
+      "server_ms": 168.49106643348932,
+      "command": [
+        0,
+        -0.3490658503988659
+      ]
+    },
+    {
+      "key": "13",
+      "at": 1797265716149,
+      "id": "ae17a1b61dd9",
+      "frame": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:123",
+      "sha256": "c8b900b7244982646aa5cfa68aec2032f472672c7deb3930ed206fda183b1dff",
+      "stop": false,
+      "endpoint": [
+        0,
+        0,
+        -2.603168487548828
+      ],
+      "waypoints": 10,
+      "roundtrip_ms": 1265.106650069356,
+      "server_ms": 200.2179380506277,
+      "command": [
+        0,
+        -0.3490658503988659
+      ]
+    },
+    {
+      "key": "14",
+      "at": 1797265717437,
+      "id": "889b5c6bdd61",
+      "frame": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:124",
+      "sha256": "78152b600be8dc68e8bde9b9e241f35e05f0791d6cc2de4ef445b1c9219331a6",
+      "stop": false,
+      "endpoint": [
+        0.012925326824188232,
+        -0.016360541805624962,
+        -2.5149526596069336
+      ],
+      "waypoints": 10,
+      "roundtrip_ms": 1261.8102300912142,
+      "server_ms": 183.00556857138872,
+      "command": [
+        0,
+        -0.3490658503988659
+      ]
+    },
+    {
+      "key": "15",
+      "at": 1797265718529,
+      "id": "8e29d02efaf9",
+      "frame": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:125",
+      "sha256": "339acbffc380cabe60c484a2990f84820872d5a47385bc15853787f61d896ff4",
+      "stop": false,
+      "endpoint": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "waypoints": 10,
+      "roundtrip_ms": 1118.2077298872173,
+      "server_ms": 172.9165380820632,
+      "command": [
+        0,
+        0.3490658503988659
+      ]
+    },
+    {
+      "key": "16",
+      "at": 1797265719952,
+      "id": "ce0b3abdef84",
+      "frame": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:127",
+      "sha256": "eeb0c47bb361ddaa8ee5320b47ab75a56ca2bbfbb7ccabc38801a0470b6a5334",
+      "stop": false,
+      "endpoint": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "waypoints": 10,
+      "roundtrip_ms": 1380.9135579504073,
+      "server_ms": 171.5893540531397,
+      "command": [
+        0,
+        0.3490658503988659
+      ]
+    },
+    {
+      "key": "17",
+      "at": 1797265721242,
+      "id": "0a2661396c4c",
+      "frame": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:128",
+      "sha256": "614b89c364407350e11b27ad3121d4d641f0e2ca12d5fd963f906bd3c80fcb11",
+      "stop": false,
+      "endpoint": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "waypoints": 10,
+      "roundtrip_ms": 1300.2996840514243,
+      "server_ms": 172.59681690484285,
+      "command": [
+        0,
+        0.3490658503988659
+      ]
+    },
+    {
+      "key": "18",
+      "at": 1797265722788,
+      "id": "a1bc99604c14",
+      "frame": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:130",
+      "sha256": "1d97f8f6d7e4eec3870b6fbf941895716ba430a23377c30e6eadb62528ed8446",
+      "stop": false,
+      "endpoint": [
+        0,
+        0,
+        -2.603168487548828
+      ],
+      "waypoints": 10,
+      "roundtrip_ms": 1520.9894902072847,
+      "server_ms": 189.52586688101292,
+      "command": [
+        0,
+        -0.3490658503988659
+      ]
+    },
+    {
+      "key": "19",
+      "at": 1797265724098,
+      "id": "218bcc4ccb8a",
+      "frame": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:132",
+      "sha256": "e8a59eab001e4475ffbc03f18f1770780a6459383d8d35c55022b8c937a9c0ee",
+      "stop": false,
+      "endpoint": [
+        0.012925326824188232,
+        -0.016360541805624962,
+        -2.5149526596069336
+      ],
+      "waypoints": 10,
+      "roundtrip_ms": 1341.0270349122584,
+      "server_ms": 185.92553213238716,
+      "command": [
+        0,
+        -0.3490658503988659
+      ]
+    },
+    {
+      "key": "20",
+      "at": 1797265725640,
+      "id": "f7cadca3ecb8",
+      "frame": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:134",
+      "sha256": "0f6e69bf789834224c550e03965f3df5bd0f693e5db98945c23e42b55400f975",
+      "stop": false,
+      "endpoint": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "waypoints": 10,
+      "roundtrip_ms": 1496.990273706615,
+      "server_ms": 177.74087004363537,
+      "command": [
+        0,
+        0.3490658503988659
+      ]
+    },
+    {
+      "key": "21",
+      "at": 1797265727043,
+      "id": "971b7a26bb18",
+      "frame": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:136",
+      "sha256": "7fe0768bdec42f0dbb7e525a3469664caff40cca94550f0b2e0585b3ce77980f",
+      "stop": false,
+      "endpoint": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "waypoints": 10,
+      "roundtrip_ms": 1432.2893028147519,
+      "server_ms": 173.09577949345112,
+      "command": [
+        0,
+        0.3490658503988659
+      ]
+    },
+    {
+      "key": "22",
+      "at": 1797265728445,
+      "id": "097bf1c9d970",
+      "frame": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:137",
+      "sha256": "90cfd2297cda5fe24d8a822a0ff40ab8311feb20d012730cc3467b3b6511b0b1",
+      "stop": false,
+      "endpoint": [
+        0,
+        0,
+        -2.603168487548828
+      ],
+      "waypoints": 10,
+      "roundtrip_ms": 1389.0928579494357,
+      "server_ms": 176.2282233685255,
+      "command": [
+        0,
+        -0.3490658503988659
+      ]
+    },
+    {
+      "key": "23",
+      "at": 1797265729725,
+      "id": "0fcedee30a13",
+      "frame": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:139",
+      "sha256": "9c24ee2eb46d994f02c5637a2f723409937b09e24113264da21e4de699ba6f14",
+      "stop": false,
+      "endpoint": [
+        0.012925326824188232,
+        -0.016360541805624962,
+        -2.5149526596069336
+      ],
+      "waypoints": 10,
+      "roundtrip_ms": 1336.7566810920835,
+      "server_ms": 193.7825931236148,
+      "command": [
+        0,
+        -0.3490658503988659
+      ]
+    },
+    {
+      "key": "24",
+      "at": 1797265731034,
+      "id": "61281ac91923",
+      "frame": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:140",
+      "sha256": "1ca0d728e05c3b055fd52a94a1eb4ea26c065075956c5f2bdcb75f5937e53573",
+      "stop": false,
+      "endpoint": [
+        0.012925326824188232,
+        -0.016360541805624962,
+        -2.5149526596069336
+      ],
+      "waypoints": 10,
+      "roundtrip_ms": 1314.5142239518464,
+      "server_ms": 172.15151153504848,
+      "command": [
+        0,
+        -0.3490658503988659
+      ]
+    },
+    {
+      "key": "25",
+      "at": 1797265732549,
+      "id": "d3ce52f554b2",
+      "frame": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:142",
+      "sha256": "2e26da23c3f0bff0cb3394b76abbbe7e0abd792ce5eff3558a6f026bad18dedf",
+      "stop": false,
+      "endpoint": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "waypoints": 10,
+      "roundtrip_ms": 1486.8921027518809,
+      "server_ms": 172.2403233870864,
+      "command": [
+        0,
+        0.3490658503988659
+      ]
+    },
+    {
+      "key": "26",
+      "at": 1797265734161,
+      "id": "efde6f3e8d18",
+      "frame": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:144",
+      "sha256": "0ac7336dc8dcdda4822fd13cc581f80e1bc867df7a48572fe4d398b53b3a0c4a",
+      "stop": false,
+      "endpoint": [
+        0,
+        0,
+        2.5890939235687256
+      ],
+      "waypoints": 10,
+      "roundtrip_ms": 1634.2365210875869,
+      "server_ms": 172.088167630136,
+      "command": [
+        0,
+        0.3490658503988659
+      ]
+    },
+    {
+      "key": "27",
+      "at": 1797265735552,
+      "id": "a11b6e7bb8ae",
+      "frame": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:146",
+      "sha256": "6958e74a73c836f162a2d6daaf2fdc3cc174c4af919701e87d50e6f627171f0c",
+      "stop": false,
+      "endpoint": [
+        0,
+        0,
+        2.5890939235687256
+      ],
+      "waypoints": 10,
+      "roundtrip_ms": 1420.5354428850114,
+      "server_ms": 173.91368467360735,
+      "command": [
+        0,
+        0.3490658503988659
+      ]
+    },
+    {
+      "key": "28",
+      "at": 1797265737057,
+      "id": "176f3820ac2c",
+      "frame": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:148",
+      "sha256": "c7adb99979d8e8e65b52d79d6bda23f6f59254cfdd281e1427b254b7800cf443",
+      "stop": false,
+      "endpoint": [
+        0,
+        0,
+        2.354184627532959
+      ],
+      "waypoints": 10,
+      "roundtrip_ms": 1430.1608242094517,
+      "server_ms": 172.90395125746727,
+      "command": [
+        0,
+        0.3490658503988659
+      ]
+    },
+    {
+      "key": "29",
+      "at": 1797265738560,
+      "id": "98e5108dc1b0",
+      "frame": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:149",
+      "sha256": "9fb04546fa35e1056ec81459c95c58266b8977c2219392a8a7af9ef3db23f41b",
+      "stop": false,
+      "endpoint": [
+        0.012925326824188232,
+        -0.016360541805624962,
+        -2.5149526596069336
+      ],
+      "waypoints": 10,
+      "roundtrip_ms": 1515.2651271782815,
+      "server_ms": 288.02282363176346,
+      "command": [
+        0,
+        -0.3490658503988659
+      ]
+    },
+    {
+      "key": "30",
+      "at": 1797265739778,
+      "id": "7cbffa73c88a",
+      "frame": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:151",
+      "sha256": "8b4447355ecd55d6b63cefe50cd23a8ebfe8136432d18af906e738ce4b5b3153",
+      "stop": false,
+      "endpoint": [
+        0.012925326824188232,
+        -0.016360541805624962,
+        -2.5149526596069336
+      ],
+      "waypoints": 10,
+      "roundtrip_ms": 1253.9147599600255,
+      "server_ms": 181.85687623918056,
+      "command": [
+        0,
+        0
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "t": 1797265687322,
+      "path": "/api/world-model/maps/new",
+      "method": "POST"
+    },
+    {
+      "t": 1797265692218,
+      "path": "/api/world-model/sessions/start",
+      "method": "POST"
+    },
+    {
+      "t": 1797265692758,
+      "path": "/api/world-model/stream/start",
+      "method": "POST"
+    },
+    {
+      "t": 1797265698269,
+      "path": "/api/waypoints/follow",
+      "method": "POST"
+    },
+    {
+      "t": 1797265742914,
+      "path": "/api/world-model/sessions/pause",
+      "method": "POST"
+    }
+  ],
+  "initial": {
+    "t": 1797265685053,
+    "frame": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:87",
+    "pose": {
+      "x_m": 0.003618489305555741,
+      "y_m": 0.0000699489427670145,
+      "z_m": -0.023635942996277276,
+      "yaw_rad": 0.00018535045544987392
+    },
+    "poseFresh": true,
+    "armed": false,
+    "vx": 0,
+    "yaw": 0,
+    "stopAck": true,
+    "reason": "camera_disconnected",
+    "ack": null,
+    "source": "gazebo_classic_rgb_original_ros_camera_with_clock_wrapper",
+    "callbacks": 108,
+    "omitted": 21,
+    "fault": null,
+    "sdk": 0
+  },
+  "backend": {
+    "ready": true,
+    "profile": "lightnav05_manual_query_snapshot_v1",
+    "model": "LightNav-0.5",
+    "task": "vlnce",
+    "horizon": 10,
+    "waypoint_dt_s": 0.1
+  },
+  "mapBefore": 2,
+  "before": {
+    "t": 1797265698223,
+    "frame": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:103",
+    "pose": {
+      "x_m": 0.003618101328682067,
+      "y_m": 0.00007079437170521735,
+      "z_m": -0.023635943876168464,
+      "yaw_rad": 0.00018492058774814224
+    },
+    "poseFresh": true,
+    "armed": false,
+    "vx": 0,
+    "yaw": 0,
+    "stopAck": true,
+    "reason": "camera_disconnected",
+    "ack": null,
+    "source": "gazebo_classic_rgb_original_ros_camera_with_clock_wrapper",
+    "callbacks": 128,
+    "omitted": 25,
+    "fault": null,
+    "sdk": 0
+  },
+  "started": 1797265698225,
+  "response": {
+    "at": 1797265698279,
+    "code": 200,
+    "body": {
+      "active": true,
+      "task": "vlnce",
+      "instruction": "Explore the entire room. Look around, visit all accessible areas, and stop when you have seen the whole room.",
+      "profile_revision": 0,
+      "loop_limit": 30,
+      "max_duration_s": 600,
+      "inference_hz": 2,
+      "step": 0,
+      "last_command": [
+        0,
+        0
+      ],
+      "stop_flag": false,
+      "reason": null,
+      "error": null,
+      "updated_at": 1797265698.274598
+    }
+  },
+  "ended": 1797265739779,
+  "finished": {
+    "active": false,
+    "task": "vlnce",
+    "instruction": "Explore the entire room. Look around, visit all accessible areas, and stop when you have seen the whole room.",
+    "profile_revision": 0,
+    "loop_limit": 30,
+    "max_duration_s": 600,
+    "inference_hz": 2,
+    "step": 30,
+    "last_command": [
+      0,
+      0
+    ],
+    "stop_flag": false,
+    "reason": "vla_target_limit",
+    "error": null,
+    "updated_at": 1797265739.742518
+  },
+  "after": {
+    "t": 1797265740888,
+    "frame": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:154",
+    "pose": {
+      "x_m": -0.43106574273208254,
+      "y_m": -0.16540503818781538,
+      "z_m": -0.023669992022542705,
+      "yaw_rad": 1.3715976884934156
+    },
+    "poseFresh": true,
+    "armed": false,
+    "vx": 0,
+    "yaw": 0,
+    "stopAck": true,
+    "reason": "vla_target_limit",
+    "ack": "2026-12-14T16:28:59.743176+00:00",
+    "source": "gazebo_classic_rgb_original_ros_camera_with_clock_wrapper",
+    "callbacks": 192,
+    "omitted": 38,
+    "fault": null,
+    "sdk": 502
+  },
+  "settled": {
+    "t": 1797265742059,
+    "frame": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:156",
+    "pose": {
+      "x_m": -0.43106952002480026,
+      "y_m": -0.16542043007989818,
+      "z_m": -0.023671045272829247,
+      "yaw_rad": 1.3715892491153219
+    },
+    "poseFresh": true,
+    "armed": false,
+    "vx": 0,
+    "yaw": 0,
+    "stopAck": true,
+    "reason": "vla_target_limit",
+    "ack": "2026-12-14T16:28:59.743176+00:00",
+    "source": "gazebo_classic_rgb_original_ros_camera_with_clock_wrapper",
+    "callbacks": 194,
+    "omitted": 38,
+    "fault": null,
+    "sdk": 502
+  },
+  "motion": {
+    "start": {
+      "body_at": 1797265698224.1113,
+      "pose": {
+        "x_m": 0.003618100682210549,
+        "y_m": 0.00007079578031503703,
+        "z_m": -0.023635943877563653,
+        "yaw_rad": 0.0001849198724534396
+      }
+    },
+    "finish": {
+      "body_at": 1797265738132.5125,
+      "pose": {
+        "x_m": -0.44638495995534266,
+        "y_m": -0.13892126115019937,
+        "z_m": -0.026241869328672493,
+        "yaw_rad": 1.6123606961791397
+      }
+    },
+    "samples": 1949,
+    "distance_from_start_cm": 47.09793482446346,
+    "max_radius_cm": 47.13659439300139,
+    "yaw_delta_deg": 92.37086781560022,
+    "settled_cm": 0.001584860505419684
+  },
+  "mapAfter": {
+    "enabled": true,
+    "default_agent_id": "puppypi_1",
+    "last_alignment": null,
+    "streaming_agent_id": "puppypi_1",
+    "stream_state": "paused",
+    "stream_hz": 4,
+    "profile_revision": 0,
+    "submitted_frames": 49,
+    "integrated_frames": 40,
+    "active_seconds": 50.050073228776455,
+    "integrated_fps": 0.7991996298818973,
+    "duplicate_skips": 60,
+    "static_skips": 7,
+    "blur_skips": 0,
+    "dark_skips": 0,
+    "lost_frames": 9,
+    "buffered_frames": 0,
+    "missed_ticks": 85,
+    "last_error": null,
+    "last_frame_id": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:155",
+    "last_step_ms": 195.5,
+    "last_result": "INTEGRATED",
+    "source": {
+      "frame_id": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:155",
+      "camera_id": "robot_rgb",
+      "relay_session": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112",
+      "robot_id": null,
+      "ros_stamp_ns": null,
+      "ros_frame_id": null,
+      "image_topic": null,
+      "camera_info_topic": null,
+      "calibration_sha256": "bcfc3315d442ff76e899147697b304b1c0cbdb17ab20970a9687794d2194c136"
+    }
+  },
+  "keyframes": 22,
+  "gaussians": 138252,
+  "grid": {
+    "frontiers": 8
+  },
+  "failure": "TimeoutError: locator.click: Timeout 65000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.world-model-shell').getByRole('button', { name: 'Snap to robot', exact: true })\u001b[22m\n"
+}

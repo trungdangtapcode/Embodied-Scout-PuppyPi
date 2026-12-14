@@ -1,0 +1,8367 @@
+[
+  {
+    "case": 0,
+    "clip": "turns",
+    "kind": "snapshot",
+    "key": "forward",
+    "seq": 1,
+    "frame": 129,
+    "sha": "444d2287ede135c65a4e38ea15a3498c05b0191e0b87acc87558bb7d6f4215bc",
+    "action": true,
+    "wire_ms": 232.94,
+    "ms": 190.42013585567474,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        324.22,
+        373.12
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.0873445272445679,
+        0.3977671265602112,
+        0.25629758834838867
+      ],
+      "stop": false,
+      "axes": [
+        0.84,
+        0.319
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        21.0,
+        0.0
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        },
+        {
+          "x": 15,
+          "y": 0,
+          "yaw_rate": 0.0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -0.9841967895627022,
+        "angular_velocity": 0.6020269891692085
+      },
+      "habitat_mps_radps": [
+        0.019754013046622276,
+        3.152205944061279
+      ],
+      "objectnav_mpc": [
+        0.20000000951986652,
+        0.4999999999419
+      ],
+      "puppy_limits_mpc": [
+        0.2000000090256076,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 1,
+    "clip": "turns",
+    "kind": "history",
+    "key": "forward",
+    "seq": 64,
+    "frame": 129,
+    "sha": "444d2287ede135c65a4e38ea15a3498c05b0191e0b87acc87558bb7d6f4215bc",
+    "action": true,
+    "wire_ms": 316.21,
+    "ms": 307.744107209146,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.235029697418213
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.6014826230923587
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.149355649948121
+      ],
+      "objectnav_mpc": [
+        3.2966046730221386e-05,
+        0.5000000094906567
+      ],
+      "puppy_limits_mpc": [
+        3.3561837791894323e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 2,
+    "clip": "turns",
+    "kind": "sparse",
+    "key": "forward",
+    "seq": 13,
+    "frame": 129,
+    "sha": "444d2287ede135c65a4e38ea15a3498c05b0191e0b87acc87558bb7d6f4215bc",
+    "action": true,
+    "wire_ms": 234.79,
+    "ms": 226.30167938768864,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        278.62,
+        379.96
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.284360408782959,
+        0.44522932171821594,
+        0.37031930685043335
+      ],
+      "stop": false,
+      "axes": [
+        0.863,
+        0.274
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        21.575,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 3,
+    "clip": "turns",
+    "kind": "snapshot",
+    "key": "explore",
+    "seq": 1,
+    "frame": 129,
+    "sha": "444d2287ede135c65a4e38ea15a3498c05b0191e0b87acc87558bb7d6f4215bc",
+    "action": true,
+    "wire_ms": 203.42,
+    "ms": 173.9163687452674,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.5992547861398296
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.1376907229423523
+      ],
+      "objectnav_mpc": [
+        3.424965067684463e-05,
+        0.5000000094991516
+      ],
+      "puppy_limits_mpc": [
+        3.356183526987516e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 4,
+    "clip": "turns",
+    "kind": "history",
+    "key": "explore",
+    "seq": 64,
+    "frame": 129,
+    "sha": "444d2287ede135c65a4e38ea15a3498c05b0191e0b87acc87558bb7d6f4215bc",
+    "action": true,
+    "wire_ms": 308.75,
+    "ms": 300.51786359399557,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.9031405448913574
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.6049241277421558
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.167375326156617
+      ],
+      "objectnav_mpc": [
+        3.427608290995571e-05,
+        0.500000009497495
+      ],
+      "puppy_limits_mpc": [
+        3.3561835734919e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 5,
+    "clip": "turns",
+    "kind": "sparse",
+    "key": "explore",
+    "seq": 13,
+    "frame": 129,
+    "sha": "444d2287ede135c65a4e38ea15a3498c05b0191e0b87acc87558bb7d6f4215bc",
+    "action": true,
+    "wire_ms": 210.64,
+    "ms": 202.1790910512209,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_right",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.27531635761260986,
+        -0.8742418885231018,
+        -1.251013994216919
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 6,
+    "clip": "turns",
+    "kind": "snapshot",
+    "key": "left",
+    "seq": 1,
+    "frame": 129,
+    "sha": "444d2287ede135c65a4e38ea15a3498c05b0191e0b87acc87558bb7d6f4215bc",
+    "action": true,
+    "wire_ms": 201.67,
+    "ms": 173.06184209883213,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        -0.046486739069223404,
+        0.7611925005912781,
+        1.6390368938446045
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -0.9916464891284704,
+        "angular_velocity": 0.6224502223976791
+      },
+      "habitat_mps_radps": [
+        0.010441888589411974,
+        3.2591417431831364
+      ],
+      "objectnav_mpc": [
+        3.676783265768089e-08,
+        0.5000000085158514
+      ],
+      "puppy_limits_mpc": [
+        1.3015642926869813e-07,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 7,
+    "clip": "turns",
+    "kind": "history",
+    "key": "left",
+    "seq": 64,
+    "frame": 129,
+    "sha": "444d2287ede135c65a4e38ea15a3498c05b0191e0b87acc87558bb7d6f4215bc",
+    "action": true,
+    "wire_ms": 305.97,
+    "ms": 297.65989538282156,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.061086893081665
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.6058533180604926
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.172240555286406
+      ],
+      "objectnav_mpc": [
+        3.207016486016726e-05,
+        0.5000000094490371
+      ],
+      "puppy_limits_mpc": [
+        3.3561855914835805e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 8,
+    "clip": "turns",
+    "kind": "sparse",
+    "key": "left",
+    "seq": 13,
+    "frame": 129,
+    "sha": "444d2287ede135c65a4e38ea15a3498c05b0191e0b87acc87558bb7d6f4215bc",
+    "action": true,
+    "wire_ms": 210.31,
+    "ms": 201.94602571427822,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        -0.16429796814918518,
+        0.7162283658981323,
+        1.7952920198440552
+      ],
+      "stop": false,
+      "axes": [
+        -0.8,
+        1.0
+      ],
+      "current_gate": [
+        -20.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        -15.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        -20.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 9,
+    "clip": "turns",
+    "kind": "snapshot",
+    "key": "right",
+    "seq": 1,
+    "frame": 129,
+    "sha": "444d2287ede135c65a4e38ea15a3498c05b0191e0b87acc87558bb7d6f4215bc",
+    "action": true,
+    "wire_ms": 199.52,
+    "ms": 171.39949463307858,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_right",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.012925326824188232,
+        -0.016360541805624962,
+        -2.5149526596069336
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": -0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -0.9935771855525672,
+        "angular_velocity": -0.6033924578207802
+      },
+      "habitat_mps_radps": [
+        0.008028518059290946,
+        -3.1593555212020874
+      ],
+      "objectnav_mpc": [
+        0.008823801698571216,
+        -0.5000000095014943
+      ],
+      "puppy_limits_mpc": [
+        0.009744538078386954,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 10,
+    "clip": "turns",
+    "kind": "history",
+    "key": "right",
+    "seq": 64,
+    "frame": 129,
+    "sha": "444d2287ede135c65a4e38ea15a3498c05b0191e0b87acc87558bb7d6f4215bc",
+    "action": true,
+    "wire_ms": 337.01,
+    "ms": 328.9462523534894,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        461.02,
+        407.32
+      ],
+      "opos_px": [
+        461.02,
+        297.88
+      ],
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "point"
+    },
+    "proposal": {
+      "end": [
+        1.5170576572418213,
+        -0.0003220261132810265,
+        -3.7368015910033137e-05
+      ],
+      "stop": false,
+      "axes": [
+        1.0,
+        0.0
+      ],
+      "current_gate": [
+        25.0,
+        0.0
+      ],
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        25.0,
+        0.0
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        },
+        {
+          "x": 15,
+          "y": 0,
+          "yaw_rate": 0.0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": 0.21049880981445312,
+        "angular_velocity": -0.0002912867796021068
+      },
+      "habitat_mps_radps": [
+        1.5131235122680664,
+        -0.0015251740114763466
+      ],
+      "objectnav_mpc": [
+        0.2000000097929377,
+        -0.0005543293350481646
+      ],
+      "puppy_limits_mpc": [
+        0.20000000953061117,
+        -0.0005470537755268691
+      ]
+    }
+  },
+  {
+    "case": 11,
+    "clip": "turns",
+    "kind": "sparse",
+    "key": "right",
+    "seq": 13,
+    "frame": 129,
+    "sha": "444d2287ede135c65a4e38ea15a3498c05b0191e0b87acc87558bb7d6f4215bc",
+    "action": true,
+    "wire_ms": 204.29,
+    "ms": 195.83721552044153,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_right",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.19431369006633759,
+        -0.9069668054580688,
+        -1.3630149364471436
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 12,
+    "clip": "turns",
+    "kind": "snapshot",
+    "key": "stop",
+    "seq": 1,
+    "frame": 129,
+    "sha": "444d2287ede135c65a4e38ea15a3498c05b0191e0b87acc87558bb7d6f4215bc",
+    "action": true,
+    "wire_ms": 200.32,
+    "ms": 171.8086116015911,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_right",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.012925326824188232,
+        -0.016360541805624962,
+        -2.5149526596069336
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": -0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -0.9935771855525672,
+        "angular_velocity": -0.6033924578207802
+      },
+      "habitat_mps_radps": [
+        0.008028518059290946,
+        -3.1593555212020874
+      ],
+      "objectnav_mpc": [
+        0.008823801698571216,
+        -0.5000000095014943
+      ],
+      "puppy_limits_mpc": [
+        0.009744538078386954,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 13,
+    "clip": "turns",
+    "kind": "history",
+    "key": "stop",
+    "seq": 64,
+    "frame": 129,
+    "sha": "444d2287ede135c65a4e38ea15a3498c05b0191e0b87acc87558bb7d6f4215bc",
+    "action": true,
+    "wire_ms": 304.61,
+    "ms": 296.400279738009,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "wait",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "stop": true,
+      "axes": [
+        0.0,
+        0.0
+      ],
+      "current_gate": "MODEL_STOP",
+      "both_gate": "MODEL_STOP",
+      "yaw_only_gate": "MODEL_STOP",
+      "joystick_events": [],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.0
+      },
+      "habitat_mps_radps": [
+        0.0,
+        0.0
+      ],
+      "objectnav_mpc": [
+        3.399615958858803e-05,
+        0.0
+      ],
+      "puppy_limits_mpc": [
+        3.352672837019176e-05,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 14,
+    "clip": "turns",
+    "kind": "sparse",
+    "key": "stop",
+    "seq": 13,
+    "frame": 129,
+    "sha": "444d2287ede135c65a4e38ea15a3498c05b0191e0b87acc87558bb7d6f4215bc",
+    "action": true,
+    "wire_ms": 205.44,
+    "ms": 197.05879222601652,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "stop",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "stop": true,
+      "axes": [
+        0.0,
+        0.0
+      ],
+      "current_gate": "MODEL_STOP",
+      "both_gate": "MODEL_STOP",
+      "yaw_only_gate": "MODEL_STOP"
+    }
+  },
+  {
+    "case": 15,
+    "clip": "turns",
+    "kind": "snapshot",
+    "key": "blue",
+    "seq": 1,
+    "frame": 129,
+    "sha": "444d2287ede135c65a4e38ea15a3498c05b0191e0b87acc87558bb7d6f4215bc",
+    "action": true,
+    "wire_ms": 202.72,
+    "ms": 173.53456560522318,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.23949362337589264,
+        0.8878239989280701,
+        1.320225477218628
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -0.987702158279717,
+        "angular_velocity": 0.5983507536849353
+      },
+      "habitat_mps_radps": [
+        0.01537230215035379,
+        3.132957220077514
+      ],
+      "objectnav_mpc": [
+        1.3714746270156671e-08,
+        0.5000000084185293
+      ],
+      "puppy_limits_mpc": [
+        1.4847203541914052e-07,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 16,
+    "clip": "turns",
+    "kind": "history",
+    "key": "blue",
+    "seq": 64,
+    "frame": 129,
+    "sha": "444d2287ede135c65a4e38ea15a3498c05b0191e0b87acc87558bb7d6f4215bc",
+    "action": true,
+    "wire_ms": 337.73,
+    "ms": 329.2443258687854,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        242.14,
+        407.32
+      ],
+      "opos_px": [
+        96.22,
+        311.56
+      ],
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "point"
+    },
+    "proposal": {
+      "end": [
+        1.3329660892486572,
+        0.6181260347366333,
+        0.6517341136932373
+      ],
+      "stop": false,
+      "axes": [
+        0.855,
+        0.291
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        21.375,
+        0.0
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        },
+        {
+          "x": 15,
+          "y": 0,
+          "yaw_rate": 0.0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": 0.20549297332763672,
+        "angular_velocity": 0.07967447683331619
+      },
+      "habitat_mps_radps": [
+        1.506866216659546,
+        0.4171745851635938
+      ],
+      "objectnav_mpc": [
+        0.20000000978250876,
+        0.49999999879204815
+      ],
+      "puppy_limits_mpc": [
+        0.20000000950556351,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 17,
+    "clip": "turns",
+    "kind": "sparse",
+    "key": "blue",
+    "seq": 13,
+    "frame": 129,
+    "sha": "444d2287ede135c65a4e38ea15a3498c05b0191e0b87acc87558bb7d6f4215bc",
+    "action": true,
+    "wire_ms": 236.33,
+    "ms": 227.88936831057072,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        205.66,
+        407.32
+      ],
+      "opos_px": [
+        96.22,
+        318.4
+      ],
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "point"
+    },
+    "proposal": {
+      "end": [
+        1.3345813751220703,
+        0.5793171525001526,
+        0.7545641660690308
+      ],
+      "stop": false,
+      "axes": [
+        0.89,
+        0.22
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        22.25,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 18,
+    "clip": "turns",
+    "kind": "snapshot",
+    "key": "red",
+    "seq": 1,
+    "frame": 129,
+    "sha": "444d2287ede135c65a4e38ea15a3498c05b0191e0b87acc87558bb7d6f4215bc",
+    "action": true,
+    "wire_ms": 216.79,
+    "ms": 187.63018492609262,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        305.98,
+        373.12
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.9801145195960999,
+        0.714957594871521,
+        0.6446009874343872
+      ],
+      "stop": false,
+      "axes": [
+        0.739,
+        0.521
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        18.475,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 15,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 15,
+          "y": 0,
+          "yaw_rate": 0.0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -0.988573850132525,
+        "angular_velocity": 0.5991546669502457
+      },
+      "habitat_mps_radps": [
+        0.014282687334343791,
+        3.137166500091552
+      ],
+      "objectnav_mpc": [
+        0.20000000973125626,
+        0.5000000087854717
+      ],
+      "puppy_limits_mpc": [
+        0.20000000947985186,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 19,
+    "clip": "turns",
+    "kind": "history",
+    "key": "red",
+    "seq": 64,
+    "frame": 129,
+    "sha": "444d2287ede135c65a4e38ea15a3498c05b0191e0b87acc87558bb7d6f4215bc",
+    "action": true,
+    "wire_ms": 343.23,
+    "ms": 334.79228988289833,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        461.02,
+        407.32
+      ],
+      "opos_px": [
+        415.42,
+        304.72
+      ],
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "point"
+    },
+    "proposal": {
+      "end": [
+        1.5170576572418213,
+        -0.0003220261132810265,
+        -3.7368015910033137e-05
+      ],
+      "stop": false,
+      "axes": [
+        1.0,
+        0.0
+      ],
+      "current_gate": [
+        25.0,
+        0.0
+      ],
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        25.0,
+        0.0
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        },
+        {
+          "x": 15,
+          "y": 0,
+          "yaw_rate": 0.0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": 0.21049880981445312,
+        "angular_velocity": -0.0002912867796021068
+      },
+      "habitat_mps_radps": [
+        1.5131235122680664,
+        -0.0015251740114763466
+      ],
+      "objectnav_mpc": [
+        0.2000000097929377,
+        -0.0005543293350481646
+      ],
+      "puppy_limits_mpc": [
+        0.20000000953061117,
+        -0.0005470537755268691
+      ]
+    }
+  },
+  {
+    "case": 20,
+    "clip": "turns",
+    "kind": "sparse",
+    "key": "red",
+    "seq": 13,
+    "frame": 129,
+    "sha": "444d2287ede135c65a4e38ea15a3498c05b0191e0b87acc87558bb7d6f4215bc",
+    "action": true,
+    "wire_ms": 239.79,
+    "ms": 231.4858390018344,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        461.02,
+        421.0
+      ],
+      "opos_px": [
+        415.42,
+        311.56
+      ],
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "point"
+    },
+    "proposal": {
+      "end": [
+        1.5170576572418213,
+        -0.0003220261132810265,
+        -3.7368015910033137e-05
+      ],
+      "stop": false,
+      "axes": [
+        1.0,
+        0.0
+      ],
+      "current_gate": [
+        25.0,
+        0.0
+      ],
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        25.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 21,
+    "clip": "turns",
+    "kind": "buffered",
+    "key": "forward",
+    "seq": 4,
+    "frame": 69,
+    "sha": "0c85b3e812ac3d74da6bcc6ef07125ff32628006ee7a80417b31242a35c45d12",
+    "action": true,
+    "wire_ms": 203.8,
+    "ms": 195.5220503732562,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        351.58,
+        373.12
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.0873445272445679,
+        0.3977671265602112,
+        0.25629758834838867
+      ],
+      "stop": false,
+      "axes": [
+        0.84,
+        0.319
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        21.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 21,
+    "clip": "turns",
+    "kind": "buffered",
+    "key": "forward",
+    "seq": 9,
+    "frame": 74,
+    "sha": "431f63b1f4c49c7e0a255219993ed684b12958bfde79c0d76714cf906f41c2f7",
+    "action": true,
+    "wire_ms": 211.9,
+    "ms": 203.79300694912672,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        369.82,
+        379.96
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.4660979509353638,
+        0.37850648164749146,
+        0.3421276807785034
+      ],
+      "stop": false,
+      "axes": [
+        0.909,
+        0.181
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        22.725,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 21,
+    "clip": "turns",
+    "kind": "buffered",
+    "key": "forward",
+    "seq": 14,
+    "frame": 79,
+    "sha": "59fdfe5f700eed553fe3adc3fdf67773b801282572d095b23f23f66fc1960bd8",
+    "action": true,
+    "wire_ms": 219.87,
+    "ms": 211.79159451276064,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        433.66,
+        373.12
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.497291088104248,
+        0.17115621268749237,
+        0.10705944150686264
+      ],
+      "stop": false,
+      "axes": [
+        1.0,
+        0.0
+      ],
+      "current_gate": [
+        25.0,
+        0.0
+      ],
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        25.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 21,
+    "clip": "turns",
+    "kind": "buffered",
+    "key": "forward",
+    "seq": 19,
+    "frame": 84,
+    "sha": "531b94626e0539970a1ea44814f39ef086a1380f6b4d4b732be0a3854743fffd",
+    "action": true,
+    "wire_ms": 256.37,
+    "ms": 248.1160508468747,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        470.14,
+        373.12
+      ],
+      "opos_px": [
+        470.14,
+        352.6
+      ],
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "point"
+    },
+    "proposal": {
+      "end": [
+        1.4664931297302246,
+        0.009660935960710049,
+        -0.036476824432611465
+      ],
+      "stop": false,
+      "axes": [
+        1.0,
+        0.0
+      ],
+      "current_gate": [
+        25.0,
+        0.0
+      ],
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        25.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 21,
+    "clip": "turns",
+    "kind": "buffered",
+    "key": "forward",
+    "seq": 24,
+    "frame": 89,
+    "sha": "5c9205ea03a79677f8679d6b0a5913e45bf68a5cb87587212ba194433c7289ba",
+    "action": true,
+    "wire_ms": 257.24,
+    "ms": 249.26142487674952,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        470.14,
+        373.12
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.5170576572418213,
+        -0.0003220261132810265,
+        -3.7368015910033137e-05
+      ],
+      "stop": false,
+      "axes": [
+        1.0,
+        0.0
+      ],
+      "current_gate": [
+        25.0,
+        0.0
+      ],
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        25.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 21,
+    "clip": "turns",
+    "kind": "buffered",
+    "key": "forward",
+    "seq": 29,
+    "frame": 94,
+    "sha": "aecc538a7dfe18e0106308a1cc8f06db91251ee14c9dbb40f78cd30087aa662e",
+    "action": true,
+    "wire_ms": 277.71,
+    "ms": 269.62612848728895,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        470.14,
+        373.12
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.5170576572418213,
+        -0.0003220261132810265,
+        -3.7368015910033137e-05
+      ],
+      "stop": false,
+      "axes": [
+        1.0,
+        0.0
+      ],
+      "current_gate": [
+        25.0,
+        0.0
+      ],
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        25.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 21,
+    "clip": "turns",
+    "kind": "buffered",
+    "key": "forward",
+    "seq": 34,
+    "frame": 99,
+    "sha": "487b3b74c8236f28413a943f970dd2dc2895ce77a3e744b3868f37d398dddd07",
+    "action": true,
+    "wire_ms": 303.8,
+    "ms": 295.5969227477908,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        470.14,
+        373.12
+      ],
+      "opos_px": [
+        470.14,
+        352.6
+      ],
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "point"
+    },
+    "proposal": {
+      "end": [
+        1.5170576572418213,
+        -0.0003220261132810265,
+        -3.7368015910033137e-05
+      ],
+      "stop": false,
+      "axes": [
+        1.0,
+        0.0
+      ],
+      "current_gate": [
+        25.0,
+        0.0
+      ],
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        25.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 21,
+    "clip": "turns",
+    "kind": "buffered",
+    "key": "forward",
+    "seq": 39,
+    "frame": 104,
+    "sha": "d43a50943f08e4c0f912569f2abcfb743b92ef0cda4c03077854937a6391cdf6",
+    "action": true,
+    "wire_ms": 315.24,
+    "ms": 307.5814889743924,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        470.14,
+        373.12
+      ],
+      "opos_px": [
+        470.14,
+        352.6
+      ],
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "point"
+    },
+    "proposal": {
+      "end": [
+        1.5170576572418213,
+        -0.0003220261132810265,
+        -3.7368015910033137e-05
+      ],
+      "stop": false,
+      "axes": [
+        1.0,
+        0.0
+      ],
+      "current_gate": [
+        25.0,
+        0.0
+      ],
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        25.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 21,
+    "clip": "turns",
+    "kind": "buffered",
+    "key": "forward",
+    "seq": 44,
+    "frame": 109,
+    "sha": "1f1602e319af3cc24589a1906bb5640e7ce1f5d01e323d3a96b058679efae4c8",
+    "action": true,
+    "wire_ms": 317.37,
+    "ms": 309.10096410661936,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        470.14,
+        373.12
+      ],
+      "opos_px": [
+        470.14,
+        352.6
+      ],
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "point"
+    },
+    "proposal": {
+      "end": [
+        1.5170576572418213,
+        -0.0003220261132810265,
+        -3.7368015910033137e-05
+      ],
+      "stop": false,
+      "axes": [
+        1.0,
+        0.0
+      ],
+      "current_gate": [
+        25.0,
+        0.0
+      ],
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        25.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 21,
+    "clip": "turns",
+    "kind": "buffered",
+    "key": "forward",
+    "seq": 49,
+    "frame": 114,
+    "sha": "6cc2cce6254e6905d63322e546a9f5093195c58108f679bc5b7d54e772af7567",
+    "action": true,
+    "wire_ms": 301.49,
+    "ms": 293.715494684875,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        388.06,
+        373.12
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.4656059741973877,
+        0.26828888058662415,
+        0.30943912267684937
+      ],
+      "stop": false,
+      "axes": [
+        0.943,
+        0.115
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        23.575,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 21,
+    "clip": "turns",
+    "kind": "buffered",
+    "key": "forward",
+    "seq": 54,
+    "frame": 119,
+    "sha": "e2814b4c951dbc8f75ee1142ec581bb0eaf0787eef10fbf1fe4397a7a03cc01f",
+    "action": true,
+    "wire_ms": 305.43,
+    "ms": 297.5974269211292,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        305.98,
+        373.12
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.284360408782959,
+        0.44522932171821594,
+        0.37031930685043335
+      ],
+      "stop": false,
+      "axes": [
+        0.863,
+        0.274
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        21.575,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 21,
+    "clip": "turns",
+    "kind": "buffered",
+    "key": "forward",
+    "seq": 59,
+    "frame": 124,
+    "sha": "02d9f034ff7449608717adc4b68106f0030e56139ee77571bd671b7f06c7959f",
+    "action": true,
+    "wire_ms": 312.57,
+    "ms": 304.3875386938453,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        278.62,
+        379.96
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.284360408782959,
+        0.44522932171821594,
+        0.37031930685043335
+      ],
+      "stop": false,
+      "axes": [
+        0.863,
+        0.274
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        21.575,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 21,
+    "clip": "turns",
+    "kind": "buffered",
+    "key": "forward",
+    "seq": 64,
+    "frame": 129,
+    "sha": "444d2287ede135c65a4e38ea15a3498c05b0191e0b87acc87558bb7d6f4215bc",
+    "action": true,
+    "wire_ms": 299.32,
+    "ms": 291.12902376800776,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.235029697418213
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 22,
+    "clip": "turns",
+    "kind": "single",
+    "key": "forward",
+    "seq": 1,
+    "frame": 69,
+    "sha": "0c85b3e812ac3d74da6bcc6ef07125ff32628006ee7a80417b31242a35c45d12",
+    "action": true,
+    "wire_ms": 217.02,
+    "ms": 191.15920271724463,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        351.58,
+        373.12
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.0873445272445679,
+        0.3977671265602112,
+        0.25629758834838867
+      ],
+      "stop": false,
+      "axes": [
+        0.84,
+        0.319
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        21.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 23,
+    "clip": "turns",
+    "kind": "single",
+    "key": "forward",
+    "seq": 1,
+    "frame": 74,
+    "sha": "431f63b1f4c49c7e0a255219993ed684b12958bfde79c0d76714cf906f41c2f7",
+    "action": true,
+    "wire_ms": 219.09,
+    "ms": 190.34655950963497,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        369.82,
+        379.96
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.0873445272445679,
+        0.3977671265602112,
+        0.25629758834838867
+      ],
+      "stop": false,
+      "axes": [
+        0.84,
+        0.319
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        21.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 24,
+    "clip": "turns",
+    "kind": "single",
+    "key": "forward",
+    "seq": 1,
+    "frame": 79,
+    "sha": "59fdfe5f700eed553fe3adc3fdf67773b801282572d095b23f23f66fc1960bd8",
+    "action": true,
+    "wire_ms": 217.84,
+    "ms": 190.10854046791792,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        433.66,
+        373.12
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.3314988613128662,
+        0.14895835518836975,
+        0.11059475690126419
+      ],
+      "stop": false,
+      "axes": [
+        1.0,
+        0.0
+      ],
+      "current_gate": [
+        25.0,
+        0.0
+      ],
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        25.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 25,
+    "clip": "turns",
+    "kind": "single",
+    "key": "forward",
+    "seq": 1,
+    "frame": 84,
+    "sha": "531b94626e0539970a1ea44814f39ef086a1380f6b4d4b732be0a3854743fffd",
+    "action": true,
+    "wire_ms": 217.53,
+    "ms": 189.24708757549524,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        497.5,
+        373.12
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.5101919174194336,
+        -2.2613827241002582e-05,
+        0.002462707692757249
+      ],
+      "stop": false,
+      "axes": [
+        1.0,
+        0.0
+      ],
+      "current_gate": [
+        25.0,
+        0.0
+      ],
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        25.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 26,
+    "clip": "turns",
+    "kind": "single",
+    "key": "forward",
+    "seq": 1,
+    "frame": 89,
+    "sha": "5c9205ea03a79677f8679d6b0a5913e45bf68a5cb87587212ba194433c7289ba",
+    "action": true,
+    "wire_ms": 219.71,
+    "ms": 191.3465466350317,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        488.38,
+        373.12
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.5170576572418213,
+        -0.0003220261132810265,
+        -3.7368015910033137e-05
+      ],
+      "stop": false,
+      "axes": [
+        1.0,
+        0.0
+      ],
+      "current_gate": [
+        25.0,
+        0.0
+      ],
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        25.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 27,
+    "clip": "turns",
+    "kind": "single",
+    "key": "forward",
+    "seq": 1,
+    "frame": 94,
+    "sha": "aecc538a7dfe18e0106308a1cc8f06db91251ee14c9dbb40f78cd30087aa662e",
+    "action": true,
+    "wire_ms": 217.68,
+    "ms": 189.237997867167,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        488.38,
+        373.12
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.5170576572418213,
+        -0.0003220261132810265,
+        -3.7368015910033137e-05
+      ],
+      "stop": false,
+      "axes": [
+        1.0,
+        0.0
+      ],
+      "current_gate": [
+        25.0,
+        0.0
+      ],
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        25.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 28,
+    "clip": "turns",
+    "kind": "single",
+    "key": "forward",
+    "seq": 1,
+    "frame": 99,
+    "sha": "487b3b74c8236f28413a943f970dd2dc2895ce77a3e744b3868f37d398dddd07",
+    "action": true,
+    "wire_ms": 218.9,
+    "ms": 190.10608736425638,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        488.38,
+        373.12
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.5170576572418213,
+        -0.0003220261132810265,
+        -3.7368015910033137e-05
+      ],
+      "stop": false,
+      "axes": [
+        1.0,
+        0.0
+      ],
+      "current_gate": [
+        25.0,
+        0.0
+      ],
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        25.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 29,
+    "clip": "turns",
+    "kind": "single",
+    "key": "forward",
+    "seq": 1,
+    "frame": 104,
+    "sha": "d43a50943f08e4c0f912569f2abcfb743b92ef0cda4c03077854937a6391cdf6",
+    "action": true,
+    "wire_ms": 217.81,
+    "ms": 189.42933529615402,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        488.38,
+        373.12
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.5170576572418213,
+        -0.0003220261132810265,
+        -3.7368015910033137e-05
+      ],
+      "stop": false,
+      "axes": [
+        1.0,
+        0.0
+      ],
+      "current_gate": [
+        25.0,
+        0.0
+      ],
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        25.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 30,
+    "clip": "turns",
+    "kind": "single",
+    "key": "forward",
+    "seq": 1,
+    "frame": 109,
+    "sha": "1f1602e319af3cc24589a1906bb5640e7ce1f5d01e323d3a96b058679efae4c8",
+    "action": true,
+    "wire_ms": 218.3,
+    "ms": 190.28723053634167,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        488.38,
+        366.28
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.5170576572418213,
+        -0.0003220261132810265,
+        -3.7368015910033137e-05
+      ],
+      "stop": false,
+      "axes": [
+        1.0,
+        0.0
+      ],
+      "current_gate": [
+        25.0,
+        0.0
+      ],
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        25.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 31,
+    "clip": "turns",
+    "kind": "single",
+    "key": "forward",
+    "seq": 1,
+    "frame": 114,
+    "sha": "6cc2cce6254e6905d63322e546a9f5093195c58108f679bc5b7d54e772af7567",
+    "action": true,
+    "wire_ms": 218.06,
+    "ms": 189.47437033057213,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        388.06,
+        366.28
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.0873445272445679,
+        0.3977671265602112,
+        0.25629758834838867
+      ],
+      "stop": false,
+      "axes": [
+        0.84,
+        0.319
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        21.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 32,
+    "clip": "turns",
+    "kind": "single",
+    "key": "forward",
+    "seq": 1,
+    "frame": 119,
+    "sha": "e2814b4c951dbc8f75ee1142ec581bb0eaf0787eef10fbf1fe4397a7a03cc01f",
+    "action": true,
+    "wire_ms": 218.38,
+    "ms": 189.80660382658243,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        324.22,
+        373.12
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.7206704616546631,
+        0.4020702540874481,
+        0.525114893913269
+      ],
+      "stop": false,
+      "axes": [
+        0.803,
+        0.394
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        20.075000000000003,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 33,
+    "clip": "turns",
+    "kind": "single",
+    "key": "forward",
+    "seq": 1,
+    "frame": 124,
+    "sha": "02d9f034ff7449608717adc4b68106f0030e56139ee77571bd671b7f06c7959f",
+    "action": true,
+    "wire_ms": 218.12,
+    "ms": 188.93637973815203,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        324.22,
+        373.12
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.0873445272445679,
+        0.3977671265602112,
+        0.25629758834838867
+      ],
+      "stop": false,
+      "axes": [
+        0.84,
+        0.319
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        21.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 34,
+    "clip": "turns",
+    "kind": "single",
+    "key": "forward",
+    "seq": 1,
+    "frame": 129,
+    "sha": "444d2287ede135c65a4e38ea15a3498c05b0191e0b87acc87558bb7d6f4215bc",
+    "action": true,
+    "wire_ms": 218.45,
+    "ms": 189.9449909105897,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        324.22,
+        373.12
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.0873445272445679,
+        0.3977671265602112,
+        0.25629758834838867
+      ],
+      "stop": false,
+      "axes": [
+        0.84,
+        0.319
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        21.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 35,
+    "clip": "turns",
+    "kind": "buffered",
+    "key": "explore",
+    "seq": 4,
+    "frame": 69,
+    "sha": "0c85b3e812ac3d74da6bcc6ef07125ff32628006ee7a80417b31242a35c45d12",
+    "action": true,
+    "wire_ms": 187.31,
+    "ms": 179.24850899726152,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_right",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.012925326824188232,
+        -0.016360541805624962,
+        -2.5149526596069336
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 35,
+    "clip": "turns",
+    "kind": "buffered",
+    "key": "explore",
+    "seq": 9,
+    "frame": 74,
+    "sha": "431f63b1f4c49c7e0a255219993ed684b12958bfde79c0d76714cf906f41c2f7",
+    "action": true,
+    "wire_ms": 191.77,
+    "ms": 184.18318312615156,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.23949362337589264,
+        0.8878239989280701,
+        1.320225477218628
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 35,
+    "clip": "turns",
+    "kind": "buffered",
+    "key": "explore",
+    "seq": 14,
+    "frame": 79,
+    "sha": "59fdfe5f700eed553fe3adc3fdf67773b801282572d095b23f23f66fc1960bd8",
+    "action": true,
+    "wire_ms": 223.73,
+    "ms": 215.6498609110713,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        5.02,
+        680.92
+      ],
+      "opos_px": null,
+      "apos_clamped": true,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.5603606104850769,
+        0.8708407282829285,
+        0.9908732771873474
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        0.833
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 35,
+    "clip": "turns",
+    "kind": "buffered",
+    "key": "explore",
+    "seq": 19,
+    "frame": 84,
+    "sha": "531b94626e0539970a1ea44814f39ef086a1380f6b4d4b732be0a3854743fffd",
+    "action": true,
+    "wire_ms": 245.1,
+    "ms": 236.97570152580738,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        150.94,
+        386.8
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.2544840574264526,
+        0.7140894532203674,
+        0.7278121709823608
+      ],
+      "stop": false,
+      "axes": [
+        0.82,
+        0.36
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        20.5,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 35,
+    "clip": "turns",
+    "kind": "buffered",
+    "key": "explore",
+    "seq": 24,
+    "frame": 89,
+    "sha": "5c9205ea03a79677f8679d6b0a5913e45bf68a5cb87587212ba194433c7289ba",
+    "action": true,
+    "wire_ms": 257.29,
+    "ms": 249.68461599200964,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        150.94,
+        386.8
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.2544840574264526,
+        0.7140894532203674,
+        0.7278121709823608
+      ],
+      "stop": false,
+      "axes": [
+        0.82,
+        0.36
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        20.5,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 35,
+    "clip": "turns",
+    "kind": "buffered",
+    "key": "explore",
+    "seq": 29,
+    "frame": 94,
+    "sha": "aecc538a7dfe18e0106308a1cc8f06db91251ee14c9dbb40f78cd30087aa662e",
+    "action": true,
+    "wire_ms": 276.48,
+    "ms": 268.4598686173558,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        150.94,
+        386.8
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.2544840574264526,
+        0.7140894532203674,
+        0.7278121709823608
+      ],
+      "stop": false,
+      "axes": [
+        0.82,
+        0.36
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        20.5,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 35,
+    "clip": "turns",
+    "kind": "buffered",
+    "key": "explore",
+    "seq": 34,
+    "frame": 99,
+    "sha": "487b3b74c8236f28413a943f970dd2dc2895ce77a3e744b3868f37d398dddd07",
+    "action": true,
+    "wire_ms": 306.88,
+    "ms": 298.8077215850353,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        150.94,
+        386.8
+      ],
+      "opos_px": [
+        150.94,
+        366.28
+      ],
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "point"
+    },
+    "proposal": {
+      "end": [
+        1.2544840574264526,
+        0.7140894532203674,
+        0.7278121709823608
+      ],
+      "stop": false,
+      "axes": [
+        0.82,
+        0.36
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        20.5,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 35,
+    "clip": "turns",
+    "kind": "buffered",
+    "key": "explore",
+    "seq": 39,
+    "frame": 104,
+    "sha": "d43a50943f08e4c0f912569f2abcfb743b92ef0cda4c03077854937a6391cdf6",
+    "action": true,
+    "wire_ms": 283.08,
+    "ms": 275.02020820975304,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.235029697418213
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 35,
+    "clip": "turns",
+    "kind": "buffered",
+    "key": "explore",
+    "seq": 44,
+    "frame": 109,
+    "sha": "1f1602e319af3cc24589a1906bb5640e7ce1f5d01e323d3a96b058679efae4c8",
+    "action": true,
+    "wire_ms": 321.25,
+    "ms": 313.5935077443719,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        114.46,
+        386.8
+      ],
+      "opos_px": [
+        114.46,
+        352.6
+      ],
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "point"
+    },
+    "proposal": {
+      "end": [
+        1.2544840574264526,
+        0.7140894532203674,
+        0.7278121709823608
+      ],
+      "stop": false,
+      "axes": [
+        0.82,
+        0.36
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        20.5,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 35,
+    "clip": "turns",
+    "kind": "buffered",
+    "key": "explore",
+    "seq": 49,
+    "frame": 114,
+    "sha": "6cc2cce6254e6905d63322e546a9f5093195c58108f679bc5b7d54e772af7567",
+    "action": true,
+    "wire_ms": 287.26,
+    "ms": 279.147089459002,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.9031405448913574
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 35,
+    "clip": "turns",
+    "kind": "buffered",
+    "key": "explore",
+    "seq": 54,
+    "frame": 119,
+    "sha": "e2814b4c951dbc8f75ee1142ec581bb0eaf0787eef10fbf1fe4397a7a03cc01f",
+    "action": true,
+    "wire_ms": 291.38,
+    "ms": 283.09812396764755,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_right",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.27531635761260986,
+        -0.8742418885231018,
+        -1.251013994216919
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 35,
+    "clip": "turns",
+    "kind": "buffered",
+    "key": "explore",
+    "seq": 59,
+    "frame": 124,
+    "sha": "02d9f034ff7449608717adc4b68106f0030e56139ee77571bd671b7f06c7959f",
+    "action": true,
+    "wire_ms": 293.53,
+    "ms": 285.3671358898282,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.9031405448913574
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 35,
+    "clip": "turns",
+    "kind": "buffered",
+    "key": "explore",
+    "seq": 64,
+    "frame": 129,
+    "sha": "444d2287ede135c65a4e38ea15a3498c05b0191e0b87acc87558bb7d6f4215bc",
+    "action": true,
+    "wire_ms": 300.85,
+    "ms": 292.56767127662897,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.9031405448913574
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 36,
+    "clip": "turns",
+    "kind": "single",
+    "key": "explore",
+    "seq": 1,
+    "frame": 69,
+    "sha": "0c85b3e812ac3d74da6bcc6ef07125ff32628006ee7a80417b31242a35c45d12",
+    "action": true,
+    "wire_ms": 205.63,
+    "ms": 176.8983220681548,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.5890939235687256
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 37,
+    "clip": "turns",
+    "kind": "single",
+    "key": "explore",
+    "seq": 1,
+    "frame": 74,
+    "sha": "431f63b1f4c49c7e0a255219993ed684b12958bfde79c0d76714cf906f41c2f7",
+    "action": true,
+    "wire_ms": 203.73,
+    "ms": 175.48854649066925,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 38,
+    "clip": "turns",
+    "kind": "single",
+    "key": "explore",
+    "seq": 1,
+    "frame": 79,
+    "sha": "59fdfe5f700eed553fe3adc3fdf67773b801282572d095b23f23f66fc1960bd8",
+    "action": true,
+    "wire_ms": 204.32,
+    "ms": 175.97439885139465,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 39,
+    "clip": "turns",
+    "kind": "single",
+    "key": "explore",
+    "seq": 1,
+    "frame": 84,
+    "sha": "531b94626e0539970a1ea44814f39ef086a1380f6b4d4b732be0a3854743fffd",
+    "action": true,
+    "wire_ms": 204.59,
+    "ms": 175.55090878158808,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 40,
+    "clip": "turns",
+    "kind": "single",
+    "key": "explore",
+    "seq": 1,
+    "frame": 89,
+    "sha": "5c9205ea03a79677f8679d6b0a5913e45bf68a5cb87587212ba194433c7289ba",
+    "action": true,
+    "wire_ms": 204.53,
+    "ms": 176.61653272807598,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 41,
+    "clip": "turns",
+    "kind": "single",
+    "key": "explore",
+    "seq": 1,
+    "frame": 94,
+    "sha": "aecc538a7dfe18e0106308a1cc8f06db91251ee14c9dbb40f78cd30087aa662e",
+    "action": true,
+    "wire_ms": 203.88,
+    "ms": 175.6137479096651,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 42,
+    "clip": "turns",
+    "kind": "single",
+    "key": "explore",
+    "seq": 1,
+    "frame": 99,
+    "sha": "487b3b74c8236f28413a943f970dd2dc2895ce77a3e744b3868f37d398dddd07",
+    "action": true,
+    "wire_ms": 206.03,
+    "ms": 177.96357534825802,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 43,
+    "clip": "turns",
+    "kind": "single",
+    "key": "explore",
+    "seq": 1,
+    "frame": 104,
+    "sha": "d43a50943f08e4c0f912569f2abcfb743b92ef0cda4c03077854937a6391cdf6",
+    "action": true,
+    "wire_ms": 204.17,
+    "ms": 176.18879210203886,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 44,
+    "clip": "turns",
+    "kind": "single",
+    "key": "explore",
+    "seq": 1,
+    "frame": 109,
+    "sha": "1f1602e319af3cc24589a1906bb5640e7ce1f5d01e323d3a96b058679efae4c8",
+    "action": true,
+    "wire_ms": 204.32,
+    "ms": 176.31942499428988,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 45,
+    "clip": "turns",
+    "kind": "single",
+    "key": "explore",
+    "seq": 1,
+    "frame": 114,
+    "sha": "6cc2cce6254e6905d63322e546a9f5093195c58108f679bc5b7d54e772af7567",
+    "action": true,
+    "wire_ms": 204.69,
+    "ms": 175.88957957923412,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.5890939235687256
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 46,
+    "clip": "turns",
+    "kind": "single",
+    "key": "explore",
+    "seq": 1,
+    "frame": 119,
+    "sha": "e2814b4c951dbc8f75ee1142ec581bb0eaf0787eef10fbf1fe4397a7a03cc01f",
+    "action": true,
+    "wire_ms": 204.96,
+    "ms": 176.35499127209187,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 47,
+    "clip": "turns",
+    "kind": "single",
+    "key": "explore",
+    "seq": 1,
+    "frame": 124,
+    "sha": "02d9f034ff7449608717adc4b68106f0030e56139ee77571bd671b7f06c7959f",
+    "action": true,
+    "wire_ms": 205.03,
+    "ms": 176.11541505903006,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 48,
+    "clip": "turns",
+    "kind": "single",
+    "key": "explore",
+    "seq": 1,
+    "frame": 129,
+    "sha": "444d2287ede135c65a4e38ea15a3498c05b0191e0b87acc87558bb7d6f4215bc",
+    "action": true,
+    "wire_ms": 205.09,
+    "ms": 176.3514932245016,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 49,
+    "clip": "walk",
+    "kind": "snapshot",
+    "key": "forward",
+    "seq": 1,
+    "frame": 202,
+    "sha": "e08e701ad499ba6f239be51b5bb6a912dea3a1cdbed91c62399e7ef35fdf44e7",
+    "action": true,
+    "wire_ms": 219.61,
+    "ms": 190.22154714912176,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        324.22,
+        373.12
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.0873445272445679,
+        0.3977671265602112,
+        0.25629758834838867
+      ],
+      "stop": false,
+      "axes": [
+        0.84,
+        0.319
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        21.0,
+        0.0
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        },
+        {
+          "x": 15,
+          "y": 0,
+          "yaw_rate": 0.0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -0.9841967895627022,
+        "angular_velocity": 0.6020269891692085
+      },
+      "habitat_mps_radps": [
+        0.019754013046622276,
+        3.152205944061279
+      ],
+      "objectnav_mpc": [
+        0.20000000951986652,
+        0.4999999999419
+      ],
+      "puppy_limits_mpc": [
+        0.2000000090256076,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 50,
+    "clip": "walk",
+    "kind": "history",
+    "key": "forward",
+    "seq": 64,
+    "frame": 202,
+    "sha": "e08e701ad499ba6f239be51b5bb6a912dea3a1cdbed91c62399e7ef35fdf44e7",
+    "action": true,
+    "wire_ms": 306.81,
+    "ms": 299.1792382672429,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "wait",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "stop": true,
+      "axes": [
+        0.0,
+        0.0
+      ],
+      "current_gate": "MODEL_STOP",
+      "both_gate": "MODEL_STOP",
+      "yaw_only_gate": "MODEL_STOP",
+      "joystick_events": [],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.0
+      },
+      "habitat_mps_radps": [
+        0.0,
+        0.0
+      ],
+      "objectnav_mpc": [
+        3.399615958858803e-05,
+        0.0
+      ],
+      "puppy_limits_mpc": [
+        3.352672837019176e-05,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 51,
+    "clip": "walk",
+    "kind": "sparse",
+    "key": "forward",
+    "seq": 13,
+    "frame": 202,
+    "sha": "e08e701ad499ba6f239be51b5bb6a912dea3a1cdbed91c62399e7ef35fdf44e7",
+    "action": true,
+    "wire_ms": 223.84,
+    "ms": 216.9958408921957,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        324.22,
+        373.12
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.284360408782959,
+        0.44522932171821594,
+        0.37031930685043335
+      ],
+      "stop": false,
+      "axes": [
+        0.863,
+        0.274
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        21.575,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 52,
+    "clip": "walk",
+    "kind": "snapshot",
+    "key": "explore",
+    "seq": 1,
+    "frame": 202,
+    "sha": "e08e701ad499ba6f239be51b5bb6a912dea3a1cdbed91c62399e7ef35fdf44e7",
+    "action": true,
+    "wire_ms": 203.22,
+    "ms": 175.1714153215289,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.8846726417541504
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.5998615346110991
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.1408676505088806
+      ],
+      "objectnav_mpc": [
+        3.434877170091637e-05,
+        0.5000000094912395
+      ],
+      "puppy_limits_mpc": [
+        3.356183768100106e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 53,
+    "clip": "walk",
+    "kind": "history",
+    "key": "explore",
+    "seq": 64,
+    "frame": 202,
+    "sha": "e08e701ad499ba6f239be51b5bb6a912dea3a1cdbed91c62399e7ef35fdf44e7",
+    "action": true,
+    "wire_ms": 300.91,
+    "ms": 294.1028429195285,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_right",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        -2.880183219909668
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": -0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": -0.6023379335311734
+      },
+      "habitat_mps_radps": [
+        0.0,
+        -3.153834044933319
+      ],
+      "objectnav_mpc": [
+        3.430257424243641e-05,
+        -0.5000000094948104
+      ],
+      "puppy_limits_mpc": [
+        3.356183657132611e-05,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 54,
+    "clip": "walk",
+    "kind": "sparse",
+    "key": "explore",
+    "seq": 13,
+    "frame": 202,
+    "sha": "e08e701ad499ba6f239be51b5bb6a912dea3a1cdbed91c62399e7ef35fdf44e7",
+    "action": true,
+    "wire_ms": 205.13,
+    "ms": 198.1470389291644,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.8846726417541504
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 55,
+    "clip": "walk",
+    "kind": "snapshot",
+    "key": "left",
+    "seq": 1,
+    "frame": 202,
+    "sha": "e08e701ad499ba6f239be51b5bb6a912dea3a1cdbed91c62399e7ef35fdf44e7",
+    "action": true,
+    "wire_ms": 201.17,
+    "ms": 173.19734394550323,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        -0.046486739069223404,
+        0.7611925005912781,
+        1.6390368938446045
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -0.9916464891284704,
+        "angular_velocity": 0.6224502223976791
+      },
+      "habitat_mps_radps": [
+        0.010441888589411974,
+        3.2591417431831364
+      ],
+      "objectnav_mpc": [
+        3.676783265768089e-08,
+        0.5000000085158514
+      ],
+      "puppy_limits_mpc": [
+        1.3015642926869813e-07,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 56,
+    "clip": "walk",
+    "kind": "history",
+    "key": "left",
+    "seq": 64,
+    "frame": 202,
+    "sha": "e08e701ad499ba6f239be51b5bb6a912dea3a1cdbed91c62399e7ef35fdf44e7",
+    "action": true,
+    "wire_ms": 301.31,
+    "ms": 294.5059658959508,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.502866506576538
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.6159954659590448
+      },
+      "habitat_mps_radps": [
+        0.0,
+        3.2253447175025944
+      ],
+      "objectnav_mpc": [
+        3.394796619193496e-05,
+        0.5000000095168684
+      ],
+      "puppy_limits_mpc": [
+        3.356182963595597e-05,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 57,
+    "clip": "walk",
+    "kind": "sparse",
+    "key": "left",
+    "seq": 13,
+    "frame": 202,
+    "sha": "e08e701ad499ba6f239be51b5bb6a912dea3a1cdbed91c62399e7ef35fdf44e7",
+    "action": true,
+    "wire_ms": 204.77,
+    "ms": 197.98115640878677,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        -0.046486739069223404,
+        0.7611925005912781,
+        1.6390368938446045
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 58,
+    "clip": "walk",
+    "kind": "snapshot",
+    "key": "right",
+    "seq": 1,
+    "frame": 202,
+    "sha": "e08e701ad499ba6f239be51b5bb6a912dea3a1cdbed91c62399e7ef35fdf44e7",
+    "action": true,
+    "wire_ms": 200.39,
+    "ms": 172.47541435062885,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_right",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        -0.18190783262252808,
+        -0.5440812706947327,
+        -1.8959518671035767
+      ],
+      "stop": false,
+      "axes": [
+        -0.8,
+        -1.0
+      ],
+      "current_gate": [
+        -20.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        -15.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        -20.0,
+        -0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": -0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": -0.3490658503988659
+        },
+        {
+          "x": -15,
+          "y": 0,
+          "yaw_rate": -0.3490658503988659
+        },
+        {
+          "x": -15,
+          "y": 0,
+          "yaw_rate": 0.0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -0.9929386894218624,
+        "angular_velocity": -0.595040787094904
+      },
+      "habitat_mps_radps": [
+        0.008826638222672045,
+        -3.115626275539398
+      ],
+      "objectnav_mpc": [
+        0.007746136431701301,
+        -0.5000000094754987
+      ],
+      "puppy_limits_mpc": [
+        0.013504793134730369,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 59,
+    "clip": "walk",
+    "kind": "history",
+    "key": "right",
+    "seq": 64,
+    "frame": 202,
+    "sha": "e08e701ad499ba6f239be51b5bb6a912dea3a1cdbed91c62399e7ef35fdf44e7",
+    "action": true,
+    "wire_ms": 317.56,
+    "ms": 310.8610166236758,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        461.02,
+        407.32
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.5170576572418213,
+        -0.0003220261132810265,
+        -3.7368015910033137e-05
+      ],
+      "stop": false,
+      "axes": [
+        1.0,
+        0.0
+      ],
+      "current_gate": [
+        25.0,
+        0.0
+      ],
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        25.0,
+        0.0
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        },
+        {
+          "x": 15,
+          "y": 0,
+          "yaw_rate": 0.0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": 0.21049880981445312,
+        "angular_velocity": -0.0002912867796021068
+      },
+      "habitat_mps_radps": [
+        1.5131235122680664,
+        -0.0015251740114763466
+      ],
+      "objectnav_mpc": [
+        0.2000000097929377,
+        -0.0005543293350481646
+      ],
+      "puppy_limits_mpc": [
+        0.20000000953061117,
+        -0.0005470537755268691
+      ]
+    }
+  },
+  {
+    "case": 60,
+    "clip": "walk",
+    "kind": "sparse",
+    "key": "right",
+    "seq": 13,
+    "frame": 202,
+    "sha": "e08e701ad499ba6f239be51b5bb6a912dea3a1cdbed91c62399e7ef35fdf44e7",
+    "action": true,
+    "wire_ms": 205.22,
+    "ms": 198.4664211049676,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_right",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.1695042997598648,
+        -0.902446985244751,
+        -1.3667826652526855
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 61,
+    "clip": "walk",
+    "kind": "snapshot",
+    "key": "stop",
+    "seq": 1,
+    "frame": 202,
+    "sha": "e08e701ad499ba6f239be51b5bb6a912dea3a1cdbed91c62399e7ef35fdf44e7",
+    "action": true,
+    "wire_ms": 200.97,
+    "ms": 173.05947374552488,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_right",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        -2.593327045440674
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": -0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": -0.6020290382259595
+      },
+      "habitat_mps_radps": [
+        0.0,
+        -3.152216672897339
+      ],
+      "objectnav_mpc": [
+        3.4319595167778486e-05,
+        -0.5000000094935867
+      ],
+      "puppy_limits_mpc": [
+        3.356183697114334e-05,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 62,
+    "clip": "walk",
+    "kind": "history",
+    "key": "stop",
+    "seq": 64,
+    "frame": 202,
+    "sha": "e08e701ad499ba6f239be51b5bb6a912dea3a1cdbed91c62399e7ef35fdf44e7",
+    "action": true,
+    "wire_ms": 303.32,
+    "ms": 296.5648714452982,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "wait",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "stop": true,
+      "axes": [
+        0.0,
+        0.0
+      ],
+      "current_gate": "MODEL_STOP",
+      "both_gate": "MODEL_STOP",
+      "yaw_only_gate": "MODEL_STOP",
+      "joystick_events": [],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -1.0,
+        "angular_velocity": 0.0
+      },
+      "habitat_mps_radps": [
+        0.0,
+        0.0
+      ],
+      "objectnav_mpc": [
+        3.399615958858803e-05,
+        0.0
+      ],
+      "puppy_limits_mpc": [
+        3.352672837019176e-05,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 63,
+    "clip": "walk",
+    "kind": "sparse",
+    "key": "stop",
+    "seq": 13,
+    "frame": 202,
+    "sha": "e08e701ad499ba6f239be51b5bb6a912dea3a1cdbed91c62399e7ef35fdf44e7",
+    "action": true,
+    "wire_ms": 204.67,
+    "ms": 198.06049205362797,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "stop",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "stop": true,
+      "axes": [
+        0.0,
+        0.0
+      ],
+      "current_gate": "MODEL_STOP",
+      "both_gate": "MODEL_STOP",
+      "yaw_only_gate": "MODEL_STOP"
+    }
+  },
+  {
+    "case": 64,
+    "clip": "walk",
+    "kind": "snapshot",
+    "key": "blue",
+    "seq": 1,
+    "frame": 202,
+    "sha": "e08e701ad499ba6f239be51b5bb6a912dea3a1cdbed91c62399e7ef35fdf44e7",
+    "action": true,
+    "wire_ms": 202.77,
+    "ms": 175.52020587027073,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        -0.046486739069223404,
+        0.7611925005912781,
+        1.6390368938446045
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -0.9916464891284704,
+        "angular_velocity": 0.6224502223976791
+      },
+      "habitat_mps_radps": [
+        0.010441888589411974,
+        3.2591417431831364
+      ],
+      "objectnav_mpc": [
+        3.676783265768089e-08,
+        0.5000000085158514
+      ],
+      "puppy_limits_mpc": [
+        1.3015642926869813e-07,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 65,
+    "clip": "walk",
+    "kind": "history",
+    "key": "blue",
+    "seq": 64,
+    "frame": 202,
+    "sha": "e08e701ad499ba6f239be51b5bb6a912dea3a1cdbed91c62399e7ef35fdf44e7",
+    "action": true,
+    "wire_ms": 300.48,
+    "ms": 293.8135676085949,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.4679965376853943,
+        0.9234023094177246,
+        1.11910080909729
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        0.911
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.3490658503988659
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -0.9832549747079611,
+        "angular_velocity": 0.61378265542269
+      },
+      "habitat_mps_radps": [
+        0.020931281615048647,
+        3.21375846862793
+      ],
+      "objectnav_mpc": [
+        0.07776195661893191,
+        0.5000000084728994
+      ],
+      "puppy_limits_mpc": [
+        0.19999999062907647,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 66,
+    "clip": "walk",
+    "kind": "sparse",
+    "key": "blue",
+    "seq": 13,
+    "frame": 202,
+    "sha": "e08e701ad499ba6f239be51b5bb6a912dea3a1cdbed91c62399e7ef35fdf44e7",
+    "action": true,
+    "wire_ms": 224.21,
+    "ms": 217.43721887469292,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        169.18,
+        407.32
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.1583430767059326,
+        0.7037859559059143,
+        0.547028660774231
+      ],
+      "stop": false,
+      "axes": [
+        0.773,
+        0.453
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        19.325,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 67,
+    "clip": "walk",
+    "kind": "snapshot",
+    "key": "red",
+    "seq": 1,
+    "frame": 202,
+    "sha": "e08e701ad499ba6f239be51b5bb6a912dea3a1cdbed91c62399e7ef35fdf44e7",
+    "action": true,
+    "wire_ms": 216.5,
+    "ms": 188.05362097918987,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        324.22,
+        366.28
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.23186194896698,
+        0.5394309759140015,
+        0.412584513425827
+      ],
+      "stop": false,
+      "axes": [
+        0.83,
+        0.34
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        20.75,
+        0.0
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        },
+        {
+          "x": 15,
+          "y": 0,
+          "yaw_rate": 0.0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": -0.9782229755073786,
+        "angular_velocity": 0.5896163077743231
+      },
+      "habitat_mps_radps": [
+        0.027221280615776777,
+        3.087223768234253
+      ],
+      "objectnav_mpc": [
+        0.20000000967402565,
+        0.5000000030085326
+      ],
+      "puppy_limits_mpc": [
+        0.20000000927295106,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 68,
+    "clip": "walk",
+    "kind": "history",
+    "key": "red",
+    "seq": 64,
+    "frame": 202,
+    "sha": "e08e701ad499ba6f239be51b5bb6a912dea3a1cdbed91c62399e7ef35fdf44e7",
+    "action": true,
+    "wire_ms": 335.74,
+    "ms": 328.5026792436838,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        461.02,
+        421.0
+      ],
+      "opos_px": [
+        433.66,
+        297.88
+      ],
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "point"
+    },
+    "proposal": {
+      "end": [
+        1.5170576572418213,
+        -0.0003220261132810265,
+        -3.7368015910033137e-05
+      ],
+      "stop": false,
+      "axes": [
+        1.0,
+        0.0
+      ],
+      "current_gate": [
+        25.0,
+        0.0
+      ],
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        25.0,
+        0.0
+      ],
+      "joystick_events": [
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        },
+        {
+          "x": 15,
+          "y": 0,
+          "yaw_rate": 0.0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "yaw_rate": 0.0
+        }
+      ],
+      "habitat_step": 0,
+      "habitat_normalized": {
+        "linear_velocity": 0.21049880981445312,
+        "angular_velocity": -0.0002912867796021068
+      },
+      "habitat_mps_radps": [
+        1.5131235122680664,
+        -0.0015251740114763466
+      ],
+      "objectnav_mpc": [
+        0.2000000097929377,
+        -0.0005543293350481646
+      ],
+      "puppy_limits_mpc": [
+        0.20000000953061117,
+        -0.0005470537755268691
+      ]
+    }
+  },
+  {
+    "case": 69,
+    "clip": "walk",
+    "kind": "sparse",
+    "key": "red",
+    "seq": 13,
+    "frame": 202,
+    "sha": "e08e701ad499ba6f239be51b5bb6a912dea3a1cdbed91c62399e7ef35fdf44e7",
+    "action": true,
+    "wire_ms": 242.99,
+    "ms": 235.73194164782763,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        461.02,
+        421.0
+      ],
+      "opos_px": [
+        433.66,
+        297.88
+      ],
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "point"
+    },
+    "proposal": {
+      "end": [
+        1.2446863651275635,
+        -0.0005553176160901785,
+        0.0007809309754520655
+      ],
+      "stop": false,
+      "axes": [
+        1.0,
+        0.0
+      ],
+      "current_gate": [
+        25.0,
+        0.0
+      ],
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        25.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 70,
+    "clip": "walk",
+    "kind": "buffered",
+    "key": "forward",
+    "seq": 4,
+    "frame": 142,
+    "sha": "2900a5fc17a6f45e2618425deb4a936dce044b77c3eb9be19006234140532d58",
+    "action": true,
+    "wire_ms": 203.04,
+    "ms": 195.8240382373333,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        305.98,
+        379.96
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.0873445272445679,
+        0.3977671265602112,
+        0.25629758834838867
+      ],
+      "stop": false,
+      "axes": [
+        0.84,
+        0.319
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        21.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 70,
+    "clip": "walk",
+    "kind": "buffered",
+    "key": "forward",
+    "seq": 9,
+    "frame": 147,
+    "sha": "4b26a832769bb50d64403bc0a89ec427854534c6504fac7b0af2dc797706b9c9",
+    "action": true,
+    "wire_ms": 210.57,
+    "ms": 203.32914777100086,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        305.98,
+        379.96
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.284360408782959,
+        0.44522932171821594,
+        0.37031930685043335
+      ],
+      "stop": false,
+      "axes": [
+        0.863,
+        0.274
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        21.575,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 70,
+    "clip": "walk",
+    "kind": "buffered",
+    "key": "forward",
+    "seq": 14,
+    "frame": 152,
+    "sha": "ed8d157d756e54473787e6f00af9424738da7a5d860e41643c7d05fab64161ee",
+    "action": true,
+    "wire_ms": 240.94,
+    "ms": 233.84305834770203,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        461.02,
+        407.32
+      ],
+      "opos_px": [
+        461.02,
+        386.8
+      ],
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "point"
+    },
+    "proposal": {
+      "end": [
+        1.5170576572418213,
+        -0.0003220261132810265,
+        -3.7368015910033137e-05
+      ],
+      "stop": false,
+      "axes": [
+        1.0,
+        0.0
+      ],
+      "current_gate": [
+        25.0,
+        0.0
+      ],
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        25.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 70,
+    "clip": "walk",
+    "kind": "buffered",
+    "key": "forward",
+    "seq": 19,
+    "frame": 157,
+    "sha": "741d2f9b2294e2d6b7eb84e0ed26835dc4fdbc6c53331d8dbf7ccaf70976a8e3",
+    "action": true,
+    "wire_ms": 261.07,
+    "ms": 254.11603320389986,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        461.02,
+        407.32
+      ],
+      "opos_px": [
+        470.14,
+        386.8
+      ],
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "point"
+    },
+    "proposal": {
+      "end": [
+        1.5170576572418213,
+        -0.0003220261132810265,
+        -3.7368015910033137e-05
+      ],
+      "stop": false,
+      "axes": [
+        1.0,
+        0.0
+      ],
+      "current_gate": [
+        25.0,
+        0.0
+      ],
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        25.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 70,
+    "clip": "walk",
+    "kind": "buffered",
+    "key": "forward",
+    "seq": 24,
+    "frame": 162,
+    "sha": "b87b33fd0bae6f73667cd32ba24d81df997e62584f49c62c52c70707d66d55bb",
+    "action": true,
+    "wire_ms": 271.37,
+    "ms": 264.2994960770011,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        461.02,
+        407.32
+      ],
+      "opos_px": [
+        470.14,
+        386.8
+      ],
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "point"
+    },
+    "proposal": {
+      "end": [
+        1.5170576572418213,
+        -0.0003220261132810265,
+        -3.7368015910033137e-05
+      ],
+      "stop": false,
+      "axes": [
+        1.0,
+        0.0
+      ],
+      "current_gate": [
+        25.0,
+        0.0
+      ],
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        25.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 70,
+    "clip": "walk",
+    "kind": "buffered",
+    "key": "forward",
+    "seq": 29,
+    "frame": 167,
+    "sha": "8a905b96cbf161f465c9e1930761d89af62c9a6184672ab7a3eb431c37fd6743",
+    "action": true,
+    "wire_ms": 276.76,
+    "ms": 269.55914590507746,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        333.34,
+        373.12
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.284360408782959,
+        0.44522932171821594,
+        0.37031930685043335
+      ],
+      "stop": false,
+      "axes": [
+        0.863,
+        0.274
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        21.575,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 70,
+    "clip": "walk",
+    "kind": "buffered",
+    "key": "forward",
+    "seq": 34,
+    "frame": 172,
+    "sha": "75a83645a85538d8e275139096cac6ac93b9ef4e442bd525b0e51b8077994832",
+    "action": true,
+    "wire_ms": 289.94,
+    "ms": 282.92958065867424,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        333.34,
+        373.12
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.284360408782959,
+        0.44522932171821594,
+        0.37031930685043335
+      ],
+      "stop": false,
+      "axes": [
+        0.863,
+        0.274
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        21.575,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 70,
+    "clip": "walk",
+    "kind": "buffered",
+    "key": "forward",
+    "seq": 39,
+    "frame": 177,
+    "sha": "21b8063e5f1d90104ab1dbf5f518d14b49a37c2a2ffc9667da40505970c383e8",
+    "action": true,
+    "wire_ms": 299.12,
+    "ms": 291.8054675683379,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        461.02,
+        680.92
+      ],
+      "opos_px": null,
+      "apos_clamped": true,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0757126733660698,
+        3.4885430068243295e-05,
+        -0.0008775820024311543
+      ],
+      "stop": false,
+      "axes": [
+        0.35,
+        0.0
+      ],
+      "current_gate": [
+        8.75,
+        0.0
+      ],
+      "both_gate": "RELEASE",
+      "yaw_only_gate": [
+        8.75,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 70,
+    "clip": "walk",
+    "kind": "buffered",
+    "key": "forward",
+    "seq": 44,
+    "frame": 182,
+    "sha": "d82f0037ef2dde5ba1e783749edaeb86248db5fe7a862db8bf6e85ea4edfb471",
+    "action": true,
+    "wire_ms": 298.3,
+    "ms": 291.40754975378513,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        461.02,
+        680.92
+      ],
+      "opos_px": null,
+      "apos_clamped": true,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.06634919345378876,
+        0.0010690297931432724,
+        0.0315692275762558
+      ],
+      "stop": false,
+      "axes": [
+        0.35,
+        0.0
+      ],
+      "current_gate": [
+        8.75,
+        0.0
+      ],
+      "both_gate": "RELEASE",
+      "yaw_only_gate": [
+        8.75,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 70,
+    "clip": "walk",
+    "kind": "buffered",
+    "key": "forward",
+    "seq": 49,
+    "frame": 187,
+    "sha": "f5d0580b9020dfe819201e939e1333da5d136801c6d6e18208e7523d543a813c",
+    "action": true,
+    "wire_ms": 301.0,
+    "ms": 293.8874429091811,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        461.02,
+        680.92
+      ],
+      "opos_px": null,
+      "apos_clamped": true,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.06634919345378876,
+        0.0010690297931432724,
+        0.0315692275762558
+      ],
+      "stop": false,
+      "axes": [
+        0.35,
+        0.0
+      ],
+      "current_gate": [
+        8.75,
+        0.0
+      ],
+      "both_gate": "RELEASE",
+      "yaw_only_gate": [
+        8.75,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 70,
+    "clip": "walk",
+    "kind": "buffered",
+    "key": "forward",
+    "seq": 54,
+    "frame": 192,
+    "sha": "58fefd0318b488b8379d4c78d77bb76b76d29404917aa7e802c9f4ede4878781",
+    "action": true,
+    "wire_ms": 304.11,
+    "ms": 297.28048015385866,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        461.02,
+        680.92
+      ],
+      "opos_px": null,
+      "apos_clamped": true,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.06634919345378876,
+        0.0010690297931432724,
+        0.0315692275762558
+      ],
+      "stop": false,
+      "axes": [
+        0.35,
+        0.0
+      ],
+      "current_gate": [
+        8.75,
+        0.0
+      ],
+      "both_gate": "RELEASE",
+      "yaw_only_gate": [
+        8.75,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 70,
+    "clip": "walk",
+    "kind": "buffered",
+    "key": "forward",
+    "seq": 59,
+    "frame": 197,
+    "sha": "9f94594fc70a63adcc9b8750af69b4cd4f64de2e9401ba82a62ddab5a92f3ad2",
+    "action": true,
+    "wire_ms": 310.45,
+    "ms": 303.6434557288885,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        461.02,
+        680.92
+      ],
+      "opos_px": null,
+      "apos_clamped": true,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.06634919345378876,
+        0.0010690297931432724,
+        0.0315692275762558
+      ],
+      "stop": false,
+      "axes": [
+        0.35,
+        0.0
+      ],
+      "current_gate": [
+        8.75,
+        0.0
+      ],
+      "both_gate": "RELEASE",
+      "yaw_only_gate": [
+        8.75,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 70,
+    "clip": "walk",
+    "kind": "buffered",
+    "key": "forward",
+    "seq": 64,
+    "frame": 202,
+    "sha": "e08e701ad499ba6f239be51b5bb6a912dea3a1cdbed91c62399e7ef35fdf44e7",
+    "action": true,
+    "wire_ms": 296.85,
+    "ms": 289.8973822593689,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "wait",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "stop": true,
+      "axes": [
+        0.0,
+        0.0
+      ],
+      "current_gate": "MODEL_STOP",
+      "both_gate": "MODEL_STOP",
+      "yaw_only_gate": "MODEL_STOP"
+    }
+  },
+  {
+    "case": 71,
+    "clip": "walk",
+    "kind": "single",
+    "key": "forward",
+    "seq": 1,
+    "frame": 142,
+    "sha": "2900a5fc17a6f45e2618425deb4a936dce044b77c3eb9be19006234140532d58",
+    "action": true,
+    "wire_ms": 217.09,
+    "ms": 189.1065426170826,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        324.22,
+        373.12
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.7206704616546631,
+        0.4020702540874481,
+        0.525114893913269
+      ],
+      "stop": false,
+      "axes": [
+        0.803,
+        0.394
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        20.075000000000003,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 72,
+    "clip": "walk",
+    "kind": "single",
+    "key": "forward",
+    "seq": 1,
+    "frame": 147,
+    "sha": "4b26a832769bb50d64403bc0a89ec427854534c6504fac7b0af2dc797706b9c9",
+    "action": true,
+    "wire_ms": 213.78,
+    "ms": 187.17828206717968,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        324.22,
+        373.12
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.7206704616546631,
+        0.4020702540874481,
+        0.525114893913269
+      ],
+      "stop": false,
+      "axes": [
+        0.803,
+        0.394
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        20.075000000000003,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 73,
+    "clip": "walk",
+    "kind": "single",
+    "key": "forward",
+    "seq": 1,
+    "frame": 152,
+    "sha": "ed8d157d756e54473787e6f00af9424738da7a5d860e41643c7d05fab64161ee",
+    "action": true,
+    "wire_ms": 212.97,
+    "ms": 187.80975509434938,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        324.22,
+        366.28
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.284360408782959,
+        0.44522932171821594,
+        0.37031930685043335
+      ],
+      "stop": false,
+      "axes": [
+        0.863,
+        0.274
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        21.575,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 74,
+    "clip": "walk",
+    "kind": "single",
+    "key": "forward",
+    "seq": 1,
+    "frame": 157,
+    "sha": "741d2f9b2294e2d6b7eb84e0ed26835dc4fdbc6c53331d8dbf7ccaf70976a8e3",
+    "action": true,
+    "wire_ms": 212.91,
+    "ms": 188.0029011517763,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        324.22,
+        366.28
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.2780951261520386,
+        0.46104544401168823,
+        0.33297932147979736
+      ],
+      "stop": false,
+      "axes": [
+        0.853,
+        0.293
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        21.325,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 75,
+    "clip": "walk",
+    "kind": "single",
+    "key": "forward",
+    "seq": 1,
+    "frame": 162,
+    "sha": "b87b33fd0bae6f73667cd32ba24d81df997e62584f49c62c52c70707d66d55bb",
+    "action": true,
+    "wire_ms": 215.22,
+    "ms": 188.80044016987085,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        324.22,
+        366.28
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.0873445272445679,
+        0.3977671265602112,
+        0.25629758834838867
+      ],
+      "stop": false,
+      "axes": [
+        0.84,
+        0.319
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        21.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 76,
+    "clip": "walk",
+    "kind": "single",
+    "key": "forward",
+    "seq": 1,
+    "frame": 167,
+    "sha": "8a905b96cbf161f465c9e1930761d89af62c9a6184672ab7a3eb431c37fd6743",
+    "action": true,
+    "wire_ms": 213.63,
+    "ms": 187.67834920436144,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        324.22,
+        366.28
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.0873445272445679,
+        0.3977671265602112,
+        0.25629758834838867
+      ],
+      "stop": false,
+      "axes": [
+        0.84,
+        0.319
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        21.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 77,
+    "clip": "walk",
+    "kind": "single",
+    "key": "forward",
+    "seq": 1,
+    "frame": 172,
+    "sha": "75a83645a85538d8e275139096cac6ac93b9ef4e442bd525b0e51b8077994832",
+    "action": true,
+    "wire_ms": 213.96,
+    "ms": 187.89280857890844,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        324.22,
+        373.12
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.0873445272445679,
+        0.3977671265602112,
+        0.25629758834838867
+      ],
+      "stop": false,
+      "axes": [
+        0.84,
+        0.319
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        21.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 78,
+    "clip": "walk",
+    "kind": "single",
+    "key": "forward",
+    "seq": 1,
+    "frame": 177,
+    "sha": "21b8063e5f1d90104ab1dbf5f518d14b49a37c2a2ffc9667da40505970c383e8",
+    "action": true,
+    "wire_ms": 213.99,
+    "ms": 187.90648505091667,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        324.22,
+        373.12
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.0873445272445679,
+        0.3977671265602112,
+        0.25629758834838867
+      ],
+      "stop": false,
+      "axes": [
+        0.84,
+        0.319
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        21.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 79,
+    "clip": "walk",
+    "kind": "single",
+    "key": "forward",
+    "seq": 1,
+    "frame": 182,
+    "sha": "d82f0037ef2dde5ba1e783749edaeb86248db5fe7a862db8bf6e85ea4edfb471",
+    "action": true,
+    "wire_ms": 213.75,
+    "ms": 188.04065696895123,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        324.22,
+        373.12
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.0873445272445679,
+        0.3977671265602112,
+        0.25629758834838867
+      ],
+      "stop": false,
+      "axes": [
+        0.84,
+        0.319
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        21.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 80,
+    "clip": "walk",
+    "kind": "single",
+    "key": "forward",
+    "seq": 1,
+    "frame": 187,
+    "sha": "f5d0580b9020dfe819201e939e1333da5d136801c6d6e18208e7523d543a813c",
+    "action": true,
+    "wire_ms": 213.9,
+    "ms": 188.54480888694525,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        324.22,
+        373.12
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.0873445272445679,
+        0.3977671265602112,
+        0.25629758834838867
+      ],
+      "stop": false,
+      "axes": [
+        0.84,
+        0.319
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        21.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 81,
+    "clip": "walk",
+    "kind": "single",
+    "key": "forward",
+    "seq": 1,
+    "frame": 192,
+    "sha": "58fefd0318b488b8379d4c78d77bb76b76d29404917aa7e802c9f4ede4878781",
+    "action": true,
+    "wire_ms": 214.75,
+    "ms": 188.40542435646057,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        324.22,
+        373.12
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.0873445272445679,
+        0.3977671265602112,
+        0.25629758834838867
+      ],
+      "stop": false,
+      "axes": [
+        0.84,
+        0.319
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        21.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 82,
+    "clip": "walk",
+    "kind": "single",
+    "key": "forward",
+    "seq": 1,
+    "frame": 197,
+    "sha": "9f94594fc70a63adcc9b8750af69b4cd4f64de2e9401ba82a62ddab5a92f3ad2",
+    "action": true,
+    "wire_ms": 213.37,
+    "ms": 187.7922536805272,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        324.22,
+        373.12
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.0873445272445679,
+        0.3977671265602112,
+        0.25629758834838867
+      ],
+      "stop": false,
+      "axes": [
+        0.84,
+        0.319
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        21.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 83,
+    "clip": "walk",
+    "kind": "single",
+    "key": "forward",
+    "seq": 1,
+    "frame": 202,
+    "sha": "e08e701ad499ba6f239be51b5bb6a912dea3a1cdbed91c62399e7ef35fdf44e7",
+    "action": true,
+    "wire_ms": 214.06,
+    "ms": 188.08132223784924,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        324.22,
+        373.12
+      ],
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        1.0873445272445679,
+        0.3977671265602112,
+        0.25629758834838867
+      ],
+      "stop": false,
+      "axes": [
+        0.84,
+        0.319
+      ],
+      "current_gate": "INVALID_MOTION",
+      "both_gate": [
+        15.0,
+        0.0
+      ],
+      "yaw_only_gate": [
+        21.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 84,
+    "clip": "walk",
+    "kind": "buffered",
+    "key": "explore",
+    "seq": 4,
+    "frame": 142,
+    "sha": "2900a5fc17a6f45e2618425deb4a936dce044b77c3eb9be19006234140532d58",
+    "action": true,
+    "wire_ms": 187.9,
+    "ms": 180.90500961989164,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_right",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.012925326824188232,
+        -0.016360541805624962,
+        -2.5149526596069336
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 84,
+    "clip": "walk",
+    "kind": "buffered",
+    "key": "explore",
+    "seq": 9,
+    "frame": 147,
+    "sha": "4b26a832769bb50d64403bc0a89ec427854534c6504fac7b0af2dc797706b9c9",
+    "action": true,
+    "wire_ms": 191.55,
+    "ms": 184.76183526217937,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.235029697418213
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 84,
+    "clip": "walk",
+    "kind": "buffered",
+    "key": "explore",
+    "seq": 14,
+    "frame": 152,
+    "sha": "ed8d157d756e54473787e6f00af9424738da7a5d860e41643c7d05fab64161ee",
+    "action": true,
+    "wire_ms": 201.27,
+    "ms": 194.44706197828054,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_right",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        -2.603168487548828
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 84,
+    "clip": "walk",
+    "kind": "buffered",
+    "key": "explore",
+    "seq": 19,
+    "frame": 157,
+    "sha": "741d2f9b2294e2d6b7eb84e0ed26835dc4fdbc6c53331d8dbf7ccaf70976a8e3",
+    "action": true,
+    "wire_ms": 238.56,
+    "ms": 231.80782329291105,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        461.02,
+        680.92
+      ],
+      "opos_px": null,
+      "apos_clamped": true,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.16985869407653809,
+        -0.00023490621242672205,
+        0.013067344203591347
+      ],
+      "stop": false,
+      "axes": [
+        0.35,
+        0.0
+      ],
+      "current_gate": [
+        8.75,
+        0.0
+      ],
+      "both_gate": "RELEASE",
+      "yaw_only_gate": [
+        8.75,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 84,
+    "clip": "walk",
+    "kind": "buffered",
+    "key": "explore",
+    "seq": 24,
+    "frame": 162,
+    "sha": "b87b33fd0bae6f73667cd32ba24d81df997e62584f49c62c52c70707d66d55bb",
+    "action": true,
+    "wire_ms": 254.88,
+    "ms": 248.08615166693926,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        461.02,
+        680.92
+      ],
+      "opos_px": null,
+      "apos_clamped": true,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.16985869407653809,
+        -0.00023490621242672205,
+        0.013067344203591347
+      ],
+      "stop": false,
+      "axes": [
+        0.35,
+        0.0
+      ],
+      "current_gate": [
+        8.75,
+        0.0
+      ],
+      "both_gate": "RELEASE",
+      "yaw_only_gate": [
+        8.75,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 84,
+    "clip": "walk",
+    "kind": "buffered",
+    "key": "explore",
+    "seq": 29,
+    "frame": 167,
+    "sha": "8a905b96cbf161f465c9e1930761d89af62c9a6184672ab7a3eb431c37fd6743",
+    "action": true,
+    "wire_ms": 261.27,
+    "ms": 254.4543780386448,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.8846726417541504
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 84,
+    "clip": "walk",
+    "kind": "buffered",
+    "key": "explore",
+    "seq": 34,
+    "frame": 172,
+    "sha": "75a83645a85538d8e275139096cac6ac93b9ef4e442bd525b0e51b8077994832",
+    "action": true,
+    "wire_ms": 270.21,
+    "ms": 263.40377144515514,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.8846726417541504
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 84,
+    "clip": "walk",
+    "kind": "buffered",
+    "key": "explore",
+    "seq": 39,
+    "frame": 177,
+    "sha": "21b8063e5f1d90104ab1dbf5f518d14b49a37c2a2ffc9667da40505970c383e8",
+    "action": true,
+    "wire_ms": 297.96,
+    "ms": 290.9760931506753,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        461.02,
+        680.92
+      ],
+      "opos_px": null,
+      "apos_clamped": true,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.16985869407653809,
+        -0.00023490621242672205,
+        0.013067344203591347
+      ],
+      "stop": false,
+      "axes": [
+        0.35,
+        0.0
+      ],
+      "current_gate": [
+        8.75,
+        0.0
+      ],
+      "both_gate": "RELEASE",
+      "yaw_only_gate": [
+        8.75,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 84,
+    "clip": "walk",
+    "kind": "buffered",
+    "key": "explore",
+    "seq": 44,
+    "frame": 182,
+    "sha": "d82f0037ef2dde5ba1e783749edaeb86248db5fe7a862db8bf6e85ea4edfb471",
+    "action": true,
+    "wire_ms": 300.02,
+    "ms": 293.3301581069827,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": [
+        461.02,
+        680.92
+      ],
+      "opos_px": null,
+      "apos_clamped": true,
+      "opos_clamped": false,
+      "apos_state": "point",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.16985869407653809,
+        -0.00023490621242672205,
+        0.013067344203591347
+      ],
+      "stop": false,
+      "axes": [
+        0.35,
+        0.0
+      ],
+      "current_gate": [
+        8.75,
+        0.0
+      ],
+      "both_gate": "RELEASE",
+      "yaw_only_gate": [
+        8.75,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": 84,
+    "clip": "walk",
+    "kind": "buffered",
+    "key": "explore",
+    "seq": 49,
+    "frame": 187,
+    "sha": "f5d0580b9020dfe819201e939e1333da5d136801c6d6e18208e7523d543a813c",
+    "action": true,
+    "wire_ms": 287.35,
+    "ms": 280.2451979368925,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.8846726417541504
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 84,
+    "clip": "walk",
+    "kind": "buffered",
+    "key": "explore",
+    "seq": 54,
+    "frame": 192,
+    "sha": "58fefd0318b488b8379d4c78d77bb76b76d29404917aa7e802c9f4ede4878781",
+    "action": true,
+    "wire_ms": 287.72,
+    "ms": 280.7636596262455,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_right",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        -2.880183219909668
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 84,
+    "clip": "walk",
+    "kind": "buffered",
+    "key": "explore",
+    "seq": 59,
+    "frame": 197,
+    "sha": "9f94594fc70a63adcc9b8750af69b4cd4f64de2e9401ba82a62ddab5a92f3ad2",
+    "action": true,
+    "wire_ms": 295.9,
+    "ms": 289.0115613117814,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_right",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        -2.880183219909668
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 84,
+    "clip": "walk",
+    "kind": "buffered",
+    "key": "explore",
+    "seq": 64,
+    "frame": 202,
+    "sha": "e08e701ad499ba6f239be51b5bb6a912dea3a1cdbed91c62399e7ef35fdf44e7",
+    "action": true,
+    "wire_ms": 296.81,
+    "ms": 289.93551805615425,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_right",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        -2.880183219909668
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        -1.0
+      ],
+      "current_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        -0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        -0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 85,
+    "clip": "walk",
+    "kind": "single",
+    "key": "explore",
+    "seq": 1,
+    "frame": 142,
+    "sha": "2900a5fc17a6f45e2618425deb4a936dce044b77c3eb9be19006234140532d58",
+    "action": true,
+    "wire_ms": 204.35,
+    "ms": 176.18770524859428,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 86,
+    "clip": "walk",
+    "kind": "single",
+    "key": "explore",
+    "seq": 1,
+    "frame": 147,
+    "sha": "4b26a832769bb50d64403bc0a89ec427854534c6504fac7b0af2dc797706b9c9",
+    "action": true,
+    "wire_ms": 200.68,
+    "ms": 174.06965978443623,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.354184627532959
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 87,
+    "clip": "walk",
+    "kind": "single",
+    "key": "explore",
+    "seq": 1,
+    "frame": 152,
+    "sha": "ed8d157d756e54473787e6f00af9424738da7a5d860e41643c7d05fab64161ee",
+    "action": true,
+    "wire_ms": 199.63,
+    "ms": 174.13750756531954,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.8846726417541504
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 88,
+    "clip": "walk",
+    "kind": "single",
+    "key": "explore",
+    "seq": 1,
+    "frame": 157,
+    "sha": "741d2f9b2294e2d6b7eb84e0ed26835dc4fdbc6c53331d8dbf7ccaf70976a8e3",
+    "action": true,
+    "wire_ms": 199.25,
+    "ms": 174.18711353093386,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.8846726417541504
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 89,
+    "clip": "walk",
+    "kind": "single",
+    "key": "explore",
+    "seq": 1,
+    "frame": 162,
+    "sha": "b87b33fd0bae6f73667cd32ba24d81df997e62584f49c62c52c70707d66d55bb",
+    "action": true,
+    "wire_ms": 199.95,
+    "ms": 174.17116556316614,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.8846726417541504
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 90,
+    "clip": "walk",
+    "kind": "single",
+    "key": "explore",
+    "seq": 1,
+    "frame": 167,
+    "sha": "8a905b96cbf161f465c9e1930761d89af62c9a6184672ab7a3eb431c37fd6743",
+    "action": true,
+    "wire_ms": 199.67,
+    "ms": 173.84912818670273,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.8846726417541504
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 91,
+    "clip": "walk",
+    "kind": "single",
+    "key": "explore",
+    "seq": 1,
+    "frame": 172,
+    "sha": "75a83645a85538d8e275139096cac6ac93b9ef4e442bd525b0e51b8077994832",
+    "action": true,
+    "wire_ms": 203.38,
+    "ms": 177.3450169712305,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.8846726417541504
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 92,
+    "clip": "walk",
+    "kind": "single",
+    "key": "explore",
+    "seq": 1,
+    "frame": 177,
+    "sha": "21b8063e5f1d90104ab1dbf5f518d14b49a37c2a2ffc9667da40505970c383e8",
+    "action": true,
+    "wire_ms": 199.86,
+    "ms": 174.39607251435518,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.8846726417541504
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 93,
+    "clip": "walk",
+    "kind": "single",
+    "key": "explore",
+    "seq": 1,
+    "frame": 182,
+    "sha": "d82f0037ef2dde5ba1e783749edaeb86248db5fe7a862db8bf6e85ea4edfb471",
+    "action": true,
+    "wire_ms": 199.54,
+    "ms": 174.29309897124767,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.8846726417541504
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 94,
+    "clip": "walk",
+    "kind": "single",
+    "key": "explore",
+    "seq": 1,
+    "frame": 187,
+    "sha": "f5d0580b9020dfe819201e939e1333da5d136801c6d6e18208e7523d543a813c",
+    "action": true,
+    "wire_ms": 200.83,
+    "ms": 174.4778249412775,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.8846726417541504
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 95,
+    "clip": "walk",
+    "kind": "single",
+    "key": "explore",
+    "seq": 1,
+    "frame": 192,
+    "sha": "58fefd0318b488b8379d4c78d77bb76b76d29404917aa7e802c9f4ede4878781",
+    "action": true,
+    "wire_ms": 199.12,
+    "ms": 173.78635052591562,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.8846726417541504
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 96,
+    "clip": "walk",
+    "kind": "single",
+    "key": "explore",
+    "seq": 1,
+    "frame": 197,
+    "sha": "9f94594fc70a63adcc9b8750af69b4cd4f64de2e9401ba82a62ddab5a92f3ad2",
+    "action": true,
+    "wire_ms": 196.51,
+    "ms": 173.40420465916395,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.8846726417541504
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  },
+  {
+    "case": 97,
+    "clip": "walk",
+    "kind": "single",
+    "key": "explore",
+    "seq": 1,
+    "frame": 202,
+    "sha": "e08e701ad499ba6f239be51b5bb6a912dea3a1cdbed91c62399e7ef35fdf44e7",
+    "action": true,
+    "wire_ms": 200.65,
+    "ms": 174.80183206498623,
+    "mean_action": {
+      "mode": "posxy",
+      "frame_size": [
+        912,
+        684
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_left",
+      "opos_state": "not_visible"
+    },
+    "proposal": {
+      "end": [
+        0.0,
+        0.0,
+        2.8846726417541504
+      ],
+      "stop": false,
+      "axes": [
+        0.0,
+        1.0
+      ],
+      "current_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "both_gate": [
+        0.0,
+        0.3490658503988659
+      ],
+      "yaw_only_gate": [
+        0.0,
+        0.3490658503988659
+      ]
+    }
+  }
+]

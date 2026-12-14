@@ -1,0 +1,88 @@
+{
+  "id": "097bf1c9d970",
+  "instruction": "Explore the entire room. Look around, visit all accessible areas, and stop when you have seen the whole room.",
+  "task": "vlnce",
+  "frame_id": "2ce94aeb-9ea7-4710-8471-d5bea4d6a112:137",
+  "captured_at": "2026-12-14T16:28:46.614287+00:00",
+  "source_mode": "camera",
+  "source_age_s": 0.43542774533852935,
+  "status": "completed",
+  "error": null,
+  "result": {
+    "instruction": "Explore the entire room. Look around, visit all accessible areas, and stop when you have seen the whole room.",
+    "waypoints": [
+      [
+        0,
+        0,
+        -0.3198118507862091
+      ],
+      [
+        0,
+        0,
+        -0.6349254846572876
+      ],
+      [
+        0,
+        0,
+        -0.9505437612533569
+      ],
+      [
+        0,
+        0,
+        -1.2675094604492188
+      ],
+      [
+        0,
+        0,
+        -1.580876111984253
+      ],
+      [
+        0,
+        0,
+        -1.8933683633804321
+      ],
+      [
+        0,
+        0,
+        -2.1499483585357666
+      ],
+      [
+        0,
+        0,
+        -2.286696195602417
+      ],
+      [
+        0,
+        0,
+        -2.5372507572174072
+      ],
+      [
+        0,
+        0,
+        -2.603168487548828
+      ]
+    ],
+    "waypoint_dt_s": 0.1,
+    "stop": false,
+    "visible": false,
+    "raw_text": "<rotr><novis><act_l0_4><act_l1_11><act_l2_4><|im_end|>",
+    "pointing": {
+      "mode": "posxy",
+      "frame_size": [
+        640,
+        480
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_right",
+      "opos_state": "not_visible"
+    },
+    "server_latency_ms": 176.2282233685255
+  },
+  "roundtrip_ms": 1389.0928579494357,
+  "sha256": "90cfd2297cda5fe24d8a822a0ff40ab8311feb20d012730cc3467b3b6511b0b1"
+}

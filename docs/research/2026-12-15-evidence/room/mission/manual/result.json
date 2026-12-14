@@ -1,0 +1,140 @@
+{
+  "source": "20261215-013446-eb7b2f3b",
+  "errors": [],
+  "before": {
+    "t": 1797266192078,
+    "pose": {
+      "x_m": -0.004094879509798227,
+      "y_m": -0.00027072139543925493,
+      "z_m": -0.023632469079733542,
+      "yaw_rad": -0.0031757268975299
+    },
+    "poseFresh": true,
+    "frame": "3a62dd40-84d6-4073-b5ff-32eeb37d02dc:542",
+    "armed": true,
+    "vx": 0,
+    "yaw": 0,
+    "stopAck": true,
+    "reason": "armed",
+    "ack": "2026-12-14T16:36:32.033119+00:00",
+    "sdk": 0,
+    "fault": null
+  },
+  "started": 1797266192079,
+  "moving": {
+    "t": 1797266192103,
+    "pose": {
+      "x_m": -0.004094879509798227,
+      "y_m": -0.00027072139543925493,
+      "z_m": -0.023632469079733542,
+      "yaw_rad": -0.0031757268975299
+    },
+    "poseFresh": true,
+    "frame": "3a62dd40-84d6-4073-b5ff-32eeb37d02dc:542",
+    "armed": true,
+    "vx": 15,
+    "yaw": 0,
+    "stopAck": false,
+    "reason": "moving",
+    "ack": "2026-12-14T16:36:32.085386+00:00",
+    "sdk": 0,
+    "fault": null
+  },
+  "held": {
+    "t": 1797266192992,
+    "pose": {
+      "x_m": 0.09625680196343969,
+      "y_m": 0.0014954175590427658,
+      "z_m": -0.023324919500860603,
+      "yaw_rad": 0.0045480290983859
+    },
+    "poseFresh": true,
+    "frame": "3a62dd40-84d6-4073-b5ff-32eeb37d02dc:547",
+    "armed": true,
+    "vx": 15,
+    "yaw": 0,
+    "stopAck": false,
+    "reason": "moving",
+    "ack": "2026-12-14T16:36:32.933532+00:00",
+    "sdk": 12,
+    "fault": null
+  },
+  "release": 1797266193576,
+  "neutral": {
+    "t": 1797266193592,
+    "pose": {
+      "x_m": 0.18420265328909663,
+      "y_m": 0.001413303046293709,
+      "z_m": -0.022735307821467626,
+      "yaw_rad": -0.00024238881421359432
+    },
+    "poseFresh": true,
+    "frame": "3a62dd40-84d6-4073-b5ff-32eeb37d02dc:550",
+    "armed": true,
+    "vx": 0,
+    "yaw": 0,
+    "stopAck": true,
+    "reason": "armed",
+    "ack": "2026-12-14T16:36:33.570774+00:00",
+    "sdk": 20,
+    "fault": null
+  },
+  "stop": {
+    "t": 1797266193662,
+    "pose": {
+      "x_m": 0.19149550912649893,
+      "y_m": 0.0015391674939883042,
+      "z_m": -0.02550338305106073,
+      "yaw_rad": 0.00032609519910928384
+    },
+    "poseFresh": true,
+    "frame": "3a62dd40-84d6-4073-b5ff-32eeb37d02dc:551",
+    "armed": false,
+    "vx": 0,
+    "yaw": 0,
+    "stopAck": true,
+    "reason": "operator_stop",
+    "ack": "2026-12-14T16:36:33.650874+00:00",
+    "sdk": 22,
+    "fault": null
+  },
+  "settled": {
+    "t": 1797266194875,
+    "pose": {
+      "x_m": 0.1875736476615437,
+      "y_m": 0.0018807581019426518,
+      "z_m": -0.02364162763153768,
+      "yaw_rad": -0.007227111124088153
+    },
+    "poseFresh": true,
+    "frame": "3a62dd40-84d6-4073-b5ff-32eeb37d02dc:557",
+    "armed": false,
+    "vx": 0,
+    "yaw": 0,
+    "stopAck": true,
+    "reason": "operator_stop",
+    "ack": "2026-12-14T16:36:33.650874+00:00",
+    "sdk": 22,
+    "fault": null
+  },
+  "travelCm": 19.166072816065373,
+  "displacementCm": 19.16806019712456,
+  "gestures": [
+    {
+      "at": 1797266192081,
+      "type": "pointerdown",
+      "name": "Forward"
+    },
+    {
+      "at": 1797266193567,
+      "type": "pointerup",
+      "name": "Forward"
+    },
+    {
+      "at": 1797266193574,
+      "type": "lostpointercapture",
+      "name": "Forward"
+    }
+  ],
+  "afterMapping": "paused"
+}

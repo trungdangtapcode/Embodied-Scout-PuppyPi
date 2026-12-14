@@ -1,0 +1,12 @@
+{
+  "source": "20261215-013033-9397cf5d",
+  "rgbHz": 10,
+  "dropEvery": 0,
+  "task": "vlnce",
+  "text": "Explore the entire room. Look around, visit all accessible areas, and stop when you have seen the whole room.",
+  "errors": [],
+  "completion": "unverified",
+  "jobs": [],
+  "requests": [],
+  "failure": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByAltText('Robot camera view')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByAltText('Robot camera view') with timeout 5000ms\n  - waiting for getByAltText('Robot camera view')\n"
+}

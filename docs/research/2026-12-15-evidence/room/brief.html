@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Scout / Can LightNav explore the room?</title>
+<base href="../../2026-12-15-room-navigation-study/">
+<style>
+@page { size:A4 portrait; margin:0 }
+*{box-sizing:border-box} :root{--ink:#102c3e;--sub:#3f5969;--green:#006e61;--faint:#e4edef;--orange:#ad3c16;--blue:#285394}
+body{margin:0;background:#fff;color:var(--ink);font-family:"DejaVu Sans",sans-serif;font-size:14px;line-height:1.43;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+section{width:210mm;height:296.85mm;break-after:page;padding:39px 51px 33px;position:relative}section:last-child{break-after:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;font-size:11px;letter-spacing:.7px;text-transform:uppercase;font-weight:700;color:var(--sub)}
+header{padding-bottom:13px;border-bottom:1px solid #a4bbc5;margin-bottom:23px}
+.brand{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--ink);letter-spacing:1px}
+.brand img{width:27px;height:27px;border-radius:6px}.brand b{color:#6c828e}
+footer{position:absolute;bottom:32px;left:51px;right:51px;border-top:1px solid #b1c6cc;padding-top:12px;font-size:10px;letter-spacing:.4px}
+footer span:last-child{color:var(--green)}
+.kicker{color:var(--green);font-size:12px;text-transform:uppercase;font-weight:700;letter-spacing:1.25px;margin:0 0 7px}
+h1{margin:0 0 12px;font-size:34px;letter-spacing:-1.38px;line-height:1.14}
+h2{font-size:19.3px;line-height:1.28;letter-spacing:-.45px;margin:15px 0 6px}
+p{margin:0 0 9px}
+.lead{font-size:15.5px;color:#315060;margin:0 0 14px;line-height:1.41}
+a{color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:17px 0 21px;background:#f1f6f7;padding:16px 0px}
+.stats>div{padding:0 16px;border-left:1px solid #cddce1;color:var(--sub);font-size:12.3px;line-height:1.35}
+.stats>div:first-child{border:0}
+.stats strong{display:block;font-size:26px;letter-spacing:-.9px;line-height:1.2;margin-bottom:3px;color:var(--ink)}
+strong.ok,b.ok{color:var(--green)}strong.warn,b.warn{color:var(--orange)}
+figure{padding:0;margin:13px 0 9px}figure img{display:block;width:100%}
+figcaption,.note{font-size:12.1px;color:var(--sub);line-height:1.45;margin-top:6px}figcaption{padding-left:11px;border-left:3px solid #b3ced0}
+table{border-collapse:collapse;width:100%;text-align:left;margin:12px 0;font-size:13.1px;line-height:1.39;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid #d1dee3;padding:7px 9px;vertical-align:top}th{background:#e8f0f3;font-size:12px;color:#2d495b}td:first-child{font-weight:700}
+td.num,th.num{text-align:right;white-space:nowrap}.callout{background:#ebf6f3;border-left:4px solid var(--green);padding:12px 14px;margin:16px 0;font-size:14px}.callout b{color:#005e4d}
+.note a{font-weight:400}ol{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:31px 1fr;border-top:1px solid #d6e1e3;gap:10px;padding:9px 0;line-height:1.42}
+li>span{font-size:17px;font-weight:700;color:var(--green)}.strip{display:grid;grid-template-columns:1fr 1fr;column-gap:15px}.strip figure{margin:4px 0 0}.strip img{border-radius:4px}
+</style></head><body><section><header><div class="brand"><img src="../../../web/public/icon.svg">PUPPYPI <b>/</b> SCOUT</div><span>Navigation study &nbsp; · &nbsp; 15 Dec 2026</span></header><main><div class="kicker">01 &nbsp; / &nbsp; Measured motion</div>
+<h1>Can LightNav explore the room?</h1>
+<p class="lead">Scout moved forward in six experimental Gazebo trials. The original room instruction produced only turns. Two separate problems remain in the way of autonomous exploration.</p>
+<div class="stats"><div><strong class="ok">6 of 6</strong>projection trials moved<br>the simulated body</div><div><strong class="warn">14 of 14</strong>accepted commands used<br>images over one second old</div><div><strong>0 of 16</strong>original markers met both<br>frontier and route criteria</div></div>
+<h2>What changed when the joystick accepted the command?</h2>
+<p>For “Move straight forward. Do not turn.” Scout computed a turn value of 0.394. Hiwonder joystick mode accepts only −1, 0 or +1. We tested the kit’s strict ±0.5 thresholds on both axes and on yaw alone. Both sent a straight command in this case.</p>
+<figure><img src="motion-and-age.png"><figcaption>Left, four timed runs from the first positive host command. Solid and dashed lines are repeat trials. Right, all accepted commands across six runs, including two trials limited by call count.</figcaption></figure>
+<table><tr><th>Timed comparison</th><th class="num">Host speed</th><th class="num">Forward travel</th><th class="num">Zero observed</th></tr>
+<tr><td>Both axes</td><td class="num">15 cm/s</td><td class="num">21.47–22.01 cm</td><td class="num">100–102 ms</td></tr>
+<tr><td>Yaw only</td><td class="num">21 cm/s</td><td class="num">30.39–32.56 cm</td><td class="num">69–86 ms</td></tr></table>
+<p>Playwright clicked STOP after 1.459–1.474 s with a third inference pending. We saw no further nonzero host samples during 10.68–11.36 s of observation. The travel difference reflects two different requested speeds. Neither comparison establishes path accuracy.</p>
+<p class="note">Private Scout production build · Playwright Chromium · Gazebo furnished room · Hiwonder ARM64 SDK under QEMU · LightNav-0.5 VLN-CE and ARTDECO on a remote GPU. No physical PuppyPi trial.</p></main><footer><span>Gazebo &nbsp; / &nbsp; Experimental results &nbsp; / &nbsp; No deployment</span><span>Scout &nbsp; 01 &nbsp; / &nbsp; 04</span></footer></section>
+<section><header><div class="brand"><img src="../../../web/public/icon.svg">PUPPYPI <b>/</b> SCOUT</div><span>Navigation study &nbsp; · &nbsp; 15 Dec 2026</span></header><main><div class="kicker">02 &nbsp; / &nbsp; Steering and model inputs</div>
+<h1>A curve can look like reverse</h1>
+<p class="lead">The <a href="https://github.com/lightorigins/LightNav-0.5/blob/main/docs/PROTOCOL.md#waypoints">LightNav interface</a> returns ten future poses relative to the camera-time robot frame. A negative final coordinate alone cannot tell us which way the robot stepped.</p>
+<h2>Replay 58 &nbsp;·&nbsp; “Turn right in place.”</h2>
+<figure><img src="turn-geometry.png"><figcaption>These are predictions from a recorded Gazebo frame. Each bar projects the displacement along the local midpoint heading. The forecast turns right, then advances in that direction.</figcaption></figure>
+<p>Scout interpreted the final position as a reverse command. Both joystick conversions kept that mistake. The author’s <a href="https://github.com/lightorigins/LightNav-0.5/blob/main/mujoco_demo/vln_mujoco/mpc.py">model predictive controller</a> projected to a right turn from rest. It was tested offline and constrains forward speed to be nonnegative.</p>
+<h2>Three checks before enabling Follow</h2>
+<table><tr><th style="width:25%">Question</th><th>Observed result</th></tr>
+<tr><td>Is the scale wrong?</td><td>Exact replay matched all ten poses and tokens. The path already ended 72.07 cm ahead and 40.21 cm left.</td></tr>
+<tr><td>Does history help?</td><td>History added 5 forward commands on 26 Explore inputs. Both full-history right turns predicted 1.52 m forward.</td></tr>
+<tr><td>Does the model fit?</td><td>The <a href="https://github.com/lightorigins/LightNav-0.5/blob/main/src/lightnav/embodiment.py">body prior</a> rejected 0.25 m/s and 20°/s even separately. The accepted defaults were 1.52 m/s and 3.142 rad/s.</td></tr></table>
+<div class="callout"><b>First change to evaluate</b> &nbsp; Keep the socket open and reset per image. The median dropped from 968 to 519 ms with identical tokens and poses in all ten pairs.</div>
+<p class="note">Two clips and seven prompts · 1,400 WebSocket requests · 146 predictions on partially shared inputs.</p></main><footer><span>Gazebo &nbsp; / &nbsp; Experimental results &nbsp; / &nbsp; No deployment</span><span>Scout &nbsp; 02 &nbsp; / &nbsp; 04</span></footer></section>
+<section><header><div class="brand"><img src="../../../web/public/icon.svg">PUPPYPI <b>/</b> SCOUT</div><span>Navigation study &nbsp; · &nbsp; 15 Dec 2026</span></header><main><div class="kicker">03 &nbsp; / &nbsp; Offline map audit</div>
+<h1>Which goals can the robot reach?</h1>
+<p class="lead">A frontier marker should lie on the boundary of known space and have a free route from the camera. We checked both maps from the original trials.</p>
+<figure><img src="grid-audit.png"><figcaption>The diamond is Scout’s assignment. Blue traces the offline route to a different cell by the frontier. The right map has just 13 connected cells. Neither route was driven.</figcaption></figure>
+<table><tr><th>Original grid</th><th class="num">On boundary</th><th class="num">Reachable</th><th class="num">Both</th></tr>
+<tr><td>1.5 Hz with losses</td><td class="num">4 / 8</td><td class="num">2 / 8</td><td class="num">0 / 8</td></tr>
+<tr><td>10 Hz without injected losses</td><td class="num">5 / 8</td><td class="num">0 / 8</td><td class="num">0 / 8</td></tr></table>
+<h2>From a single cell to a place to stand</h2>
+<p>Real ROS <a href="https://github.com/hrnr/m-explore/blob/noetic-devel/explore/src/frontier_search.cpp">FrontierSearch</a> found groups of unknown cells adjoining free space. We chose nearby free cells for which <a href="https://github.com/ros-planning/navigation/tree/noetic-devel/navfn">NavFn</a> produced a path. Across ten grids, <a href="https://github.com/networkx/networkx/blob/networkx-3.5/networkx/algorithms/shortest_paths/astar.py">four-neighbour A*</a> reached all 23 selected endpoints using allowed cell centres. None of the routes kept the entire 14 cm test disk on known floor.</p>
+<p>With a 10.12 cm camera offset, two of ten nominal grids supported a viewing position set back from a frontier. Under estimated scales, 0 of 15 regenerated candidates qualified.</p>
+<div class="callout"><b>Recommendation</b> &nbsp; Verify calibration, scale and observed free space. Preview the proposed position, route and any rejection reason before enabling motion.</div>
+<p class="note">The island matches a free disk’s size. Its cause is unresolved. A 2D ray cannot prove 3D visibility.</p></main><footer><span>Gazebo &nbsp; / &nbsp; Experimental results &nbsp; / &nbsp; No deployment</span><span>Scout &nbsp; 03 &nbsp; / &nbsp; 04</span></footer></section>
+<section><header><div class="brand"><img src="../../../web/public/icon.svg">PUPPYPI <b>/</b> SCOUT</div><span>Navigation study &nbsp; · &nbsp; 15 Dec 2026</span></header><main><div class="kicker">04 &nbsp; / &nbsp; Decision and acceptance</div>
+<h1>What would count as exploration?</h1>
+<p class="lead">Scout can map while following an instruction. It still needs to select the next view and measure how much new floor it actually saw.</p>
+<div class="strip">
+<figure><img src="stationary-render.png"><figcaption><b>Stationary.</b> Two integrated frames produced a view with 100% depth-valid pixels. Room coverage remains unknown.</figcaption></figure>
+<figure><img src="after-stop.png"><figcaption><b>After STOP.</b> The browser still showed “Stop VLA” after the terminal API result. The host had acknowledged zero.</figcaption></figure></div>
+<h2>Proposed sequence for the next Gazebo experiment</h2>
+<ol>
+<li><span>01</span><div><b>Measure latency on the live path.</b> Keep the original capture ID and time through actuation. Limit inference to one active request. On cancellation, discard late replies. Measure control status independently of model health.</div></li>
+<li><span>02</span><div><b>Compare steering without actuating.</b> Use capture-time and current pose for the author’s trajectory controller. Measure heading error, cross-track error and progress. Disclose the model’s unsupported body settings and reverse limitation.</div></li>
+<li><span>03</span><div><b>Preview a separate Explore room mode.</b> Require a calibrated pose, floor support, a reachable observation position and a visible frontier. Refresh the plan after map changes. Explain disconnected targets and lost tracking.</div></li>
+<li><span>04</span><div><b>Score the actual mission.</b> Reserve Gazebo ground truth for evaluation only. Test different starting points, camera loss, blocked routes and restart. Distinguish a call limit, no progress, manual STOP and verified completion.</div></li>
+</ol>
+<div class="callout"><b>Current decision</b> &nbsp; Keep the changes experimental. Increasing Max VLA loops leaves the same target in place. The saved 95% value has no room-level measurement behind it.</div>
+<p class="note">Companion files include report.md, evidence.json and stand-off.json. The run used a working tree based on 9036b95 with pre-existing changes. Original failures and simulator traces were retained.</p></main><footer><span>Gazebo &nbsp; / &nbsp; Experimental results &nbsp; / &nbsp; No deployment</span><span>Scout &nbsp; 04 &nbsp; / &nbsp; 04</span></footer></section></body></html>

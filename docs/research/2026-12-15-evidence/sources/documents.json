@@ -1,0 +1,242 @@
+[
+  {
+    "original": "runs/2026-11-05-controller-ux-audit/materials/spot-manual.pdf",
+    "bytes": 15518118,
+    "sha256": "1b08b3f51ae90bcdef8febb435dc7c688a25ee61b55f734d5c2fc11cf2583836",
+    "pages": 147,
+    "url": "https://d3cjkvgbik1jtv.cloudfront.net/translations/spot-5_1/spot-user-manual-en.pdf",
+    "provenance": "source hash in runs/2026-11-05-controller-ux-audit/materials/manifest.json"
+  },
+  {
+    "original": "runs/2026-11-05-segmentation-refinement/materials/dig-paper.pdf",
+    "bytes": 2499403,
+    "sha256": "c7fd70e03914b1fd548e641a50bb7c61bbe6169f94cdae855a5234a473523059",
+    "pages": 11,
+    "url": "https://openaccess.thecvf.com/content/WACV2024/papers/Myers-Dean_Interactive_Segmentation_for_Diverse_Gesture_Types_Without_Context_WACV_2024_paper.pdf",
+    "provenance": "source hash in runs/2026-11-05-segmentation-refinement/materials/manifest.json"
+  },
+  {
+    "original": "runs/2026-11-05-segmentation-refinement/materials/grabcut-paper.pdf",
+    "bytes": 6474226,
+    "sha256": "5691dd735c14f2b91ac85d7213c26e2270f39e91f032d2bb646411bc20fc1782",
+    "pages": 6,
+    "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2004/08/siggraph04-grabcut.pdf",
+    "provenance": "source hash in runs/2026-11-05-segmentation-refinement/materials/grabcut-source.json"
+  },
+  {
+    "original": "runs/2026-11-05-segmentation-refinement/materials/segnext-paper.pdf",
+    "bytes": 4746298,
+    "sha256": "55408fb558e757f7c41043dbff634cc7c8128a5c5a74041f60a48c4ab38e529a",
+    "pages": 10,
+    "url": "https://openaccess.thecvf.com/content/CVPR2024/papers/Liu_Rethinking_Interactive_Image_Segmentation_with_Low_Latency_High_Quality_and_CVPR_2024_paper.pdf",
+    "provenance": "source hash in runs/2026-11-05-segmentation-refinement/materials/manifest.json"
+  },
+  {
+    "original": "runs/2026-11-06-target-following/follow-anything.pdf",
+    "bytes": 37759046,
+    "sha256": "464be770509894cbee88591cacb61a707010b0d4d366e521009fa022d38f0e9d",
+    "pages": 11,
+    "url": "https://arxiv.org/abs/2308.05737v2",
+    "provenance": "arXiv identifier on the first page"
+  },
+  {
+    "original": "runs/2026-11-06-target-following/graceful-motion.pdf",
+    "bytes": 771315,
+    "sha256": "e4ee698bf67a8c0a2bd165e0f3e29a43993dfc7d2209ffcca692020d7e8e9f29",
+    "pages": 7,
+    "url": "https://web.eecs.umich.edu/~kuipers/papers/Park-icra-11.pdf",
+    "provenance": "source hash in runs/2026-11-06-target-following/materials.json"
+  },
+  {
+    "original": "runs/2026-11-06-target-following/visual-servo-I.pdf",
+    "bytes": 723131,
+    "sha256": "ecf10f1a73e421792e6e8bf574af41e1b3cf4d39bc4d749435ea5ccc0d2a99fd",
+    "pages": 9,
+    "url": "https://web.mit.edu/amcp/OldFiles/drg/Chaumette_Part_I.pdf",
+    "provenance": "source hash in runs/2026-11-06-target-following/materials.json"
+  },
+  {
+    "original": "runs/2026-11-11-controller-ux/references/dji-mavic-3-v2.0.pdf",
+    "bytes": 25841877,
+    "sha256": "a64795e224d9750b5b8a7c0bb9b2fe12e10cce4fe58902a60e233d08de15fd69",
+    "pages": 85,
+    "url": "https://dl.djicdn.com/downloads/DJI_Mavic_3/DJI_Mavic_3_User_Manual_v2.0_EN.pdf",
+    "provenance": "source hash in runs/2026-11-11-controller-ux/sources.json"
+  },
+  {
+    "original": "runs/2026-11-11-siglip-int8/llm-int8-2208.07339.pdf",
+    "bytes": 719021,
+    "sha256": "40da3ce2d38eb3baa8b638cab093bd048178205c1eb4d0671e79c108f72906bf",
+    "pages": 20,
+    "url": "https://arxiv.org/abs/2208.07339v2",
+    "provenance": "arXiv identifier on the first page"
+  },
+  {
+    "original": "runs/2026-11-11-waypoint-camera/references/dji-mavic-3.pdf",
+    "bytes": 23535394,
+    "sha256": "8abfcf100908a3ee37cefb1220c2cdda4d3937a75108bcf5a37cf7ec68901545",
+    "pages": 73,
+    "url": "https://dl.djicdn.com/downloads/DJI_Mavic_3/DJI_Mavic_3_User_Manual_v1.4_en.pdf",
+    "provenance": "reference in docs/design/2026-11-11-waypoint-camera/report.md"
+  },
+  {
+    "original": "runs/2026-11-11-waypoint-camera/references/spot-5.1.pdf",
+    "bytes": 15518118,
+    "sha256": "1b08b3f51ae90bcdef8febb435dc7c688a25ee61b55f734d5c2fc11cf2583836",
+    "pages": 147,
+    "url": "https://d3cjkvgbik1jtv.cloudfront.net/translations/spot-5_1/spot-user-manual-en.pdf",
+    "provenance": "source hash in runs/2026-11-05-controller-ux-audit/materials/manifest.json"
+  },
+  {
+    "original": "runs/2026-11-12-target-absence-research/nomad.pdf",
+    "bytes": 2364867,
+    "sha256": "05fe73918a7e454c6a006b7cba9aaec6bfc46ce96f65e28eb7a0967263a48af9",
+    "pages": 8,
+    "url": "https://arxiv.org/abs/2310.07896v1",
+    "provenance": "arXiv identifier on the first page"
+  },
+  {
+    "original": "runs/2026-12-08-vla-replacement/lightnav0.pdf",
+    "bytes": 15247908,
+    "sha256": "c660cf6bb748fae6dc4aa73cecbefe72f94f88601cdbf53075d3467869750674",
+    "pages": 26,
+    "url": "https://arxiv.org/abs/2608.30935v2",
+    "provenance": "arXiv identifier on the first page"
+  },
+  {
+    "original": "runs/2026-12-08-vla-replacement/stopwatch.pdf",
+    "bytes": 15994084,
+    "sha256": "c87f55fd7e9661e593c41a19ac4436fc740661016e1d64c16982c14ac64068d0",
+    "pages": 20,
+    "url": "https://arxiv.org/abs/2610.23841v1",
+    "provenance": "arXiv identifier on the first page"
+  },
+  {
+    "original": "runs/2026-12-08-vla-replacement/trackvla-plus.pdf",
+    "bytes": 3578693,
+    "sha256": "7f7de4b53d6d75033edf7cda575e01914cfcae6464f4715d2a7b34c1c934b365",
+    "pages": 9,
+    "url": "https://arxiv.org/abs/2510.07134v1",
+    "provenance": "arXiv identifier on the first page"
+  },
+  {
+    "original": "runs/identity-fix-2026-11-02/materials/anomalydino-wacv2025.pdf",
+    "bytes": 3114446,
+    "sha256": "ff46a3cfa5cdc3bb684ac37d72fe546f3c6edd7b02f3dcfe12de30a5b7d89977",
+    "pages": 11,
+    "url": "https://openaccess.thecvf.com/content/WACV2025/papers/Damm_AnomalyDINO_Boosting_Patch-Based_Few-Shot_Anomaly_Detection_with_DINOv2_WACV_2025_paper.pdf",
+    "provenance": "reference in docs/30-appearance-contradiction-research-plan.md"
+  },
+  {
+    "original": "runs/room-improvement-SqJstbG1/research/active-neural-slam.pdf",
+    "bytes": 4072229,
+    "sha256": "683dd9dbb8d9e168c00572c1f1c99eaa601fbe4a2d7a0918ba1f9cac575e365c",
+    "pages": 18,
+    "url": "https://arxiv.org/abs/2004.05155v1",
+    "provenance": "arXiv identifier on the first page"
+  },
+  {
+    "original": "runs/room-improvement-SqJstbG1/research/artdeco.pdf",
+    "bytes": 13023254,
+    "sha256": "8602cbb9d0f7d03890f71a2339ad96df1c4713507aabf4e2eb9c0ead9f08d5c4",
+    "pages": 27,
+    "url": "https://arxiv.org/abs/2510.08551v1",
+    "provenance": "arXiv identifier on the first page"
+  },
+  {
+    "original": "runs/room-improvement-SqJstbG1/research/l3mvn.pdf",
+    "bytes": 1058643,
+    "sha256": "e741d34f0af7eaf81b67468dc2a28b8c2aa9313459eaeef65614ee90678fcbe7",
+    "pages": 7,
+    "url": "https://arxiv.org/abs/2304.05501v2",
+    "provenance": "arXiv identifier on the first page"
+  },
+  {
+    "original": "runs/room-improvement-SqJstbG1/research/yamauchi-1997.pdf",
+    "bytes": 38839,
+    "sha256": "34aef437313894ab1efa114e2c86d6d645688ce449235b7b965735aa7ef98d59",
+    "pages": 6,
+    "url": "https://robotfrontier.com/papers/cira97.pdf",
+    "provenance": "reference in runs/room-improvement-SqJstbG1/research/sources.tsv"
+  },
+  {
+    "original": "runs/tracking-bootstrap-audit-2026-11-03/materials/cutie-paper.pdf",
+    "bytes": 1658609,
+    "sha256": "5b6d699fc905540d976f6a983234fe5f10510678bf9e7e857bbd6dd34cf013a6",
+    "pages": 11,
+    "url": "https://openaccess.thecvf.com/content/CVPR2024/papers/Cheng_Putting_the_Object_Back_into_Video_Object_Segmentation_CVPR_2024_paper.pdf",
+    "provenance": "source hash in runs/tracking-bootstrap-audit-2026-11-03/materials/manifest.json"
+  },
+  {
+    "original": "runs/vlx-go-cpu-paired-xKxMip/materials/igar.pdf",
+    "bytes": 3127752,
+    "sha256": "2bb48edf18a3d18d4057e1b837873967856d000a3cb2ab7bc9277d7669014e3f",
+    "pages": 18,
+    "url": "https://arxiv.org/abs/2603.06001v2",
+    "provenance": "arXiv identifier on the first page"
+  },
+  {
+    "original": "runs/vlx-go-cpu-paired-xKxMip/materials/start-suppression.pdf",
+    "bytes": 352519,
+    "sha256": "15a15c4c04a0b7d23c0d17366b24f2555acb3ba3925dd56ed7192c9fdbf87275",
+    "pages": 17,
+    "url": "https://arxiv.org/abs/2610.41609v1",
+    "provenance": "arXiv identifier on the first page"
+  },
+  {
+    "original": "runs/vlx-go-io-audit-Ybd2qL/materials/dobottrack.pdf",
+    "bytes": 33945212,
+    "sha256": "815d0d919863a62e24f1639e251f807e29de26aa295b980a2cdf3a727de8e108",
+    "pages": 12,
+    "url": "https://arxiv.org/abs/2611.09041v1",
+    "provenance": "arXiv identifier on the first page"
+  },
+  {
+    "original": "runs/vlx-go-io-audit-Ybd2qL/materials/lelan.pdf",
+    "bytes": 13477607,
+    "sha256": "f05f0d5924a1ea7f790a017c775be439554b5173cd5ce7a29f0dee180dfbb943",
+    "pages": 23,
+    "url": "https://proceedings.mlr.press/v270/hirose25b.html",
+    "provenance": "reference in docs/research/2026-12-07-navigation-policy-research/report.md"
+  },
+  {
+    "original": "runs/vlx-go-io-audit-Ybd2qL/materials/omnivla.pdf",
+    "bytes": 3149452,
+    "sha256": "f6744c6c6b5ef1d23fc0db3345a287d91f0c1269c17b056236f760245a509ee9",
+    "pages": 9,
+    "url": "https://arxiv.org/abs/2509.19480v1",
+    "provenance": "arXiv identifier on the first page"
+  },
+  {
+    "original": "runs/vlx-go-io-audit-Ybd2qL/materials/refertrack.pdf",
+    "bytes": 6491176,
+    "sha256": "0f76310e6522b08d6c67ee659e3af1454defe879a24e0ca889e8487814de4150",
+    "pages": 14,
+    "url": "https://arxiv.org/abs/2607.20061v1",
+    "provenance": "arXiv identifier on the first page"
+  },
+  {
+    "original": "runs/vlx-go-io-audit-Ybd2qL/materials/trackwam.pdf",
+    "bytes": 11423127,
+    "sha256": "aec3a20e782917a434e10a030c489962bc292dbc0d73067c15639a4fe098fe9e",
+    "pages": 17,
+    "url": "https://arxiv.org/abs/2611.39292v1",
+    "provenance": "arXiv identifier on the first page"
+  },
+  {
+    "original": "runs/vlx-go-io-audit-Ybd2qL/materials/vlx-go.pdf",
+    "bytes": 2148793,
+    "sha256": "8e72164ad4431ef2f0c25000418463fc87c794720170f3ff22baf06c3c848741",
+    "pages": 14,
+    "url": "https://arxiv.org/abs/2610.19361v2",
+    "provenance": "arXiv identifier on the first page"
+  },
+  {
+    "original": "runs/vlx-go-io-audit-Ybd2qL/materials/vp-evt.pdf",
+    "bytes": 4633582,
+    "sha256": "da3cfcb3389faa5382425037075cac1eaf41390ddb34a0f154e2f31c880b97d2",
+    "pages": 9,
+    "url": "https://arxiv.org/abs/2610.21999v1",
+    "provenance": "arXiv identifier on the first page"
+  }
+]

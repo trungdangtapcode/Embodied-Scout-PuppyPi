@@ -1,0 +1,88 @@
+{
+  "id": "90a0be3c5d1c",
+  "instruction": "Explore the entire room. Look around, visit all accessible areas, and stop when you have seen the whole room.",
+  "task": "vlnce",
+  "frame_id": "29e97fb0-5c38-4744-b6e7-168f48b07064:355",
+  "captured_at": "2026-12-14T16:31:41.062080+00:00",
+  "source_mode": "camera",
+  "source_age_s": 0.12522745691239834,
+  "status": "completed",
+  "error": null,
+  "result": {
+    "instruction": "Explore the entire room. Look around, visit all accessible areas, and stop when you have seen the whole room.",
+    "waypoints": [
+      [
+        0.00036124387406744063,
+        0.00021653783915098757,
+        -0.3131292462348938
+      ],
+      [
+        0.00046979839680716395,
+        0.00006011419100104831,
+        -0.6230452656745911
+      ],
+      [
+        0.0012882172595709562,
+        -0.0005832816823385656,
+        -0.931603729724884
+      ],
+      [
+        0.0027859096881002188,
+        -0.0017214738763868809,
+        -1.2374498844146729
+      ],
+      [
+        0.003602714044973254,
+        -0.0033859387040138245,
+        -1.555453896522522
+      ],
+      [
+        0.003730100579559803,
+        -0.005335665307939053,
+        -1.7146474123001099
+      ],
+      [
+        0.0030306337866932154,
+        -0.009226835332810879,
+        -1.8170474767684937
+      ],
+      [
+        0.0005891816690564156,
+        -0.01649423874914646,
+        -1.8353606462478638
+      ],
+      [
+        -0.0029012802988290787,
+        -0.02554962784051895,
+        -1.876274585723877
+      ],
+      [
+        -0.007526613771915436,
+        -0.035828568041324615,
+        -1.9022598266601562
+      ]
+    ],
+    "waypoint_dt_s": 0.1,
+    "stop": false,
+    "visible": false,
+    "raw_text": "<rotr><novis><act_l0_1><act_l1_188><act_l2_12><|im_end|>",
+    "pointing": {
+      "mode": "posxy",
+      "frame_size": [
+        640,
+        480
+      ],
+      "apos_id": null,
+      "opos_id": null,
+      "apos_px": null,
+      "opos_px": null,
+      "apos_clamped": false,
+      "opos_clamped": false,
+      "apos_state": "rot_right",
+      "opos_state": "not_visible"
+    },
+    "server_latency_ms": 174.38541539013386
+  },
+  "roundtrip_ms": 1479.388373438269,
+  "sha256": "d1d8aacccb4ed1517391d99a1600ca1bf7ff4772bdd812422393b4d16b9d314d"
+}

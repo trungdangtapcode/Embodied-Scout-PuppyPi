@@ -1,0 +1,70 @@
+{
+  "receipts": [
+    {
+      "frame_id": "e54aa3da-c557-4bf5-ac0d-e756a95484cb:44",
+      "ros_stamp_ns": null,
+      "capture_unix_ns": "1797269543544614965",
+      "captured_at": "2026-12-14T17:32:23.547942+00:00",
+      "session_id": "1260a648d0",
+      "worker_frame_id": 0,
+      "outcome": "INTEGRATED",
+      "transport": "jpeg-v1",
+      "jpeg_bytes": 29423,
+      "jpeg_sha256": "989ace2586f727d553a30b6b59f6880c86cb63873819a14662dc50e52ad67f12",
+      "worker_ms": 103.22,
+      "transport_timing": {
+        "connection_reused": false,
+        "request_write_ms": 0.2,
+        "wait_headers_ms": 465.2,
+        "read_body_ms": 0.1
+      },
+      "step_ms": 465.9,
+      "age_at_submit_ms": 119.5,
+      "age_at_result_ms": 585.5,
+      "is_keyframe": true,
+      "relocalized": null,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "yaw_deg": 0,
+        "pitch_deg": 0
+      },
+      "sharpness": 206.65,
+      "luma": 176.05
+    },
+    {
+      "frame_id": "e54aa3da-c557-4bf5-ac0d-e756a95484cb:48",
+      "ros_stamp_ns": null,
+      "capture_unix_ns": "1797269543955588741",
+      "captured_at": "2026-12-14T17:32:23.957122+00:00",
+      "session_id": "1260a648d0",
+      "worker_frame_id": 1,
+      "outcome": "INTEGRATED",
+      "transport": "jpeg-v1",
+      "jpeg_bytes": 29387,
+      "jpeg_sha256": "c24379cfb725422acbff42f05a065dc243d569075502e47b28960e37a589c3dc",
+      "worker_ms": 107.76,
+      "transport_timing": {
+        "connection_reused": true,
+        "request_write_ms": 0.1,
+        "wait_headers_ms": 255.4,
+        "read_body_ms": 0.1
+      },
+      "step_ms": 255.9,
+      "age_at_submit_ms": 205.9,
+      "age_at_result_ms": 461.8,
+      "is_keyframe": false,
+      "relocalized": false,
+      "pose": {
+        "x": -0.000004256809006619733,
+        "y": -0.000005921859610680258,
+        "z": 0.000011360943062754814,
+        "yaw_deg": 0.00011414240782724622,
+        "pitch_deg": -0.000785372640885292
+      },
+      "sharpness": 206.5,
+      "luma": 176.05
+    }
+  ]
+}

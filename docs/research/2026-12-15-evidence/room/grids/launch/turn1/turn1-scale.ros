@@ -1,0 +1,10 @@
+scout 1 80 48 0 38
+scout 2 107 63 255 -1
+scout 3 79 10 0 0
+scout 4 100 57 255 -1
+scout 5 88 34 255 -1
+scout 6 55 90 254 -1
+scout 7 66 67 254 -1
+scout 8 61 91 254 -1
+frontier_count 1
+upstream 1 247 92 47 255 -1 242 182 91 47 36 58

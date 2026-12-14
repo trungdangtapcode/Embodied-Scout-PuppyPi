@@ -1,0 +1,773 @@
+[
+  {
+    "checkout": ".upstream/ARTDECO",
+    "url": "https://github.com/InternRobotics/ARTDECO",
+    "revision": "bb654395826e50ac9e4671682d901377115a24ce",
+    "modified_tracked": 0,
+    "untracked_entries": 1,
+    "root_notices": {}
+  },
+  {
+    "checkout": ".upstream/absence-hallusegbench",
+    "url": "https://github.com/PLAN-Lab/HalluSegBench",
+    "revision": "b20f653783aecf8e38d34897cd4cae0e84ac1e4a",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {}
+  },
+  {
+    "checkout": ".upstream/aiortc-1.15.0",
+    "url": "https://github.com/aiortc/aiortc",
+    "revision": "a1dc5e2546aa7f51a92860f358192590559d7225",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "bec75b5a59bbf89e979e4cb764775eb7b5d0167c5e907139e6f9953698c811b6"
+    }
+  },
+  {
+    "checkout": ".upstream/aws-small-house",
+    "url": "https://github.com/aws-robotics/aws-robomaker-small-house-world",
+    "revision": "dd44be6205b2e6577bf641300dacc1699cb2ca81",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "ddf9b5d9dd2fded18653e0ca4c5934008d4faea1161d754493b54a23c25eac14"
+    }
+  },
+  {
+    "checkout": ".upstream/bitsandbytes-0.48.1",
+    "url": "https://github.com/bitsandbytes-foundation/bitsandbytes",
+    "revision": "7e16503e403de460d4ed7dfd6c90a656628f5149",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+      "NOTICE.md": "ff8cc32f62fc06a530b66be8ce747fc2a8509ac3f64307571eb0079c1333025f"
+    }
+  },
+  {
+    "checkout": ".upstream/camera-enrollment-cropperjs",
+    "url": "https://github.com/fengyuanchen/cropperjs",
+    "revision": "268be1a7f91fffa9d6676388f3e6d636780466dc",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "eb917650781dcf06a60b97cba9b05bf583931ec2d311d8a5548a8dca90a57e0f"
+    }
+  },
+  {
+    "checkout": ".upstream/capacitor-8.6.0",
+    "url": "https://github.com/ionic-team/capacitor",
+    "revision": "ef3ce6e4edfbc90b678f37138f387d1f524d6b35",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "9c6ebf3e5ab832ba4d5af38f340978e1fedbfee6e3d23662dfdb8917a9d864dd"
+    }
+  },
+  {
+    "checkout": ".upstream/common_msgs-noetic",
+    "url": "https://github.com/ros/common_msgs",
+    "revision": "092bc230c8153dd4cfee0c84c9796cc7e6b09fdb",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {}
+  },
+  {
+    "checkout": ".upstream/coturn-research",
+    "url": "https://github.com/coturn/coturn",
+    "revision": "1986df21e4b4152b5e0216989f649e20ff76aced",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "9add1798fa67dba2172d7b160dae18e190470a0ff7f4938fe5aad4122c19dc1f"
+    }
+  },
+  {
+    "checkout": ".upstream/dig",
+    "url": "https://github.com/joshmyersdean/dig",
+    "revision": "1635e3c051356db30e307786dbe748324ff01de2",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    }
+  },
+  {
+    "checkout": ".upstream/dinov2",
+    "url": "https://github.com/facebookresearch/dinov2",
+    "revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "600cc67cc4cb2f5ea317dcfc687ad1c74dc4bec8782bbe9db0afd83513b935b7",
+      "LICENSE_CELL_DINO_CODE": "fe7b4ce83b8381cc5b216bbb4af73c570688d1b819c73bbaed8ca401f4677cd6",
+      "LICENSE_CELL_DINO_MODELS": "d779b47a4ef8bbfc6c90d14768fe6a0a2c1c08bbc3712084496058bfd83cef4f",
+      "LICENSE_XRAY_DINO_MODEL": "ce9efad90c86b5697e1783e56e3c936f6bd23c568c1166ecf07805b65d0891ad"
+    }
+  },
+  {
+    "checkout": ".upstream/enrollment-sam2",
+    "url": "https://github.com/facebookresearch/sam2",
+    "revision": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "LICENSE_cctorch": "687d4f65ffe399358b170e22572564a16689e496f85a79dc5385fccf6bbc9558"
+    }
+  },
+  {
+    "checkout": ".upstream/fleet-redesign/qgroundcontrol",
+    "url": "https://github.com/mavlink/qgroundcontrol",
+    "revision": "8c19f81b003a257bae446570e90a8a4767b37b73",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE-APACHE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "LICENSE-GPL": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    }
+  },
+  {
+    "checkout": ".upstream/fleet-redesign/rmf-demos",
+    "url": "https://github.com/open-rmf/rmf_demos",
+    "revision": "e6d11800704b888b8c9b9abe385b3770741ea5aa",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    }
+  },
+  {
+    "checkout": ".upstream/fleet-redesign/spot-sdk",
+    "url": "https://github.com/boston-dynamics/spot-sdk",
+    "revision": "04537ddafe0641d1751af3eb9e76cb785fc18594",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "8c431a217d39f8e1d40cb755a3144728892987765246785351c2be21d8ebe51c"
+    }
+  },
+  {
+    "checkout": ".upstream/follow-anything",
+    "url": "https://github.com/alaamaalouf/FollowAnything",
+    "revision": "6022cacb5c014817292c75046c923a0ae2743558",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {}
+  },
+  {
+    "checkout": ".upstream/follow-describe-anything",
+    "url": "https://github.com/NVlabs/describe-anything",
+    "revision": "153ad3d33c29324e9197f565547c6bc8500da02d",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    }
+  },
+  {
+    "checkout": ".upstream/follow-dobottrack",
+    "url": "https://github.com/Dobot-Team/dobot_track",
+    "revision": "9b5737b5ad578a68f0c0adc2f8f01ec746b35cc5",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {}
+  },
+  {
+    "checkout": ".upstream/follow-lelan",
+    "url": "https://github.com/NHirose/learning-language-navigation",
+    "revision": "a41d478cb966eabce78af2b79e6cbfef3aebd589",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "08f0851218d1f5080759499bc3cd9600c0262bd46e00ea0cdf459c4f4a81320e"
+    }
+  },
+  {
+    "checkout": ".upstream/follow-lightnav0",
+    "url": "https://github.com/lightorigins/LightNav-0",
+    "revision": "3015508b70fb6e30bbd66701e94c9b916dcb8df8",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    }
+  },
+  {
+    "checkout": ".upstream/follow-lightnav05",
+    "url": "https://github.com/lightorigins/LightNav-0.5",
+    "revision": "56fceb8ee07b0cdbc46230719829bf0813a7fe33",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "6c74d4556ae4bcff2b3c0aa4e29ed0f736dfdb8bdf58ebe482a66f4c14f0f1fb"
+    }
+  },
+  {
+    "checkout": ".upstream/follow-minicpm-robot",
+    "url": "https://github.com/OpenBMB/MiniCPM-Robot",
+    "revision": "f666593066641d2c0cef06bc17bfb1e954547674",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "ed406234bb13e82e830356d84e80ffe9d2206bdc1eddb5f0effba274204cfe5a"
+    }
+  },
+  {
+    "checkout": ".upstream/follow-nav2",
+    "url": "https://github.com/ros-navigation/navigation2",
+    "revision": "94d1c2a345dda6ff637e6a72c9101d927ee99f19",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "e71fcb65bd31cdbdcf50cf43ab87a0c600ea3ec407495c2e15d1e68bc9c3bfc1"
+    }
+  },
+  {
+    "checkout": ".upstream/follow-nomad",
+    "url": "https://github.com/PrieureDeSion/visualnav-transformer",
+    "revision": "dca79815b704e5aa9c6bdc3082351f9e3b2848c2",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "d21d985bbb4cf1621a8276a545860a9109804030bc273e08149b4191f81ac3ba"
+    }
+  },
+  {
+    "checkout": ".upstream/follow-oa-vat",
+    "url": "https://github.com/SHWplus/OA-VAT",
+    "revision": "93745e31b4e678475b665f97d73c24441208114d",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {}
+  },
+  {
+    "checkout": ".upstream/follow-offline-evt",
+    "url": "https://github.com/wukui-muc/Offline_RL_Active_Tracking",
+    "revision": "00639410e39e4756f59882cfdeef8eda0b43be5b",
+    "modified_tracked": 1,
+    "untracked_entries": 0,
+    "root_notices": {}
+  },
+  {
+    "checkout": ".upstream/follow-omnivla",
+    "url": "https://github.com/NHirose/OmniVLA",
+    "revision": "5182600cb4a9ee07684e17cdd2a6cbafc56b8a68",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "4d78c714911991cccfffb34a6f7cb4cf3bff613b95556771b064d63a5147bcfe"
+    }
+  },
+  {
+    "checkout": ".upstream/follow-omtrackvla",
+    "url": "https://github.com/om-ai-lab/OmTrackVLA",
+    "revision": "e9cb1fbd57f8dbcf98c460914251cbcbe20f2f57",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {}
+  },
+  {
+    "checkout": ".upstream/follow-openai-clip",
+    "url": "https://github.com/openai/CLIP",
+    "revision": "d05afc436d78f1c48dc0dbf8e5980a9d471f35f6",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "987e63b32f6c89ff5160e429458a872ff048e6860b590a3912e938f9da8f14db"
+    }
+  },
+  {
+    "checkout": ".upstream/follow-qwen-robotnav",
+    "url": "https://github.com/QwenLM/Qwen-RobotNav",
+    "revision": "f74cf1f6079300aee6e40e03858da2f98b1b7261",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {}
+  },
+  {
+    "checkout": ".upstream/follow-refertrack",
+    "url": "https://github.com/MedlarTea/referTrack",
+    "revision": "80f8529e182c6a5cb6984d8a6b7d3e8cb1f3a588",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "fe5302eefe1169cbf05e2261661cbe26d7f98d152d92d8bdbca4c0f432a850fd"
+    }
+  },
+  {
+    "checkout": ".upstream/follow-stopwatch",
+    "url": "https://github.com/amazon-far/stopwatch",
+    "revision": "bda73cbab833dcb72af23d24067bad2b56ca5ef1",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  },
+  {
+    "checkout": ".upstream/follow-trackvla",
+    "url": "https://github.com/shaoanwang/TrackVLA",
+    "revision": "c69f9d98a73c8c9d16c7cf49351354c32d8bc0cd",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {}
+  },
+  {
+    "checkout": ".upstream/follow-visp",
+    "url": "https://github.com/lagadic/visp",
+    "revision": "7ba10de1217603b0593f6aa8346fdbad738c7c4c",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE.txt": "9abb9d16f325172c4e7b107dac49bc7d5e931c9b9459322698edc087dc12c25a"
+    }
+  },
+  {
+    "checkout": ".upstream/follow-vlx-go",
+    "url": "https://github.com/om-ai-lab/VLX-Go",
+    "revision": "1818ba22e2c8e472653b60fa57eaea9bd14743c5",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    }
+  },
+  {
+    "checkout": ".upstream/gazebo-calibration-11.15.1",
+    "url": "https://github.com/gazebosim/gazebo-classic",
+    "revision": "b22c6e15e52299865b31093b8feebc9ca19e26e8",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "COPYING": "e1925845017bf307c7d465af432e8bb20cbb6ce17b10cd323af59da717753075",
+      "LICENSE": "d26974a952e546ec998cc18efa7a043b33d5edc06d3019ba1bad453955051968"
+    }
+  },
+  {
+    "checkout": ".upstream/gazebo-classic-11.15.1",
+    "url": "https://github.com/gazebosim/gazebo-classic",
+    "revision": "b22c6e15e52299865b31093b8feebc9ca19e26e8",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "COPYING": "e1925845017bf307c7d465af432e8bb20cbb6ce17b10cd323af59da717753075",
+      "LICENSE": "d26974a952e546ec998cc18efa7a043b33d5edc06d3019ba1bad453955051968"
+    }
+  },
+  {
+    "checkout": ".upstream/gazebo-linkage-tutorials",
+    "url": "https://github.com/osrf/gazebo_tutorials",
+    "revision": "5413e61d9dfb47a2ce5880b4e7ab184608728713",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {}
+  },
+  {
+    "checkout": ".upstream/gazebo-models",
+    "url": "https://github.com/osrf/gazebo_models",
+    "revision": "8163eb4b5e7e21985c6591d1c0bfb56468c0093f",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "776eee6c1a315c1acca92898edb797a9549c71da0e41dcb0eb6864df6301678e"
+    }
+  },
+  {
+    "checkout": ".upstream/gazebo-ros-pkgs",
+    "url": "https://github.com/ros-simulation/gazebo_ros_pkgs",
+    "revision": "cd9cc952402375be5f274f39b29399c4087aa839",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {}
+  },
+  {
+    "checkout": ".upstream/hiwonder-puppypi-docs",
+    "url": "https://github.com/Hiwonder-docs/PuppyPi",
+    "revision": "3c883537cc105a1c11d5c8e63531bb0b215ecac0",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {}
+  },
+  {
+    "checkout": ".upstream/hiwonder-puppypi-ros1",
+    "url": "https://github.com/Hiwonder/PuppyPi-ROS",
+    "revision": "210708b5f89c1efa176a707599830d6c1970d52e",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {}
+  },
+  {
+    "checkout": ".upstream/hiwonder-puppypi-ros2",
+    "url": "https://github.com/Hiwonder/PuppyPi-ROS",
+    "revision": "dfff97c42331f97497050a5558e650bde41bf54d",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {}
+  },
+  {
+    "checkout": ".upstream/lauren-tan-pstack",
+    "url": "https://github.com/cursor/plugins",
+    "revision": "2d63484fd8cfee92618c79d2131d5e53822cb40f",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {}
+  },
+  {
+    "checkout": ".upstream/mediamtx-v1.21.3",
+    "url": "https://github.com/bluenviron/mediamtx",
+    "revision": "9540cb6c1d9f1e9351fcc4ded3afc249ffff22bc",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "ecae73b0a23185a35a1222edc0aae5245bb9739420bad0125b0c42e935301a80"
+    }
+  },
+  {
+    "checkout": ".upstream/mind-palace",
+    "url": "https://github.com/mind-palace-laeqa/benchmark",
+    "revision": "b59be261f9508c3a355a8afa0d495eeba0417d68",
+    "modified_tracked": 0,
+    "untracked_entries": 1,
+    "root_notices": {
+      "LICENSE": "289b014a65b589e8f433232c202af92e9e8ab7ed9687a71c372b724114477807"
+    }
+  },
+  {
+    "checkout": ".upstream/opencv-calibration-4.2.0",
+    "url": "https://github.com/opencv/opencv",
+    "revision": "bda89a6469aa79ecd8713967916bd754bff1d931",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "c3596f2f886631ac49af2c9a201ca559f850bb5726bdc25eacbe2369a70caad9"
+    }
+  },
+  {
+    "checkout": ".upstream/opencv-calibration-5.0.0",
+    "url": "https://github.com/opencv/opencv",
+    "revision": "40738fb16ceddb5fb3fea747585f7ce6abb0605b",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  },
+  {
+    "checkout": ".upstream/opencv-segmentation",
+    "url": "https://github.com/opencv/opencv",
+    "revision": "fe38fc608f6acb8b68953438a62305d8318f4fcd",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  },
+  {
+    "checkout": ".upstream/orocos-kinematics-dynamics",
+    "url": "https://github.com/orocos/orocos_kinematics_dynamics",
+    "revision": "eaa92da4bbc2f6156d1f1a895c76ac16fd832a20",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {}
+  },
+  {
+    "checkout": ".upstream/panzoom",
+    "url": "https://github.com/timmywil/panzoom",
+    "revision": "1c8de6bc5d644419f22319243cb013aa2dda9ef7",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {}
+  },
+  {
+    "checkout": ".upstream/puppypi-cpg-paper",
+    "url": "https://github.com/likaiwu439-prog/plos-data",
+    "revision": "48e0090a08c8c159bea0b5432b781241b4eb016a",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {}
+  },
+  {
+    "checkout": ".upstream/puppypi-device-20261112/pi-host/files/home/pi/third_party/world_canvas_msgs",
+    "url": "https://github.com/corot/world_canvas_msgs",
+    "revision": "5a44b86cf42a7feb16b15b26f3c5af05f8243736",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {}
+  },
+  {
+    "checkout": ".upstream/qgroundcontrol-ui-v5.0.8",
+    "url": "https://github.com/mavlink/qgroundcontrol",
+    "revision": "e0816c957602789200ae5ba0af45217f0f2f1db4",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE-APACHE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "LICENSE-GPL": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    }
+  },
+  {
+    "checkout": ".upstream/robot-dog-sdk-inspection",
+    "url": "https://github.com/XiaoZi-Li/robot-dog",
+    "revision": "d01ab2f012352b0dd2166cf0c99cbe5d508200a3",
+    "modified_tracked": 5930,
+    "untracked_entries": 0,
+    "root_notices": {}
+  },
+  {
+    "checkout": ".upstream/room-active-neural-slam",
+    "url": "https://github.com/devendrachaplot/Neural-SLAM",
+    "revision": "8876e1eafff5414e92d72347d89488d970a4f6b2",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "1f1d4aa4cea9dc0b9bd77bbf9da736fcc598306b9f70dfafcd0837840f52d3d9"
+    }
+  },
+  {
+    "checkout": ".upstream/room-explore-ros1",
+    "url": "https://github.com/hrnr/m-explore",
+    "revision": "712bdd41027b645c9c876a4c0071478f090825ea",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "102cbf421c52ab32c7ce8cf4fd675a85573ea96da29a2573c429183930e397ec"
+    }
+  },
+  {
+    "checkout": ".upstream/room-l3mvn",
+    "url": "https://github.com/ybgdgh/L3MVN",
+    "revision": "204250c26060f32e3fb4a3dbba196d2e97fcfc82",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {}
+  },
+  {
+    "checkout": ".upstream/room-navigation-ros1",
+    "url": "https://github.com/ros-planning/navigation",
+    "revision": "f44bb1fc2810399165115cc98b530fe4b9397c18",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {}
+  },
+  {
+    "checkout": ".upstream/room-networkx",
+    "url": "https://github.com/networkx/networkx",
+    "revision": "4fa222d2fb157e1b7f8c753c9f92e5907d1ddeb4",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE.txt": "3cf7c3a179d817b23b8b8568211769fefdf93797d207d984b8b2fa24d0220b33"
+    }
+  },
+  {
+    "checkout": ".upstream/ros-control-0.20.0",
+    "url": "https://github.com/ros-controls/ros_control",
+    "revision": "6b9fd8b3605e047ae1b925857c92998074c803c4",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "a50fa813d0163405068e12815c8f9e6d1fc27423456ca068f7902545985d6f94"
+    }
+  },
+  {
+    "checkout": ".upstream/ros-controllers-0.22.0",
+    "url": "https://github.com/ros-controls/ros_controllers",
+    "revision": "c2348e85abf35cf33cf654a84d61db206abe9a73",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "a50fa813d0163405068e12815c8f9e6d1fc27423456ca068f7902545985d6f94"
+    }
+  },
+  {
+    "checkout": ".upstream/ros-controllers-noetic",
+    "url": "https://github.com/ros-controls/ros_controllers",
+    "revision": "c2348e85abf35cf33cf654a84d61db206abe9a73",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "a50fa813d0163405068e12815c8f9e6d1fc27423456ca068f7902545985d6f94"
+    }
+  },
+  {
+    "checkout": ".upstream/ros-kdl-parser",
+    "url": "https://github.com/ros/kdl_parser",
+    "revision": "74d4ee3bc6938de8ae40a700997baef06114ea1b",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {}
+  },
+  {
+    "checkout": ".upstream/sam-hq-research",
+    "url": "https://github.com/SysCV/sam-hq",
+    "revision": "e696978d60352dc9a26b12631cd91781502c6546",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    }
+  },
+  {
+    "checkout": ".upstream/scipy-calibration-1.15.3",
+    "url": "https://github.com/scipy/scipy",
+    "revision": "e29dcb65a2040f04819b426a04b60d44a8f69c04",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE.txt": "c29fb8e5936f33237a8b15256b4c6e93037f05bbf58c3d7b5755aede4c200173",
+      "LICENSES_bundled.txt": "f4ada3cd282abfbad5d3a1a47180797f52364c5d3d29ffca0e8e99bd19938745"
+    }
+  },
+  {
+    "checkout": ".upstream/scipy-calibration-1.3.3",
+    "url": "https://github.com/scipy/scipy",
+    "revision": "802f4eac0eadd6c1372b0cf6c04d97ea26c00c57",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE.txt": "904942f7df1dc0f4a48af8d72405854fd96497bd1fe9ddb2c69d1797c22dfcd7"
+    }
+  },
+  {
+    "checkout": ".upstream/segnext-interactive",
+    "url": "https://github.com/uncbiag/SegNext",
+    "revision": "4c45ce8bfa8d3121d36d71f0ff263555805dad89",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "b7e8896de07ca3136853a8b2c45102986129ea664bd22ca0a2414710c8e0aeea"
+    }
+  },
+  {
+    "checkout": ".upstream/stanford-quadruped",
+    "url": "https://github.com/stanfordroboticsclub/StanfordQuadruped",
+    "revision": "dc0c5e2089cf2c0aac3c59982a4f140c31803175",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "8194b844eb6763d58e5e115213ac7b0d3e3f0c9cc55052fe9bd7b10d1c2ddb3b"
+    }
+  },
+  {
+    "checkout": ".upstream/starlette-1.10.0",
+    "url": "https://github.com/Kludex/starlette",
+    "revision": "8aa828ceaff764a2e57932fb42fdf105a47c4c83",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE.md": "dcb95677a02240243187e964f941847d19b17821cf99e5afae684fab328c19bf"
+    }
+  },
+  {
+    "checkout": ".upstream/telemetry-mcap",
+    "url": "https://github.com/foxglove/mcap",
+    "revision": "23d6c627a27ac089d418d9e7f8cdcef9ed86dac1",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "da11235665c17d4c1634072dae92b8ba1b38d6fdde2ccf19a6bbede33253f58d"
+    }
+  },
+  {
+    "checkout": ".upstream/telemetry-psutil",
+    "url": "https://github.com/giampaolo/psutil",
+    "revision": "1186ee265daba1d6f57139c2e39a0daf5e0cdb66",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "b89c063b3786e28e0c0a38f1931db61fed35e69dd2a2966fbecffee0f46c8d10"
+    }
+  },
+  {
+    "checkout": ".upstream/telemetry-uplot",
+    "url": "https://github.com/leeoniya/uPlot",
+    "revision": "e9066c18f29593bf60e7b635fe08d271b434b42d",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "8f989229699b4fe2f1a0432d0e9edc338a8a911e250e2d1b01ecd770a5f5b1bd"
+    }
+  },
+  {
+    "checkout": ".upstream/teleop-twist-joy-ros1",
+    "url": "https://github.com/ros-teleop/teleop_twist_joy",
+    "revision": "7354bbeacd274665145f55c8b9f9937c0d9efadf",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE.txt": "b65a4b28aedc281e9e2fd9230adfafc300bb84eec01e7e7c5a1e5fec463a49cb"
+    }
+  },
+  {
+    "checkout": ".upstream/ui-cockpit",
+    "url": "https://github.com/bluerobotics/cockpit",
+    "revision": "6612c5bf414d8f46cf03f35ca913ac7fb35019d3",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE-Cockpit-Custom.md": "39c756103461c5af1a2e7657bf2b9a20a1f397416bb630318233e38c7d16691c",
+      "LICENSE-agplv3.md": "cf968c541adcfbd924d29c5a39d380908eb64b962160c885e800ec32d6663998",
+      "LICENSE.md": "25fbf310fb1b36c3c20ddf4f68a1ab75d7d4ed9894be99a1d9df9ca518a41397"
+    }
+  },
+  {
+    "checkout": ".upstream/ui-qgroundcontrol",
+    "url": "https://github.com/mavlink/qgroundcontrol",
+    "revision": "36436db319c731b70ab25dd3178896c4c22c75f6",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE-APACHE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "LICENSE-GPL": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    }
+  },
+  {
+    "checkout": ".upstream/usb_cam-0.3.7",
+    "url": "https://github.com/ros-drivers/usb_cam",
+    "revision": "addab4a65fdf65c460fec2cc3eee8fab94699370",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "e933a42761433025973ededd034740096fa523f0019049b2c55678e0dfad5ffd"
+    }
+  },
+  {
+    "checkout": ".upstream/uss-project-page",
+    "url": "https://github.com/AresCheah/uss-project-page",
+    "revision": "4940a092419266650c7162c7919d1a64f979244b",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {}
+  },
+  {
+    "checkout": ".upstream/uss-project-page-20261112",
+    "url": "https://github.com/arescheah/uss-project-page",
+    "revision": "cccfe98262f4542da585097811156d4e37494bc9",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {}
+  },
+  {
+    "checkout": ".upstream/vla-start-suppression",
+    "url": "https://github.com/zebehn/vla-start-suppression",
+    "revision": "a3d6591ae26eb9e952ea601ba63bafec4913a845",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "d7819660283fcae066c1f3d5472b62bbde4ce35f8eb925e9bbe3922e7b1c35a4"
+    }
+  },
+  {
+    "checkout": ".upstream/yoloe",
+    "url": "https://github.com/THU-MIG/yoloe",
+    "revision": "40cd606cabdbe2b566d6f14a6b162c89206e9a1b",
+    "modified_tracked": 0,
+    "untracked_entries": 0,
+    "root_notices": {
+      "LICENSE": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    }
+  }
+]

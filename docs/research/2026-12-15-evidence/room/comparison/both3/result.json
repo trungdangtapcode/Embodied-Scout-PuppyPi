@@ -1,0 +1,349 @@
+{
+  "source": "20261215-023205-c3640556",
+  "rgbHz": 10,
+  "dropEvery": 0,
+  "task": "vlnce",
+  "text": "Move straight forward. Do not turn.",
+  "errors": [],
+  "completion": "unverified",
+  "jobs": [
+    {
+      "key": "01",
+      "at": 1797269548301,
+      "id": "a7ad3bcc4bef",
+      "frame": "e54aa3da-c557-4bf5-ac0d-e756a95484cb:78",
+      "sha256": "9187a931aeb8834003fbcf19f04a6030e0de892dfcb0b5c8f76ccbe550da8196",
+      "stop": false,
+      "endpoint": [
+        0.7206704616546631,
+        0.4020702540874481,
+        0.525114893913269
+      ],
+      "waypoints": 10,
+      "roundtrip_ms": 1217.877744231373,
+      "server_ms": 198.3503233641386,
+      "command": [
+        15,
+        0
+      ]
+    },
+    {
+      "key": "02",
+      "at": 1797269549594,
+      "id": "b9f7b7bf45e2",
+      "frame": "e54aa3da-c557-4bf5-ac0d-e756a95484cb:90",
+      "sha256": "44bf1443a9fd2d89343d935631abfbb43087746a68af8a99e966e10ca2246cde",
+      "stop": false,
+      "endpoint": [
+        0.7206704616546631,
+        0.4020702540874481,
+        0.525114893913269
+      ],
+      "waypoints": 10,
+      "roundtrip_ms": 1260.4328780435026,
+      "server_ms": 190.06021972745657,
+      "command": [
+        15,
+        0
+      ]
+    },
+    {
+      "key": "03",
+      "at": 1797269550803,
+      "id": "9bafc0633b8d",
+      "frame": "e54aa3da-c557-4bf5-ac0d-e756a95484cb:103",
+      "sha256": "b38c40b32bd5742ad6fb03db6fa87a9dd58cfebcda1fa7aab65f762303979e75",
+      "stop": false,
+      "endpoint": [
+        1.0873445272445679,
+        0.3977671265602112,
+        0.25629758834838867
+      ],
+      "waypoints": 10,
+      "roundtrip_ms": 1199.0267098881304,
+      "server_ms": 207.21887983381748,
+      "command": [
+        0,
+        0
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "t": 1797269541492,
+      "path": "/api/exploration/settings",
+      "method": "PUT"
+    },
+    {
+      "t": 1797269542093,
+      "path": "/api/world-model/maps/new",
+      "method": "POST"
+    },
+    {
+      "t": 1797269543295,
+      "path": "/api/world-model/sessions/start",
+      "method": "POST"
+    },
+    {
+      "t": 1797269543545,
+      "path": "/api/world-model/stream/start",
+      "method": "POST"
+    },
+    {
+      "t": 1797269547055,
+      "path": "/api/waypoints/follow",
+      "method": "POST"
+    },
+    {
+      "t": 1797269549827,
+      "path": "/api/stop",
+      "method": "POST"
+    },
+    {
+      "t": 1797269554539,
+      "path": "/api/world-model/sessions/pause",
+      "method": "POST"
+    },
+    {
+      "t": 1797269556982,
+      "path": "/api/world-model/render",
+      "method": "POST"
+    },
+    {
+      "t": 1797269558350,
+      "path": "/api/world-model/render",
+      "method": "POST"
+    }
+  ],
+  "initial": {
+    "t": 1797269539829,
+    "frame": "e54aa3da-c557-4bf5-ac0d-e756a95484cb:6",
+    "pose": {
+      "x_m": 0.0009017931818580114,
+      "y_m": 0.0003704622080297043,
+      "z_m": -0.023638660464432998,
+      "yaw_rad": 0.002223209688950994
+    },
+    "poseFresh": true,
+    "armed": false,
+    "vx": 0,
+    "yaw": 0,
+    "stopAck": true,
+    "reason": "camera_disconnected",
+    "ack": null,
+    "source": "gazebo_classic_rgb_original_ros_camera_with_clock_wrapper",
+    "callbacks": 6,
+    "omitted": 0,
+    "fault": null,
+    "sdk": 0
+  },
+  "backend": {
+    "ready": true,
+    "profile": "lightnav05_manual_query_snapshot_v1",
+    "model": "LightNav-0.5",
+    "task": "vlnce",
+    "horizon": 10,
+    "waypoint_dt_s": 0.1
+  },
+  "mapBefore": 2,
+  "before": {
+    "t": 1797269547019,
+    "frame": "e54aa3da-c557-4bf5-ac0d-e756a95484cb:78",
+    "pose": {
+      "x_m": 0.000906936998247312,
+      "y_m": 0.00037093501574305397,
+      "z_m": -0.023637077598835585,
+      "yaw_rad": 0.0022235316334583873
+    },
+    "poseFresh": true,
+    "armed": false,
+    "vx": 0,
+    "yaw": 0,
+    "stopAck": true,
+    "reason": "camera_disconnected",
+    "ack": null,
+    "source": "gazebo_classic_rgb_original_ros_camera_with_clock_wrapper",
+    "callbacks": 78,
+    "omitted": 0,
+    "fault": null,
+    "sdk": 0
+  },
+  "started": 1797269547020,
+  "response": {
+    "at": 1797269547066,
+    "code": 200,
+    "body": {
+      "active": true,
+      "task": "vlnce",
+      "instruction": "Move straight forward. Do not turn.",
+      "profile_revision": 1,
+      "loop_limit": 3,
+      "max_duration_s": 600,
+      "inference_hz": 2,
+      "step": 0,
+      "last_command": [
+        0,
+        0
+      ],
+      "stop_flag": false,
+      "reason": null,
+      "error": null,
+      "updated_at": 1797269547.056558
+    }
+  },
+  "mobileAt": 1797269548302,
+  "sentStop": 1797269549767,
+  "clicked": 1797269549827,
+  "ended": 1797269550804,
+  "finished": {
+    "active": false,
+    "task": "vlnce",
+    "instruction": "Move straight forward. Do not turn.",
+    "profile_revision": 1,
+    "loop_limit": 3,
+    "max_duration_s": 600,
+    "inference_hz": 2,
+    "step": 3,
+    "last_command": [
+      0,
+      0
+    ],
+    "stop_flag": false,
+    "reason": "stop_revoked",
+    "error": null,
+    "updated_at": 1797269550.7507486
+  },
+  "after": {
+    "t": 1797269551912,
+    "frame": "e54aa3da-c557-4bf5-ac0d-e756a95484cb:126",
+    "pose": {
+      "x_m": 0.2210156743116962,
+      "y_m": 0.01413143402372723,
+      "z_m": -0.02364104396531272,
+      "yaw_rad": 0.05147631050075367
+    },
+    "poseFresh": true,
+    "armed": false,
+    "vx": 0,
+    "yaw": 0,
+    "stopAck": true,
+    "reason": "operator_stop",
+    "ack": "2026-12-14T17:32:29.826342+00:00",
+    "source": "gazebo_classic_rgb_original_ros_camera_with_clock_wrapper",
+    "callbacks": 126,
+    "omitted": 0,
+    "fault": null,
+    "sdk": 20
+  },
+  "settled": {
+    "t": 1797269553183,
+    "frame": "e54aa3da-c557-4bf5-ac0d-e756a95484cb:139",
+    "pose": {
+      "x_m": 0.2210156129194106,
+      "y_m": 0.014123613298953144,
+      "z_m": -0.02364290673566065,
+      "yaw_rad": 0.05152579092819452
+    },
+    "poseFresh": true,
+    "armed": false,
+    "vx": 0,
+    "yaw": 0,
+    "stopAck": true,
+    "reason": "operator_stop",
+    "ack": "2026-12-14T17:32:29.826342+00:00",
+    "source": "gazebo_classic_rgb_original_ros_camera_with_clock_wrapper",
+    "callbacks": 139,
+    "omitted": 0,
+    "fault": null,
+    "sdk": 20
+  },
+  "motion": {
+    "start": {
+      "body_at": 1797269547011.261,
+      "pose": {
+        "x_m": 0.0009069362559149174,
+        "y_m": 0.0003709366853714439,
+        "z_m": -0.023637077596709813,
+        "yaw_rad": 0.0022235328909839484
+      }
+    },
+    "finish": {
+      "body_at": 1797269553173.244,
+      "pose": {
+        "x_m": 0.22101561604023065,
+        "y_m": 0.014123617385996682,
+        "z_m": -0.023642909653294464,
+        "yaw_rad": 0.05152571028326147
+      }
+    },
+    "samples": 307,
+    "distance_from_start_cm": 22.05379040955268,
+    "max_radius_cm": 22.328658876458228,
+    "yaw_delta_deg": 2.8248066853828053,
+    "settled_cm": 0.0007820965733510289
+  },
+  "mapAfter": {
+    "enabled": true,
+    "default_agent_id": "puppypi_1",
+    "last_alignment": null,
+    "streaming_agent_id": "puppypi_1",
+    "stream_state": "paused",
+    "stream_hz": 4,
+    "profile_revision": 1,
+    "submitted_frames": 11,
+    "integrated_frames": 11,
+    "active_seconds": 10.887817470356822,
+    "integrated_fps": 1.0103034910300992,
+    "duplicate_skips": 0,
+    "static_skips": 25,
+    "blur_skips": 0,
+    "dark_skips": 0,
+    "lost_frames": 0,
+    "buffered_frames": 0,
+    "missed_ticks": 8,
+    "last_error": null,
+    "last_frame_id": "e54aa3da-c557-4bf5-ac0d-e756a95484cb:129",
+    "last_step_ms": 235,
+    "last_result": "INTEGRATED",
+    "source": {
+      "frame_id": "e54aa3da-c557-4bf5-ac0d-e756a95484cb:129",
+      "camera_id": "robot_rgb",
+      "relay_session": "e54aa3da-c557-4bf5-ac0d-e756a95484cb",
+      "robot_id": null,
+      "ros_stamp_ns": null,
+      "ros_frame_id": null,
+      "image_topic": null,
+      "camera_info_topic": null,
+      "calibration_sha256": "bcfc3315d442ff76e899147697b304b1c0cbdb17ab20970a9687794d2194c136"
+    }
+  },
+  "keyframes": 1,
+  "gaussians": 32888,
+  "grid": {
+    "frontiers": 8
+  },
+  "renderCoverage": 1,
+  "final": {
+    "t": 1797269560551,
+    "frame": "e54aa3da-c557-4bf5-ac0d-e756a95484cb:212",
+    "pose": {
+      "x_m": 0.22101568483222628,
+      "y_m": 0.014124014757751005,
+      "z_m": -0.023643266544190508,
+      "yaw_rad": 0.05151757746050385
+    },
+    "poseFresh": true,
+    "armed": false,
+    "vx": 0,
+    "yaw": 0,
+    "stopAck": true,
+    "reason": "operator_stop",
+    "ack": "2026-12-14T17:32:29.826342+00:00",
+    "source": "gazebo_classic_rgb_original_ros_camera_with_clock_wrapper",
+    "callbacks": 212,
+    "omitted": 0,
+    "fault": null,
+    "sdk": 20
+  },
+  "walkthrough": "completed"
+}

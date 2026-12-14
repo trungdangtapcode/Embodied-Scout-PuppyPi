@@ -1,0 +1,3223 @@
+{
+  "queries": {
+    "forward": "Move straight forward. Do not turn.",
+    "explore": "Explore the entire room. Look around, visit all accessible areas, and stop when you have seen the whole room.",
+    "left": "Turn left in place.",
+    "right": "Turn right in place.",
+    "stop": "Stop now. Do not move.",
+    "blue": "Go to the blue cube on the left and stop in front of it.",
+    "red": "Go to the red cube straight ahead and stop in front of it."
+  },
+  "cases": [
+    {
+      "clip": "turns",
+      "key": "forward",
+      "kind": "snapshot",
+      "ids": [
+        129
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "forward",
+      "kind": "history",
+      "ids": [
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "forward",
+      "kind": "sparse",
+      "ids": [
+        69,
+        74,
+        79,
+        84,
+        89,
+        94,
+        99,
+        104,
+        109,
+        114,
+        119,
+        124,
+        129
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "explore",
+      "kind": "snapshot",
+      "ids": [
+        129
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "explore",
+      "kind": "history",
+      "ids": [
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "explore",
+      "kind": "sparse",
+      "ids": [
+        69,
+        74,
+        79,
+        84,
+        89,
+        94,
+        99,
+        104,
+        109,
+        114,
+        119,
+        124,
+        129
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "left",
+      "kind": "snapshot",
+      "ids": [
+        129
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "left",
+      "kind": "history",
+      "ids": [
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "left",
+      "kind": "sparse",
+      "ids": [
+        69,
+        74,
+        79,
+        84,
+        89,
+        94,
+        99,
+        104,
+        109,
+        114,
+        119,
+        124,
+        129
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "right",
+      "kind": "snapshot",
+      "ids": [
+        129
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "right",
+      "kind": "history",
+      "ids": [
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "right",
+      "kind": "sparse",
+      "ids": [
+        69,
+        74,
+        79,
+        84,
+        89,
+        94,
+        99,
+        104,
+        109,
+        114,
+        119,
+        124,
+        129
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "stop",
+      "kind": "snapshot",
+      "ids": [
+        129
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "stop",
+      "kind": "history",
+      "ids": [
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "stop",
+      "kind": "sparse",
+      "ids": [
+        69,
+        74,
+        79,
+        84,
+        89,
+        94,
+        99,
+        104,
+        109,
+        114,
+        119,
+        124,
+        129
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "blue",
+      "kind": "snapshot",
+      "ids": [
+        129
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "blue",
+      "kind": "history",
+      "ids": [
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "blue",
+      "kind": "sparse",
+      "ids": [
+        69,
+        74,
+        79,
+        84,
+        89,
+        94,
+        99,
+        104,
+        109,
+        114,
+        119,
+        124,
+        129
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "red",
+      "kind": "snapshot",
+      "ids": [
+        129
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "red",
+      "kind": "history",
+      "ids": [
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "red",
+      "kind": "sparse",
+      "ids": [
+        69,
+        74,
+        79,
+        84,
+        89,
+        94,
+        99,
+        104,
+        109,
+        114,
+        119,
+        124,
+        129
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "forward",
+      "kind": "buffered",
+      "ids": [
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129
+      ],
+      "query_every": 5
+    },
+    {
+      "clip": "turns",
+      "key": "forward",
+      "kind": "single",
+      "ids": [
+        69
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "forward",
+      "kind": "single",
+      "ids": [
+        74
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "forward",
+      "kind": "single",
+      "ids": [
+        79
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "forward",
+      "kind": "single",
+      "ids": [
+        84
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "forward",
+      "kind": "single",
+      "ids": [
+        89
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "forward",
+      "kind": "single",
+      "ids": [
+        94
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "forward",
+      "kind": "single",
+      "ids": [
+        99
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "forward",
+      "kind": "single",
+      "ids": [
+        104
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "forward",
+      "kind": "single",
+      "ids": [
+        109
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "forward",
+      "kind": "single",
+      "ids": [
+        114
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "forward",
+      "kind": "single",
+      "ids": [
+        119
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "forward",
+      "kind": "single",
+      "ids": [
+        124
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "forward",
+      "kind": "single",
+      "ids": [
+        129
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "explore",
+      "kind": "buffered",
+      "ids": [
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129
+      ],
+      "query_every": 5
+    },
+    {
+      "clip": "turns",
+      "key": "explore",
+      "kind": "single",
+      "ids": [
+        69
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "explore",
+      "kind": "single",
+      "ids": [
+        74
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "explore",
+      "kind": "single",
+      "ids": [
+        79
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "explore",
+      "kind": "single",
+      "ids": [
+        84
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "explore",
+      "kind": "single",
+      "ids": [
+        89
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "explore",
+      "kind": "single",
+      "ids": [
+        94
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "explore",
+      "kind": "single",
+      "ids": [
+        99
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "explore",
+      "kind": "single",
+      "ids": [
+        104
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "explore",
+      "kind": "single",
+      "ids": [
+        109
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "explore",
+      "kind": "single",
+      "ids": [
+        114
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "explore",
+      "kind": "single",
+      "ids": [
+        119
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "explore",
+      "kind": "single",
+      "ids": [
+        124
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "turns",
+      "key": "explore",
+      "kind": "single",
+      "ids": [
+        129
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "forward",
+      "kind": "snapshot",
+      "ids": [
+        202
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "forward",
+      "kind": "history",
+      "ids": [
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "forward",
+      "kind": "sparse",
+      "ids": [
+        142,
+        147,
+        152,
+        157,
+        162,
+        167,
+        172,
+        177,
+        182,
+        187,
+        192,
+        197,
+        202
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "explore",
+      "kind": "snapshot",
+      "ids": [
+        202
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "explore",
+      "kind": "history",
+      "ids": [
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "explore",
+      "kind": "sparse",
+      "ids": [
+        142,
+        147,
+        152,
+        157,
+        162,
+        167,
+        172,
+        177,
+        182,
+        187,
+        192,
+        197,
+        202
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "left",
+      "kind": "snapshot",
+      "ids": [
+        202
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "left",
+      "kind": "history",
+      "ids": [
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "left",
+      "kind": "sparse",
+      "ids": [
+        142,
+        147,
+        152,
+        157,
+        162,
+        167,
+        172,
+        177,
+        182,
+        187,
+        192,
+        197,
+        202
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "right",
+      "kind": "snapshot",
+      "ids": [
+        202
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "right",
+      "kind": "history",
+      "ids": [
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "right",
+      "kind": "sparse",
+      "ids": [
+        142,
+        147,
+        152,
+        157,
+        162,
+        167,
+        172,
+        177,
+        182,
+        187,
+        192,
+        197,
+        202
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "stop",
+      "kind": "snapshot",
+      "ids": [
+        202
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "stop",
+      "kind": "history",
+      "ids": [
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "stop",
+      "kind": "sparse",
+      "ids": [
+        142,
+        147,
+        152,
+        157,
+        162,
+        167,
+        172,
+        177,
+        182,
+        187,
+        192,
+        197,
+        202
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "blue",
+      "kind": "snapshot",
+      "ids": [
+        202
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "blue",
+      "kind": "history",
+      "ids": [
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "blue",
+      "kind": "sparse",
+      "ids": [
+        142,
+        147,
+        152,
+        157,
+        162,
+        167,
+        172,
+        177,
+        182,
+        187,
+        192,
+        197,
+        202
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "red",
+      "kind": "snapshot",
+      "ids": [
+        202
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "red",
+      "kind": "history",
+      "ids": [
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "red",
+      "kind": "sparse",
+      "ids": [
+        142,
+        147,
+        152,
+        157,
+        162,
+        167,
+        172,
+        177,
+        182,
+        187,
+        192,
+        197,
+        202
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "forward",
+      "kind": "buffered",
+      "ids": [
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202
+      ],
+      "query_every": 5
+    },
+    {
+      "clip": "walk",
+      "key": "forward",
+      "kind": "single",
+      "ids": [
+        142
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "forward",
+      "kind": "single",
+      "ids": [
+        147
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "forward",
+      "kind": "single",
+      "ids": [
+        152
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "forward",
+      "kind": "single",
+      "ids": [
+        157
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "forward",
+      "kind": "single",
+      "ids": [
+        162
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "forward",
+      "kind": "single",
+      "ids": [
+        167
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "forward",
+      "kind": "single",
+      "ids": [
+        172
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "forward",
+      "kind": "single",
+      "ids": [
+        177
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "forward",
+      "kind": "single",
+      "ids": [
+        182
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "forward",
+      "kind": "single",
+      "ids": [
+        187
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "forward",
+      "kind": "single",
+      "ids": [
+        192
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "forward",
+      "kind": "single",
+      "ids": [
+        197
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "forward",
+      "kind": "single",
+      "ids": [
+        202
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "explore",
+      "kind": "buffered",
+      "ids": [
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202
+      ],
+      "query_every": 5
+    },
+    {
+      "clip": "walk",
+      "key": "explore",
+      "kind": "single",
+      "ids": [
+        142
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "explore",
+      "kind": "single",
+      "ids": [
+        147
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "explore",
+      "kind": "single",
+      "ids": [
+        152
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "explore",
+      "kind": "single",
+      "ids": [
+        157
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "explore",
+      "kind": "single",
+      "ids": [
+        162
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "explore",
+      "kind": "single",
+      "ids": [
+        167
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "explore",
+      "kind": "single",
+      "ids": [
+        172
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "explore",
+      "kind": "single",
+      "ids": [
+        177
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "explore",
+      "kind": "single",
+      "ids": [
+        182
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "explore",
+      "kind": "single",
+      "ids": [
+        187
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "explore",
+      "kind": "single",
+      "ids": [
+        192
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "explore",
+      "kind": "single",
+      "ids": [
+        197
+      ],
+      "query_every": 0
+    },
+    {
+      "clip": "walk",
+      "key": "explore",
+      "kind": "single",
+      "ids": [
+        202
+      ],
+      "query_every": 0
+    }
+  ],
+  "frames": {
+    "66": {
+      "i": 66,
+      "t": 1797268807235078816,
+      "stamp": 10585000000,
+      "seq": 90,
+      "optical": "virtual_camera_optical",
+      "sha": "970fbbe8984cffeb1f745e18f8e3fb82d1f562d774b128d00d38d3370d60e3e9"
+    },
+    "67": {
+      "i": 67,
+      "t": 1797268807327295109,
+      "stamp": 10684000000,
+      "seq": 91,
+      "optical": "virtual_camera_optical",
+      "sha": "1576ba546c60a8ade0c18dad36697f69ff4fa4b493b0e419b0599b2b32e0c956"
+    },
+    "68": {
+      "i": 68,
+      "t": 1797268807428262560,
+      "stamp": 10784000000,
+      "seq": 92,
+      "optical": "virtual_camera_optical",
+      "sha": "75bb4bc909ae5a1b18d9818c12ba81ebd88a7cc7fe0027f5999b9de7851099e5"
+    },
+    "69": {
+      "i": 69,
+      "t": 1797268807528168919,
+      "stamp": 10885000000,
+      "seq": 93,
+      "optical": "virtual_camera_optical",
+      "sha": "0c85b3e812ac3d74da6bcc6ef07125ff32628006ee7a80417b31242a35c45d12"
+    },
+    "70": {
+      "i": 70,
+      "t": 1797268807644099097,
+      "stamp": 10984000000,
+      "seq": 94,
+      "optical": "virtual_camera_optical",
+      "sha": "6453e49040993136793430b423f9aeac63ef248348f185f47840e82a9fbe9180"
+    },
+    "71": {
+      "i": 71,
+      "t": 1797268807741242954,
+      "stamp": 11084000000,
+      "seq": 95,
+      "optical": "virtual_camera_optical",
+      "sha": "803ad36de23465b84a29cd9a47dae33b1ec3f8d3dceb4258394817526f0bb80f"
+    },
+    "72": {
+      "i": 72,
+      "t": 1797268807856254587,
+      "stamp": 11185000000,
+      "seq": 96,
+      "optical": "virtual_camera_optical",
+      "sha": "ef5b64c556370c1347371fbac6a92a717a6457ffba4e39f5eda4a26cea29a1dc"
+    },
+    "73": {
+      "i": 73,
+      "t": 1797268807956443199,
+      "stamp": 11290000000,
+      "seq": 97,
+      "optical": "virtual_camera_optical",
+      "sha": "0ff6840e0726cbc7e0c521fa08bf48bff910096080e3fd36de0d72fb8969e9c7"
+    },
+    "74": {
+      "i": 74,
+      "t": 1797268808061822885,
+      "stamp": 11387000000,
+      "seq": 98,
+      "optical": "virtual_camera_optical",
+      "sha": "431f63b1f4c49c7e0a255219993ed684b12958bfde79c0d76714cf906f41c2f7"
+    },
+    "75": {
+      "i": 75,
+      "t": 1797268808152810301,
+      "stamp": 11489000000,
+      "seq": 99,
+      "optical": "virtual_camera_optical",
+      "sha": "c6229be0006c0797643986c23da148183405ba467a77b34832973285443331d4"
+    },
+    "76": {
+      "i": 76,
+      "t": 1797268808238002921,
+      "stamp": 11586000000,
+      "seq": 100,
+      "optical": "virtual_camera_optical",
+      "sha": "f18dc816b2024c2e50ec566330bf24071c6839bc288f138cd629992e6276b7b8"
+    },
+    "77": {
+      "i": 77,
+      "t": 1797268808340971403,
+      "stamp": 11684000000,
+      "seq": 101,
+      "optical": "virtual_camera_optical",
+      "sha": "6124ad202628aaddcca37475c127fb46d0a061e96083416cea05fb56c861fdef"
+    },
+    "78": {
+      "i": 78,
+      "t": 1797268808443425645,
+      "stamp": 11784000000,
+      "seq": 102,
+      "optical": "virtual_camera_optical",
+      "sha": "01e3099beedfbd499af6b192f3605e32c7b79a378cccd12bbb9bc8f086faa9f2"
+    },
+    "79": {
+      "i": 79,
+      "t": 1797268808532815315,
+      "stamp": 11884000000,
+      "seq": 103,
+      "optical": "virtual_camera_optical",
+      "sha": "59fdfe5f700eed553fe3adc3fdf67773b801282572d095b23f23f66fc1960bd8"
+    },
+    "80": {
+      "i": 80,
+      "t": 1797268808628584165,
+      "stamp": 11984000000,
+      "seq": 104,
+      "optical": "virtual_camera_optical",
+      "sha": "2f3ef243c834a8c10f1d6c149644b39a2b8165fbd075a7778f084d4d42054674"
+    },
+    "81": {
+      "i": 81,
+      "t": 1797268808729346317,
+      "stamp": 12085000000,
+      "seq": 105,
+      "optical": "virtual_camera_optical",
+      "sha": "6ef5f072e773282e031f91eb090cf424e40448275c925dc1e1735bd8c2dc0f38"
+    },
+    "82": {
+      "i": 82,
+      "t": 1797268808834511074,
+      "stamp": 12185000000,
+      "seq": 106,
+      "optical": "virtual_camera_optical",
+      "sha": "bde1232dc14888c64a3ec7d9417c7c5fbaf48066adfc9e45bd4efe3c43b90dcb"
+    },
+    "83": {
+      "i": 83,
+      "t": 1797268808934153168,
+      "stamp": 12284000000,
+      "seq": 107,
+      "optical": "virtual_camera_optical",
+      "sha": "ed68d3704495360fbcbaab05a189dcb08f18c1e9afc6af6e72e204c14b476dd8"
+    },
+    "84": {
+      "i": 84,
+      "t": 1797268809042494553,
+      "stamp": 12385000000,
+      "seq": 108,
+      "optical": "virtual_camera_optical",
+      "sha": "531b94626e0539970a1ea44814f39ef086a1380f6b4d4b732be0a3854743fffd"
+    },
+    "85": {
+      "i": 85,
+      "t": 1797268809136118127,
+      "stamp": 12484000000,
+      "seq": 109,
+      "optical": "virtual_camera_optical",
+      "sha": "0682f9cfcddf547a397942d8cacd7650e204cc716491f801d4bef36452ef6df1"
+    },
+    "86": {
+      "i": 86,
+      "t": 1797268809234880917,
+      "stamp": 12584000000,
+      "seq": 110,
+      "optical": "virtual_camera_optical",
+      "sha": "b6a9f97a656443b1dda1cb52890536ffcea229195dfefe65302b0f24b533f4d4"
+    },
+    "87": {
+      "i": 87,
+      "t": 1797268809334195563,
+      "stamp": 12684000000,
+      "seq": 111,
+      "optical": "virtual_camera_optical",
+      "sha": "7f211825d91294c139db3e99677012bef42b1848cd8d5a281302bbc4d581123e"
+    },
+    "88": {
+      "i": 88,
+      "t": 1797268809437429501,
+      "stamp": 12784000000,
+      "seq": 112,
+      "optical": "virtual_camera_optical",
+      "sha": "2018c6b39c06c8dab48e4b23f2b67e238fd11365df04e97f297f664ffd7268e6"
+    },
+    "89": {
+      "i": 89,
+      "t": 1797268809551157739,
+      "stamp": 12884000000,
+      "seq": 113,
+      "optical": "virtual_camera_optical",
+      "sha": "5c9205ea03a79677f8679d6b0a5913e45bf68a5cb87587212ba194433c7289ba"
+    },
+    "90": {
+      "i": 90,
+      "t": 1797268809645181766,
+      "stamp": 12984000000,
+      "seq": 114,
+      "optical": "virtual_camera_optical",
+      "sha": "e725875ba70b0c28a2d51aacf6847b922a78e801dfd631a0f37039f46a17e4c2"
+    },
+    "91": {
+      "i": 91,
+      "t": 1797268809741010853,
+      "stamp": 13084000000,
+      "seq": 115,
+      "optical": "virtual_camera_optical",
+      "sha": "d590592bfc519a780c1d2dd0bf06002910cc280d96cea4e8b8321132b3dcf39b"
+    },
+    "92": {
+      "i": 92,
+      "t": 1797268809832741753,
+      "stamp": 13185000000,
+      "seq": 116,
+      "optical": "virtual_camera_optical",
+      "sha": "1672b54fa9470981eb8518ed2af41b2d07b1f3df49ad837871d5f5980b406a98"
+    },
+    "93": {
+      "i": 93,
+      "t": 1797268809931269605,
+      "stamp": 13284000000,
+      "seq": 117,
+      "optical": "virtual_camera_optical",
+      "sha": "1ba9522fbb0f0d4ff2eb87205b36b34a3a543aa3aa8b2e3789daca90cd0dd894"
+    },
+    "94": {
+      "i": 94,
+      "t": 1797268810046581398,
+      "stamp": 13384000000,
+      "seq": 118,
+      "optical": "virtual_camera_optical",
+      "sha": "aecc538a7dfe18e0106308a1cc8f06db91251ee14c9dbb40f78cd30087aa662e"
+    },
+    "95": {
+      "i": 95,
+      "t": 1797268810157173433,
+      "stamp": 13485000000,
+      "seq": 119,
+      "optical": "virtual_camera_optical",
+      "sha": "fb65b6892105f557ed2fa6d3acf2ebbc2a9a3e4ff954a383b5a186cf80d29801"
+    },
+    "96": {
+      "i": 96,
+      "t": 1797268810245194319,
+      "stamp": 13585000000,
+      "seq": 120,
+      "optical": "virtual_camera_optical",
+      "sha": "9c25d3381cc3f3570fdbf1db38a709435b180666f37afdd23a953e985555194d"
+    },
+    "97": {
+      "i": 97,
+      "t": 1797268810338417376,
+      "stamp": 13684000000,
+      "seq": 121,
+      "optical": "virtual_camera_optical",
+      "sha": "ca93056def1604a2bc41556c2fdb3250aab1d936bbdf96b3ccd17ad6963b5ef7"
+    },
+    "98": {
+      "i": 98,
+      "t": 1797268810461577513,
+      "stamp": 13785000000,
+      "seq": 122,
+      "optical": "virtual_camera_optical",
+      "sha": "516626c626801a6624f5537210087b069b4366a413685cd222eb5a880af0c242"
+    },
+    "99": {
+      "i": 99,
+      "t": 1797268810544324486,
+      "stamp": 13885000000,
+      "seq": 123,
+      "optical": "virtual_camera_optical",
+      "sha": "487b3b74c8236f28413a943f970dd2dc2895ce77a3e744b3868f37d398dddd07"
+    },
+    "100": {
+      "i": 100,
+      "t": 1797268810671872189,
+      "stamp": 13985000000,
+      "seq": 124,
+      "optical": "virtual_camera_optical",
+      "sha": "acefbcf638ef238d4c5087abfd9c5f5cff43be9d727197ecc178a144c550528d"
+    },
+    "101": {
+      "i": 101,
+      "t": 1797268810766348552,
+      "stamp": 14090000000,
+      "seq": 125,
+      "optical": "virtual_camera_optical",
+      "sha": "f4f868c4856ef34a1168c917497f09ae8fd41d48457e5a0c8b444aa3b6a1d69f"
+    },
+    "102": {
+      "i": 102,
+      "t": 1797268810853174098,
+      "stamp": 14185000000,
+      "seq": 126,
+      "optical": "virtual_camera_optical",
+      "sha": "ae6bf68b43f29f83c436227d281f198bb6080b7031d73d2937d74d958a8ae5c2"
+    },
+    "103": {
+      "i": 103,
+      "t": 1797268810964853909,
+      "stamp": 14285000000,
+      "seq": 127,
+      "optical": "virtual_camera_optical",
+      "sha": "191d3d122244538753f3ac641e7340b39b4791383a55bf06f41f9a1f042ce4ac"
+    },
+    "104": {
+      "i": 104,
+      "t": 1797268811080540599,
+      "stamp": 14384000000,
+      "seq": 128,
+      "optical": "virtual_camera_optical",
+      "sha": "d43a50943f08e4c0f912569f2abcfb743b92ef0cda4c03077854937a6391cdf6"
+    },
+    "105": {
+      "i": 105,
+      "t": 1797268811174924202,
+      "stamp": 14486000000,
+      "seq": 129,
+      "optical": "virtual_camera_optical",
+      "sha": "4d48b089dd16a1586ef1ecd7a879ff74ce9dec00935f565bba86bb250bf200f8"
+    },
+    "106": {
+      "i": 106,
+      "t": 1797268811261191378,
+      "stamp": 14584000000,
+      "seq": 130,
+      "optical": "virtual_camera_optical",
+      "sha": "33cece1192717d92202340ce6a1cab2c455a8a37c48b3f60be819e8a2675e6f7"
+    },
+    "107": {
+      "i": 107,
+      "t": 1797268811351243412,
+      "stamp": 14685000000,
+      "seq": 131,
+      "optical": "virtual_camera_optical",
+      "sha": "6f57c8aef4dfb6268a78122c03da571fb693ddcf38b73134ee46374c7cf3a91d"
+    },
+    "108": {
+      "i": 108,
+      "t": 1797268811458774792,
+      "stamp": 14784000000,
+      "seq": 132,
+      "optical": "virtual_camera_optical",
+      "sha": "2c107e883f6bab815270cf0a824ddb80d320d60c36bbe80045c3cb706634ec2c"
+    },
+    "109": {
+      "i": 109,
+      "t": 1797268811560210340,
+      "stamp": 14884000000,
+      "seq": 133,
+      "optical": "virtual_camera_optical",
+      "sha": "1f1602e319af3cc24589a1906bb5640e7ce1f5d01e323d3a96b058679efae4c8"
+    },
+    "110": {
+      "i": 110,
+      "t": 1797268811660253557,
+      "stamp": 14985000000,
+      "seq": 134,
+      "optical": "virtual_camera_optical",
+      "sha": "e8c203d73a3c8e5cde60cd1b07fc5a90547c54cb91e6a2c0cf2a4fa468d58a43"
+    },
+    "111": {
+      "i": 111,
+      "t": 1797268811756836295,
+      "stamp": 15084000000,
+      "seq": 135,
+      "optical": "virtual_camera_optical",
+      "sha": "fdfd313becb133bfc37414d52c5e9791919330e39e7607b550f64e928c2e76e0"
+    },
+    "112": {
+      "i": 112,
+      "t": 1797268811864086143,
+      "stamp": 15184000000,
+      "seq": 136,
+      "optical": "virtual_camera_optical",
+      "sha": "89a1e0660b3ae1a4c9f19f22565e64ae2a3cd5e485eaeab81eaea8c672cb9ea8"
+    },
+    "113": {
+      "i": 113,
+      "t": 1797268811970457579,
+      "stamp": 15284000000,
+      "seq": 137,
+      "optical": "virtual_camera_optical",
+      "sha": "25435fea8e22890d263db87d071205cb894b31fb013b50c835db0d1e639b547a"
+    },
+    "114": {
+      "i": 114,
+      "t": 1797268812078624878,
+      "stamp": 15384000000,
+      "seq": 138,
+      "optical": "virtual_camera_optical",
+      "sha": "6cc2cce6254e6905d63322e546a9f5093195c58108f679bc5b7d54e772af7567"
+    },
+    "115": {
+      "i": 115,
+      "t": 1797268812172489018,
+      "stamp": 15484000000,
+      "seq": 139,
+      "optical": "virtual_camera_optical",
+      "sha": "0d88993ce7a4d28a2180f23905ce45382696febc2c992a47bdd51e396920d9aa"
+    },
+    "116": {
+      "i": 116,
+      "t": 1797268812271493029,
+      "stamp": 15585000000,
+      "seq": 140,
+      "optical": "virtual_camera_optical",
+      "sha": "cc800c236a9d127ff89957f41f72254914f09e6411fe146fdd08d61e64aa0880"
+    },
+    "117": {
+      "i": 117,
+      "t": 1797268812365681099,
+      "stamp": 15684000000,
+      "seq": 141,
+      "optical": "virtual_camera_optical",
+      "sha": "b075d8c33523c6ce87fad53922d048a3b3c9f281fca786c0a2798be3d713adef"
+    },
+    "118": {
+      "i": 118,
+      "t": 1797268812463285483,
+      "stamp": 15784000000,
+      "seq": 142,
+      "optical": "virtual_camera_optical",
+      "sha": "b7fc8b043eeeb8ed56ca16feecc044671296a2e371d2ee0469aace26119a2210"
+    },
+    "119": {
+      "i": 119,
+      "t": 1797268812573785465,
+      "stamp": 15885000000,
+      "seq": 143,
+      "optical": "virtual_camera_optical",
+      "sha": "e2814b4c951dbc8f75ee1142ec581bb0eaf0787eef10fbf1fe4397a7a03cc01f"
+    },
+    "120": {
+      "i": 120,
+      "t": 1797268812685638473,
+      "stamp": 15984000000,
+      "seq": 144,
+      "optical": "virtual_camera_optical",
+      "sha": "2817bbbd2adb9e8123102c639223b233316f10c6584f07d6a888bc7035db4ba0"
+    },
+    "121": {
+      "i": 121,
+      "t": 1797268812778229599,
+      "stamp": 16087000000,
+      "seq": 145,
+      "optical": "virtual_camera_optical",
+      "sha": "a0aaa0d083b174ac12c777cf31ca553b40af98fd385b1aff42169d7d31c357e8"
+    },
+    "122": {
+      "i": 122,
+      "t": 1797268812862860906,
+      "stamp": 16184000000,
+      "seq": 146,
+      "optical": "virtual_camera_optical",
+      "sha": "f2947be3f008b651e6cf77e369cae33a72632a93b2778cc8a7d4cc44563f6c48"
+    },
+    "123": {
+      "i": 123,
+      "t": 1797268812967955332,
+      "stamp": 16284000000,
+      "seq": 147,
+      "optical": "virtual_camera_optical",
+      "sha": "3c969bc024bcce5672260e9fd7aaae3b4e93388f36e5074b306ef79b3b920288"
+    },
+    "124": {
+      "i": 124,
+      "t": 1797268813069175136,
+      "stamp": 16384000000,
+      "seq": 148,
+      "optical": "virtual_camera_optical",
+      "sha": "02d9f034ff7449608717adc4b68106f0030e56139ee77571bd671b7f06c7959f"
+    },
+    "125": {
+      "i": 125,
+      "t": 1797268813177025408,
+      "stamp": 16484000000,
+      "seq": 149,
+      "optical": "virtual_camera_optical",
+      "sha": "c3e49706aa5693867b709dc67e3a67884a1a8330cc44fb05a3b59cc46b35e87d"
+    },
+    "126": {
+      "i": 126,
+      "t": 1797268813270585703,
+      "stamp": 16584000000,
+      "seq": 150,
+      "optical": "virtual_camera_optical",
+      "sha": "cd1fd6b99827ac934505de6a7c5b191fcb95dae0ec7bbaa16c2c1ea6dd1fc143"
+    },
+    "127": {
+      "i": 127,
+      "t": 1797268813370965230,
+      "stamp": 16684000000,
+      "seq": 151,
+      "optical": "virtual_camera_optical",
+      "sha": "d2a11154b75bc2422d0a82dd68d28070e84a48035fa7425b5868d6adc16f86c4"
+    },
+    "128": {
+      "i": 128,
+      "t": 1797268813468032104,
+      "stamp": 16785000000,
+      "seq": 152,
+      "optical": "virtual_camera_optical",
+      "sha": "a42df5f63c27d4a6a1005eeee5c52211b0afacce12a4b7db9e396111329dd7d5"
+    },
+    "129": {
+      "i": 129,
+      "t": 1797268813581584783,
+      "stamp": 16884000000,
+      "seq": 153,
+      "optical": "virtual_camera_optical",
+      "sha": "444d2287ede135c65a4e38ea15a3498c05b0191e0b87acc87558bb7d6f4215bc"
+    },
+    "139": {
+      "i": 139,
+      "t": 1797268814575500563,
+      "stamp": 17884000000,
+      "seq": 163,
+      "optical": "virtual_camera_optical",
+      "sha": "a677852899763bcc9307460104847f8ff328f20a86fba19ca062a1d1da9ca6fd"
+    },
+    "140": {
+      "i": 140,
+      "t": 1797268814681233455,
+      "stamp": 17984000000,
+      "seq": 164,
+      "optical": "virtual_camera_optical",
+      "sha": "0306bb429ab1881d2f89e55f07e4745679489a37c020bacc23ba7479c60e6d8f"
+    },
+    "141": {
+      "i": 141,
+      "t": 1797268814782450393,
+      "stamp": 18084000000,
+      "seq": 165,
+      "optical": "virtual_camera_optical",
+      "sha": "98a97409a22cf90ba5d2f9a06d18003980984126b33acf841efaf6d8aac47b32"
+    },
+    "142": {
+      "i": 142,
+      "t": 1797268814876967714,
+      "stamp": 18184000000,
+      "seq": 166,
+      "optical": "virtual_camera_optical",
+      "sha": "2900a5fc17a6f45e2618425deb4a936dce044b77c3eb9be19006234140532d58"
+    },
+    "143": {
+      "i": 143,
+      "t": 1797268814978512232,
+      "stamp": 18284000000,
+      "seq": 167,
+      "optical": "virtual_camera_optical",
+      "sha": "313db242c606904867d3b07cdf1860ccbc984977f7ac7552f008a9f5779cb4ef"
+    },
+    "144": {
+      "i": 144,
+      "t": 1797268815073062302,
+      "stamp": 18384000000,
+      "seq": 168,
+      "optical": "virtual_camera_optical",
+      "sha": "0307c321c852b0d49977953612fad1d432a8eda574e020e7e131f1f9380b7740"
+    },
+    "145": {
+      "i": 145,
+      "t": 1797268815183232710,
+      "stamp": 18484000000,
+      "seq": 169,
+      "optical": "virtual_camera_optical",
+      "sha": "0bd07d8855fe6e7393a2a28bf24d901f6fafb87e34185863d6dfa68b13ba1e33"
+    },
+    "146": {
+      "i": 146,
+      "t": 1797268815280683283,
+      "stamp": 18584000000,
+      "seq": 170,
+      "optical": "virtual_camera_optical",
+      "sha": "ebe7996c660f4b4969c380cf07b1827f6016425b131543e5f869033f71f88723"
+    },
+    "147": {
+      "i": 147,
+      "t": 1797268815383744651,
+      "stamp": 18684000000,
+      "seq": 171,
+      "optical": "virtual_camera_optical",
+      "sha": "4b26a832769bb50d64403bc0a89ec427854534c6504fac7b0af2dc797706b9c9"
+    },
+    "148": {
+      "i": 148,
+      "t": 1797268815474385664,
+      "stamp": 18784000000,
+      "seq": 172,
+      "optical": "virtual_camera_optical",
+      "sha": "aa4e1f783e66424f26f1d91a162857fc373a3e1d7de532cb6d410ad8ddfa7ef8"
+    },
+    "149": {
+      "i": 149,
+      "t": 1797268815579450320,
+      "stamp": 18884000000,
+      "seq": 173,
+      "optical": "virtual_camera_optical",
+      "sha": "6de721b2fd800821cf613b9a49a730f1b3a7f2ea4d3831c52b8172cb0e5f4e13"
+    },
+    "150": {
+      "i": 150,
+      "t": 1797268815690520623,
+      "stamp": 18985000000,
+      "seq": 174,
+      "optical": "virtual_camera_optical",
+      "sha": "b5b8ce26a844ffcd10bda568ddcfc4d0c364de1eba9116dd0d47ee91e3211f46"
+    },
+    "151": {
+      "i": 151,
+      "t": 1797268815797126067,
+      "stamp": 19084000000,
+      "seq": 175,
+      "optical": "virtual_camera_optical",
+      "sha": "e54ab333ef3eedd8ca227e3aaff26184b8ae345f2f3c56e727b4951093918730"
+    },
+    "152": {
+      "i": 152,
+      "t": 1797268815894312608,
+      "stamp": 19184000000,
+      "seq": 176,
+      "optical": "virtual_camera_optical",
+      "sha": "ed8d157d756e54473787e6f00af9424738da7a5d860e41643c7d05fab64161ee"
+    },
+    "153": {
+      "i": 153,
+      "t": 1797268815989297745,
+      "stamp": 19284000000,
+      "seq": 177,
+      "optical": "virtual_camera_optical",
+      "sha": "d504f29dbfe51ec9fb5eccaa252c58437757d09967c31268deb9e9c7f0342cd8"
+    },
+    "154": {
+      "i": 154,
+      "t": 1797268816090602896,
+      "stamp": 19384000000,
+      "seq": 178,
+      "optical": "virtual_camera_optical",
+      "sha": "9280144d187838d3dffb1e77d52bb58dbcd440efd4ba9f95bb2867aa6f7675c6"
+    },
+    "155": {
+      "i": 155,
+      "t": 1797268816180414931,
+      "stamp": 19484000000,
+      "seq": 179,
+      "optical": "virtual_camera_optical",
+      "sha": "a1ee09e32179de34d1f2e65586173208bb6b8b23c05b75f9cb444fd4438e7fa4"
+    },
+    "156": {
+      "i": 156,
+      "t": 1797268816285607126,
+      "stamp": 19585000000,
+      "seq": 180,
+      "optical": "virtual_camera_optical",
+      "sha": "07b57642e64e745c12d7bc9a7cc905fc0b078ddbb3b76e1c00ee2d0c6783bbd5"
+    },
+    "157": {
+      "i": 157,
+      "t": 1797268816405593098,
+      "stamp": 19685000000,
+      "seq": 181,
+      "optical": "virtual_camera_optical",
+      "sha": "741d2f9b2294e2d6b7eb84e0ed26835dc4fdbc6c53331d8dbf7ccaf70976a8e3"
+    },
+    "158": {
+      "i": 158,
+      "t": 1797268816482138838,
+      "stamp": 19789000000,
+      "seq": 182,
+      "optical": "virtual_camera_optical",
+      "sha": "ffa6021f1f16b511f1ae0684dc1a336cf1d031037492ab05501c8e6663db2d8a"
+    },
+    "159": {
+      "i": 159,
+      "t": 1797268816585040336,
+      "stamp": 19885000000,
+      "seq": 183,
+      "optical": "virtual_camera_optical",
+      "sha": "6566fa9232784b0506b9a0f8fdba13600cb630a2566056d152aef32cc1b2b8f5"
+    },
+    "160": {
+      "i": 160,
+      "t": 1797268816675251877,
+      "stamp": 19984000000,
+      "seq": 184,
+      "optical": "virtual_camera_optical",
+      "sha": "b471bb4ddaec47d180a22e93f1640020b94f1c6cb8091beb0dcc1f6494840368"
+    },
+    "161": {
+      "i": 161,
+      "t": 1797268816771658217,
+      "stamp": 20084000000,
+      "seq": 185,
+      "optical": "virtual_camera_optical",
+      "sha": "60249fa02f3b2405dd7b414cda96512c92754c889e17dae7718e311d8c3c91e6"
+    },
+    "162": {
+      "i": 162,
+      "t": 1797268816878541172,
+      "stamp": 20185000000,
+      "seq": 186,
+      "optical": "virtual_camera_optical",
+      "sha": "b87b33fd0bae6f73667cd32ba24d81df997e62584f49c62c52c70707d66d55bb"
+    },
+    "163": {
+      "i": 163,
+      "t": 1797268816980095171,
+      "stamp": 20284000000,
+      "seq": 187,
+      "optical": "virtual_camera_optical",
+      "sha": "32778dfeba5fff8c3ed5ee6891aa6ddd629e650107d8e7425f684d3c03696f9a"
+    },
+    "164": {
+      "i": 164,
+      "t": 1797268817083056874,
+      "stamp": 20384000000,
+      "seq": 188,
+      "optical": "virtual_camera_optical",
+      "sha": "66833ad8833574a3bbee244fa9041befb0b287606f5c7ac2a450eea77f03e890"
+    },
+    "165": {
+      "i": 165,
+      "t": 1797268817175309926,
+      "stamp": 20485000000,
+      "seq": 189,
+      "optical": "virtual_camera_optical",
+      "sha": "f593421601796ced519d8b111e317eae8d731de47059c96b09953bfd9e75ccc4"
+    },
+    "166": {
+      "i": 166,
+      "t": 1797268817285187271,
+      "stamp": 20585000000,
+      "seq": 190,
+      "optical": "virtual_camera_optical",
+      "sha": "bfaf124b802a75444bf9c45a86e40940b6bf8d1de9ed77493b9429ce869d560f"
+    },
+    "167": {
+      "i": 167,
+      "t": 1797268817383590698,
+      "stamp": 20684000000,
+      "seq": 191,
+      "optical": "virtual_camera_optical",
+      "sha": "8a905b96cbf161f465c9e1930761d89af62c9a6184672ab7a3eb431c37fd6743"
+    },
+    "168": {
+      "i": 168,
+      "t": 1797268817487813797,
+      "stamp": 20784000000,
+      "seq": 192,
+      "optical": "virtual_camera_optical",
+      "sha": "a7c4877a9e18ed0a36be8e64f6e920a6635a9354aee9daedf07a1a429061bd53"
+    },
+    "169": {
+      "i": 169,
+      "t": 1797268817588407455,
+      "stamp": 20886000000,
+      "seq": 193,
+      "optical": "virtual_camera_optical",
+      "sha": "d493e0b9774f9b5277f78df5634ae8eeedddf8936a6bd29235407ab1c6c3ed4b"
+    },
+    "170": {
+      "i": 170,
+      "t": 1797268817684778761,
+      "stamp": 20984000000,
+      "seq": 194,
+      "optical": "virtual_camera_optical",
+      "sha": "4ae813c8eb22b83b29b179f34f9237dd7b08ab5b6adb88f3d1c8f94b8e8deef1"
+    },
+    "171": {
+      "i": 171,
+      "t": 1797268817783653825,
+      "stamp": 21084000000,
+      "seq": 195,
+      "optical": "virtual_camera_optical",
+      "sha": "d981ec929274e2b81e9a8ee8b5296539c40b8f9684c4309804a6674dbab1c197"
+    },
+    "172": {
+      "i": 172,
+      "t": 1797268817895066379,
+      "stamp": 21185000000,
+      "seq": 196,
+      "optical": "virtual_camera_optical",
+      "sha": "75a83645a85538d8e275139096cac6ac93b9ef4e442bd525b0e51b8077994832"
+    },
+    "173": {
+      "i": 173,
+      "t": 1797268817986777290,
+      "stamp": 21285000000,
+      "seq": 197,
+      "optical": "virtual_camera_optical",
+      "sha": "74a83361b770eb56ea5947997d360e8e8a0158f4121ba5342eb9108466d730ad"
+    },
+    "174": {
+      "i": 174,
+      "t": 1797268818085004518,
+      "stamp": 21384000000,
+      "seq": 198,
+      "optical": "virtual_camera_optical",
+      "sha": "94d208c208017058c7c30ccc57bf8e7f3c461d139cc6d262a404c30be68e864d"
+    },
+    "175": {
+      "i": 175,
+      "t": 1797268818178006548,
+      "stamp": 21484000000,
+      "seq": 199,
+      "optical": "virtual_camera_optical",
+      "sha": "3d8892efefc79d6b97a15e9361e17cf3c43eca82f6c391678a26093f75cb3426"
+    },
+    "176": {
+      "i": 176,
+      "t": 1797268818283410146,
+      "stamp": 21585000000,
+      "seq": 200,
+      "optical": "virtual_camera_optical",
+      "sha": "a1072a249f671c1d6e6ee008a74d18ad679831852ffe5d5f64798351ecb18194"
+    },
+    "177": {
+      "i": 177,
+      "t": 1797268818395154340,
+      "stamp": 21684000000,
+      "seq": 201,
+      "optical": "virtual_camera_optical",
+      "sha": "21b8063e5f1d90104ab1dbf5f518d14b49a37c2a2ffc9667da40505970c383e8"
+    },
+    "178": {
+      "i": 178,
+      "t": 1797268818491031069,
+      "stamp": 21785000000,
+      "seq": 202,
+      "optical": "virtual_camera_optical",
+      "sha": "ac5dd17ded1176881576897b2223e47fa019a044a962717e14479465fc538788"
+    },
+    "179": {
+      "i": 179,
+      "t": 1797268818590685019,
+      "stamp": 21885000000,
+      "seq": 203,
+      "optical": "virtual_camera_optical",
+      "sha": "d31dd7a24df77691439db25298504455e809cc7b6dfa1f28598266ad5383c178"
+    },
+    "180": {
+      "i": 180,
+      "t": 1797268818699864558,
+      "stamp": 21984000000,
+      "seq": 204,
+      "optical": "virtual_camera_optical",
+      "sha": "e4108fe69bd832d6f33fecba3351157937eab88fab49d694f2467283c05d2869"
+    },
+    "181": {
+      "i": 181,
+      "t": 1797268818784456281,
+      "stamp": 22084000000,
+      "seq": 205,
+      "optical": "virtual_camera_optical",
+      "sha": "db3daca493689813bf6d3a4fd656cfff41fe0560286d00e3f7b89b1989758660"
+    },
+    "182": {
+      "i": 182,
+      "t": 1797268818880232087,
+      "stamp": 22185000000,
+      "seq": 206,
+      "optical": "virtual_camera_optical",
+      "sha": "d82f0037ef2dde5ba1e783749edaeb86248db5fe7a862db8bf6e85ea4edfb471"
+    },
+    "183": {
+      "i": 183,
+      "t": 1797268818984043825,
+      "stamp": 22284000000,
+      "seq": 207,
+      "optical": "virtual_camera_optical",
+      "sha": "06f658fd533a9830299b4d69c8b57e75ba51957478a50d4061309e9387de5cb8"
+    },
+    "184": {
+      "i": 184,
+      "t": 1797268819088562573,
+      "stamp": 22384000000,
+      "seq": 208,
+      "optical": "virtual_camera_optical",
+      "sha": "d314c8fbe9947141209e560622f9ce0384c3843dabf4c8cf13cc63191763ea19"
+    },
+    "185": {
+      "i": 185,
+      "t": 1797268819178965145,
+      "stamp": 22485000000,
+      "seq": 209,
+      "optical": "virtual_camera_optical",
+      "sha": "4ebf87b7684cabbfd9c8d2082610fcdd6617e2d844da3ce47aca8af375723864"
+    },
+    "186": {
+      "i": 186,
+      "t": 1797268819284815674,
+      "stamp": 22585000000,
+      "seq": 210,
+      "optical": "virtual_camera_optical",
+      "sha": "bbdf134bc2b63c36b0427a88e4e89881add7979a82e32c62008f7101e91c5719"
+    },
+    "187": {
+      "i": 187,
+      "t": 1797268819383579388,
+      "stamp": 22684000000,
+      "seq": 211,
+      "optical": "virtual_camera_optical",
+      "sha": "f5d0580b9020dfe819201e939e1333da5d136801c6d6e18208e7523d543a813c"
+    },
+    "188": {
+      "i": 188,
+      "t": 1797268819504843819,
+      "stamp": 22785000000,
+      "seq": 212,
+      "optical": "virtual_camera_optical",
+      "sha": "d09167e45ee63ccff0eb7cfcf90f51efd027c56fa43e7b341f382ae1252d8779"
+    },
+    "189": {
+      "i": 189,
+      "t": 1797268819598450513,
+      "stamp": 22884000000,
+      "seq": 213,
+      "optical": "virtual_camera_optical",
+      "sha": "1045eb3bac549d6b3521db6fa5aae2edad0266f2d7fbb18bf7594c68119a0d59"
+    },
+    "190": {
+      "i": 190,
+      "t": 1797268819696903792,
+      "stamp": 22984000000,
+      "seq": 214,
+      "optical": "virtual_camera_optical",
+      "sha": "0ee2ecf49e9090394d44e6069310ceb5489f739d6b8d06201bbe9aa09bdf6f21"
+    },
+    "191": {
+      "i": 191,
+      "t": 1797268819788008610,
+      "stamp": 23084000000,
+      "seq": 215,
+      "optical": "virtual_camera_optical",
+      "sha": "da703a1d16faf12ad3ffa08e8f6c191aec9626a3746a219d0e42694caaa67af7"
+    },
+    "192": {
+      "i": 192,
+      "t": 1797268819893635929,
+      "stamp": 23184000000,
+      "seq": 216,
+      "optical": "virtual_camera_optical",
+      "sha": "58fefd0318b488b8379d4c78d77bb76b76d29404917aa7e802c9f4ede4878781"
+    },
+    "193": {
+      "i": 193,
+      "t": 1797268819988086880,
+      "stamp": 23284000000,
+      "seq": 217,
+      "optical": "virtual_camera_optical",
+      "sha": "847c380351c54bdbf8572b45f64179c7e3c47e4d65046845c0dcf9695f8acb98"
+    },
+    "194": {
+      "i": 194,
+      "t": 1797268820094712766,
+      "stamp": 23385000000,
+      "seq": 218,
+      "optical": "virtual_camera_optical",
+      "sha": "123de1c6fd457d8f91dbdcd1ee84ed2493cb877714171e6d3d4f311040949110"
+    },
+    "195": {
+      "i": 195,
+      "t": 1797268820197590445,
+      "stamp": 23484000000,
+      "seq": 219,
+      "optical": "virtual_camera_optical",
+      "sha": "1cb8b8349076c018b06ec4fe8d9a5bb34464b3fe850217cc1b42dd578bb1d9b6"
+    },
+    "196": {
+      "i": 196,
+      "t": 1797268820296848180,
+      "stamp": 23584000000,
+      "seq": 220,
+      "optical": "virtual_camera_optical",
+      "sha": "f907d53277d24ac5a14a90e73b793fa6b76869ea9b1a9802286e5561763c5fd5"
+    },
+    "197": {
+      "i": 197,
+      "t": 1797268820382702812,
+      "stamp": 23684000000,
+      "seq": 221,
+      "optical": "virtual_camera_optical",
+      "sha": "9f94594fc70a63adcc9b8750af69b4cd4f64de2e9401ba82a62ddab5a92f3ad2"
+    },
+    "198": {
+      "i": 198,
+      "t": 1797268820488968027,
+      "stamp": 23784000000,
+      "seq": 222,
+      "optical": "virtual_camera_optical",
+      "sha": "9437e1cf6ff60ca27bc8f89df8dc925ba098dbfb9ae019637a46d11d3b898f1a"
+    },
+    "199": {
+      "i": 199,
+      "t": 1797268820590344527,
+      "stamp": 23884000000,
+      "seq": 223,
+      "optical": "virtual_camera_optical",
+      "sha": "cce85972c5c66790c9d8b53434e5aa3f0ab9dfed85ff8c33964a10976cba3e09"
+    },
+    "200": {
+      "i": 200,
+      "t": 1797268820696138432,
+      "stamp": 23985000000,
+      "seq": 224,
+      "optical": "virtual_camera_optical",
+      "sha": "0cff53891fdb61d1aecbcd6a3617c42b75652e5a41d90f4ad9203c440d6e6745"
+    },
+    "201": {
+      "i": 201,
+      "t": 1797268820805635553,
+      "stamp": 24084000000,
+      "seq": 225,
+      "optical": "virtual_camera_optical",
+      "sha": "81c365b2c95e87c3aa4761ba8a76284dfdf9924b0ec8634db0bc3c0be80748c6"
+    },
+    "202": {
+      "i": 202,
+      "t": 1797268820978705957,
+      "stamp": 24184000000,
+      "seq": 226,
+      "optical": "virtual_camera_optical",
+      "sha": "e08e701ad499ba6f239be51b5bb6a912dea3a1cdbed91c62399e7ef35fdf44e7"
+    }
+  }
+}

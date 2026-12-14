@@ -1,0 +1,49 @@
+{"trial": 1, "kind": "login", "result": {"rc": 0, "msg": "ok", "task": "vlnce", "horizon": 10, "waypoint_dt_s": 0.1}}
+{"trial": 1, "kind": "reset", "result": {"rc": 0, "msg": "ok"}}
+{"trial": 1, "kind": "send", "seq": 1, "sha": "a677852899763bcc9307460104847f8ff328f20a86fba19ca062a1d1da9ca6fd", "scheduled_s": 0.0, "slip_ms": 0.9568799287080765, "pending": 1}
+{"trial": 1, "kind": "send", "seq": 2, "sha": "0306bb429ab1881d2f89e55f07e4745679489a37c020bacc23ba7479c60e6d8f", "scheduled_s": 0.1, "slip_ms": 1.4222236350178719, "pending": 2}
+{"trial": 1, "kind": "send", "seq": 3, "sha": "98a97409a22cf90ba5d2f9a06d18003980984126b33acf841efaf6d8aac47b32", "scheduled_s": 0.2, "slip_ms": 1.4731925912201405, "pending": 3}
+{"trial": 1, "kind": "send", "seq": 4, "sha": "2900a5fc17a6f45e2618425deb4a936dce044b77c3eb9be19006234140532d58", "scheduled_s": 0.3, "slip_ms": 2.1620001643896103, "pending": 4}
+{"trial": 1, "kind": "response", "seq": 1, "ms": 372.98091500997543, "wire": 372.02403508126736, "query": false, "equal": true, "result": {"rc": 0, "seq": 1, "msg": "image received"}}
+{"trial": 1, "kind": "send", "seq": 5, "sha": "313db242c606904867d3b07cdf1860ccbc984977f7ac7552f008a9f5779cb4ef", "scheduled_s": 0.4, "slip_ms": 1.6737962141633034, "pending": 4}
+{"trial": 1, "kind": "response", "seq": 2, "ms": 314.17962769046426, "wire": 312.7574040554464, "query": false, "equal": true, "result": {"rc": 0, "seq": 2, "msg": "image received"}}
+{"trial": 1, "kind": "response", "seq": 3, "ms": 218.7461657449603, "wire": 217.27297315374017, "query": false, "equal": true, "result": {"rc": 0, "seq": 3, "msg": "image received"}}
+{"trial": 1, "kind": "send", "seq": 6, "sha": "0307c321c852b0d49977953612fad1d432a8eda574e020e7e131f1f9380b7740", "scheduled_s": 0.5, "slip_ms": 1.6453838907182217, "pending": 3}
+{"trial": 1, "kind": "send", "seq": 7, "sha": "0bd07d8855fe6e7393a2a28bf24d901f6fafb87e34185863d6dfa68b13ba1e33", "scheduled_s": 0.6, "slip_ms": 1.0927757248282433, "pending": 4}
+{"trial": 1, "kind": "response", "seq": 4, "ms": 397.42288924753666, "wire": 395.26088908314705, "query": true, "equal": true, "result": {"rc": 0, "seq": 4, "actions": {"step": 4, "actions": [[0.0019754013046622276, 0.0030968214850872755, 0.31522059440612793], [0.1276453137397766, 0.05739717558026314, 0.3823658227920532], [0.19194474816322327, 0.08898961544036865, 0.3820478320121765], [0.3205765187740326, 0.1383448839187622, 0.3745613098144531], [0.44333699345588684, 0.18682819604873657, 0.3783290982246399], [0.5659286379814148, 0.23409594595432281, 0.3610435426235199], [0.6930896639823914, 0.2794741690158844, 0.335549533367157], [0.8241373300552368, 0.3222939670085907, 0.3082495927810669], [0.9553563594818115, 0.36167097091674805, 0.2813076972961426], [1.0873445272445679, 0.3977671265602112, 0.25629758834838867]]}, "waypoint_dt_s": 0.1, "stop": false, "visible": false, "latency_ms": 205.51464334130287, "timings_ms": {"batch_size": 1.0, "queue_wait_ms": 2.4088453501462936, "llm_ms": 183.26398078352213}, "raw_text": "<pos_33><pos_55><novis><act_l0_110><act_l1_112><act_l2_41><|im_end|>", "pointing": {"mode": "posxy", "frame_size": [912, 684], "apos_id": null, "opos_id": null, "apos_px": [305.98, 379.96], "opos_px": null, "apos_clamped": false, "opos_clamped": false, "apos_state": "point", "opos_state": "not_visible"}}}
+{"trial": 1, "kind": "send", "seq": 8, "sha": "ebe7996c660f4b4969c380cf07b1827f6016425b131543e5f869033f71f88723", "scheduled_s": 0.7, "slip_ms": 2.391144633293152, "pending": 4}
+{"trial": 1, "kind": "response", "seq": 5, "ms": 350.61494493857026, "wire": 348.94114872440696, "query": false, "equal": true, "result": {"rc": 0, "seq": 5, "msg": "image received"}}
+{"trial": 1, "kind": "response", "seq": 6, "ms": 276.5846629627049, "wire": 274.9392790719867, "query": false, "equal": true, "result": {"rc": 0, "seq": 6, "msg": "image received"}}
+{"trial": 1, "kind": "send", "seq": 9, "sha": "4b26a832769bb50d64403bc0a89ec427854534c6504fac7b0af2dc797706b9c9", "scheduled_s": 0.8, "slip_ms": 1.5181889757514, "pending": 3}
+{"trial": 1, "kind": "response", "seq": 7, "ms": 276.4477049931884, "wire": 275.35492926836014, "query": false, "equal": true, "result": {"rc": 0, "seq": 7, "msg": "image received"}}
+{"trial": 1, "kind": "send", "seq": 10, "sha": "aa4e1f783e66424f26f1d91a162857fc373a3e1d7de532cb6d410ad8ddfa7ef8", "scheduled_s": 0.9, "slip_ms": 1.3346360065042973, "pending": 3}
+{"trial": 1, "kind": "send", "seq": 11, "sha": "6de721b2fd800821cf613b9a49a730f1b3a7f2ea4d3831c52b8172cb0e5f4e13", "scheduled_s": 1.0, "slip_ms": 1.6620378009974957, "pending": 4}
+{"trial": 1, "kind": "response", "seq": 8, "ms": 359.99949276447296, "wire": 357.6083481311798, "query": false, "equal": true, "result": {"rc": 0, "seq": 8, "msg": "image received"}}
+{"trial": 1, "kind": "send", "seq": 12, "sha": "b5b8ce26a844ffcd10bda568ddcfc4d0c364de1eba9116dd0d47ee91e3211f46", "scheduled_s": 1.101, "slip_ms": 1.216274220496416, "pending": 4}
+{"trial": 1, "kind": "send", "seq": 13, "sha": "e54ab333ef3eedd8ca227e3aaff26184b8ae345f2f3c56e727b4951093918730", "scheduled_s": 1.2, "slip_ms": 0.9617595933377743, "pending": 5}
+{"trial": 1, "kind": "send", "seq": 14, "sha": "ed8d157d756e54473787e6f00af9424738da7a5d860e41643c7d05fab64161ee", "scheduled_s": 1.3, "slip_ms": 1.5252712182700634, "pending": 6}
+{"trial": 1, "kind": "failure", "error": "ExceptionGroup('unhandled errors in a TaskGroup', [RuntimeError('saturation or slip at 15 6 0.0010070651769638062')])"}
+{"trial": 2, "kind": "login", "result": {"rc": 0, "msg": "ok", "task": "vlnce", "horizon": 10, "waypoint_dt_s": 0.1}}
+{"trial": 2, "kind": "reset", "result": {"rc": 0, "msg": "ok"}}
+{"trial": 2, "kind": "send", "seq": 1, "sha": "a677852899763bcc9307460104847f8ff328f20a86fba19ca062a1d1da9ca6fd", "scheduled_s": 0.0, "slip_ms": 1.577471848577261, "pending": 1}
+{"trial": 2, "kind": "send", "seq": 2, "sha": "0306bb429ab1881d2f89e55f07e4745679489a37c020bacc23ba7479c60e6d8f", "scheduled_s": 0.1, "slip_ms": 1.4382312074303627, "pending": 2}
+{"trial": 2, "kind": "send", "seq": 3, "sha": "98a97409a22cf90ba5d2f9a06d18003980984126b33acf841efaf6d8aac47b32", "scheduled_s": 0.2, "slip_ms": 1.0167788714170456, "pending": 3}
+{"trial": 2, "kind": "send", "seq": 4, "sha": "2900a5fc17a6f45e2618425deb4a936dce044b77c3eb9be19006234140532d58", "scheduled_s": 0.3, "slip_ms": 2.058903221040964, "pending": 4}
+{"trial": 2, "kind": "send", "seq": 5, "sha": "313db242c606904867d3b07cdf1860ccbc984977f7ac7552f008a9f5779cb4ef", "scheduled_s": 0.4, "slip_ms": 2.0643463358283043, "pending": 5}
+{"trial": 2, "kind": "send", "seq": 6, "sha": "0307c321c852b0d49977953612fad1d432a8eda574e020e7e131f1f9380b7740", "scheduled_s": 0.5, "slip_ms": 1.1571189388632774, "pending": 6}
+{"trial": 2, "kind": "failure", "error": "ExceptionGroup('unhandled errors in a TaskGroup', [RuntimeError('saturation or slip at 7 6 0.0008292021229863167')])"}
+{"trial": 3, "kind": "login", "result": {"rc": 0, "msg": "ok", "task": "vlnce", "horizon": 10, "waypoint_dt_s": 0.1}}
+{"trial": 3, "kind": "reset", "result": {"rc": 0, "msg": "ok"}}
+{"trial": 3, "kind": "send", "seq": 1, "sha": "a677852899763bcc9307460104847f8ff328f20a86fba19ca062a1d1da9ca6fd", "scheduled_s": 0.0, "slip_ms": 0.5787229165434837, "pending": 1}
+{"trial": 3, "kind": "send", "seq": 2, "sha": "0306bb429ab1881d2f89e55f07e4745679489a37c020bacc23ba7479c60e6d8f", "scheduled_s": 0.1, "slip_ms": 1.8992037512362003, "pending": 2}
+{"trial": 3, "kind": "response", "seq": 1, "ms": 166.57464392483234, "wire": 165.99592100828886, "query": false, "equal": true, "result": {"rc": 0, "seq": 1, "msg": "image received"}}
+{"trial": 3, "kind": "send", "seq": 3, "sha": "98a97409a22cf90ba5d2f9a06d18003980984126b33acf841efaf6d8aac47b32", "scheduled_s": 0.2, "slip_ms": 2.2359308786690235, "pending": 2}
+{"trial": 3, "kind": "response", "seq": 2, "ms": 162.58459398522973, "wire": 160.68539023399353, "query": false, "equal": true, "result": {"rc": 0, "seq": 2, "msg": "image received"}}
+{"trial": 3, "kind": "send", "seq": 4, "sha": "2900a5fc17a6f45e2618425deb4a936dce044b77c3eb9be19006234140532d58", "scheduled_s": 0.3, "slip_ms": 1.6593942418694496, "pending": 2}
+{"trial": 3, "kind": "send", "seq": 5, "sha": "313db242c606904867d3b07cdf1860ccbc984977f7ac7552f008a9f5779cb4ef", "scheduled_s": 0.4, "slip_ms": 1.2112520635128021, "pending": 3}
+{"trial": 3, "kind": "send", "seq": 6, "sha": "0307c321c852b0d49977953612fad1d432a8eda574e020e7e131f1f9380b7740", "scheduled_s": 0.5, "slip_ms": 1.3650809414684772, "pending": 4}
+{"trial": 3, "kind": "response", "seq": 3, "ms": 306.87440000474453, "wire": 304.6384691260755, "query": false, "equal": true, "result": {"rc": 0, "seq": 3, "msg": "image received"}}
+{"trial": 3, "kind": "send", "seq": 7, "sha": "0bd07d8855fe6e7393a2a28bf24d901f6fafb87e34185863d6dfa68b13ba1e33", "scheduled_s": 0.6, "slip_ms": 1.8847319297492504, "pending": 4}
+{"trial": 3, "kind": "send", "seq": 8, "sha": "ebe7996c660f4b4969c380cf07b1827f6016425b131543e5f869033f71f88723", "scheduled_s": 0.7, "slip_ms": 1.478908583521843, "pending": 5}
+{"trial": 3, "kind": "send", "seq": 9, "sha": "4b26a832769bb50d64403bc0a89ec427854534c6504fac7b0af2dc797706b9c9", "scheduled_s": 0.8, "slip_ms": 1.5187920071184635, "pending": 6}
+{"trial": 3, "kind": "failure", "error": "ExceptionGroup('unhandled errors in a TaskGroup', [RuntimeError('saturation or slip at 10 6 0.0017462600953876972')])"}

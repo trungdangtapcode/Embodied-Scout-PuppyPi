@@ -1,0 +1,3384 @@
+[
+  {
+    "case": "trial1",
+    "policy": "nominal",
+    "resolution": 0.05,
+    "origin_xz": [
+      -5.2,
+      -3.1
+    ],
+    "seed_xz": [
+      105,
+      44
+    ],
+    "seed_cost": 0,
+    "connected": 2784,
+    "free": 5697,
+    "marker_count": 8,
+    "reachable_boundary": 0,
+    "reachable_same": 0,
+    "assigned_eligible": false,
+    "scout": [
+      {
+        "id": 1,
+        "assigned": true,
+        "boundary": false,
+        "same": false,
+        "reachable": true,
+        "x": 109,
+        "z": 83,
+        "cost": 0,
+        "samples": 72,
+        "free_path": false,
+        "start_gap_cells": 0.0,
+        "ends_on_goal": true,
+        "bad_cells": [
+          [
+            105,
+            58
+          ]
+        ],
+        "arc_length_cells": 40.54801940465149,
+        "distance_cells": 39.20459156782532
+      },
+      {
+        "id": 2,
+        "assigned": false,
+        "boundary": true,
+        "same": true,
+        "reachable": false,
+        "x": 130,
+        "z": 114,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 3,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": true,
+        "x": 105,
+        "z": 52,
+        "cost": 0,
+        "samples": 14,
+        "free_path": true,
+        "start_gap_cells": 0.0,
+        "ends_on_goal": true,
+        "bad_cells": [],
+        "arc_length_cells": 8.0,
+        "distance_cells": 8.0
+      },
+      {
+        "id": 4,
+        "assigned": false,
+        "boundary": true,
+        "same": true,
+        "reachable": false,
+        "x": 166,
+        "z": 60,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 5,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 48,
+        "z": 81,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 6,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 164,
+        "z": 83,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 7,
+        "assigned": false,
+        "boundary": true,
+        "same": true,
+        "reachable": false,
+        "x": 80,
+        "z": 141,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 8,
+        "assigned": false,
+        "boundary": true,
+        "same": true,
+        "reachable": false,
+        "x": 79,
+        "z": 30,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      }
+    ],
+    "upstream": [
+      {
+        "id": 1,
+        "unknown_cells": 1715,
+        "neighbors": 1232,
+        "feasible": 327,
+        "centroid": {
+          "x": 143,
+          "z": 91,
+          "cost": 255,
+          "samples": -1,
+          "free_path": false
+        },
+        "adjacent": {
+          "x": 141,
+          "z": 85,
+          "samples": 94,
+          "free_path": false,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [
+            [
+              105,
+              58
+            ]
+          ],
+          "arc_length_cells": 66.85753987173788,
+          "distance_cells": 54.56189146281496
+        }
+      },
+      {
+        "id": 2,
+        "unknown_cells": 405,
+        "neighbors": 281,
+        "feasible": 47,
+        "centroid": {
+          "x": 62,
+          "z": 93,
+          "cost": 255,
+          "samples": -1,
+          "free_path": false
+        },
+        "adjacent": {
+          "x": 71,
+          "z": 90,
+          "samples": 98,
+          "free_path": false,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [
+            [
+              74,
+              89
+            ],
+            [
+              77,
+              85
+            ],
+            [
+              78,
+              82
+            ]
+          ],
+          "arc_length_cells": 58.948590609959474,
+          "distance_cells": 57.201398584300364
+        }
+      },
+      {
+        "id": 3,
+        "unknown_cells": 42,
+        "neighbors": 41,
+        "feasible": 41,
+        "centroid": {
+          "x": 105,
+          "z": 50,
+          "cost": 0,
+          "samples": 10,
+          "free_path": true,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [],
+          "arc_length_cells": 6.0,
+          "distance_cells": 6.0
+        },
+        "adjacent": {
+          "x": 106,
+          "z": 49,
+          "samples": 9,
+          "free_path": true,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [],
+          "arc_length_cells": 5.414213562373095,
+          "distance_cells": 5.0990195135927845
+        }
+      },
+      {
+        "id": 4,
+        "unknown_cells": 18,
+        "neighbors": 24,
+        "feasible": 23,
+        "centroid": {
+          "x": 105,
+          "z": 97,
+          "cost": 0,
+          "samples": 91,
+          "free_path": false,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [
+            [
+              105,
+              58
+            ],
+            [
+              105,
+              96
+            ],
+            [
+              107,
+              93
+            ]
+          ],
+          "arc_length_cells": 56.152759017969956,
+          "distance_cells": 53.0
+        },
+        "adjacent": {
+          "x": 105,
+          "z": 97,
+          "samples": 91,
+          "free_path": false,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [
+            [
+              105,
+              58
+            ],
+            [
+              105,
+              96
+            ],
+            [
+              107,
+              93
+            ]
+          ],
+          "arc_length_cells": 56.152759017969956,
+          "distance_cells": 53.0
+        }
+      },
+      {
+        "id": 5,
+        "unknown_cells": 17,
+        "neighbors": 24,
+        "feasible": 24,
+        "centroid": {
+          "x": 111,
+          "z": 98,
+          "cost": 255,
+          "samples": -1,
+          "free_path": false
+        },
+        "adjacent": {
+          "x": 112,
+          "z": 98,
+          "samples": 94,
+          "free_path": false,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [
+            [
+              105,
+              58
+            ]
+          ],
+          "arc_length_cells": 57.21709760607381,
+          "distance_cells": 54.45181356024793
+        }
+      },
+      {
+        "id": 6,
+        "unknown_cells": 15,
+        "neighbors": 26,
+        "feasible": 26,
+        "centroid": {
+          "x": 125,
+          "z": 88,
+          "cost": 0,
+          "samples": 85,
+          "free_path": false,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [
+            [
+              105,
+              58
+            ]
+          ],
+          "arc_length_cells": 51.93736413064585,
+          "distance_cells": 48.33218389437829
+        },
+        "adjacent": {
+          "x": 125,
+          "z": 88,
+          "samples": 85,
+          "free_path": false,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [
+            [
+              105,
+              58
+            ]
+          ],
+          "arc_length_cells": 51.93736413064585,
+          "distance_cells": 48.33218389437829
+        }
+      },
+      {
+        "id": 7,
+        "unknown_cells": 14,
+        "neighbors": 22,
+        "feasible": 22,
+        "centroid": {
+          "x": 86,
+          "z": 84,
+          "cost": 0,
+          "samples": 83,
+          "free_path": false,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [
+            [
+              90,
+              80
+            ]
+          ],
+          "arc_length_cells": 44.94788364347363,
+          "distance_cells": 44.28317965096906
+        },
+        "adjacent": {
+          "x": 86,
+          "z": 84,
+          "samples": 83,
+          "free_path": false,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [
+            [
+              90,
+              80
+            ]
+          ],
+          "arc_length_cells": 44.94788364347363,
+          "distance_cells": 44.28317965096906
+        }
+      },
+      {
+        "id": 8,
+        "unknown_cells": 12,
+        "neighbors": 23,
+        "feasible": 22,
+        "centroid": {
+          "x": 103,
+          "z": 89,
+          "cost": 0,
+          "samples": 83,
+          "free_path": false,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [
+            [
+              105,
+              58
+            ]
+          ],
+          "arc_length_cells": 46.05272333236945,
+          "distance_cells": 45.044422518220834
+        },
+        "adjacent": {
+          "x": 103,
+          "z": 90,
+          "samples": 84,
+          "free_path": false,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [
+            [
+              105,
+              58
+            ]
+          ],
+          "arc_length_cells": 47.05270541373365,
+          "distance_cells": 46.04345773288535
+        }
+      },
+      {
+        "id": 9,
+        "unknown_cells": 10,
+        "neighbors": 15,
+        "feasible": 15,
+        "centroid": {
+          "x": 133,
+          "z": 58,
+          "cost": 0,
+          "samples": 84,
+          "free_path": false,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [
+            [
+              105,
+              58
+            ]
+          ],
+          "arc_length_cells": 53.27853650980904,
+          "distance_cells": 31.304951684997057
+        },
+        "adjacent": {
+          "x": 134,
+          "z": 58,
+          "samples": 86,
+          "free_path": false,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [
+            [
+              105,
+              58
+            ]
+          ],
+          "arc_length_cells": 54.0805530784666,
+          "distance_cells": 32.202484376209235
+        }
+      }
+    ]
+  },
+  {
+    "case": "trial1",
+    "policy": "scale",
+    "resolution": 0.033455000000000006,
+    "origin_xz": [
+      -3.4793200000000004,
+      -2.0742100000000003
+    ],
+    "seed_xz": [
+      105,
+      44
+    ],
+    "seed_cost": 0,
+    "connected": 2532,
+    "free": 5697,
+    "marker_count": 8,
+    "reachable_boundary": 0,
+    "reachable_same": 0,
+    "assigned_eligible": false,
+    "scout": [
+      {
+        "id": 1,
+        "assigned": true,
+        "boundary": false,
+        "same": false,
+        "reachable": true,
+        "x": 109,
+        "z": 83,
+        "cost": 0,
+        "samples": 72,
+        "free_path": false,
+        "start_gap_cells": 0.0,
+        "ends_on_goal": true,
+        "bad_cells": [
+          [
+            105,
+            58
+          ]
+        ],
+        "arc_length_cells": 40.836527477653746,
+        "distance_cells": 39.20459156782532
+      },
+      {
+        "id": 2,
+        "assigned": false,
+        "boundary": true,
+        "same": false,
+        "reachable": false,
+        "x": 130,
+        "z": 114,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 3,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": true,
+        "x": 105,
+        "z": 52,
+        "cost": 0,
+        "samples": 14,
+        "free_path": true,
+        "start_gap_cells": 0.0,
+        "ends_on_goal": true,
+        "bad_cells": [],
+        "arc_length_cells": 8.0,
+        "distance_cells": 8.0
+      },
+      {
+        "id": 4,
+        "assigned": false,
+        "boundary": true,
+        "same": false,
+        "reachable": false,
+        "x": 166,
+        "z": 60,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 5,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 48,
+        "z": 81,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 6,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 164,
+        "z": 83,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 7,
+        "assigned": false,
+        "boundary": true,
+        "same": true,
+        "reachable": false,
+        "x": 80,
+        "z": 141,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 8,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 79,
+        "z": 30,
+        "cost": 254,
+        "samples": -1,
+        "free_path": false
+      }
+    ],
+    "upstream": [
+      {
+        "id": 1,
+        "unknown_cells": 1486,
+        "neighbors": 1086,
+        "feasible": 323,
+        "centroid": {
+          "x": 141,
+          "z": 88,
+          "cost": 255,
+          "samples": -1,
+          "free_path": false
+        },
+        "adjacent": {
+          "x": 141,
+          "z": 85,
+          "samples": 93,
+          "free_path": false,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [
+            [
+              105,
+              58
+            ]
+          ],
+          "arc_length_cells": 69.4904648303028,
+          "distance_cells": 54.56189146281496
+        }
+      },
+      {
+        "id": 2,
+        "unknown_cells": 249,
+        "neighbors": 163,
+        "feasible": 19,
+        "centroid": {
+          "x": 62,
+          "z": 95,
+          "cost": 255,
+          "samples": -1,
+          "free_path": false
+        },
+        "adjacent": {
+          "x": 71,
+          "z": 90,
+          "samples": 98,
+          "free_path": false,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [
+            [
+              74,
+              89
+            ],
+            [
+              77,
+              85
+            ],
+            [
+              78,
+              82
+            ]
+          ],
+          "arc_length_cells": 58.94859129986389,
+          "distance_cells": 57.201398584300364
+        }
+      },
+      {
+        "id": 3,
+        "unknown_cells": 27,
+        "neighbors": 27,
+        "feasible": 25,
+        "centroid": {
+          "x": 107,
+          "z": 51,
+          "cost": 0,
+          "samples": 12,
+          "free_path": true,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [],
+          "arc_length_cells": 7.82842712474619,
+          "distance_cells": 7.280109889280518
+        },
+        "adjacent": {
+          "x": 108,
+          "z": 51,
+          "samples": 11,
+          "free_path": true,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [],
+          "arc_length_cells": 8.242640687119286,
+          "distance_cells": 7.615773105863909
+        }
+      },
+      {
+        "id": 4,
+        "unknown_cells": 18,
+        "neighbors": 24,
+        "feasible": 23,
+        "centroid": {
+          "x": 105,
+          "z": 97,
+          "cost": 0,
+          "samples": 91,
+          "free_path": false,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [
+            [
+              105,
+              58
+            ],
+            [
+              105,
+              96
+            ],
+            [
+              107,
+              93
+            ]
+          ],
+          "arc_length_cells": 56.43978012157267,
+          "distance_cells": 53.0
+        },
+        "adjacent": {
+          "x": 105,
+          "z": 97,
+          "samples": 91,
+          "free_path": false,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [
+            [
+              105,
+              58
+            ],
+            [
+              105,
+              96
+            ],
+            [
+              107,
+              93
+            ]
+          ],
+          "arc_length_cells": 56.43978012157267,
+          "distance_cells": 53.0
+        }
+      },
+      {
+        "id": 5,
+        "unknown_cells": 17,
+        "neighbors": 24,
+        "feasible": 24,
+        "centroid": {
+          "x": 111,
+          "z": 98,
+          "cost": 255,
+          "samples": -1,
+          "free_path": false
+        },
+        "adjacent": {
+          "x": 112,
+          "z": 98,
+          "samples": 94,
+          "free_path": false,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [
+            [
+              105,
+              58
+            ]
+          ],
+          "arc_length_cells": 57.47873620748748,
+          "distance_cells": 54.45181356024793
+        }
+      },
+      {
+        "id": 6,
+        "unknown_cells": 15,
+        "neighbors": 26,
+        "feasible": 26,
+        "centroid": {
+          "x": 125,
+          "z": 88,
+          "cost": 0,
+          "samples": 87,
+          "free_path": false,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [
+            [
+              105,
+              58
+            ]
+          ],
+          "arc_length_cells": 53.11790684618413,
+          "distance_cells": 48.33218389437829
+        },
+        "adjacent": {
+          "x": 125,
+          "z": 88,
+          "samples": 87,
+          "free_path": false,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [
+            [
+              105,
+              58
+            ]
+          ],
+          "arc_length_cells": 53.11790684618413,
+          "distance_cells": 48.33218389437829
+        }
+      }
+    ]
+  },
+  {
+    "case": "trial3",
+    "policy": "nominal",
+    "resolution": 0.05,
+    "origin_xz": [
+      -5.15,
+      -3.5500000000000003
+    ],
+    "seed_xz": [
+      104,
+      47
+    ],
+    "seed_cost": 0,
+    "connected": 13,
+    "free": 6828,
+    "marker_count": 8,
+    "reachable_boundary": 0,
+    "reachable_same": 0,
+    "assigned_eligible": false,
+    "scout": [
+      {
+        "id": 1,
+        "assigned": true,
+        "boundary": true,
+        "same": true,
+        "reachable": false,
+        "x": 123,
+        "z": 96,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 2,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 148,
+        "z": 97,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 3,
+        "assigned": false,
+        "boundary": true,
+        "same": true,
+        "reachable": false,
+        "x": 76,
+        "z": 41,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 4,
+        "assigned": false,
+        "boundary": true,
+        "same": true,
+        "reachable": false,
+        "x": 102,
+        "z": 59,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 5,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 90,
+        "z": 38,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 6,
+        "assigned": false,
+        "boundary": true,
+        "same": true,
+        "reachable": false,
+        "x": 141,
+        "z": 116,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 7,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 103,
+        "z": 50,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 8,
+        "assigned": false,
+        "boundary": true,
+        "same": true,
+        "reachable": false,
+        "x": 78,
+        "z": 29,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      }
+    ],
+    "upstream": [
+      {
+        "id": 1,
+        "unknown_cells": 20,
+        "neighbors": 16,
+        "feasible": 8,
+        "centroid": {
+          "x": 103,
+          "z": 51,
+          "cost": 0,
+          "samples": 0,
+          "free_path": false
+        },
+        "adjacent": {
+          "x": 104,
+          "z": 50,
+          "samples": 4,
+          "free_path": true,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [],
+          "arc_length_cells": 3.0,
+          "distance_cells": 3.0
+        }
+      }
+    ]
+  },
+  {
+    "case": "trial3",
+    "policy": "scale",
+    "resolution": 0.032010000000000004,
+    "origin_xz": [
+      -3.2970300000000003,
+      -2.27271
+    ],
+    "seed_xz": [
+      104,
+      47
+    ],
+    "seed_cost": 0,
+    "connected": 13,
+    "free": 6828,
+    "marker_count": 8,
+    "reachable_boundary": 0,
+    "reachable_same": 0,
+    "assigned_eligible": false,
+    "scout": [
+      {
+        "id": 1,
+        "assigned": true,
+        "boundary": true,
+        "same": false,
+        "reachable": false,
+        "x": 123,
+        "z": 96,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 2,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 148,
+        "z": 97,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 3,
+        "assigned": false,
+        "boundary": true,
+        "same": false,
+        "reachable": false,
+        "x": 76,
+        "z": 41,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 4,
+        "assigned": false,
+        "boundary": true,
+        "same": false,
+        "reachable": false,
+        "x": 102,
+        "z": 59,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 5,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 90,
+        "z": 38,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 6,
+        "assigned": false,
+        "boundary": true,
+        "same": true,
+        "reachable": false,
+        "x": 141,
+        "z": 116,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 7,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 103,
+        "z": 50,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 8,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 78,
+        "z": 29,
+        "cost": 254,
+        "samples": -1,
+        "free_path": false
+      }
+    ],
+    "upstream": [
+      {
+        "id": 1,
+        "unknown_cells": 20,
+        "neighbors": 16,
+        "feasible": 8,
+        "centroid": {
+          "x": 103,
+          "z": 51,
+          "cost": 0,
+          "samples": 0,
+          "free_path": false
+        },
+        "adjacent": {
+          "x": 104,
+          "z": 50,
+          "samples": 4,
+          "free_path": true,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [],
+          "arc_length_cells": 3.0,
+          "distance_cells": 3.0
+        }
+      }
+    ]
+  },
+  {
+    "case": "both1",
+    "policy": "nominal",
+    "resolution": 0.05,
+    "origin_xz": [
+      -2.45,
+      -0.5
+    ],
+    "seed_xz": [
+      48,
+      10
+    ],
+    "seed_cost": 0,
+    "connected": 13,
+    "free": 1325,
+    "marker_count": 8,
+    "reachable_boundary": 0,
+    "reachable_same": 0,
+    "assigned_eligible": false,
+    "scout": [
+      {
+        "id": 1,
+        "assigned": true,
+        "boundary": true,
+        "same": true,
+        "reachable": false,
+        "x": 49,
+        "z": 42,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 2,
+        "assigned": false,
+        "boundary": true,
+        "same": true,
+        "reachable": false,
+        "x": 65,
+        "z": 64,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 3,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 72,
+        "z": 58,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 4,
+        "assigned": false,
+        "boundary": true,
+        "same": true,
+        "reachable": false,
+        "x": 52,
+        "z": 31,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 5,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": true,
+        "x": 49,
+        "z": 10,
+        "cost": 0,
+        "samples": 2,
+        "free_path": true,
+        "start_gap_cells": 0.0,
+        "ends_on_goal": true,
+        "bad_cells": [],
+        "arc_length_cells": 1.0,
+        "distance_cells": 1.0
+      },
+      {
+        "id": 6,
+        "assigned": false,
+        "boundary": true,
+        "same": true,
+        "reachable": false,
+        "x": 39,
+        "z": 61,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 7,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 48,
+        "z": 52,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 8,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 48,
+        "z": 56,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      }
+    ],
+    "upstream": [
+      {
+        "id": 1,
+        "unknown_cells": 12,
+        "neighbors": 8,
+        "feasible": 8,
+        "centroid": {
+          "x": 49,
+          "z": 10,
+          "cost": 0,
+          "samples": 2,
+          "free_path": true,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [],
+          "arc_length_cells": 1.0,
+          "distance_cells": 1.0
+        },
+        "adjacent": {
+          "x": 50,
+          "z": 9,
+          "samples": 3,
+          "free_path": true,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [],
+          "arc_length_cells": 2.414213562373095,
+          "distance_cells": 2.23606797749979
+        }
+      }
+    ]
+  },
+  {
+    "case": "both1",
+    "policy": "scale",
+    "resolution": 0.030275000000000003,
+    "origin_xz": [
+      -1.483475,
+      -0.30275
+    ],
+    "seed_xz": [
+      48,
+      10
+    ],
+    "seed_cost": 0,
+    "connected": 13,
+    "free": 1325,
+    "marker_count": 8,
+    "reachable_boundary": 0,
+    "reachable_same": 0,
+    "assigned_eligible": false,
+    "scout": [
+      {
+        "id": 1,
+        "assigned": true,
+        "boundary": true,
+        "same": false,
+        "reachable": false,
+        "x": 49,
+        "z": 42,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 2,
+        "assigned": false,
+        "boundary": true,
+        "same": false,
+        "reachable": false,
+        "x": 65,
+        "z": 64,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 3,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 72,
+        "z": 58,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 4,
+        "assigned": false,
+        "boundary": true,
+        "same": true,
+        "reachable": false,
+        "x": 52,
+        "z": 31,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 5,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": true,
+        "x": 49,
+        "z": 10,
+        "cost": 0,
+        "samples": 2,
+        "free_path": true,
+        "start_gap_cells": 0.0,
+        "ends_on_goal": true,
+        "bad_cells": [],
+        "arc_length_cells": 1.0,
+        "distance_cells": 1.0
+      },
+      {
+        "id": 6,
+        "assigned": false,
+        "boundary": true,
+        "same": false,
+        "reachable": false,
+        "x": 39,
+        "z": 61,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 7,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 48,
+        "z": 52,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 8,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 48,
+        "z": 56,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      }
+    ],
+    "upstream": []
+  },
+  {
+    "case": "both2",
+    "policy": "nominal",
+    "resolution": 0.05,
+    "origin_xz": [
+      -3.95,
+      -0.5
+    ],
+    "seed_xz": [
+      78,
+      22
+    ],
+    "seed_cost": 0,
+    "connected": 997,
+    "free": 1500,
+    "marker_count": 8,
+    "reachable_boundary": 1,
+    "reachable_same": 1,
+    "assigned_eligible": true,
+    "scout": [
+      {
+        "id": 1,
+        "assigned": true,
+        "boundary": true,
+        "same": true,
+        "reachable": true,
+        "x": 83,
+        "z": 47,
+        "cost": 0,
+        "samples": 45,
+        "free_path": true,
+        "start_gap_cells": 0.0,
+        "ends_on_goal": true,
+        "bad_cells": [],
+        "arc_length_cells": 26.42451628024766,
+        "distance_cells": 25.495097567963924
+      },
+      {
+        "id": 2,
+        "assigned": false,
+        "boundary": true,
+        "same": true,
+        "reachable": false,
+        "x": 67,
+        "z": 67,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 3,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 79,
+        "z": 10,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 4,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 106,
+        "z": 57,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 5,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 76,
+        "z": 39,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 6,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 61,
+        "z": 77,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 7,
+        "assigned": false,
+        "boundary": true,
+        "same": true,
+        "reachable": false,
+        "x": 58,
+        "z": 89,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 8,
+        "assigned": false,
+        "boundary": true,
+        "same": true,
+        "reachable": false,
+        "x": 62,
+        "z": 63,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      }
+    ],
+    "upstream": [
+      {
+        "id": 1,
+        "unknown_cells": 288,
+        "neighbors": 283,
+        "feasible": 152,
+        "centroid": {
+          "x": 89,
+          "z": 49,
+          "cost": 255,
+          "samples": -1,
+          "free_path": false
+        },
+        "adjacent": {
+          "x": 89,
+          "z": 51,
+          "samples": 56,
+          "free_path": true,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [],
+          "arc_length_cells": 32.036252645266366,
+          "distance_cells": 31.016124838541646
+        }
+      },
+      {
+        "id": 2,
+        "unknown_cells": 135,
+        "neighbors": 77,
+        "feasible": 17,
+        "centroid": {
+          "x": 66,
+          "z": 68,
+          "cost": 255,
+          "samples": -1,
+          "free_path": false
+        },
+        "adjacent": {
+          "x": 70,
+          "z": 60,
+          "samples": 62,
+          "free_path": false,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [
+            [
+              69,
+              48
+            ],
+            [
+              71,
+              46
+            ]
+          ],
+          "arc_length_cells": 41.405520206478194,
+          "distance_cells": 38.8329756778952
+        }
+      },
+      {
+        "id": 3,
+        "unknown_cells": 35,
+        "neighbors": 50,
+        "feasible": 48,
+        "centroid": {
+          "x": 73,
+          "z": 49,
+          "cost": 0,
+          "samples": 51,
+          "free_path": false,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [
+            [
+              72,
+              47
+            ],
+            [
+              73,
+              46
+            ]
+          ],
+          "arc_length_cells": 30.190647430980558,
+          "distance_cells": 27.459060435491963
+        },
+        "adjacent": {
+          "x": 73,
+          "z": 49,
+          "samples": 51,
+          "free_path": false,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [
+            [
+              72,
+              47
+            ],
+            [
+              73,
+              46
+            ]
+          ],
+          "arc_length_cells": 30.190647430980558,
+          "distance_cells": 27.459060435491963
+        }
+      },
+      {
+        "id": 4,
+        "unknown_cells": 15,
+        "neighbors": 26,
+        "feasible": 26,
+        "centroid": {
+          "x": 88,
+          "z": 44,
+          "cost": 255,
+          "samples": -1,
+          "free_path": false
+        },
+        "adjacent": {
+          "x": 88,
+          "z": 45,
+          "samples": 44,
+          "free_path": false,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [
+            [
+              89,
+              45
+            ]
+          ],
+          "arc_length_cells": 26.683931613302843,
+          "distance_cells": 25.079872407968907
+        }
+      },
+      {
+        "id": 5,
+        "unknown_cells": 12,
+        "neighbors": 20,
+        "feasible": 19,
+        "centroid": {
+          "x": 80,
+          "z": 45,
+          "cost": 0,
+          "samples": 46,
+          "free_path": true,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [],
+          "arc_length_cells": 23.475423826251895,
+          "distance_cells": 23.08679276123039
+        },
+        "adjacent": {
+          "x": 80,
+          "z": 45,
+          "samples": 46,
+          "free_path": true,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [],
+          "arc_length_cells": 23.475423826251895,
+          "distance_cells": 23.08679276123039
+        }
+      }
+    ]
+  },
+  {
+    "case": "both2",
+    "policy": "scale",
+    "resolution": 0.032,
+    "origin_xz": [
+      -2.528,
+      -0.32
+    ],
+    "seed_xz": [
+      78,
+      22
+    ],
+    "seed_cost": 0,
+    "connected": 961,
+    "free": 1500,
+    "marker_count": 8,
+    "reachable_boundary": 1,
+    "reachable_same": 0,
+    "assigned_eligible": true,
+    "scout": [
+      {
+        "id": 1,
+        "assigned": true,
+        "boundary": true,
+        "same": false,
+        "reachable": true,
+        "x": 83,
+        "z": 47,
+        "cost": 0,
+        "samples": 45,
+        "free_path": true,
+        "start_gap_cells": 0.0,
+        "ends_on_goal": true,
+        "bad_cells": [],
+        "arc_length_cells": 26.42451628024766,
+        "distance_cells": 25.495097567963924
+      },
+      {
+        "id": 2,
+        "assigned": false,
+        "boundary": true,
+        "same": false,
+        "reachable": false,
+        "x": 67,
+        "z": 67,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 3,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 79,
+        "z": 10,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 4,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 106,
+        "z": 57,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 5,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 76,
+        "z": 39,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 6,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 61,
+        "z": 77,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 7,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 58,
+        "z": 89,
+        "cost": 254,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 8,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 62,
+        "z": 63,
+        "cost": 254,
+        "samples": -1,
+        "free_path": false
+      }
+    ],
+    "upstream": [
+      {
+        "id": 1,
+        "unknown_cells": 263,
+        "neighbors": 247,
+        "feasible": 148,
+        "centroid": {
+          "x": 90,
+          "z": 48,
+          "cost": 255,
+          "samples": -1,
+          "free_path": false
+        },
+        "adjacent": {
+          "x": 89,
+          "z": 51,
+          "samples": 56,
+          "free_path": true,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [],
+          "arc_length_cells": 32.036252645266366,
+          "distance_cells": 31.016124838541646
+        }
+      },
+      {
+        "id": 2,
+        "unknown_cells": 32,
+        "neighbors": 21,
+        "feasible": 6,
+        "centroid": {
+          "x": 68,
+          "z": 60,
+          "cost": 255,
+          "samples": -1,
+          "free_path": false
+        },
+        "adjacent": {
+          "x": 70,
+          "z": 56,
+          "samples": 58,
+          "free_path": false,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [
+            [
+              69,
+              48
+            ],
+            [
+              71,
+              46
+            ]
+          ],
+          "arc_length_cells": 37.405520206478194,
+          "distance_cells": 34.92849839314596
+        }
+      },
+      {
+        "id": 3,
+        "unknown_cells": 31,
+        "neighbors": 46,
+        "feasible": 44,
+        "centroid": {
+          "x": 73,
+          "z": 49,
+          "cost": 0,
+          "samples": 51,
+          "free_path": false,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [
+            [
+              72,
+              47
+            ],
+            [
+              73,
+              46
+            ]
+          ],
+          "arc_length_cells": 30.190647430980558,
+          "distance_cells": 27.459060435491963
+        },
+        "adjacent": {
+          "x": 73,
+          "z": 49,
+          "samples": 51,
+          "free_path": false,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [
+            [
+              72,
+              47
+            ],
+            [
+              73,
+              46
+            ]
+          ],
+          "arc_length_cells": 30.190647430980558,
+          "distance_cells": 27.459060435491963
+        }
+      }
+    ]
+  },
+  {
+    "case": "both3",
+    "policy": "nominal",
+    "resolution": 0.05,
+    "origin_xz": [
+      -4.1000000000000005,
+      -0.5
+    ],
+    "seed_xz": [
+      81,
+      17
+    ],
+    "seed_cost": 255,
+    "connected": 0,
+    "free": 1495,
+    "marker_count": 8,
+    "reachable_boundary": 0,
+    "reachable_same": 0,
+    "assigned_eligible": false,
+    "scout": [],
+    "upstream": []
+  },
+  {
+    "case": "both3",
+    "policy": "scale",
+    "resolution": 0.029830000000000002,
+    "origin_xz": [
+      -2.4460600000000006,
+      -0.2983
+    ],
+    "seed_xz": [
+      81,
+      17
+    ],
+    "seed_cost": 255,
+    "connected": 0,
+    "free": 1495,
+    "marker_count": 8,
+    "reachable_boundary": 0,
+    "reachable_same": 0,
+    "assigned_eligible": false,
+    "scout": [],
+    "upstream": []
+  },
+  {
+    "case": "both4",
+    "policy": "nominal",
+    "resolution": 0.05,
+    "origin_xz": [
+      -4.15,
+      -0.5
+    ],
+    "seed_xz": [
+      82,
+      16
+    ],
+    "seed_cost": 255,
+    "connected": 0,
+    "free": 1495,
+    "marker_count": 8,
+    "reachable_boundary": 0,
+    "reachable_same": 0,
+    "assigned_eligible": false,
+    "scout": [],
+    "upstream": []
+  },
+  {
+    "case": "both4",
+    "policy": "scale",
+    "resolution": 0.03243,
+    "origin_xz": [
+      -2.69169,
+      -0.3243
+    ],
+    "seed_xz": [
+      82,
+      16
+    ],
+    "seed_cost": 255,
+    "connected": 0,
+    "free": 1495,
+    "marker_count": 8,
+    "reachable_boundary": 0,
+    "reachable_same": 0,
+    "assigned_eligible": false,
+    "scout": [],
+    "upstream": []
+  },
+  {
+    "case": "livebase",
+    "policy": "nominal",
+    "resolution": 0.05,
+    "origin_xz": [
+      -2.1,
+      -0.5
+    ],
+    "seed_xz": [
+      41,
+      10
+    ],
+    "seed_cost": 0,
+    "connected": 13,
+    "free": 1278,
+    "marker_count": 8,
+    "reachable_boundary": 0,
+    "reachable_same": 0,
+    "assigned_eligible": false,
+    "scout": [
+      {
+        "id": 1,
+        "assigned": true,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 46,
+        "z": 45,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 2,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": true,
+        "x": 42,
+        "z": 10,
+        "cost": 0,
+        "samples": 2,
+        "free_path": true,
+        "start_gap_cells": 0.0,
+        "ends_on_goal": true,
+        "bad_cells": [],
+        "arc_length_cells": 1.0,
+        "distance_cells": 1.0
+      },
+      {
+        "id": 3,
+        "assigned": false,
+        "boundary": true,
+        "same": true,
+        "reachable": false,
+        "x": 18,
+        "z": 88,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 4,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 38,
+        "z": 27,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 5,
+        "assigned": false,
+        "boundary": true,
+        "same": true,
+        "reachable": false,
+        "x": 39,
+        "z": 50,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 6,
+        "assigned": false,
+        "boundary": true,
+        "same": true,
+        "reachable": false,
+        "x": 27,
+        "z": 74,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 7,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 38,
+        "z": 53,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 8,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 26,
+        "z": 66,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      }
+    ],
+    "upstream": [
+      {
+        "id": 1,
+        "unknown_cells": 12,
+        "neighbors": 8,
+        "feasible": 8,
+        "centroid": {
+          "x": 42,
+          "z": 10,
+          "cost": 0,
+          "samples": 2,
+          "free_path": true,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [],
+          "arc_length_cells": 1.0,
+          "distance_cells": 1.0
+        },
+        "adjacent": {
+          "x": 43,
+          "z": 9,
+          "samples": 3,
+          "free_path": true,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [],
+          "arc_length_cells": 2.414213562373095,
+          "distance_cells": 2.23606797749979
+        }
+      }
+    ]
+  },
+  {
+    "case": "livebase",
+    "policy": "scale",
+    "resolution": 0.03205,
+    "origin_xz": [
+      -1.3461,
+      -0.3205
+    ],
+    "seed_xz": [
+      41,
+      10
+    ],
+    "seed_cost": 0,
+    "connected": 13,
+    "free": 1278,
+    "marker_count": 8,
+    "reachable_boundary": 0,
+    "reachable_same": 0,
+    "assigned_eligible": false,
+    "scout": [
+      {
+        "id": 1,
+        "assigned": true,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 46,
+        "z": 45,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 2,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": true,
+        "x": 42,
+        "z": 10,
+        "cost": 0,
+        "samples": 2,
+        "free_path": true,
+        "start_gap_cells": 0.0,
+        "ends_on_goal": true,
+        "bad_cells": [],
+        "arc_length_cells": 1.0,
+        "distance_cells": 1.0
+      },
+      {
+        "id": 3,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 18,
+        "z": 88,
+        "cost": 254,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 4,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 38,
+        "z": 27,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 5,
+        "assigned": false,
+        "boundary": true,
+        "same": true,
+        "reachable": false,
+        "x": 39,
+        "z": 50,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 6,
+        "assigned": false,
+        "boundary": true,
+        "same": true,
+        "reachable": false,
+        "x": 27,
+        "z": 74,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 7,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 38,
+        "z": 53,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 8,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 26,
+        "z": 66,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      }
+    ],
+    "upstream": []
+  },
+  {
+    "case": "turn1",
+    "policy": "nominal",
+    "resolution": 0.05,
+    "origin_xz": [
+      -3.95,
+      -0.5
+    ],
+    "seed_xz": [
+      78,
+      29
+    ],
+    "seed_cost": 0,
+    "connected": 1157,
+    "free": 1674,
+    "marker_count": 8,
+    "reachable_boundary": 1,
+    "reachable_same": 1,
+    "assigned_eligible": true,
+    "scout": [
+      {
+        "id": 1,
+        "assigned": true,
+        "boundary": true,
+        "same": true,
+        "reachable": true,
+        "x": 80,
+        "z": 48,
+        "cost": 0,
+        "samples": 38,
+        "free_path": true,
+        "start_gap_cells": 0.0,
+        "ends_on_goal": true,
+        "bad_cells": [],
+        "arc_length_cells": 19.482738974219465,
+        "distance_cells": 19.1049731745428
+      },
+      {
+        "id": 2,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 107,
+        "z": 63,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 3,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 79,
+        "z": 10,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 4,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 100,
+        "z": 57,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 5,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 88,
+        "z": 34,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 6,
+        "assigned": false,
+        "boundary": true,
+        "same": true,
+        "reachable": false,
+        "x": 55,
+        "z": 90,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 7,
+        "assigned": false,
+        "boundary": true,
+        "same": true,
+        "reachable": false,
+        "x": 66,
+        "z": 67,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 8,
+        "assigned": false,
+        "boundary": true,
+        "same": true,
+        "reachable": false,
+        "x": 61,
+        "z": 91,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      }
+    ],
+    "upstream": [
+      {
+        "id": 1,
+        "unknown_cells": 276,
+        "neighbors": 278,
+        "feasible": 194,
+        "centroid": {
+          "x": 92,
+          "z": 48,
+          "cost": 255,
+          "samples": -1,
+          "free_path": false
+        },
+        "adjacent": {
+          "x": 93,
+          "z": 48,
+          "samples": 36,
+          "free_path": true,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [],
+          "arc_length_cells": 25.724697641681704,
+          "distance_cells": 24.20743687382041
+        }
+      },
+      {
+        "id": 2,
+        "unknown_cells": 131,
+        "neighbors": 117,
+        "feasible": 71,
+        "centroid": {
+          "x": 67,
+          "z": 64,
+          "cost": 0,
+          "samples": 58,
+          "free_path": false,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [
+            [
+              71,
+              62
+            ],
+            [
+              72,
+              61
+            ],
+            [
+              77,
+              53
+            ],
+            [
+              78,
+              52
+            ]
+          ],
+          "arc_length_cells": 43.31370849898475,
+          "distance_cells": 36.68787265568828
+        },
+        "adjacent": {
+          "x": 67,
+          "z": 64,
+          "samples": 58,
+          "free_path": false,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [
+            [
+              71,
+              62
+            ],
+            [
+              72,
+              61
+            ],
+            [
+              77,
+              53
+            ],
+            [
+              78,
+              52
+            ]
+          ],
+          "arc_length_cells": 43.31370849898475,
+          "distance_cells": 36.68787265568828
+        }
+      },
+      {
+        "id": 3,
+        "unknown_cells": 15,
+        "neighbors": 21,
+        "feasible": 21,
+        "centroid": {
+          "x": 79,
+          "z": 52,
+          "cost": 0,
+          "samples": 41,
+          "free_path": true,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [],
+          "arc_length_cells": 23.414213562373096,
+          "distance_cells": 23.021728866442675
+        },
+        "adjacent": {
+          "x": 79,
+          "z": 52,
+          "samples": 41,
+          "free_path": true,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [],
+          "arc_length_cells": 23.414213562373096,
+          "distance_cells": 23.021728866442675
+        }
+      }
+    ]
+  },
+  {
+    "case": "turn1",
+    "policy": "scale",
+    "resolution": 0.032015,
+    "origin_xz": [
+      -2.529185,
+      -0.32015
+    ],
+    "seed_xz": [
+      78,
+      29
+    ],
+    "seed_cost": 0,
+    "connected": 1132,
+    "free": 1674,
+    "marker_count": 8,
+    "reachable_boundary": 1,
+    "reachable_same": 0,
+    "assigned_eligible": true,
+    "scout": [
+      {
+        "id": 1,
+        "assigned": true,
+        "boundary": true,
+        "same": false,
+        "reachable": true,
+        "x": 80,
+        "z": 48,
+        "cost": 0,
+        "samples": 38,
+        "free_path": true,
+        "start_gap_cells": 0.0,
+        "ends_on_goal": true,
+        "bad_cells": [],
+        "arc_length_cells": 19.482738974219465,
+        "distance_cells": 19.1049731745428
+      },
+      {
+        "id": 2,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 107,
+        "z": 63,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 3,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 79,
+        "z": 10,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 4,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 100,
+        "z": 57,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 5,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 88,
+        "z": 34,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 6,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 55,
+        "z": 90,
+        "cost": 254,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 7,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 66,
+        "z": 67,
+        "cost": 254,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 8,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 61,
+        "z": 91,
+        "cost": 254,
+        "samples": -1,
+        "free_path": false
+      }
+    ],
+    "upstream": [
+      {
+        "id": 1,
+        "unknown_cells": 247,
+        "neighbors": 242,
+        "feasible": 182,
+        "centroid": {
+          "x": 92,
+          "z": 47,
+          "cost": 255,
+          "samples": -1,
+          "free_path": false
+        },
+        "adjacent": {
+          "x": 91,
+          "z": 47,
+          "samples": 36,
+          "free_path": true,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [],
+          "arc_length_cells": 23.27138678866959,
+          "distance_cells": 22.20360331117452
+        }
+      },
+      {
+        "id": 2,
+        "unknown_cells": 22,
+        "neighbors": 31,
+        "feasible": 31,
+        "centroid": {
+          "x": 72,
+          "z": 55,
+          "cost": 255,
+          "samples": -1,
+          "free_path": false
+        },
+        "adjacent": {
+          "x": 72,
+          "z": 56,
+          "samples": 46,
+          "free_path": false,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [
+            [
+              74,
+              52
+            ],
+            [
+              75,
+              50
+            ],
+            [
+              76,
+              49
+            ]
+          ],
+          "arc_length_cells": 29.11334821755726,
+          "distance_cells": 27.65863337187866
+        }
+      }
+    ]
+  },
+  {
+    "case": "turn2",
+    "policy": "nominal",
+    "resolution": 0.05,
+    "origin_xz": [
+      -4.15,
+      -0.5
+    ],
+    "seed_xz": [
+      81,
+      20
+    ],
+    "seed_cost": 0,
+    "connected": 996,
+    "free": 1544,
+    "marker_count": 8,
+    "reachable_boundary": 1,
+    "reachable_same": 1,
+    "assigned_eligible": true,
+    "scout": [
+      {
+        "id": 1,
+        "assigned": true,
+        "boundary": true,
+        "same": true,
+        "reachable": true,
+        "x": 83,
+        "z": 46,
+        "cost": 0,
+        "samples": 46,
+        "free_path": true,
+        "start_gap_cells": 0.0,
+        "ends_on_goal": true,
+        "bad_cells": [],
+        "arc_length_cells": 26.82842712474619,
+        "distance_cells": 26.076809620810597
+      },
+      {
+        "id": 2,
+        "assigned": false,
+        "boundary": true,
+        "same": true,
+        "reachable": false,
+        "x": 101,
+        "z": 64,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 3,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 106,
+        "z": 57,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 4,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 83,
+        "z": 10,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 5,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 90,
+        "z": 36,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 6,
+        "assigned": false,
+        "boundary": true,
+        "same": true,
+        "reachable": false,
+        "x": 105,
+        "z": 50,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 7,
+        "assigned": false,
+        "boundary": true,
+        "same": true,
+        "reachable": false,
+        "x": 111,
+        "z": 60,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 8,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 76,
+        "z": 70,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      }
+    ],
+    "upstream": [
+      {
+        "id": 1,
+        "unknown_cells": 498,
+        "neighbors": 433,
+        "feasible": 216,
+        "centroid": {
+          "x": 87,
+          "z": 54,
+          "cost": 0,
+          "samples": 58,
+          "free_path": false,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [
+            [
+              82,
+              46
+            ]
+          ],
+          "arc_length_cells": 40.48528137423857,
+          "distance_cells": 34.52535300326414
+        },
+        "adjacent": {
+          "x": 87,
+          "z": 54,
+          "samples": 58,
+          "free_path": false,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [
+            [
+              82,
+              46
+            ]
+          ],
+          "arc_length_cells": 40.48528137423857,
+          "distance_cells": 34.52535300326414
+        }
+      },
+      {
+        "id": 2,
+        "unknown_cells": 22,
+        "neighbors": 35,
+        "feasible": 35,
+        "centroid": {
+          "x": 87,
+          "z": 47,
+          "cost": 0,
+          "samples": 52,
+          "free_path": true,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [],
+          "arc_length_cells": 28.59780777971417,
+          "distance_cells": 27.65863337187866
+        },
+        "adjacent": {
+          "x": 87,
+          "z": 47,
+          "samples": 52,
+          "free_path": true,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [],
+          "arc_length_cells": 28.59780777971417,
+          "distance_cells": 27.65863337187866
+        }
+      }
+    ]
+  },
+  {
+    "case": "turn2",
+    "policy": "scale",
+    "resolution": 0.03105,
+    "origin_xz": [
+      -2.57715,
+      -0.3105
+    ],
+    "seed_xz": [
+      81,
+      20
+    ],
+    "seed_cost": 0,
+    "connected": 974,
+    "free": 1544,
+    "marker_count": 8,
+    "reachable_boundary": 1,
+    "reachable_same": 0,
+    "assigned_eligible": true,
+    "scout": [
+      {
+        "id": 1,
+        "assigned": true,
+        "boundary": true,
+        "same": false,
+        "reachable": true,
+        "x": 83,
+        "z": 46,
+        "cost": 0,
+        "samples": 46,
+        "free_path": true,
+        "start_gap_cells": 0.0,
+        "ends_on_goal": true,
+        "bad_cells": [],
+        "arc_length_cells": 26.82842712474619,
+        "distance_cells": 26.076809620810597
+      },
+      {
+        "id": 2,
+        "assigned": false,
+        "boundary": true,
+        "same": false,
+        "reachable": false,
+        "x": 101,
+        "z": 64,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 3,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 106,
+        "z": 57,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 4,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 83,
+        "z": 10,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 5,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 90,
+        "z": 36,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 6,
+        "assigned": false,
+        "boundary": true,
+        "same": true,
+        "reachable": false,
+        "x": 105,
+        "z": 50,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 7,
+        "assigned": false,
+        "boundary": true,
+        "same": true,
+        "reachable": false,
+        "x": 111,
+        "z": 60,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 8,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 76,
+        "z": 70,
+        "cost": 254,
+        "samples": -1,
+        "free_path": false
+      }
+    ],
+    "upstream": [
+      {
+        "id": 1,
+        "unknown_cells": 444,
+        "neighbors": 391,
+        "feasible": 205,
+        "centroid": {
+          "x": 89,
+          "z": 53,
+          "cost": 0,
+          "samples": 57,
+          "free_path": false,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [
+            [
+              90,
+              53
+            ]
+          ],
+          "arc_length_cells": 38.16046907602789,
+          "distance_cells": 33.95585369269929
+        },
+        "adjacent": {
+          "x": 89,
+          "z": 53,
+          "samples": 57,
+          "free_path": false,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [
+            [
+              90,
+              53
+            ]
+          ],
+          "arc_length_cells": 38.16046907602789,
+          "distance_cells": 33.95585369269929
+        }
+      },
+      {
+        "id": 2,
+        "unknown_cells": 22,
+        "neighbors": 35,
+        "feasible": 35,
+        "centroid": {
+          "x": 87,
+          "z": 47,
+          "cost": 0,
+          "samples": 52,
+          "free_path": true,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [],
+          "arc_length_cells": 28.59780777971417,
+          "distance_cells": 27.65863337187866
+        },
+        "adjacent": {
+          "x": 87,
+          "z": 47,
+          "samples": 52,
+          "free_path": true,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [],
+          "arc_length_cells": 28.59780777971417,
+          "distance_cells": 27.65863337187866
+        }
+      }
+    ]
+  },
+  {
+    "case": "turn3",
+    "policy": "nominal",
+    "resolution": 0.05,
+    "origin_xz": [
+      -4.45,
+      -0.5
+    ],
+    "seed_xz": [
+      88,
+      19
+    ],
+    "seed_cost": 0,
+    "connected": 835,
+    "free": 1504,
+    "marker_count": 8,
+    "reachable_boundary": 1,
+    "reachable_same": 1,
+    "assigned_eligible": true,
+    "scout": [
+      {
+        "id": 1,
+        "assigned": true,
+        "boundary": true,
+        "same": true,
+        "reachable": true,
+        "x": 89,
+        "z": 43,
+        "cost": 0,
+        "samples": 45,
+        "free_path": true,
+        "start_gap_cells": 0.0,
+        "ends_on_goal": true,
+        "bad_cells": [],
+        "arc_length_cells": 24.414213562373096,
+        "distance_cells": 24.020824298928627
+      },
+      {
+        "id": 2,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 100,
+        "z": 62,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 3,
+        "assigned": false,
+        "boundary": true,
+        "same": true,
+        "reachable": false,
+        "x": 80,
+        "z": 60,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 4,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 89,
+        "z": 10,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 5,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 84,
+        "z": 65,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 6,
+        "assigned": false,
+        "boundary": true,
+        "same": true,
+        "reachable": false,
+        "x": 79,
+        "z": 72,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 7,
+        "assigned": false,
+        "boundary": true,
+        "same": true,
+        "reachable": false,
+        "x": 114,
+        "z": 53,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 8,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 99,
+        "z": 34,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      }
+    ],
+    "upstream": [
+      {
+        "id": 1,
+        "unknown_cells": 512,
+        "neighbors": 445,
+        "feasible": 150,
+        "centroid": {
+          "x": 94,
+          "z": 52,
+          "cost": 255,
+          "samples": -1,
+          "free_path": false
+        },
+        "adjacent": {
+          "x": 95,
+          "z": 48,
+          "samples": 54,
+          "free_path": true,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [],
+          "arc_length_cells": 31.04161475565853,
+          "distance_cells": 29.832867780352597
+        }
+      }
+    ]
+  },
+  {
+    "case": "turn3",
+    "policy": "scale",
+    "resolution": 0.031595000000000005,
+    "origin_xz": [
+      -2.811955,
+      -0.31595
+    ],
+    "seed_xz": [
+      88,
+      19
+    ],
+    "seed_cost": 0,
+    "connected": 817,
+    "free": 1504,
+    "marker_count": 8,
+    "reachable_boundary": 1,
+    "reachable_same": 0,
+    "assigned_eligible": true,
+    "scout": [
+      {
+        "id": 1,
+        "assigned": true,
+        "boundary": true,
+        "same": false,
+        "reachable": true,
+        "x": 89,
+        "z": 43,
+        "cost": 0,
+        "samples": 45,
+        "free_path": true,
+        "start_gap_cells": 0.0,
+        "ends_on_goal": true,
+        "bad_cells": [],
+        "arc_length_cells": 24.414213562373096,
+        "distance_cells": 24.020824298928627
+      },
+      {
+        "id": 2,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 100,
+        "z": 62,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 3,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 80,
+        "z": 60,
+        "cost": 254,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 4,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 89,
+        "z": 10,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 5,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 84,
+        "z": 65,
+        "cost": 254,
+        "samples": -1,
+        "free_path": false
+      },
+      {
+        "id": 6,
+        "assigned": false,
+        "boundary": true,
+        "same": false,
+        "reachable": false,
+        "x": 79,
+        "z": 72,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 7,
+        "assigned": false,
+        "boundary": true,
+        "same": true,
+        "reachable": false,
+        "x": 114,
+        "z": 53,
+        "cost": 0,
+        "samples": 0,
+        "free_path": false
+      },
+      {
+        "id": 8,
+        "assigned": false,
+        "boundary": false,
+        "same": false,
+        "reachable": false,
+        "x": 99,
+        "z": 34,
+        "cost": 255,
+        "samples": -1,
+        "free_path": false
+      }
+    ],
+    "upstream": [
+      {
+        "id": 1,
+        "unknown_cells": 400,
+        "neighbors": 350,
+        "feasible": 144,
+        "centroid": {
+          "x": 96,
+          "z": 49,
+          "cost": 255,
+          "samples": -1,
+          "free_path": false
+        },
+        "adjacent": {
+          "x": 96,
+          "z": 48,
+          "samples": 54,
+          "free_path": true,
+          "start_gap_cells": 0.0,
+          "ends_on_goal": true,
+          "bad_cells": [],
+          "arc_length_cells": 31.455828318031624,
+          "distance_cells": 30.083217912982647
+        }
+      }
+    ]
+  }
+]

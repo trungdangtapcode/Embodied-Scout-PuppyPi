@@ -1,0 +1,86 @@
+{
+  "default": {
+    "body": {
+      "base_type": "point_turn",
+      "radius_m": 0.18,
+      "height_m": 0.88,
+      "max_lin_vel_mps": 1.52,
+      "max_ang_vel_radps": 3.142
+    },
+    "check_prior": "valid",
+    "login": {
+      "rc": 0,
+      "msg": "ok",
+      "task": "vlnce",
+      "horizon": 10,
+      "waypoint_dt_s": 0.1
+    },
+    "reset": {
+      "rc": 0,
+      "msg": "ok"
+    }
+  },
+  "linear_only": {
+    "body": {
+      "base_type": "point_turn",
+      "radius_m": 0.18,
+      "height_m": 0.88,
+      "max_lin_vel_mps": 0.25,
+      "max_ang_vel_radps": 3.142
+    },
+    "check_prior": "embodiment.max_lin_vel_mps=0.25 is outside the training range [1.434, 1.702] (median 1.524) of this action tokenizer",
+    "login": {
+      "rc": 0,
+      "msg": "ok",
+      "task": "vlnce",
+      "horizon": 10,
+      "waypoint_dt_s": 0.1
+    },
+    "reset": {
+      "rc": 400,
+      "msg": "embodiment.max_lin_vel_mps=0.25 is outside the training range [1.434, 1.702] (median 1.524) of this action tokenizer"
+    }
+  },
+  "yaw_only": {
+    "body": {
+      "base_type": "point_turn",
+      "radius_m": 0.18,
+      "height_m": 0.88,
+      "max_lin_vel_mps": 1.52,
+      "max_ang_vel_radps": 0.3490658503988659
+    },
+    "check_prior": "embodiment.max_ang_vel_radps=0.3490658503988659 is outside the training range [2.985, 3.299] (median 3.142) of this action tokenizer",
+    "login": {
+      "rc": 0,
+      "msg": "ok",
+      "task": "vlnce",
+      "horizon": 10,
+      "waypoint_dt_s": 0.1
+    },
+    "reset": {
+      "rc": 400,
+      "msg": "embodiment.max_ang_vel_radps=0.3490658503988659 is outside the training range [2.985, 3.299] (median 3.142) of this action tokenizer"
+    }
+  },
+  "both": {
+    "body": {
+      "base_type": "point_turn",
+      "radius_m": 0.18,
+      "height_m": 0.88,
+      "max_lin_vel_mps": 0.25,
+      "max_ang_vel_radps": 0.3490658503988659
+    },
+    "check_prior": "embodiment.max_lin_vel_mps=0.25 is outside the training range [1.434, 1.702] (median 1.524) of this action tokenizer",
+    "login": {
+      "rc": 0,
+      "msg": "ok",
+      "task": "vlnce",
+      "horizon": 10,
+      "waypoint_dt_s": 0.1
+    },
+    "reset": {
+      "rc": 400,
+      "msg": "embodiment.max_lin_vel_mps=0.25 is outside the training range [1.434, 1.702] (median 1.524) of this action tokenizer"
+    }
+  }
+}
