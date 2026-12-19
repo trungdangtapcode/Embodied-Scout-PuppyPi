@@ -8,6 +8,27 @@ memory, interactive clarification, workspace inspection, and active vision.
 [Local Compose deployment](deployment/README.md) ·
 [Hosted acceptance tests](tests/acceptance/README.md)
 
+## Experiment evidence
+
+The [experiment archive](docs/research/2026-12-15-evidence/README.md) includes
+1,088 files covering room exploration, navigation policies, mapping, acceptance
+tests and earlier studies. The [four-page study](docs/research/2026-12-15-room-navigation-study/brief.pdf)
+and [full report](docs/research/2026-12-15-room-navigation-study/report.md)
+explain how to interpret the measurements and failed trials.
+
+For one complete example, compare the [Gazebo camera frame](docs/research/2026-12-15-evidence/room/mission/forward/inputs/01.jpg)
+and [predicted poses](docs/research/2026-12-15-evidence/room/mission/forward/inputs/01.json)
+with the [mission result](docs/research/2026-12-15-evidence/room/mission/forward/result.json)
+and [recorded body poses](docs/research/2026-12-15-evidence/room/mission/forward/poses.jsonl).
+The controller rejected the proposed movement.
+
+Check the published files in a fresh clone with Python 3.10 or later.
+This verifies historical records without running models or moving a robot.
+
+```sh
+python3 -m scripts.experiments.evidence.verify --check-index
+```
+
 ## Android APK
 
 ```bash
