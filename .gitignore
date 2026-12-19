@@ -1,4 +1,5 @@
 # Local environments, credentials, and machine configuration
+.claude/settings.local.json
 .venv/
 .venv-*/
 .env
